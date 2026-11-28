@@ -1072,15 +1072,45 @@ document.addEventListener("click", function (ev) {
 (function () {
     "use strict";
     var glossaryPromise = null;
+    var glossaryRequestId = 0;
     function loadGlossary() {
         if (!glossaryPromise) {
             var script = document.querySelector('script[src*="/res/js/page.js"]');
             if (!script) return Promise.reject(new Error("No se pudo determinar la ruta del glosario"));
             var dataUrl = new URL("../json/glossary.json", new URL(script.src, document.baseURI));
-            glossaryPromise = fetch(dataUrl.href, { credentials: "same-origin" }).then(function (response) {
-                if (!response.ok) throw new Error("No se pudo cargar glossary.json (" + response.status + ")");
-                return response.json();
-            });
+            if (window.parent === window) {
+                glossaryPromise = fetch(dataUrl.href, { credentials: "same-origin" }).then(function (response) {
+                    if (!response.ok) throw new Error("No se pudo cargar glossary.json (" + response.status + ")");
+                    return response.json();
+                });
+            } else {
+                glossaryPromise = new Promise(function (resolve, reject) {
+                    var requestId = ++glossaryRequestId;
+                    var timeout = window.setTimeout(function () {
+                        window.removeEventListener("message", receiveGlossary);
+                        reject(new Error("Tiempo de espera agotado al solicitar el diccionario al contenedor"));
+                    }, 8000);
+                    function receiveGlossary(event) {
+                        if (event.source !== window.parent || event.origin !== dataUrl.origin ||
+                            !event.data || typeof event.data !== "object" ||
+                            event.data.requestId !== requestId) return;
+                        if (event.data.type !== "libreta:glossary-data" &&
+                            event.data.type !== "libreta:glossary-error") return;
+                        window.clearTimeout(timeout);
+                        window.removeEventListener("message", receiveGlossary);
+                        if (event.data.type === "libreta:glossary-error") {
+                            reject(new Error("El contenedor no pudo cargar glossary.json"));
+                            return;
+                        }
+                        resolve(event.data.data);
+                    }
+                    window.addEventListener("message", receiveGlossary);
+                    window.parent.postMessage({
+                        type: "libreta:glossary-request",
+                        requestId: requestId
+                    }, dataUrl.origin);
+                });
+            }
         }
         return glossaryPromise;
     }
