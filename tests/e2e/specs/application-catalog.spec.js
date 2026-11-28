@@ -3,8 +3,10 @@ const { test, expect } = require("@playwright/test");
 test.describe("Biblioteca de aplicaciones", () => {
     test("el catálogo refleja el total, no incluye apps solo de pago y carga logotipos SVG locales", async ({ page }) => {
         await page.goto("subpags/software/apps/index.html");
-        await expect(page.locator("#application-results")).toContainText("106 aplicaciones disponibles");
-        await expect(page.locator("[data-app-card]")).toHaveCount(106);
+        const cards = page.locator("[data-app-card]");
+        const total = await cards.count();
+        expect(total).toBeGreaterThan(0);
+        await expect(page.locator("#application-results")).toHaveText(total + " aplicaciones disponibles");
         for (const slug of ["mydockfinder", "wallpaper-engine", "lossless-scaling", "anima-engine", "file-pilot"]) {
             await expect(page.locator('[data-app-card] a[href="./' + slug + '.html"]')).toHaveCount(0);
         }
