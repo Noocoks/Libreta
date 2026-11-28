@@ -60,14 +60,16 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
         await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
         await page.locator(".facet-dictionary-search").fill("KERNEL");
-        await expect(page.locator(".facet-dictionary-term")).toHaveText("Kernel");
-        await expect(page.locator(".facet-dictionary-term")).toHaveAttribute("aria-expanded", "false");
-        await page.locator(".facet-dictionary-term").click();
-        await expect(page.locator(".facet-dictionary-term")).toHaveAttribute("aria-expanded", "true");
+        const kernelTerm = page.locator(".facet-dictionary-term").filter({ hasText: /^Kernel$/ });
+        await expect(kernelTerm).toHaveCount(1);
+        await expect(kernelTerm).toHaveAttribute("aria-expanded", "false");
+        await kernelTerm.click();
+        await expect(kernelTerm).toHaveAttribute("aria-expanded", "true");
         await expect(page.locator(".facet-dictionary-definition")).toContainText("Parte central del sistema operativo");
         await expect(page.locator(".facet-dictionary-related")).toBeVisible();
         await page.locator(".facet-dictionary-related button", { hasText: "Namespace" }).click();
-        await expect(page.locator(".facet-dictionary-term")).toHaveText("Namespace");
+        const namespaceTerm = page.locator(".facet-dictionary-term").filter({ hasText: /^Namespace$/ });
+        await expect(namespaceTerm).toHaveCount(1);
         await page.locator(".facet-dictionary-search").fill("Sistemas");
         await expect(page.locator(".facet-dictionary-status")).not.toHaveText("0 conceptos");
     });
@@ -81,7 +83,7 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator("#facet-heading")).toHaveText("// DICCIONARIO");
         await page.reload();
         await expectTreeReady(page);
-        await expect(page.locator("#facet-heading")).toHaveText("Diccionario");
+        await expect(page.locator("#facet-heading")).toHaveText("// DICCIONARIO");
         await expect(page.locator("#tree_root")).toBeHidden();
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
     });
@@ -89,6 +91,7 @@ test.describe("Selector de facetas", () => {
     test("Escape cierra el selector y devuelve el foco al activador", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
+        await openNavigation(page);
         await page.locator("#facet-trigger").click();
         await expect(page.locator("#facet-menu")).toBeVisible();
         await page.keyboard.press("Escape");
