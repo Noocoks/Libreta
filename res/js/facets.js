@@ -229,7 +229,7 @@
         if (remember) {
             try { window.localStorage.setItem(KEY, name); } catch (error) { /* Preferencia opcional. */ }
         }
-        setMenu(false, false);
+        setMenu(false);
     }
 
     window.addEventListener("resize", function () {
