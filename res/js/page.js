@@ -1211,8 +1211,16 @@ document.addEventListener("click", function (ev) {
                     term.setAttribute("aria-expanded", String(expanded));
                     if (expanded) positionTooltip(term);
                 }
+                term.addEventListener("keydown", function (event) {
+                    if ((event.key !== "Enter" && event.key !== " ") || event.repeat) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    toggleGlossaryTerm();
+                });
                 term.addEventListener("click", function (event) {
                     event.stopPropagation();
+                    /* Los clics de teclado ya se gestionan en keydown; evita una segunda activación. */
+                    if (event.detail === 0) return;
                     toggleGlossaryTerm();
                 });
                 fragment.appendChild(term);
