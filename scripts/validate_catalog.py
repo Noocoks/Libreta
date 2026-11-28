@@ -151,7 +151,7 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
         )
         if not declared or int(declared.group(1)) != expected_cards:
             errors.append(f"Recuento editorial incorrecto o ausente en {category_path}.")
-        detail_count = re.search(r'<p>\\s*(\\d+)\\s+fichas disponibles', category_html)
+        detail_count = re.search(r'<p>\s*(\d+)\s+fichas disponibles', category_html)
         if not detail_count or int(detail_count.group(1)) != expected_cards:
             errors.append(f"Recuento de fichas desincronizado en {category_path}.")
 
