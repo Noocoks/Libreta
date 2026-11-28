@@ -91,6 +91,20 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
     });
 
+    test("los artículos técnicos de nivel 2 se navegan desde rutas derivadas del glosario", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        const search = page.locator(".facet-dictionary-search");
+        await search.fill("API");
+        const entry = page.locator(".facet-dictionary-entry").filter({ has: page.locator(".facet-dictionary-term", { hasText: /^API$/ }) });
+        await expect(entry).toHaveCount(1);
+        await entry.getByRole("link", { name: /Desarrollo técnico/ }).click();
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("API");
+    });
+
     test("Escape cierra el selector y devuelve el foco al activador", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
