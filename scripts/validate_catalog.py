@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -123,8 +124,8 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
         if missing_catalog:
             errors.append("Entradas del árbol ausentes del catálogo: " + ", ".join(missing_catalog))
 
-    if len(parser.cards) != 106:
-        errors.append(f"El catálogo contiene {len(parser.cards)} tarjetas; se esperaban 106.")
+    if not parser.cards:
+        errors.append("El catálogo no puede quedarse sin aplicaciones.")
 
     software_section = next((item for item in tree.get("sections", []) if item.get("cat") == "software"), {})
     apps_section = next((item for item in software_section.get("children", []) if item.get("cat") == "apps"), {})
@@ -163,7 +164,7 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
         errors.append("applications en application-audit.json debe ser una lista.")
         audit_records = []
     audit_by_path = {item.get("path"): item for item in audit_records if isinstance(item, dict)}
-    if len(audit_records) != 106 or set(audit_by_path) != tree_apps:
+    if len(audit_records) != len(tree_apps) or set(audit_by_path) != tree_apps:
         errors.append("El registro de auditoría debe contener exactamente una entrada por ficha del catálogo.")
     if len({item.get("id") for item in audit_records if isinstance(item, dict)}) != len(audit_records):
         errors.append("Hay identificadores duplicados en application-audit.json.")
@@ -181,6 +182,13 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
             continue
         if not excluded.get("id") or not excluded.get("reason") or not excluded.get("decisionDate"):
             errors.append("Cada exclusión debe indicar id, fecha y motivo.")
+        else:
+            try:
+                decision_date = date.fromisoformat(excluded["decisionDate"])
+                if decision_date.isoformat() != excluded["decisionDate"]:
+                    raise ValueError("fecha no canónica")
+            except (TypeError, ValueError):
+                errors.append(f"Fecha decisionDate no válida para {excluded.get('id')!r}.")
         if excluded.get("id") in audit_ids:
             errors.append(f"La aplicación excluida {excluded.get('id')!r} sigue dentro del catálogo.")
         if excluded.get("path") in tree_apps or excluded.get("path") in catalog_apps:
@@ -206,8 +214,27 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
             errors.append(f"La ficha parcialmente verificada {record.get('id')!r} necesita fecha y fuentes.")
         if record.get("status") == "pending" and record.get("lastVerified") is not None:
             errors.append(f"La ficha pendiente {record.get('id')!r} no puede tener fecha de verificación.")
-    if audit.get("version") != 1 or audit.get("updated") != "2026-11-28":
+    if audit.get("version") != 1 or not isinstance(audit.get("updated"), str):
         errors.append("Metadatos de application-audit.json no válidos.")
+    else:
+        try:
+            updated_date = date.fromisoformat(audit["updated"])
+            if updated_date.isoformat() != audit["updated"]:
+                raise ValueError("fecha no canónica")
+        except ValueError:
+            errors.append("updated en application-audit.json debe ser una fecha ISO YYYY-MM-DD válida.")
+
+    for record in audit_records:
+        if not isinstance(record, dict):
+            continue
+        verified = record.get("lastVerified")
+        if verified is not None:
+            try:
+                parsed_date = date.fromisoformat(verified)
+                if parsed_date.isoformat() != verified:
+                    raise ValueError("fecha no canónica")
+            except (TypeError, ValueError):
+                errors.append(f"Fecha lastVerified no válida para {record.get('id')!r}.")
 
     count_pattern = re.compile(
         r'<section class="library-category" id="library-category-(\d+)"[^>]*>.*?'
