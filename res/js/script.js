@@ -21,7 +21,7 @@ function updateGlossaryArticlePaths(data) {
     var paths = ["subpags/diccionario/index.html"];
     data.concepts.forEach(function (item) {
         if (item && item.level >= 2 && typeof item.path === "string" &&
-            /^subpags\\/diccionario\\/[a-z0-9-]+\\/index\\.html$/.test(item.path)) {
+            /^subpags\/diccionario\/[a-z0-9-]+\/index\.html$/.test(item.path)) {
             paths.push(item.path);
         }
     });
