@@ -119,6 +119,10 @@ test.describe("Selector de facetas", () => {
         await expect(term).toHaveAttribute("aria-expanded", "false");
         await term.press("Enter");
         await expect(term).toHaveAttribute("aria-expanded", "true");
+        await term.press("Space");
+        await expect(term).toHaveAttribute("aria-expanded", "false");
+        await term.press("Space");
+        await expect(term).toHaveAttribute("aria-expanded", "true");
         await expect(term).toHaveAttribute("aria-label", /Entorno de ejecución aislado/);
     });
 
