@@ -4,6 +4,29 @@ var activeNavigationPath = null;
 var recentPages = [];
 var RECENT_PAGES_KEY = "libreta.recent-pages.v1";
 var RECENT_PAGES_LIMIT = 8;
+var glossaryArticlePaths = [
+    "subpags/diccionario/index.html",
+    "subpags/diccionario/api/index.html",
+    "subpags/diccionario/bios-uefi/index.html",
+    "subpags/diccionario/contenedores/index.html",
+    "subpags/diccionario/csp/index.html",
+    "subpags/diccionario/cgroups/index.html",
+    "subpags/diccionario/kernel/index.html",
+    "subpags/diccionario/namespaces/index.html",
+    "subpags/diccionario/tls/index.html"
+];
+
+function updateGlossaryArticlePaths(data) {
+    if (!data || data.version !== 1 || !Array.isArray(data.concepts)) return;
+    var paths = ["subpags/diccionario/index.html"];
+    data.concepts.forEach(function (item) {
+        if (item && item.level >= 2 && typeof item.path === "string" &&
+            /^subpags\\/diccionario\\/[a-z0-9-]+\\/index\\.html$/.test(item.path)) {
+            paths.push(item.path);
+        }
+    });
+    glossaryArticlePaths = Array.from(new Set(paths));
+}
 
 function findTreeNode(nodes, targetPath) {
     if (!Array.isArray(nodes)) return null;
@@ -208,18 +231,7 @@ function getAllowedPath(file_path) {
     var canonicalTreePath = findCanonicalTreePath(treeData.sections, relativePath);
     if (canonicalTreePath !== null) return canonicalTreePath;
 
-    /* Artículos del diccionario: rutas estáticas explícitas, fuera del árbol temático. */
-    var glossaryArticlePaths = [
-        "subpags/diccionario/index.html",
-        "subpags/diccionario/api/index.html",
-        "subpags/diccionario/bios-uefi/index.html",
-        "subpags/diccionario/contenedores/index.html",
-        "subpags/diccionario/csp/index.html",
-        "subpags/diccionario/cgroups/index.html",
-        "subpags/diccionario/kernel/index.html",
-        "subpags/diccionario/namespaces/index.html",
-        "subpags/diccionario/tls/index.html"
-    ];
+    /* Los artículos del diccionario se derivan de glossary.json validado. */
     return glossaryArticlePaths.indexOf(relativePath) !== -1 ? relativePath : null;
 }
 
@@ -709,17 +721,26 @@ function buildTree(data) {
 }
 
 function loadTree() {
-
-    fetch(new URL("res/json/tree.json", document.baseURI).href)
+    var glossaryPromise = fetch(new URL("res/json/glossary.json", document.baseURI).href)
         .then(function (response) {
-            if (!response.ok) {
-                throw new Error("No se pudo cargar tree.json (" + response.status + ")");
-            }
-
+            if (!response.ok) throw new Error("No se pudo cargar glossary.json (" + response.status + ")");
             return response.json();
         })
+        .catch(function (error) {
+            console.warn("No se pudieron actualizar las rutas del diccionario:", error);
+            return null;
+        });
 
-        .then(function (data) {
+    Promise.all([
+        fetch(new URL("res/json/tree.json", document.baseURI).href).then(function (response) {
+            if (!response.ok) throw new Error("No se pudo cargar tree.json (" + response.status + ")");
+            return response.json();
+        }),
+        glossaryPromise
+    ])
+        .then(function (results) {
+            var data = results[0];
+            updateGlossaryArticlePaths(results[1]);
             if (!isValidTree(data)) {
                 throw new Error("tree.json contiene una estructura de navegación no válida");
             }
@@ -998,17 +1019,7 @@ function collectAllowedPaths(nodes, result) {
         }
         if (node && Array.isArray(node.children)) collectAllowedPaths(node.children, result);
     });
-    [
-        "subpags/diccionario/index.html",
-        "subpags/diccionario/api/index.html",
-        "subpags/diccionario/bios-uefi/index.html",
-        "subpags/diccionario/contenedores/index.html",
-        "subpags/diccionario/csp/index.html",
-        "subpags/diccionario/cgroups/index.html",
-        "subpags/diccionario/kernel/index.html",
-        "subpags/diccionario/namespaces/index.html",
-        "subpags/diccionario/tls/index.html"
-    ].forEach(function (path) { result.push(path); });
+    glossaryArticlePaths.forEach(function (path) { result.push(path); });
     return result;
 }
 
