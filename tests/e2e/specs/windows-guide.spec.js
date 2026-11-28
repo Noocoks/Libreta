@@ -1,4 +1,31 @@
 const { test, expect } = require("@playwright/test");
-test("la Biblioteca de aplicaciones muestra 16 categorías, 104 tarjetas y búsqueda",async({page})=>{await page.goto("subpags/software/apps/index.html");const body=page.locator("body");await expect(body.getByRole("heading",{name:"Biblioteca de aplicaciones"})).toBeVisible();await expect(body.locator(".library-category")).toHaveCount(16);await expect(body.locator("[data-app-card]")).toHaveCount(104);await expect(body.locator(".library-card-link")).toHaveCount(104);const lossless=body.locator("[data-app-card]").filter({hasText:"Lossless Scaling"});await expect(lossless).toHaveCount(1);await expect(lossless.locator(".library-card-category")).toHaveText("Videojuegos y experiencia gaming");await expect(body.locator("[data-app-card]").filter({hasText:"Blender"}).locator(".library-card-category")).toHaveText("Diseño, ilustración y creación visual");await body.locator("#application-search").fill("lossless scaling");await expect(body.locator("[data-app-card]:visible")).toHaveCount(1);await expect(body.locator("#application-results")).toHaveText("1 resultado");await body.locator("#application-search").fill("");await expect(body.locator("#application-results")).toHaveText("104 aplicaciones disponibles")});
-test("la ficha de Lossless Scaling abre desde el catálogo",async({page})=>{await page.goto("subpags/software/apps/index.html");await page.locator("#library-category-12 > details > summary").click();await page.locator("[data-app-card]").filter({hasText:"Lossless Scaling"}).getByRole("link",{name:/Ver documentación/}).click();await expect(page.getByRole("heading",{name:"Lossless Scaling"})).toBeVisible();await expect(page.getByRole("heading",{name:"Compatibilidad y requisitos"})).toBeVisible();await expect(page.getByRole("link",{name:"Volver al catálogo de aplicaciones"})).toBeVisible()});
 
+test.describe("Biblioteca de aplicaciones", () => {
+    test("el catálogo muestra las 16 categorías, las 106 fichas y permite buscar", async ({ page }) => {
+        await page.goto("subpags/software/apps/index.html");
+        const body = page.locator("body");
+        await expect(body.getByRole("heading", { name: "Biblioteca de aplicaciones" })).toBeVisible();
+        await expect(body.locator(".library-category")).toHaveCount(16);
+        await expect(body.locator("[data-app-card]")).toHaveCount(106);
+        await expect(body.locator(".library-card-link")).toHaveCount(106);
+
+        await body.locator("#application-search").fill("steam");
+        const steam = body.locator("[data-app-card]").filter({ hasText: /^Steam/ });
+        await expect(steam).toHaveCount(1);
+        await expect(steam.locator(".library-card-category")).toHaveText("Videojuegos y experiencia gaming");
+        await expect(body.locator("#application-results")).toHaveText("1 resultado");
+
+        await body.locator("#application-search").fill("");
+        await expect(body.locator("#application-results")).toHaveText("106 aplicaciones disponibles");
+    });
+
+    test("la ficha de Steam abre desde su categoría", async ({ page }) => {
+        await page.goto("subpags/software/apps/index.html");
+        await page.locator("#library-category-12 > details > summary").click();
+        await page.locator("[data-app-card]").filter({ hasText: /^Steam/ })
+            .getByRole("link", { name: /Ver documentación/ }).click();
+        await expect(page.getByRole("heading", { name: "Steam" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: "Compatibilidad y estado" })).toBeVisible();
+        await expect(page.getByRole("link", { name: "Biblioteca de aplicaciones" })).toBeVisible();
+    });
+});
