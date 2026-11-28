@@ -24,16 +24,24 @@ class CatalogParser(HTMLParser):
         self.in_category = False
         self.category_counts: dict[str, int] = {}
         self.current_category: str | None = None
+        self.category_stack: list[str | None] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
         classes = set((values.get("class") or "").split())
-        if tag == "section" and "library-category" in classes:
+        if tag == "section":
             category_id = values.get("id")
-            if not category_id or not category_id.startswith("library-category-"):
-                return
-            self.current_category = category_id
-            self.category_counts[category_id] = 0
+            active_category = (
+                category_id
+                if "library-category" in classes
+                and category_id
+                and category_id.startswith("library-category-")
+                else None
+            )
+            self.category_stack.append(active_category)
+            if active_category:
+                self.current_category = active_category
+                self.category_counts.setdefault(active_category, 0)
         if tag == "article" and "data-app-card" in values:
             self.current = {"href": "", "title": "", "category": self.current_category or ""}
         if self.current is not None and tag == "a" and "library-card-link" in (values.get("class") or ""):
@@ -49,8 +57,13 @@ class CatalogParser(HTMLParser):
             if self.current_category is not None:
                 self.category_counts[self.current_category] = self.category_counts.get(self.current_category, 0) + 1
             self.current = None
-        if tag == "section" and self.current_category is not None:
-            self.current_category = None
+        if tag == "section":
+            if self.category_stack:
+                self.category_stack.pop()
+            self.current_category = next(
+                (category for category in reversed(self.category_stack) if category),
+                None,
+            )
 
     def handle_data(self, data: str) -> None:
         if self.current is not None and self.in_title:
