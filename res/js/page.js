@@ -1203,14 +1203,22 @@ document.addEventListener("click", function (ev) {
                 term.dataset.conceptId = item.id;
                 term.addEventListener("pointerenter", function () { positionTooltip(term); });
                 term.addEventListener("focus", function () { positionTooltip(term); });
-                term.addEventListener("click", function (event) {
-                    event.stopPropagation();
+                function toggleGlossaryTerm() {
                     var expanded = term.getAttribute("aria-expanded") !== "true";
                     document.querySelectorAll(".glossary-term[aria-expanded=true]").forEach(function (other) {
                         if (other !== term) other.setAttribute("aria-expanded", "false");
                     });
                     term.setAttribute("aria-expanded", String(expanded));
                     if (expanded) positionTooltip(term);
+                }
+                term.addEventListener("click", function (event) {
+                    event.stopPropagation();
+                    toggleGlossaryTerm();
+                });
+                term.addEventListener("keydown", function (event) {
+                    if ((event.key !== "Enter" && event.key !== " ") || event.repeat) return;
+                    event.preventDefault();
+                    toggleGlossaryTerm();
                 });
                 fragment.appendChild(term);
                 cursor = originalEnd;
