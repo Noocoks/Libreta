@@ -1193,11 +1193,10 @@ document.addEventListener("click", function (ev) {
                 if (typeof originalStart !== "number" || typeof originalEnd !== "number" ||
                     originalStart < cursor || originalEnd <= originalStart) continue;
                 if (originalStart > cursor) fragment.appendChild(document.createTextNode(source.slice(cursor, originalStart)));
-                var term = document.createElement("span");
+                var term = document.createElement("button");
+                term.type = "button";
                 term.className = "glossary-term";
                 term.textContent = source.slice(originalStart, originalEnd);
-                term.tabIndex = 0;
-                term.setAttribute("role", "button");
                 term.setAttribute("aria-expanded", "false");
                 term.setAttribute("aria-label", term.textContent + ": " + item.definition);
                 term.dataset.definition = item.definition;
@@ -1212,11 +1211,6 @@ document.addEventListener("click", function (ev) {
                     });
                     term.setAttribute("aria-expanded", String(expanded));
                     if (expanded) positionTooltip(term);
-                });
-                term.addEventListener("keydown", function (event) {
-                    if (event.key !== "Enter" && event.key !== " ") return;
-                    event.preventDefault();
-                    term.click();
                 });
                 fragment.appendChild(term);
                 cursor = originalEnd;
