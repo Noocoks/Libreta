@@ -1066,6 +1066,72 @@ document.addEventListener("click", function (ev) {
 })();
 
 /* ==============================
+   BUSCADOR DE LA BIBLIOTECA DE APLICACIONES
+   Filtra las fichas por nombre, función, público y categoría.
+============================== */
+(function () {
+    "use strict";
+
+    function initApplicationLibrarySearch() {
+        var search = document.getElementById("application-search");
+        var results = document.getElementById("application-results");
+        var categories = Array.from(document.querySelectorAll(".library-category"));
+        if (!search || !results || !categories.length || search.dataset.searchReady === "true") return;
+
+        search.dataset.searchReady = "true";
+        var cards = categories.map(function (category) {
+            var details = category.querySelector(":scope > details");
+            return {
+                section: category,
+                details: details,
+                initiallyOpen: Boolean(details && details.open),
+                cards: Array.from(category.querySelectorAll("[data-app-card]"))
+            };
+        });
+
+        function update() {
+            var query = search.value.trim().toLocaleLowerCase("es");
+            var total = 0;
+
+            cards.forEach(function (group) {
+                var visibleInCategory = 0;
+                group.cards.forEach(function (card) {
+                    var haystack = (card.getAttribute("data-search") || card.textContent || "")
+                        .toLocaleLowerCase("es");
+                    var matches = !query || haystack.indexOf(query) !== -1;
+                    card.hidden = !matches;
+                    if (matches) {
+                        visibleInCategory++;
+                        total++;
+                    }
+                });
+
+                group.section.hidden = Boolean(query) && visibleInCategory === 0;
+                if (group.details) {
+                    group.details.open = query ? visibleInCategory > 0 : group.initiallyOpen;
+                }
+            });
+
+            if (!query) {
+                var all = cards.reduce(function (sum, group) { return sum + group.cards.length; }, 0);
+                results.textContent = all + " aplicaciones disponibles";
+            } else {
+                results.textContent = total + (total === 1 ? " resultado" : " resultados");
+            }
+        }
+
+        search.addEventListener("input", update);
+        update();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApplicationLibrarySearch, { once: true });
+    } else {
+        initApplicationLibrarySearch();
+    }
+})();
+
+/* ==============================
    DICCIONARIO CONTEXTUAL
    Primera aparición de cada concepto por documento.
 ============================== */
@@ -1213,12 +1279,6 @@ document.addEventListener("click", function (ev) {
                     term.setAttribute("aria-expanded", String(expanded));
                     if (expanded) positionTooltip(term);
                 });
-                term.addEventListener("keydown", function (event) {
-                    if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        term.click();
-                    }
-                });
                 fragment.appendChild(term);
                 cursor = originalEnd;
                 seen[item.id] = true;
@@ -1228,6 +1288,17 @@ document.addEventListener("click", function (ev) {
             if (cursor < source.length) fragment.appendChild(document.createTextNode(source.slice(cursor)));
             node.parentNode.replaceChild(fragment, node);
         });
+        if (root.dataset.glossaryKeyboardReady !== "true") {
+            root.dataset.glossaryKeyboardReady = "true";
+            root.addEventListener("keydown", function (event) {
+                var term = event.target && event.target.closest
+                    ? event.target.closest(".glossary-term")
+                    : null;
+                if (!term || !root.contains(term) || (event.key !== "Enter" && event.key !== " ")) return;
+                event.preventDefault();
+                term.click();
+            });
+        }
     }
     function initGlossary() {
         var root = document.querySelector(".page") || document.body;
