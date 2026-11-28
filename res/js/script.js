@@ -290,10 +290,44 @@ function sendActiveBreadcrumb(iframe, path) {
 
 /* El origen del iframe es deliberadamente "null" por sandbox="allow-scripts".
    Se valida también la ventana emisora y la ruta contra la allowlist del árbol. */
+var glossaryDataPromise = null;
+
 window.addEventListener("message", function (event) {
     var iframe = getIframe();
     if (!iframe || event.source !== iframe.contentWindow || event.origin !== "null" ||
         !event.data || typeof event.data !== "object") {
+        return;
+    }
+
+    if (event.data.type === "libreta:glossary-request") {
+        if (!Number.isSafeInteger(event.data.requestId) || !activeNavigationPath ||
+            !getAllowedPath(activeNavigationPath)) return;
+        if (!glossaryDataPromise) {
+            glossaryDataPromise = fetch(new URL("res/json/glossary.json", new URL(".", window.location.href)), {
+                credentials: "same-origin",
+                cache: "no-cache"
+            }).then(function (response) {
+                if (!response.ok) throw new Error("No se pudo cargar glossary.json (" + response.status + ")");
+                return response.json();
+            }).catch(function (error) {
+                glossaryDataPromise = null;
+                throw error;
+            });
+        }
+        glossaryDataPromise.then(function (data) {
+            if (event.source !== getIframe().contentWindow || event.origin !== "null") return;
+            event.source.postMessage({
+                type: "libreta:glossary-data",
+                requestId: event.data.requestId,
+                data: data
+            }, "*");
+        }).catch(function (error) {
+            console.error("No se pudo entregar el diccionario contextual:", error);
+            event.source.postMessage({
+                type: "libreta:glossary-error",
+                requestId: event.data.requestId
+            }, "*");
+        });
         return;
     }
 
