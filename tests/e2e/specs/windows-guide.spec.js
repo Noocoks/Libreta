@@ -24,8 +24,9 @@ test.describe("Biblioteca de aplicaciones", () => {
         }
 
         await body.locator("#application-search").fill("steam");
-        const steam = body.locator("[data-app-card]").filter({ hasText: /^Steam/ });
-        await expect(steam).toHaveCount(1);
+        const steamTitle = body.locator(".library-card-title").filter({ hasText: /^Steam$/ });
+        await expect(steamTitle).toHaveCount(1);
+        const steam = steamTitle.locator("xpath=ancestor::article[1]");
         await expect(steam.locator(".library-card-category")).toHaveText("Videojuegos y experiencia gaming");
         await expect(body.locator("#application-results")).toHaveText("1 resultado");
 
@@ -36,8 +37,11 @@ test.describe("Biblioteca de aplicaciones", () => {
     test("la ficha de Steam abre desde su categoría", async ({ page }) => {
         await page.goto("subpags/software/apps/index.html");
         await page.locator("#library-category-12 > details > summary").click();
-        await page.locator("[data-app-card]").filter({ hasText: /^Steam/ })
-            .getByRole("link", { name: /Ver documentación/ }).click();
+        const steamTitle = page.locator("#library-category-12 .library-card-title")
+            .filter({ hasText: /^Steam$/ });
+        await expect(steamTitle).toBeVisible();
+        await steamTitle.locator("xpath=ancestor::article[1]")
+            .locator(".library-card-link").click();
         await expect(page.getByRole("heading", { name: "Steam" })).toBeVisible();
         await expect(page.getByRole("heading", { name: "Compatibilidad y estado" })).toBeVisible();
         await expect(page.getByRole("link", { name: "Biblioteca de aplicaciones" })).toBeVisible();
