@@ -40,8 +40,9 @@ test.describe("Biblioteca de aplicaciones", () => {
         const steamTitle = page.locator("#library-category-12 .library-card-title")
             .filter({ hasText: /^Steam$/ });
         await expect(steamTitle).toBeVisible();
-        await steamTitle.locator("xpath=ancestor::article[1]")
-            .locator(".library-card-link").click();
+        const steamCard = steamTitle.locator("xpath=ancestor::article[1]");
+        await expect(steamCard.locator(".library-card-link")).toHaveAttribute("href", "./steam.html");
+        await steamCard.locator(".library-card-link").click();
         await expect(page.getByRole("heading", { name: "Steam" })).toBeVisible();
         await expect(page.getByRole("heading", { name: "Compatibilidad y estado" })).toBeVisible();
         await expect(page.getByRole("link", { name: "Biblioteca de aplicaciones" })).toBeVisible();
