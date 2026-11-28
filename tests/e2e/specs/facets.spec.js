@@ -99,7 +99,8 @@ test.describe("Selector de facetas", () => {
         await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
         const search = page.locator(".facet-dictionary-search");
         await search.fill("API");
-        const entry = page.locator(".facet-dictionary-entry").filter({ has: page.locator(".facet-dictionary-term", { hasText: /^API$/ }) });
+        const entry = page.locator(".facet-dictionary-term").filter({ hasText: /^API$/ })
+            .locator("xpath=ancestor::article[1]");
         await expect(entry).toHaveCount(1);
         await entry.getByRole("link", { name: /Desarrollo técnico/ }).click();
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("API");
