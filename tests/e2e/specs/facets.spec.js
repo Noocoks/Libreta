@@ -53,6 +53,7 @@ test.describe("Selector de facetas", () => {
         expect(bounds.height).toBe(844);
         await menu.getByRole("button", { name: /Diccionario técnico/ }).click();
         await expect(menu).toBeHidden();
+        await expect(trigger).toBeFocused();
         await expect(menu).toHaveAttribute("aria-modal", "false");
         await expect(trigger).toHaveAttribute("aria-expanded", "false");
         await expect(trigger).toBeVisible();
