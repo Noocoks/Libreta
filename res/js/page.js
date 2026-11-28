@@ -1213,6 +1213,11 @@ document.addEventListener("click", function (ev) {
                     term.setAttribute("aria-expanded", String(expanded));
                     if (expanded) positionTooltip(term);
                 });
+                term.addEventListener("keydown", function (event) {
+                    if (event.key !== "Enter" && event.key !== " ") return;
+                    event.preventDefault();
+                    term.click();
+                });
                 fragment.appendChild(term);
                 cursor = originalEnd;
                 seen[item.id] = true;
@@ -1222,17 +1227,6 @@ document.addEventListener("click", function (ev) {
             if (cursor < source.length) fragment.appendChild(document.createTextNode(source.slice(cursor)));
             node.parentNode.replaceChild(fragment, node);
         });
-        if (root.dataset.glossaryKeyboardReady !== "true") {
-            root.dataset.glossaryKeyboardReady = "true";
-            root.addEventListener("keydown", function (event) {
-                var term = event.target && event.target.closest
-                    ? event.target.closest(".glossary-term")
-                    : null;
-                if (!term || !root.contains(term) || (event.key !== "Enter" && event.key !== " ")) return;
-                event.preventDefault();
-                term.click();
-            });
-        }
     }
     function initGlossary() {
         var root = document.querySelector(".page") || document.body;
