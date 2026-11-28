@@ -67,8 +67,9 @@ test.describe("Selector de facetas", () => {
         await expect(kernelTerm).toHaveAttribute("aria-expanded", "true");
         const kernelEntry = kernelTerm.locator("xpath=ancestor::article[1]");
         await expect(kernelEntry.locator(".facet-dictionary-definition")).toContainText("Parte central del sistema operativo");
-        await expect(page.locator(".facet-dictionary-related")).toBeVisible();
-        await page.locator(".facet-dictionary-related button", { hasText: "Namespace" }).click();
+        const relatedConcepts = kernelEntry.locator(".facet-dictionary-related");
+        await expect(relatedConcepts).toBeVisible();
+        await relatedConcepts.getByRole("button", { name: "Namespace" }).click();
         const namespaceTerm = page.locator(".facet-dictionary-term").filter({ hasText: /^Namespace$/ });
         await expect(namespaceTerm).toHaveCount(1);
         await page.locator(".facet-dictionary-search").fill("Sistemas");
