@@ -132,6 +132,7 @@ test.describe("Selector de facetas", () => {
         await expect(content.locator('.glossary-term[data-concept-id="namespace"]')).toHaveCount(1);
         await expect(content.locator('.glossary-term[data-concept-id="cgroups"]')).toHaveCount(1);
         await term.focus();
+        await expect(term).toBeFocused();
         await expect(term).toHaveAttribute("aria-expanded", "false");
         await term.press("Enter");
         await expect(term).toHaveAttribute("aria-expanded", "true");
