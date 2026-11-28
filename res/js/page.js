@@ -1215,11 +1215,6 @@ document.addEventListener("click", function (ev) {
                     event.stopPropagation();
                     toggleGlossaryTerm();
                 });
-                term.addEventListener("keydown", function (event) {
-                    if ((event.key !== "Enter" && event.key !== " ") || event.repeat) return;
-                    event.preventDefault();
-                    toggleGlossaryTerm();
-                });
                 fragment.appendChild(term);
                 cursor = originalEnd;
                 seen[item.id] = true;
