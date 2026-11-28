@@ -18,7 +18,7 @@ test.describe("Biblioteca de aplicaciones", () => {
             const section = body.locator("#library-category-" + category.id);
             await section.locator("summary").click();
             await expect(section.locator("[data-app-card]")).toHaveCount(category.count);
-            const app = section.locator("[data-app-card]").filter({ hasText: new RegExp("^" + category.name + "$") });
+            const app = section.locator(".library-card-title").filter({ hasText: new RegExp("^" + category.name + "$") });
             if (category.absent) await expect(app).toHaveCount(0);
             else await expect(app).toHaveCount(1);
         }
