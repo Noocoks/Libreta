@@ -9,6 +9,20 @@ test.describe("Biblioteca de aplicaciones", () => {
         await expect(body.locator("[data-app-card]")).toHaveCount(106);
         await expect(body.locator(".library-card-link")).toHaveCount(106);
 
+        const expectedCategoryApps = [
+            { id: 4, name: "DroidCam", count: 8, absent: true },
+            { id: 7, name: "DroidCam", count: 6 },
+            { id: 11, name: "LittleBigMouse", count: 5 }
+        ];
+        for (const category of expectedCategoryApps) {
+            const section = body.locator("#library-category-" + category.id);
+            await section.locator("summary").click();
+            await expect(section.locator("[data-app-card]")).toHaveCount(category.count);
+            const app = section.locator("[data-app-card]").filter({ hasText: new RegExp("^" + category.name + "$") });
+            if (category.absent) await expect(app).toHaveCount(0);
+            else await expect(app).toHaveCount(1);
+        }
+
         await body.locator("#application-search").fill("steam");
         const steam = body.locator("[data-app-card]").filter({ hasText: /^Steam/ });
         await expect(steam).toHaveCount(1);
