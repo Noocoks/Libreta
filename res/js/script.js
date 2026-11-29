@@ -767,14 +767,20 @@ function loadTree() {
         // Publicar el estado ready solo cuando los tres árboles estén montados.
         initTreeState(getActiveTreeRoot());
         loadRecentPages();
-        window.dispatchEvent(new CustomEvent("libreta:tree-ready"));
         var panelToggle = document.getElementById("tree_panel_toggle_btn");
+        // El árbol móvil se cierra al terminar la carga. Publicar ready después
+        // de ese cierre evita que las pruebas y la interfaz interactúen con un
+        // panel que va a desaparecer inmediatamente.
         if (window.matchMedia("(max-width: 900px)").matches && panelToggle && panelToggle.getAttribute("aria-expanded") === "true") toggle_tree_panel();
         syncNavigationFromLocation();
+        window.dispatchEvent(new CustomEvent("libreta:tree-ready"));
+        window.__libretaTreeReady = true;
     }).catch(function (error) {
         console.error("Error cargando los árboles de navegación:", error);
         var root = getActiveTreeRoot();
         if (root) { root.replaceChildren(); var message = document.createElement("li"); message.className = "tree-load-error"; message.textContent = "No se pudo cargar la navegación. Recarga la página o inténtalo más tarde."; root.appendChild(message); }
+        window.__libretaTreeError = error && error.message ? error.message : "Error de carga";
+        window.__libretaTreeReady = true;
     });
 }
 
