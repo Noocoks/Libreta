@@ -1,4 +1,4 @@
-"""Regression guards for deterministic accessible glossary activation."""
+"""Regression guards for delegated accessible glossary activation."""
 from pathlib import Path
 import unittest
 
@@ -14,33 +14,35 @@ class GlossaryInteractionTests(unittest.TestCase):
         start = cls.source.index("function toggleGlossaryTerm()")
         end = cls.source.index("fragment.appendChild(term);", start)
         cls.handler = cls.source[start:end]
+        cls.delegated = cls.source[cls.source.index('document.addEventListener("keydown"', end):
+                                      cls.source.index('document.addEventListener("click"', end)]
 
     def test_glossary_term_is_a_native_button(self):
         self.assertIn('document.createElement("button")', self.source)
         self.assertIn('term.type = "button";', self.source)
         self.assertIn('term.setAttribute("aria-expanded", "false");', self.source)
 
-    def test_enter_and_space_have_explicit_single_activation_paths(self):
-        self.assertIn('term.addEventListener("keydown"', self.handler)
-        self.assertIn('event.key === "Enter"', self.handler)
-        self.assertIn('term.addEventListener("keyup"', self.handler)
-        self.assertIn('event.key === " " || event.code === "Space"', self.handler)
-        self.assertIn("spacePressed = false;", self.handler)
-        self.assertIn('term.addEventListener("blur"', self.handler)
+    def test_enter_is_handled_once_in_document_capture_phase(self):
+        self.assertIn('document.addEventListener("keydown"', self.delegated)
+        self.assertIn('event.key === "Enter"', self.delegated)
+        self.assertIn('}, true);', self.delegated)
+        self.assertIn('term.click();', self.delegated)
+        self.assertNotIn('term.addEventListener("keydown"', self.handler)
 
-    def test_synthesized_keyboard_click_is_consumed_but_pointer_click_is_not(self):
-        self.assertIn("suppressKeyboardClick && event.detail === 0", self.handler)
-        self.assertIn('term.addEventListener("pointerdown"', self.handler)
-        self.assertIn('term.addEventListener("click"', self.handler)
+    def test_space_activates_on_keyup_and_cleans_up_on_focusout(self):
+        self.assertIn('document.addEventListener("keyup"', self.delegated)
+        self.assertIn('event.key === " " || event.code === "Space"', self.delegated)
+        self.assertIn('document.addEventListener("focusout"', self.delegated)
+        self.assertIn('delete term.dataset.spacePressed;', self.delegated)
+
+    def test_pointer_and_keyboard_share_one_click_activation(self):
+        self.assertEqual(self.handler.count('term.addEventListener("click"'), 1)
         self.assertIn("toggleGlossaryTerm();", self.handler)
+        self.assertNotIn("suppressKeyboardClick", self.source)
 
-    def test_exactly_one_listener_per_activation_event(self):
-        for event_name in ("click", "keydown", "keyup", "blur", "pointerdown"):
-            self.assertEqual(
-                self.handler.count(f'term.addEventListener("{event_name}"'),
-                1,
-                f"Expected exactly one {event_name} listener",
-            )
+    def test_other_open_definitions_are_closed(self):
+        self.assertIn('document.querySelectorAll(".glossary-term[aria-expanded=true]")', self.source)
+        self.assertIn('other.setAttribute("aria-expanded", "false")', self.source)
 
 
 if __name__ == "__main__":
