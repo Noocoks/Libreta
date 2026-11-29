@@ -462,7 +462,8 @@ function toggleSubTree(element) {
    EXPAND ALL
 ============================== */
 function expandAllSubtrees() {
-    var subtrees = document.getElementsByClassName("subtree");
+    var root = getActiveTreeRoot();
+    var subtrees = root ? root.getElementsByClassName("subtree") : [];
 
     for (var i = 0; i < subtrees.length; i++) {
         subtrees[i].classList.remove("hide");
@@ -482,7 +483,8 @@ function expandAllSubtrees() {
    COLLAPSE ALL
 ============================== */
 function collapseAllSubtrees() {
-    var subtrees = document.getElementsByClassName("subtree");
+    var root = getActiveTreeRoot();
+    var subtrees = root ? root.getElementsByClassName("subtree") : [];
 
     for (var i = 0; i < subtrees.length; i++) {
         subtrees[i].classList.add("hide");
