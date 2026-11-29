@@ -453,7 +453,7 @@
 
     .home-title {
         margin: 22px 0 18px;
-        font-size: clamp(2.75rem, 13vw, 4.2rem);
+        font-size: clamp(2.1rem, 10.2vw, 3.25rem);
     }
 
     .home-lead {
@@ -474,8 +474,18 @@
     }
 
     .home-visual {
-        width: min(100%, 370px);
+        width: min(100%, 370px, calc(100vw - 64px));
         margin-top: 15px;
+    }
+
+    .home-visual-card--top,
+    .home-visual-card--bottom {
+        left: 4%;
+    }
+
+    .home-visual-card--right,
+    .home-visual-card--bottom-right {
+        right: 4%;
     }
 
     .home-visual-card {
@@ -519,17 +529,14 @@
         width: 135px;
     }
 
-    .home-visual-card--top {
-        left: -1%;
-    }
-
+    .home-visual-card--top,
     .home-visual-card--bottom {
-        left: 1%;
+        left: 4%;
     }
 
     .home-visual-card--right,
     .home-visual-card--bottom-right {
-        right: 1%;
+        right: 4%;
     }
 }
 
