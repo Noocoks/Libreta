@@ -249,6 +249,12 @@
             var rootId = name === "library" ? "library_tree_root" : name === "modding" ? "modding_tree_root" : "tree_root";
             if (typeof window.libretaSetActiveTree === "function") window.libretaSetActiveTree(rootId);
             Object.keys(roots).forEach(function (key) { roots[key].hidden = roots[key].id !== rootId; });
+            if (name === "library" || name === "modding") {
+                if (typeof navigate === "function") navigate(paths[name], true);
+                var panel = document.querySelector(".tree-panel");
+                if (panel && window.matchMedia("(max-width: 900px)").matches && !panel.classList.contains("hidden") &&
+                    typeof toggle_tree_panel === "function") toggle_tree_panel();
+            }
         }
         if (remember) {
             try { window.localStorage.setItem(KEY, name); } catch (error) { /* Preferencia opcional. */ }
