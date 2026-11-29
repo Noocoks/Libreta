@@ -1212,14 +1212,52 @@ document.addEventListener("click", function (ev) {
                     if (expanded) positionTooltip(term);
                 }
                 /*
-                 * El elemento es un button nativo: ratón, Enter, Espacio y
-                 * tecnologías de asistencia convergen en un único evento
-                 * click. No se simula la activación desde keydown/keyup, ya
-                 * que los motores difieren en el momento en que despachan el
-                 * click sintetizado y eso puede provocar dobles alternancias.
+                 * Algunos motores/automatizaciones no entregan de forma
+                 * consistente el click sintetizado de un button dentro del
+                 * iframe sandbox. Gestionamos Enter y Espacio explícitamente
+                 * y consumimos únicamente el click de teclado que pudiera
+                 * emitir el navegador. Los clicks de puntero/AT siguen activos.
                  */
+                var spacePressed = false;
+                var suppressKeyboardClick = false;
+                term.addEventListener("keydown", function (event) {
+                    if (suppressKeyboardClick) suppressKeyboardClick = false;
+                    if (event.key === "Enter") {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        if (!event.repeat) {
+                            suppressKeyboardClick = true;
+                            toggleGlossaryTerm();
+                        }
+                        return;
+                    }
+                    if (event.key === " " || event.code === "Space") {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        spacePressed = true;
+                    }
+                });
+                term.addEventListener("keyup", function (event) {
+                    if ((event.key !== " " && event.code !== "Space") || !spacePressed) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    spacePressed = false;
+                    suppressKeyboardClick = true;
+                    toggleGlossaryTerm();
+                });
+                term.addEventListener("blur", function () {
+                    spacePressed = false;
+                    suppressKeyboardClick = false;
+                });
+                term.addEventListener("pointerdown", function () {
+                    suppressKeyboardClick = false;
+                });
                 term.addEventListener("click", function (event) {
                     event.stopPropagation();
+                    if (suppressKeyboardClick && event.detail === 0) {
+                        suppressKeyboardClick = false;
+                        return;
+                    }
                     toggleGlossaryTerm();
                 });
                 fragment.appendChild(term);
