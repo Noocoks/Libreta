@@ -31,6 +31,22 @@ class TreeValidationTests(unittest.TestCase):
         self.assertEqual(paths, {"subpags/example/index.html"})
         self.assertEqual(errors, [])
 
+    def test_accepts_explicit_standalone_root_sections(self):
+        node = {**self.valid["sections"][0], "showInIndex": False}
+        paths, errors = validate_tree_data({**self.valid, "sections": [node]}, self.root)
+        self.assertEqual(paths, {"subpags/example/index.html"})
+        self.assertEqual(errors, [])
+
+    def test_rejects_invalid_or_nested_show_in_index_flags(self):
+        root_node = {**self.valid["sections"][0], "showInIndex": "false"}
+        _, errors = validate_tree_data({**self.valid, "sections": [root_node]}, self.root)
+        self.assertTrue(any("showInIndex" in error for error in errors))
+
+        child = {**self.valid["sections"][0], "showInIndex": False}
+        parent = {**self.valid["sections"][0], "children": [child]}
+        _, errors = validate_tree_data({**self.valid, "sections": [parent]}, self.root)
+        self.assertTrue(any("showInIndex" in error for error in errors))
+
     def test_rejects_traversal_and_absolute_paths(self):
         for path in ("../outside.html", "/etc/passwd", "subpags/../outside.html",
                      "subpags/%2e%2e/outside.html", "subpags\\outside.html"):
