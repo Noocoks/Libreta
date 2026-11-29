@@ -1212,50 +1212,15 @@ document.addEventListener("click", function (ev) {
                     if (expanded) positionTooltip(term);
                 }
                 /*
-                 * Algunos motores/automatizaciones no entregan de forma
-                 * consistente el click sintetizado de un button dentro del
-                 * iframe sandbox. Gestionamos Enter y Espacio explícitamente
-                 * y consumimos únicamente el click de teclado que pudiera
-                 * emitir el navegador. Los clicks de puntero/AT siguen activos.
+                 * La activación de teclado se delega en el documento en fase
+                 * capture (fuera del propio botón) para que otros listeners
+                 * del contenido no puedan interceptar Enter/Espacio antes
+                 * del control. El click de puntero y AT sigue en el botón.
                  */
-                var spacePressed = false;
-                var suppressKeyboardClick = false;
-                term.addEventListener("keydown", function (event) {
-                    if (suppressKeyboardClick) suppressKeyboardClick = false;
-                    if (event.key === "Enter") {
-                        event.preventDefault();
-                        event.stopPropagation();
-                        if (!event.repeat) {
-                            suppressKeyboardClick = true;
-                            toggleGlossaryTerm();
-                        }
-                        return;
-                    }
-                    if (event.key === " " || event.code === "Space") {
-                        event.preventDefault();
-                        event.stopPropagation();
-                        spacePressed = true;
-                    }
-                });
-                term.addEventListener("keyup", function (event) {
-                    if ((event.key !== " " && event.code !== "Space") || !spacePressed) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    spacePressed = false;
-                    suppressKeyboardClick = true;
-                    toggleGlossaryTerm();
-                });
-                term.addEventListener("blur", function () {
-                    spacePressed = false;
-                    suppressKeyboardClick = false;
-                });
-                term.addEventListener("pointerdown", function () {
-                    suppressKeyboardClick = false;
-                });
                 term.addEventListener("click", function (event) {
                     event.stopPropagation();
-                    if (suppressKeyboardClick && event.detail === 0) {
-                        suppressKeyboardClick = false;
+                    if (term.dataset.suppressKeyboardClick === "true" && event.detail === 0) {
+                        delete term.dataset.suppressKeyboardClick;
                         return;
                     }
                     toggleGlossaryTerm();
@@ -1284,6 +1249,52 @@ document.addEventListener("click", function (ev) {
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initGlossary, { once: true });
     else initGlossary();
+    document.addEventListener("keydown", function (event) {
+        var term = event.target && event.target.closest
+            ? event.target.closest(".glossary-term")
+            : null;
+        if (!term) return;
+        if (event.key === "Enter") {
+            event.preventDefault();
+            event.stopPropagation();
+            if (!event.repeat) {
+                term.dataset.suppressKeyboardClick = "true";
+                term.click();
+            }
+            return;
+        }
+        if (event.key === " " || event.code === "Space") {
+            event.preventDefault();
+            event.stopPropagation();
+            term.dataset.spacePressed = "true";
+        }
+    }, true);
+    document.addEventListener("keyup", function (event) {
+        var term = event.target && event.target.closest
+            ? event.target.closest(".glossary-term")
+            : null;
+        if (!term || term.dataset.spacePressed !== "true") return;
+        if (event.key !== " " && event.code !== "Space") return;
+        event.preventDefault();
+        event.stopPropagation();
+        delete term.dataset.spacePressed;
+        term.dataset.suppressKeyboardClick = "true";
+        term.click();
+    }, true);
+    document.addEventListener("focusout", function (event) {
+        var term = event.target && event.target.closest
+            ? event.target.closest(".glossary-term")
+            : null;
+        if (!term) return;
+        delete term.dataset.spacePressed;
+        delete term.dataset.suppressKeyboardClick;
+    }, true);
+    document.addEventListener("pointerdown", function (event) {
+        var term = event.target && event.target.closest
+            ? event.target.closest(".glossary-term")
+            : null;
+        if (term) delete term.dataset.suppressKeyboardClick;
+    }, true);
     document.addEventListener("click", function (event) {
         if (!event.target.closest || !event.target.closest(".glossary-term")) {
             document.querySelectorAll(".glossary-term[aria-expanded=true]").forEach(function (term) {
