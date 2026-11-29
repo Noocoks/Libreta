@@ -2,7 +2,7 @@
     "use strict";
     var KEY = "libreta.active-facet.v1";
     var labels = { index: "Índice", dictionary: "Diccionario", library: "Biblioteca", modding: "Modding" };
-    var headings = { index: "// ÍNDICE", dictionary: "// DICCIONARIO", library: "// BIBLIOTECA", modding: "// MODDING" };
+    var headings = { index: "ÍNDICE", dictionary: "DICCIONARIO", library: "BIBLIOTECA", modding: "MODDING" };
     var paths = { library: "subpags/software/index.html", modding: "subpags/modding/index.html" };
     var trigger = document.getElementById("facet-trigger");
     var switcher = document.getElementById("facet-switcher");
@@ -245,13 +245,13 @@
             renderDictionary();
         } else {
             secondary.hidden = true;
-            treeRoot.hidden = false;
+            var independentFacet = name === "library" || name === "modding";
+            // Biblioteca y Modding son destinos propios, no categorías del índice.
+            treeRoot.hidden = independentFacet;
             Array.prototype.forEach.call(treeRoot.children, function (node) {
-                var cat = node.dataset.cat || "";
-                node.hidden = name === "library" ? cat !== "software" :
-                    name === "modding" ? cat !== "modding" : false;
+                node.hidden = false;
             });
-            if (name === "library" || name === "modding") {
+            if (independentFacet) {
                 if (typeof navigate === "function") navigate(paths[name], true);
                 var panel = document.querySelector(".tree-panel");
                 if (panel && window.matchMedia("(max-width: 900px)").matches && !panel.classList.contains("hidden")) {
