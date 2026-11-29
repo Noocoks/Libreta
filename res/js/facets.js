@@ -71,11 +71,16 @@
                     if (!data || data.version !== 1 || !Array.isArray(data.concepts)) throw new Error("Formato de diccionario no válido");
                     var ids = new Set();
                     data.concepts.forEach(function (item) {
-                        if (!item || typeof item.id !== "string" || ids.has(item.id) ||
+                        if (!item || typeof item.id !== "string" || !/^[a-z0-9-]+$/.test(item.id) || ids.has(item.id) ||
                             typeof item.term !== "string" || !item.term.trim() ||
                             typeof item.definition !== "string" || !item.definition.trim() ||
-                            !Array.isArray(item.aliases) ||
-                            !Array.isArray(item.related || [])) throw new Error("Entrada de diccionario no válida");
+                            typeof item.category !== "string" || !item.category.trim() ||
+                            !Array.isArray(item.aliases) || item.aliases.some(function (alias) { return typeof alias !== "string"; }) ||
+                            !Array.isArray(item.related || []) ||
+                            (item.level >= 2 && (typeof item.path !== "string" ||
+                                !/^subpags\/diccionario\/[a-z0-9-]+\/index\.html$/.test(item.path)))) {
+                            throw new Error("Entrada de diccionario no válida");
+                        }
                         ids.add(item.id);
                     });
                     data.concepts.forEach(function (item) {
@@ -99,6 +104,9 @@
     }
 
     function renderDictionary() {
+        // Mantén búsqueda y conceptos desplegados al cambiar temporalmente de faceta.
+        if (secondary.dataset.dictionaryInitialized === "true") return;
+        secondary.dataset.dictionaryInitialized = "true";
         secondary.replaceChildren();
         secondary.hidden = false;
         treeRoot.hidden = true;
@@ -117,6 +125,8 @@
         status.setAttribute("aria-live", "polite");
         var results = document.createElement("div");
         results.className = "facet-dictionary-results";
+        var expandedIds = new Set();
+        status.textContent = "Cargando conceptos…";
         secondary.append(intro, search, status, results);
 
         getGlossary().then(function (data) {
@@ -131,6 +141,14 @@
                 }).sort(function (a, b) { return a.term.localeCompare(b.term, "es"); });
                 results.replaceChildren();
                 status.textContent = matches.length + (matches.length === 1 ? " concepto" : " conceptos");
+                if (!matches.length) {
+                    var empty = document.createElement("p");
+                    empty.className = "facet-dictionary-empty";
+                    empty.textContent = query
+                        ? "No hay conceptos que coincidan. Prueba con otra palabra, sigla o alias."
+                        : "Todavía no hay conceptos disponibles.";
+                    results.appendChild(empty);
+                }
                 matches.forEach(function (item) {
                     var card = document.createElement("article");
                     card.className = "facet-dictionary-entry";
@@ -138,17 +156,20 @@
                     button.type = "button";
                     button.className = "facet-dictionary-term";
                     button.textContent = item.term;
-                    button.setAttribute("aria-expanded", "false");
+                    var isExpanded = expandedIds.has(item.id);
+                    button.setAttribute("aria-expanded", String(isExpanded));
+                    button.setAttribute("aria-controls", "facet-definition-" + item.id);
                     var category = document.createElement("span");
                     category.className = "facet-dictionary-category";
                     category.textContent = item.category;
                     var definition = document.createElement("p");
                     definition.className = "facet-dictionary-definition";
+                    definition.id = "facet-definition-" + item.id;
                     definition.textContent = item.definition;
-                    definition.hidden = true;
+                    definition.hidden = !isExpanded;
                     var relatedBox = document.createElement("div");
                     relatedBox.className = "facet-dictionary-related";
-                    relatedBox.hidden = true;
+                    relatedBox.hidden = !isExpanded;
                     if ((item.related || []).length) {
                         var relatedLabel = document.createElement("span");
                         relatedLabel.textContent = "Conceptos relacionados";
@@ -169,6 +190,8 @@
                     }
                     button.addEventListener("click", function () {
                         var expanded = button.getAttribute("aria-expanded") !== "true";
+                        if (expanded) expandedIds.add(item.id);
+                        else expandedIds.delete(item.id);
                         button.setAttribute("aria-expanded", String(expanded));
                         definition.hidden = !expanded;
                         relatedBox.hidden = !expanded || !relatedBox.children.length;
@@ -177,8 +200,9 @@
                     if (item.level >= 2 && item.path) {
                         var link = document.createElement("a");
                         link.className = "facet-dictionary-more";
-                        link.href = "#";
+                        link.href = item.path;
                         link.textContent = "Desarrollo técnico →";
+                        link.setAttribute("aria-label", "Abrir desarrollo técnico de " + item.term);
                         link.addEventListener("click", function (event) {
                             event.preventDefault();
                             if (typeof navigate === "function") navigate(item.path, true);
@@ -191,7 +215,16 @@
             search.addEventListener("input", update);
             update();
         }).catch(function (error) {
-            status.textContent = "El diccionario no está disponible. Vuelve a intentarlo.";
+            status.textContent = "El diccionario no está disponible.";
+            var retry = document.createElement("button");
+            retry.type = "button";
+            retry.className = "facet-dictionary-retry";
+            retry.textContent = "Reintentar carga";
+            retry.addEventListener("click", function () {
+                secondary.dataset.dictionaryInitialized = "false";
+                renderDictionary();
+            });
+            results.replaceChildren(retry);
             console.error("Error del diccionario técnico:", error);
         });
     }
