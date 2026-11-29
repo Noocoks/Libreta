@@ -1219,10 +1219,6 @@ document.addEventListener("click", function (ev) {
                  */
                 term.addEventListener("click", function (event) {
                     event.stopPropagation();
-                    if (term.dataset.suppressKeyboardClick === "true" && event.detail === 0) {
-                        delete term.dataset.suppressKeyboardClick;
-                        return;
-                    }
                     toggleGlossaryTerm();
                 });
                 fragment.appendChild(term);
@@ -1258,7 +1254,6 @@ document.addEventListener("click", function (ev) {
             event.preventDefault();
             event.stopPropagation();
             if (!event.repeat) {
-                term.dataset.suppressKeyboardClick = "true";
                 term.click();
             }
             return;
@@ -1278,7 +1273,6 @@ document.addEventListener("click", function (ev) {
         event.preventDefault();
         event.stopPropagation();
         delete term.dataset.spacePressed;
-        term.dataset.suppressKeyboardClick = "true";
         term.click();
     }, true);
     document.addEventListener("focusout", function (event) {
@@ -1287,7 +1281,6 @@ document.addEventListener("click", function (ev) {
             : null;
         if (!term) return;
         delete term.dataset.spacePressed;
-        delete term.dataset.suppressKeyboardClick;
     }, true);
     document.addEventListener("pointerdown", function (event) {
         var term = event.target && event.target.closest
