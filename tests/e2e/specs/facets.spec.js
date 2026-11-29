@@ -121,8 +121,10 @@ test.describe("Selector de facetas", () => {
         await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
         const modding = page.locator("#modding_tree_root");
         await expect(modding).toBeVisible();
-        await expect(modding.locator(":scope > li")).toHaveCount(3);
-        const windows = modding.locator(":scope > li").filter({ hasText: /^Windows/ });
+        await expect(modding.locator(":scope > li")).toHaveCount(1);
+        const moddingRoot = modding.locator(":scope > li").first();
+        await moddingRoot.locator("button").click();
+        const windows = moddingRoot.locator("ul.subtree > li").filter({ hasText: /^Windows/ });
         await windows.locator("button").click();
         await expect(windows.locator("ul.subtree")).not.toHaveClass(/hide/);
 
