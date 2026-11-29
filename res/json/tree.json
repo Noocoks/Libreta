@@ -1616,7 +1616,8 @@
             }
           ]
         }
-      ]
+      ],
+      "showInIndex": false
     },
     {
       "name": "Modding",
@@ -1841,7 +1842,8 @@
             }
           ]
         }
-      ]
+      ],
+      "showInIndex": false
     }
   ]
 }
