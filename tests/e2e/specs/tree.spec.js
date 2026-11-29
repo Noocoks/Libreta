@@ -74,14 +74,25 @@ test.describe("Controles del árbol", () => {
             await expect(moddingNode.locator(":scope > ul.subtree > li > a").filter({ hasText: platform })).toBeVisible();
         }
 
+        const platformNodes = moddingNode.locator(":scope > ul.subtree > li");
+        const windowsNode = platformNodes.filter({ has: page.locator("a").filter({ hasText: /^Windows$/ }) });
+        const linuxNode = platformNodes.filter({ has: page.locator("a").filter({ hasText: /^Linux$/ }) });
+        const androidNode = platformNodes.filter({ has: page.locator("a").filter({ hasText: /^Android$/ }) });
+        await windowsNode.locator(":scope > button[aria-expanded]").click();
+        await linuxNode.locator(":scope > button[aria-expanded]").click();
+        await androidNode.locator(":scope > button[aria-expanded]").click();
+        const androidSystems = androidNode.locator(":scope > ul.subtree > li").filter({ hasText: /^Sistemas operativos Android/ });
+        await androidSystems.locator(":scope > button[aria-expanded]").click();
+
         const expectedProjects = [
-            "AtlasOS", "Ubuntu", "Linux Mint", "Kali Linux", "Arch Linux", "BlackArch",
+            "AtlasOS", "Ubuntu y variantes", "Linux Mint", "Kali Linux", "Arch Linux", "BlackArch",
             "Fedora", "Red Hat Enterprise Linux", "Debian", "Parrot OS", "CachyOS",
             "SteamOS", "LineageOS", "crDroid"
         ];
         for (const project of expectedProjects) {
             const projectNode = moddingRoot.getByRole("link", { name: project, exact: true });
             await expect(projectNode).toHaveCount(1);
+            await expect(projectNode).toBeVisible();
         }
     });
 });
