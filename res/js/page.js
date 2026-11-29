@@ -1212,24 +1212,29 @@ document.addEventListener("click", function (ev) {
                     if (expanded) positionTooltip(term);
                 }
                 /* Teclado: Enter activa al pulsar; Espacio activa al soltar, como un botón nativo. */
+                var spaceActivationPending = false;
                 term.addEventListener("keydown", function (event) {
-                    if (event.repeat) return;
                     if (event.key === "Enter") {
                         event.preventDefault();
                         event.stopPropagation();
-                        toggleGlossaryTerm();
+                        if (!event.repeat) toggleGlossaryTerm();
                         return;
                     }
                     if (event.key === " " || event.code === "Space") {
                         event.preventDefault();
                         event.stopPropagation();
+                        spaceActivationPending = true;
                     }
                 });
                 term.addEventListener("keyup", function (event) {
-                    if (event.key !== " " && event.code !== "Space") return;
+                    if ((event.key !== " " && event.code !== "Space") || !spaceActivationPending) return;
                     event.preventDefault();
                     event.stopPropagation();
+                    spaceActivationPending = false;
                     toggleGlossaryTerm();
+                });
+                term.addEventListener("blur", function () {
+                    spaceActivationPending = false;
                 });
                 term.addEventListener("click", function (event) {
                     event.stopPropagation();
