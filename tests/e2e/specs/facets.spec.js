@@ -114,7 +114,7 @@ test.describe("Selector de facetas", () => {
         const library = page.locator("#library_tree_root");
         await expect(library).toBeVisible();
         await expect(library.locator(":scope > li").first()).toContainText("Catálogo de aplicaciones");
-        await library.locator(":scope > li").first().locator("button").click();
+        await library.locator(":scope > li").first().locator(":scope > button[aria-expanded]").click();
         await expect(library.locator(":scope > li").first().locator("ul.subtree")).not.toHaveClass(/hide/);
 
         await page.locator("#facet-trigger").click();
@@ -123,9 +123,9 @@ test.describe("Selector de facetas", () => {
         await expect(modding).toBeVisible();
         await expect(modding.locator(":scope > li")).toHaveCount(1);
         const moddingRoot = modding.locator(":scope > li").first();
-        await moddingRoot.locator("button").click();
+        await moddingRoot.locator(":scope > button[aria-expanded]").click();
         const windows = moddingRoot.locator("ul.subtree > li").filter({ hasText: /^Windows/ });
-        await windows.locator("button").click();
+        await windows.locator(":scope > button[aria-expanded]").click();
         await expect(windows.locator("ul.subtree")).not.toHaveClass(/hide/);
 
         await page.locator("#facet-trigger").click();
@@ -161,7 +161,9 @@ test.describe("Selector de facetas", () => {
         const entry = page.locator(".facet-dictionary-term").filter({ hasText: /^API$/ })
             .locator("xpath=ancestor::article[1]");
         await expect(entry).toHaveCount(1);
-        await entry.getByRole("link", { name: /Desarrollo técnico/ }).click();
+        const technicalLink = page.locator('.facet-dictionary-more[aria-label="Abrir desarrollo técnico de API"]');
+        await expect(technicalLink).toBeVisible();
+        await technicalLink.click();
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("API");
     });
 
@@ -179,8 +181,11 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
         await page.locator("#tree_search").fill("Docker Desktop");
-        const appLink = page.getByRole("link", { name: /Docker Desktop/ });
+        const appLink = page.locator("#library_tree_root a").filter({ hasText: /Docker Desktop/ });
         await expect(appLink).toBeVisible();
         await appLink.click();
         const content = page.frameLocator("#page_frame");
