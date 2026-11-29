@@ -11,9 +11,10 @@
     var heading = document.getElementById("facet-heading");
     var current = document.getElementById("facet-current-label");
     var treeRoot = document.getElementById("tree_root");
+    var roots = { index: treeRoot, library: document.getElementById("library_tree_root"), modding: document.getElementById("modding_tree_root") };
     var secondary = document.getElementById("facet-secondary-view");
     var options = Array.prototype.slice.call(document.querySelectorAll("[data-facet]"));
-    if (!trigger || !menu || !heading || !current || !treeRoot || !secondary) return;
+    if (!trigger || !menu || !heading || !current || !treeRoot || !roots.library || !roots.modding || !secondary) return;
 
     var active = "index";
     var previousFocus = null;
@@ -109,7 +110,7 @@
         secondary.dataset.dictionaryInitialized = "true";
         secondary.replaceChildren();
         secondary.hidden = false;
-        treeRoot.hidden = true;
+        Object.keys(roots).forEach(function (key) { roots[key].hidden = true; });
         var intro = document.createElement("p");
         intro.className = "facet-view-intro";
         intro.textContent = "Consulta términos técnicos, siglas y conceptos relacionados.";
@@ -240,24 +241,14 @@
             option.setAttribute("aria-pressed", String(selected));
         });
         if (name === "dictionary") {
-            treeRoot.hidden = true;
+            Object.keys(roots).forEach(function (key) { roots[key].hidden = true; });
             secondary.hidden = false;
             renderDictionary();
         } else {
             secondary.hidden = true;
-            var independentFacet = name === "library" || name === "modding";
-            // Biblioteca y Modding son destinos propios, no categorías del índice.
-            treeRoot.hidden = independentFacet;
-            Array.prototype.forEach.call(treeRoot.children, function (node) {
-                node.hidden = false;
-            });
-            if (independentFacet) {
-                if (typeof navigate === "function") navigate(paths[name], true);
-                var panel = document.querySelector(".tree-panel");
-                if (panel && window.matchMedia("(max-width: 900px)").matches && !panel.classList.contains("hidden")) {
-                    if (typeof toggle_tree_panel === "function") toggle_tree_panel();
-                }
-            }
+            var rootId = name === "library" ? "library_tree_root" : name === "modding" ? "modding_tree_root" : "tree_root";
+            if (typeof window.libretaSetActiveTree === "function") window.libretaSetActiveTree(rootId);
+            Object.keys(roots).forEach(function (key) { roots[key].hidden = roots[key].id !== rootId; });
         }
         if (remember) {
             try { window.localStorage.setItem(KEY, name); } catch (error) { /* Preferencia opcional. */ }
