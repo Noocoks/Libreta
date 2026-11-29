@@ -856,7 +856,7 @@ function filterTree(search) {
 
     search = normalizeSearchText(search.trim());
 
-    var root = document.getElementById("tree_root");
+    var root = getActiveTreeRoot();
 
     if (!root) return;
 
