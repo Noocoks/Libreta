@@ -1282,12 +1282,6 @@ document.addEventListener("click", function (ev) {
         if (!term) return;
         delete term.dataset.spacePressed;
     }, true);
-    document.addEventListener("pointerdown", function (event) {
-        var term = event.target && event.target.closest
-            ? event.target.closest(".glossary-term")
-            : null;
-        if (term) delete term.dataset.suppressKeyboardClick;
-    }, true);
     document.addEventListener("click", function (event) {
         if (!event.target.closest || !event.target.closest(".glossary-term")) {
             document.querySelectorAll(".glossary-term[aria-expanded=true]").forEach(function (term) {
