@@ -5,6 +5,7 @@ const { expect } = require("@playwright/test");
  * New sections may be added without making unrelated navigation tests brittle.
  */
 async function expectTreeReady(page) {
+    await page.waitForFunction(() => window.__libretaTreeReady === true);
     await expect(page.locator(".tree.ready")).toBeVisible();
 
     const requiredSections = [
