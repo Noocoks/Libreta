@@ -115,7 +115,7 @@ test.describe("Selector de facetas", () => {
         await expect(library).toBeVisible();
         await expect(library.locator(":scope > li").first()).toContainText("Catálogo de aplicaciones");
         await library.locator(":scope > li").first().locator(":scope > button[aria-expanded]").click();
-        await expect(library.locator(":scope > li").first().locator("ul.subtree")).not.toHaveClass(/hide/);
+        await expect(library.locator(":scope > li").first().locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
 
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
@@ -126,14 +126,14 @@ test.describe("Selector de facetas", () => {
         await moddingRoot.locator(":scope > button[aria-expanded]").click();
         const windows = moddingRoot.locator("ul.subtree > li").filter({ hasText: /^Windows/ });
         await windows.locator(":scope > button[aria-expanded]").click();
-        await expect(windows.locator("ul.subtree")).not.toHaveClass(/hide/);
+        await expect(windows.locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
 
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
-        await expect(library.locator(":scope > li").first().locator("ul.subtree")).not.toHaveClass(/hide/);
+        await expect(library.locator(":scope > li").first().locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
-        await expect(windows.locator("ul.subtree")).not.toHaveClass(/hide/);
+        await expect(windows.locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
     });
 
     test("el diccionario recuerda la última faceta y los artículos no aparecen en el árbol", async ({ page }) => {
@@ -237,6 +237,7 @@ test.describe("Selector de facetas", () => {
     test("el diccionario explica claramente cuando una búsqueda no devuelve resultados", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
+        await openNavigation(page);
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
         await page.locator(".facet-dictionary-search").fill("termino-que-no-existe-92831");
