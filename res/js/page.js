@@ -1212,54 +1212,14 @@ document.addEventListener("click", function (ev) {
                     if (expanded) positionTooltip(term);
                 }
                 /*
-                 * Enter activa en keydown y Espacio en keyup. Algunos motores
-                 * generan además el click de teclado pese a preventDefault();
-                 * se consume únicamente ese click inmediato para evitar el
-                 * doble toggle. El timeout limpia el estado si el motor no
-                 * emite click; los clicks de tecnologías de asistencia quedan
-                 * intactos porque no existe una activación de teclado pendiente.
+                 * El elemento es un button nativo: ratón, Enter, Espacio y
+                 * tecnologías de asistencia convergen en un único evento
+                 * click. No se simula la activación desde keydown/keyup, ya
+                 * que los motores difieren en el momento en que despachan el
+                 * click sintetizado y eso puede provocar dobles alternancias.
                  */
-                var spaceActivationPending = false;
-                var keyboardActivationPending = false;
-                function markKeyboardActivation() {
-                    keyboardActivationPending = true;
-                    window.setTimeout(function () {
-                        keyboardActivationPending = false;
-                    }, 0);
-                }
-                term.addEventListener("keydown", function (event) {
-                    if (event.key === "Enter") {
-                        event.preventDefault();
-                        event.stopPropagation();
-                        if (!event.repeat) {
-                            markKeyboardActivation();
-                            toggleGlossaryTerm();
-                        }
-                        return;
-                    }
-                    if (event.key === " " || event.code === "Space") {
-                        event.preventDefault();
-                        event.stopPropagation();
-                        spaceActivationPending = true;
-                    }
-                });
-                term.addEventListener("keyup", function (event) {
-                    if ((event.key !== " " && event.code !== "Space") || !spaceActivationPending) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    spaceActivationPending = false;
-                    markKeyboardActivation();
-                    toggleGlossaryTerm();
-                });
-                term.addEventListener("blur", function () {
-                    spaceActivationPending = false;
-                });
                 term.addEventListener("click", function (event) {
                     event.stopPropagation();
-                    if (keyboardActivationPending) {
-                        keyboardActivationPending = false;
-                        return;
-                    }
                     toggleGlossaryTerm();
                 });
                 fragment.appendChild(term);
