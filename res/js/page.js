@@ -1211,13 +1211,30 @@ document.addEventListener("click", function (ev) {
                     term.setAttribute("aria-expanded", String(expanded));
                     if (expanded) positionTooltip(term);
                 }
-                /* Teclado: Enter activa al pulsar; Espacio activa al soltar, como un botón nativo. */
+                /*
+                 * Enter activa en keydown y Espacio en keyup. Algunos motores
+                 * generan además el click de teclado pese a preventDefault();
+                 * se consume únicamente ese click inmediato para evitar el
+                 * doble toggle. El timeout limpia el estado si el motor no
+                 * emite click; los clicks de tecnologías de asistencia quedan
+                 * intactos porque no existe una activación de teclado pendiente.
+                 */
                 var spaceActivationPending = false;
+                var keyboardActivationPending = false;
+                function markKeyboardActivation() {
+                    keyboardActivationPending = true;
+                    window.setTimeout(function () {
+                        keyboardActivationPending = false;
+                    }, 0);
+                }
                 term.addEventListener("keydown", function (event) {
                     if (event.key === "Enter") {
                         event.preventDefault();
                         event.stopPropagation();
-                        if (!event.repeat) toggleGlossaryTerm();
+                        if (!event.repeat) {
+                            markKeyboardActivation();
+                            toggleGlossaryTerm();
+                        }
                         return;
                     }
                     if (event.key === " " || event.code === "Space") {
@@ -1231,6 +1248,7 @@ document.addEventListener("click", function (ev) {
                     event.preventDefault();
                     event.stopPropagation();
                     spaceActivationPending = false;
+                    markKeyboardActivation();
                     toggleGlossaryTerm();
                 });
                 term.addEventListener("blur", function () {
@@ -1238,6 +1256,10 @@ document.addEventListener("click", function (ev) {
                 });
                 term.addEventListener("click", function (event) {
                     event.stopPropagation();
+                    if (keyboardActivationPending) {
+                        keyboardActivationPending = false;
+                        return;
+                    }
                     toggleGlossaryTerm();
                 });
                 fragment.appendChild(term);
