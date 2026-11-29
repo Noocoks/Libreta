@@ -1211,6 +1211,26 @@ document.addEventListener("click", function (ev) {
                     term.setAttribute("aria-expanded", String(expanded));
                     if (expanded) positionTooltip(term);
                 }
+                /* Teclado: Enter activa al pulsar; Espacio activa al soltar, como un botón nativo. */
+                term.addEventListener("keydown", function (event) {
+                    if (event.repeat) return;
+                    if (event.key === "Enter") {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        toggleGlossaryTerm();
+                        return;
+                    }
+                    if (event.key === " " || event.code === "Space") {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                });
+                term.addEventListener("keyup", function (event) {
+                    if (event.key !== " " && event.code !== "Space") return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    toggleGlossaryTerm();
+                });
                 term.addEventListener("click", function (event) {
                     event.stopPropagation();
                     toggleGlossaryTerm();
