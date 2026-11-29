@@ -288,13 +288,18 @@
 }
 
 .home-visual-card--right {
-    top: 43%;
-    right: -1%;
+    top: 12%;
+    right: 1%;
 }
 
 .home-visual-card--bottom {
     bottom: 10%;
-    left: 8%;
+    left: 1%;
+}
+
+.home-visual-card--bottom-right {
+    right: 1%;
+    bottom: 10%;
 }
 
 .home-visual-index {
@@ -479,7 +484,8 @@
         column-gap: 7px;
     }
 
-    .home-visual-card--right {
+    .home-visual-card--right,
+    .home-visual-card--bottom-right {
         right: -2%;
     }
 
@@ -517,7 +523,7 @@
     }
 
     .home-visual-card--bottom {
-        left: 2%;
+        left: 1%;
     }
 
     .home-visual-card--right {
