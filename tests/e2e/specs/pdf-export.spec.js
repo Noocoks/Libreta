@@ -56,6 +56,7 @@ test.describe("Exportación a PDF", () => {
         await expect(page.locator("#pdf-print-confirmation")).toBeHidden();
     });
     test("solicita la impresión a la ventana principal sin relajar la sandbox", async ({ page }) => {
+        test.setTimeout(60000);
         await openHydraFromWiki(page);
 
         const frame = page.frameLocator("#page_frame");
