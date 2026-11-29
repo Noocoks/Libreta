@@ -1,4 +1,4 @@
-"""Regression guards for deterministic accessible glossary activation."""
+"""Regression guards for native accessible glossary activation."""
 from pathlib import Path
 import unittest
 
@@ -15,29 +15,27 @@ class GlossaryInteractionTests(unittest.TestCase):
         end = cls.source.index("fragment.appendChild(term);", start)
         cls.handler = cls.source[start:end]
 
-    def test_enter_activates_on_keydown_and_suppresses_native_duplicate(self):
-        self.assertIn('term.addEventListener("keydown"', self.handler)
-        self.assertIn('event.key === "Enter"', self.handler)
-        self.assertIn("event.preventDefault();", self.handler)
-        self.assertIn("toggleGlossaryTerm();", self.handler)
+    def test_glossary_term_is_a_native_button(self):
+        self.assertIn('document.createElement("button")', self.source)
+        self.assertIn('term.type = "button";', self.source)
+        self.assertIn('term.setAttribute("aria-expanded", "false");', self.source)
 
-    def test_space_activates_on_keyup_and_suppresses_native_duplicate(self):
-        self.assertIn('term.addEventListener("keyup"', self.handler)
-        self.assertIn('event.key === " " || event.code === "Space"', self.handler)
-        self.assertIn('event.key !== " " && event.code !== "Space"', self.handler)
+    def test_keyboard_activation_is_not_reimplemented_manually(self):
+        # Native buttons synthesize click for Enter and Space. Registering
+        # key handlers here risks a second toggle across browser engines.
+        self.assertNotIn('term.addEventListener("keydown"', self.handler)
+        self.assertNotIn('term.addEventListener("keyup"', self.handler)
+        self.assertNotIn("keyboardActivationPending", self.handler)
+        self.assertNotIn("spaceActivationPending", self.handler)
 
-    def test_pointer_click_remains_supported_and_contained(self):
-        self.assertIn('term.addEventListener("click"', self.handler)
+    def test_all_activation_uses_one_contained_click_handler(self):
+        self.assertEqual(self.handler.count('term.addEventListener("click"'), 1)
         self.assertIn("event.stopPropagation();", self.handler)
+        self.assertIn("toggleGlossaryTerm();", self.handler)
         self.assertIn('term.setAttribute("aria-expanded", String(expanded));', self.handler)
 
-    def test_each_activation_path_is_registered_once(self):
-        for event_name in ("click", "keydown", "keyup"):
-            self.assertEqual(
-                self.handler.count(f'term.addEventListener("{event_name}"'),
-                1,
-                f"Expected exactly one {event_name} listener",
-            )
+    def test_only_one_activation_listener_is_registered(self):
+        self.assertEqual(self.handler.count('term.addEventListener("click"'), 1)
 
 
 if __name__ == "__main__":
