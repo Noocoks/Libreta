@@ -1,5 +1,18 @@
 
 var treeData = null;
+var activeTreeRootId = "tree_root";
+var treeDatasets = { index: null, library: null, modding: null };
+function getActiveTreeRoot() { return document.getElementById(activeTreeRootId) || document.getElementById("tree_root"); }
+function setActiveTreeRoot(id) {
+    if (["tree_root", "library_tree_root", "modding_tree_root"].indexOf(id) === -1) return;
+    activeTreeRootId = id;
+    ["tree_root", "library_tree_root", "modding_tree_root"].forEach(function (rootId) {
+        var root = document.getElementById(rootId); if (root) root.hidden = rootId !== id;
+    });
+    var input = document.getElementById("tree_search");
+    if (input) { input.setAttribute("aria-label", id === "library_tree_root" ? "Buscar en la biblioteca de aplicaciones" : id === "modding_tree_root" ? "Buscar en Modding" : "Buscar en el índice"); input.placeholder = id === "library_tree_root" ? "Buscar aplicaciones…" : id === "modding_tree_root" ? "Buscar modificaciones…" : "Buscar en el índice…"; }
+}
+window.libretaSetActiveTree = setActiveTreeRoot;
 var activeNavigationPath = null;
 var recentPages = [];
 var RECENT_PAGES_KEY = "libreta.recent-pages.v1";
@@ -490,8 +503,8 @@ function collapseAllSubtrees() {
 ============================== */
 function initTreeState() {
 
-    var tree = document.querySelector(".tree");
-    var subtrees = document.getElementsByClassName("subtree");
+    var tree = getActiveTreeRoot();
+    var subtrees = tree ? tree.querySelectorAll(".subtree") : [];
 
     if (tree) {
         tree.classList.add("no-anim");
@@ -676,7 +689,6 @@ function isValidTreeNode(node) {
         typeof node.path !== "string" ||
         !node.path.trim() ||
         (node.cat !== undefined && typeof node.cat !== "string") ||
-        (node.showInIndex !== undefined && typeof node.showInIndex !== "boolean") ||
         (node.tags !== undefined && (
             !Array.isArray(node.tags) ||
             !node.tags.every(function (tag) {
@@ -700,9 +712,9 @@ function isValidTree(data) {
     );
 }
 
-function buildTree(data) {
+function buildTree(data, rootId) {
 
-    var root = document.getElementById("tree_root");
+    var root = document.getElementById(rootId || "tree_root");
 
     if (!root) return;
 
@@ -712,9 +724,6 @@ function buildTree(data) {
 
     for (var i = 0; i < data.sections.length; i++) {
         var section = data.sections[i];
-        // Las facetas independientes mantienen sus rutas y sus datos en tree.json,
-        // pero no forman parte del índice general.
-        if (section.showInIndex === false) continue;
         root.appendChild(createTreeNode(section));
     }
 
@@ -732,50 +741,34 @@ function loadTree() {
             return null;
         });
 
-    Promise.all([
-        fetch(new URL("res/json/tree.json", document.baseURI).href).then(function (response) {
-            if (!response.ok) throw new Error("No se pudo cargar tree.json (" + response.status + ")");
+    var files = [
+        { key: "index", url: "res/json/tree.json", root: "tree_root" },
+        { key: "library", url: "res/json/library-tree.json", root: "library_tree_root" },
+        { key: "modding", url: "res/json/modding-tree.json", root: "modding_tree_root" }
+    ];
+    Promise.all(files.map(function (file) {
+        return fetch(new URL(file.url, document.baseURI).href).then(function (response) {
+            if (!response.ok) throw new Error("No se pudo cargar " + file.url + " (" + response.status + ")");
             return response.json();
-        }),
-        glossaryPromise
-    ])
-        .then(function (results) {
-            var data = results[0];
-            updateGlossaryArticlePaths(results[1]);
-            if (!isValidTree(data)) {
-                throw new Error("tree.json contiene una estructura de navegación no válida");
-            }
-
-            treeData = data;
-            buildTree(data);
-            loadRecentPages();
-            window.dispatchEvent(new CustomEvent("libreta:tree-ready"));
-
-            // En móvil y tablet, priorizar el contenido y dejar el índice como drawer.
-            // El botón ya está creado por el evento load antes de que termine este fetch.
-            var panelToggle = document.getElementById("tree_panel_toggle_btn");
-            if (window.matchMedia("(max-width: 900px)").matches &&
-                panelToggle && panelToggle.getAttribute("aria-expanded") === "true") {
-                toggle_tree_panel();
-            }
-
-            // Reutiliza la validación del historial también en la carga inicial.
-            // Los fragmentos manipulados se eliminan antes de cualquier navegación.
-            syncNavigationFromLocation();
-        })
-
-        .catch(function (error) {
-            console.error("Error cargando tree.json:", error);
-
-            var root = document.getElementById("tree_root");
-            if (root) {
-                root.replaceChildren();
-                var message = document.createElement("li");
-                message.className = "tree-load-error";
-                message.textContent = "No se pudo cargar el índice. Recarga la página o inténtalo más tarde.";
-                root.appendChild(message);
-            }
+        }).then(function (data) {
+            if (!isValidTree(data)) throw new Error(file.url + " contiene una estructura no válida");
+            treeDatasets[file.key] = data;
+            buildTree(data, file.root);
+            return data;
         });
+    }).concat([glossaryPromise])).then(function (results) {
+        updateGlossaryArticlePaths(results[3]);
+        treeData = { title: "Libreta", sections: results[0].sections.concat(results[1].sections, results[2].sections) };
+        loadRecentPages();
+        window.dispatchEvent(new CustomEvent("libreta:tree-ready"));
+        var panelToggle = document.getElementById("tree_panel_toggle_btn");
+        if (window.matchMedia("(max-width: 900px)").matches && panelToggle && panelToggle.getAttribute("aria-expanded") === "true") toggle_tree_panel();
+        syncNavigationFromLocation();
+    }).catch(function (error) {
+        console.error("Error cargando los árboles de navegación:", error);
+        var root = getActiveTreeRoot();
+        if (root) { root.replaceChildren(); var message = document.createElement("li"); message.className = "tree-load-error"; message.textContent = "No se pudo cargar la navegación. Recarga la página o inténtalo más tarde."; root.appendChild(message); }
+    });
 }
 
 function searchByTag(tag) {
