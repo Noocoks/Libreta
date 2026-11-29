@@ -84,7 +84,8 @@ test.describe("Controles del árbol", () => {
         await windowsNode.locator(":scope > button[aria-expanded]").click();
         await linuxNode.locator(":scope > button[aria-expanded]").click();
         await androidNode.locator(":scope > button[aria-expanded]").click();
-        const androidSystems = androidNode.locator(":scope > ul.subtree > li").filter({ hasText: /^Sistemas operativos Android/ });
+        const androidSystems = androidNode.locator(":scope > ul.subtree > li").first();
+        await expect(androidSystems.locator(":scope > a")).toHaveText("Sistemas operativos Android");
         await androidSystems.locator(":scope > button[aria-expanded]").click();
 
         const expectedProjects = [
