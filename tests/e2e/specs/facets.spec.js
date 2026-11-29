@@ -25,9 +25,9 @@ test.describe("Selector de facetas", () => {
         }, { x: menuBounds.x + menuBounds.width - 12, y: menuBounds.y + 12 });
         expect(menuIsPainted).toBe(true);
         await menu.getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
-        await expect(page.locator("#facet-heading")).toHaveText("// BIBLIOTECA");
-        await expect(page.locator('#tree_root > li[data-cat="software"]')).toBeVisible();
-        await expect(page.locator('#tree_root > li[data-cat="modding"]')).toBeHidden();
+        await expect(page.locator("#facet-heading")).toHaveText("BIBLIOTECA");
+        await expect(page.locator("#tree_root")).toBeHidden();
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
     });
 
     test("móvil: el menú ocupa todo el viewport y permanece oculto al cerrarse", async ({ page }) => {
@@ -57,7 +57,7 @@ test.describe("Selector de facetas", () => {
         await expect(menu).toHaveAttribute("aria-modal", "false");
         await expect(trigger).toHaveAttribute("aria-expanded", "false");
         await expect(trigger).toBeVisible();
-        await expect(page.locator("#facet-heading")).toHaveText("// DICCIONARIO");
+        await expect(page.locator("#facet-heading")).toHaveText("DICCIONARIO");
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
         await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
         await page.locator(".facet-dictionary-search").fill("KERNEL");
@@ -75,6 +75,28 @@ test.describe("Selector de facetas", () => {
         await expect(namespaceTerm).toHaveCount(1);
         await page.locator(".facet-dictionary-search").fill("Sistemas");
         await expect(page.locator(".facet-dictionary-status")).not.toHaveText("0 conceptos");
+    });
+
+    test("Biblioteca y Modding son facetas independientes y no aparecen en el índice", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+
+        const tree = page.locator("#tree_root");
+        await expect(tree.locator(':scope > li[data-cat="software"]')).toHaveCount(0);
+        await expect(tree.locator(':scope > li[data-cat="modding"]')).toHaveCount(0);
+        await expect(page.locator("#facet-heading")).toHaveText("ÍNDICE");
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
+        await expect(page.locator("#facet-heading")).toHaveText("MODDING");
+        await expect(tree).toBeHidden();
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Modding");
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /^Índice/ }).click();
+        await expect(tree).toBeVisible();
+        await expect(tree.locator(':scope > li[data-cat="software"], :scope > li[data-cat="modding"]')).toHaveCount(0);
     });
 
     test("el diccionario recuerda la última faceta y los artículos no aparecen en el árbol", async ({ page }) => {
