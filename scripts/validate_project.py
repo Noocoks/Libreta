@@ -19,7 +19,7 @@ MAX_TREE_NODES = 500
 MAX_TREE_DEPTH = 12
 MAX_CHILDREN = 100
 MAX_TAGS = 20
-NODE_KEYS = {"name", "path", "cat", "tags", "children"}
+NODE_KEYS = {"name", "path", "cat", "tags", "children", "showInIndex"}
 PATH_SEGMENT = re.compile(r"^[A-Za-z0-9._-]+$")
 
 
@@ -94,6 +94,13 @@ def validate_tree_data(data: object, root: Path | None = None) -> tuple[set[str]
             unknown = set(node) - NODE_KEYS
             if unknown:
                 errors.append(f"{location} contiene claves no permitidas: {sorted(unknown)}.")
+
+            if "showInIndex" in node and (
+                parent != "sections" or not isinstance(node["showInIndex"], bool)
+            ):
+                errors.append(
+                    f"{location}.showInIndex solo puede ser booleano y declararse en una categoría principal."
+                )
 
             name = node.get("name")
             if (not isinstance(name, str) or not name.strip() or len(name) > 120
