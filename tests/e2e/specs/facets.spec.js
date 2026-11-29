@@ -124,7 +124,9 @@ test.describe("Selector de facetas", () => {
         await expect(modding.locator(":scope > li")).toHaveCount(1);
         const moddingRoot = modding.locator(":scope > li").first();
         await moddingRoot.locator(":scope > button[aria-expanded]").click();
-        const windows = moddingRoot.locator("ul.subtree > li").filter({ hasText: /^Windows/ });
+        const platformNodes = moddingRoot.locator(":scope > li").first().locator(":scope > ul.subtree > li");
+        const windows = platformNodes.nth(0);
+        await expect(windows.locator(":scope > a")).toHaveText("Windows");
         await windows.locator(":scope > button[aria-expanded]").click();
         await expect(windows.locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
 
