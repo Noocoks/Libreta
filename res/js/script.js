@@ -501,9 +501,9 @@ function collapseAllSubtrees() {
 /* ==============================
    INIT TREE
 ============================== */
-function initTreeState() {
+function initTreeState(targetRoot) {
 
-    var tree = getActiveTreeRoot();
+    var tree = targetRoot || getActiveTreeRoot();
     var subtrees = tree ? tree.querySelectorAll(".subtree") : [];
 
     if (tree) {
@@ -727,7 +727,7 @@ function buildTree(data, rootId) {
         root.appendChild(createTreeNode(section));
     }
 
-    initTreeState();
+    initTreeState(root);
 }
 
 function loadTree() {
