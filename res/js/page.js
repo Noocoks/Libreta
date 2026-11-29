@@ -1193,7 +1193,7 @@ document.addEventListener("click", function (ev) {
                 if (typeof originalStart !== "number" || typeof originalEnd !== "number" ||
                     originalStart < cursor || originalEnd <= originalStart) continue;
                 if (originalStart > cursor) fragment.appendChild(document.createTextNode(source.slice(cursor, originalStart)));
-                var term = document.createElement("button");
+                let term = document.createElement("button");
                 term.type = "button";
                 term.className = "glossary-term";
                 term.textContent = source.slice(originalStart, originalEnd);
@@ -1245,43 +1245,6 @@ document.addEventListener("click", function (ev) {
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initGlossary, { once: true });
     else initGlossary();
-    document.addEventListener("keydown", function (event) {
-        var term = event.target && event.target.closest
-            ? event.target.closest(".glossary-term")
-            : null;
-        if (!term) return;
-        if (event.key === "Enter") {
-            event.preventDefault();
-            event.stopPropagation();
-            if (!event.repeat) {
-                term.click();
-            }
-            return;
-        }
-        if (event.key === " " || event.code === "Space") {
-            event.preventDefault();
-            event.stopPropagation();
-            term.dataset.spacePressed = "true";
-        }
-    }, true);
-    document.addEventListener("keyup", function (event) {
-        var term = event.target && event.target.closest
-            ? event.target.closest(".glossary-term")
-            : null;
-        if (!term || term.dataset.spacePressed !== "true") return;
-        if (event.key !== " " && event.code !== "Space") return;
-        event.preventDefault();
-        event.stopPropagation();
-        delete term.dataset.spacePressed;
-        term.click();
-    }, true);
-    document.addEventListener("focusout", function (event) {
-        var term = event.target && event.target.closest
-            ? event.target.closest(".glossary-term")
-            : null;
-        if (!term) return;
-        delete term.dataset.spacePressed;
-    }, true);
     document.addEventListener("click", function (event) {
         if (!event.target.closest || !event.target.closest(".glossary-term")) {
             document.querySelectorAll(".glossary-term[aria-expanded=true]").forEach(function (term) {
