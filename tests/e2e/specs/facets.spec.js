@@ -145,4 +145,55 @@ test.describe("Selector de facetas", () => {
         await expect(term).toHaveAttribute("aria-label", /Entorno de ejecución aislado/);
     });
 
+
+    test("el diccionario conserva búsqueda y conceptos desplegados al cambiar de faceta", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+
+        const search = page.locator(".facet-dictionary-search");
+        await search.fill("kernel");
+        const kernel = page.locator(".facet-dictionary-term").filter({ hasText: /^Kernel$/ });
+        await expect(kernel).toHaveAttribute("aria-expanded", "false");
+        await kernel.click();
+        await expect(kernel).toHaveAttribute("aria-expanded", "true");
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /^Índice/ }).click();
+        await expect(page.locator("#tree_root")).toBeVisible();
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await expect(search).toHaveValue("kernel");
+        await expect(kernel).toHaveAttribute("aria-expanded", "true");
+    });
+
+    test("el diccionario explica claramente cuando una búsqueda no devuelve resultados", async ({ page }) => {
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await page.locator(".facet-dictionary-search").fill("termino-que-no-existe-92831");
+        await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
+        await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos que coincidan");
+    });
+
+    test("la portada mantiene las cuatro facetas dentro del ancho en móviles estrechos", async ({ page }) => {
+        for (const width of [320, 360, 390, 768]) {
+            await page.setViewportSize({ width, height: 844 });
+            await page.goto("index.html");
+            const cards = page.locator(".home-visual-card");
+            await expect(cards).toHaveCount(4);
+            const bounds = await cards.evaluateAll(elements => elements.map(element => {
+                const rect = element.getBoundingClientRect();
+                return { left: rect.left, right: rect.right, width: rect.width };
+            }));
+            expect(bounds.every(rect => rect.left >= 0 && rect.right <= width)).toBe(true);
+            const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+            expect(documentWidth).toBeLessThanOrEqual(width);
+        }
+    });
+
 });
