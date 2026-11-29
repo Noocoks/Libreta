@@ -15,10 +15,35 @@ permissions: {}
 
 concurrency:
   group: e2e-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
+  preflight:
+    name: Pre-browser regression checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.x"
+      - name: Check glossary JavaScript syntax
+        run: node --check res/js/page.js
+      - name: Run unit and glossary interaction regression tests
+        run: python -m unittest discover -s tests/unit -v
+
   firefox:
+    needs: preflight
     name: Browser tests (Firefox)
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -55,6 +80,7 @@ jobs:
           retention-days: 7
 
   chromium:
+    needs: preflight
     name: Browser tests (Chromium)
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -91,6 +117,7 @@ jobs:
           retention-days: 7
 
   webkit:
+    needs: preflight
     name: Browser tests (WebKit)
     runs-on: ubuntu-latest
     timeout-minutes: 20

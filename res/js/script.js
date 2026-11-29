@@ -4,6 +4,29 @@ var activeNavigationPath = null;
 var recentPages = [];
 var RECENT_PAGES_KEY = "libreta.recent-pages.v1";
 var RECENT_PAGES_LIMIT = 8;
+var glossaryArticlePaths = [
+    "subpags/diccionario/index.html",
+    "subpags/diccionario/api/index.html",
+    "subpags/diccionario/bios-uefi/index.html",
+    "subpags/diccionario/contenedores/index.html",
+    "subpags/diccionario/csp/index.html",
+    "subpags/diccionario/cgroups/index.html",
+    "subpags/diccionario/kernel/index.html",
+    "subpags/diccionario/namespaces/index.html",
+    "subpags/diccionario/tls/index.html"
+];
+
+function updateGlossaryArticlePaths(data) {
+    if (!data || data.version !== 1 || !Array.isArray(data.concepts)) return;
+    var paths = ["subpags/diccionario/index.html"];
+    data.concepts.forEach(function (item) {
+        if (item && item.level >= 2 && typeof item.path === "string" &&
+            /^subpags\/diccionario\/[a-z0-9-]+\/index\.html$/.test(item.path)) {
+            paths.push(item.path);
+        }
+    });
+    glossaryArticlePaths = Array.from(new Set(paths));
+}
 
 function findTreeNode(nodes, targetPath) {
     if (!Array.isArray(nodes)) return null;
@@ -205,7 +228,11 @@ function getAllowedPath(file_path) {
         return null;
     }
 
-    return findCanonicalTreePath(treeData.sections, relativePath);
+    var canonicalTreePath = findCanonicalTreePath(treeData.sections, relativePath);
+    if (canonicalTreePath !== null) return canonicalTreePath;
+
+    /* Los artículos del diccionario se derivan de glossary.json validado. */
+    return glossaryArticlePaths.indexOf(relativePath) !== -1 ? relativePath : null;
 }
 
 var navigationLoadTimer = null;
@@ -275,10 +302,44 @@ function sendActiveBreadcrumb(iframe, path) {
 
 /* El origen del iframe es deliberadamente "null" por sandbox="allow-scripts".
    Se valida también la ventana emisora y la ruta contra la allowlist del árbol. */
+var glossaryDataPromise = null;
+
 window.addEventListener("message", function (event) {
     var iframe = getIframe();
     if (!iframe || event.source !== iframe.contentWindow || event.origin !== "null" ||
         !event.data || typeof event.data !== "object") {
+        return;
+    }
+
+    if (event.data.type === "libreta:glossary-request") {
+        if (!Number.isSafeInteger(event.data.requestId) || !activeNavigationPath ||
+            !getAllowedPath(activeNavigationPath)) return;
+        if (!glossaryDataPromise) {
+            glossaryDataPromise = fetch(new URL("res/json/glossary.json", new URL(".", window.location.href)), {
+                credentials: "same-origin",
+                cache: "no-cache"
+            }).then(function (response) {
+                if (!response.ok) throw new Error("No se pudo cargar glossary.json (" + response.status + ")");
+                return response.json();
+            }).catch(function (error) {
+                glossaryDataPromise = null;
+                throw error;
+            });
+        }
+        glossaryDataPromise.then(function (data) {
+            if (event.source !== getIframe().contentWindow || event.origin !== "null") return;
+            event.source.postMessage({
+                type: "libreta:glossary-data",
+                requestId: event.data.requestId,
+                data: data
+            }, "*");
+        }).catch(function (error) {
+            console.error("No se pudo entregar el diccionario contextual:", error);
+            event.source.postMessage({
+                type: "libreta:glossary-error",
+                requestId: event.data.requestId
+            }, "*");
+        });
         return;
     }
 
@@ -529,6 +590,26 @@ function createTreeNode(item) {
     link.href = "#";
     link.textContent = item.name;
 
+    var appIconFiles = {
+        "blender":"blender","gimp":"gimp","krita":"krita","obs-studio":"obsstudio",
+        "docker-desktop":"docker","steam":"steam","brave":"brave","firefox":"firefox",
+        "audacity":"audacity","7-zip":"7zip","qbittorrent":"qbittorrent",
+        "tailscale":"tailscale","rustdesk":"rustdesk","localsend":"localsend",
+        "obsidian":"obsidian","libreoffice":"libreoffice","autohotkey":"autohotkey",
+        "epic-games-store":"epicgames","ubisoft-connect":"ubisoft","bitwarden":"bitwarden",
+        "keepassxc":"keepassxc","proton-vpn":"protonvpn","winamp":"winamp","inkscape":"inkscape","kdenlive":"kdenlive","dbeaver-community":"dbeaver","joplin":"joplin","vscodium":"vscodium","syncthing":"syncthing","freecad":"freecad","mixxx":"mixxx","kde-connect":"kdeconnect","windhawk":"windhawk","seelen-ui":"seelen-ui","quicklook":"quicklook","curseforge":"curseforge","msi-afterburner":"msi","heroic-games-launcher":"heroic"
+    };
+    if (item.cat && appIconFiles[item.cat]) {
+        var appIcon = document.createElement("img");
+        appIcon.className = "tree-app-logo";
+        appIcon.src = "/Libreta/images/apps/" + appIconFiles[item.cat] + ".svg";
+        appIcon.alt = "";
+        appIcon.setAttribute("aria-hidden", "true");
+        appIcon.loading = "lazy";
+        appIcon.addEventListener("error", function () { appIcon.remove(); }, { once: true });
+        li.appendChild(appIcon);
+    }
+
     link.onclick = function (e) {
         e.preventDefault();
         changeFrame(item.path);
@@ -640,17 +721,26 @@ function buildTree(data) {
 }
 
 function loadTree() {
-
-    fetch(new URL("res/json/tree.json", document.baseURI).href)
+    var glossaryPromise = fetch(new URL("res/json/glossary.json", document.baseURI).href)
         .then(function (response) {
-            if (!response.ok) {
-                throw new Error("No se pudo cargar tree.json (" + response.status + ")");
-            }
-
+            if (!response.ok) throw new Error("No se pudo cargar glossary.json (" + response.status + ")");
             return response.json();
         })
+        .catch(function (error) {
+            console.warn("No se pudieron actualizar las rutas del diccionario:", error);
+            return null;
+        });
 
-        .then(function (data) {
+    Promise.all([
+        fetch(new URL("res/json/tree.json", document.baseURI).href).then(function (response) {
+            if (!response.ok) throw new Error("No se pudo cargar tree.json (" + response.status + ")");
+            return response.json();
+        }),
+        glossaryPromise
+    ])
+        .then(function (results) {
+            var data = results[0];
+            updateGlossaryArticlePaths(results[1]);
             if (!isValidTree(data)) {
                 throw new Error("tree.json contiene una estructura de navegación no válida");
             }
@@ -658,6 +748,7 @@ function loadTree() {
             treeData = data;
             buildTree(data);
             loadRecentPages();
+            window.dispatchEvent(new CustomEvent("libreta:tree-ready"));
 
             // En móvil y tablet, priorizar el contenido y dejar el índice como drawer.
             // El botón ya está creado por el evento load antes de que termine este fetch.
@@ -928,6 +1019,7 @@ function collectAllowedPaths(nodes, result) {
         }
         if (node && Array.isArray(node.children)) collectAllowedPaths(node.children, result);
     });
+    glossaryArticlePaths.forEach(function (path) { result.push(path); });
     return result;
 }
 

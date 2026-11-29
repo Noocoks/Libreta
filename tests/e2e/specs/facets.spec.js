@@ -1,0 +1,148 @@
+const { test, expect } = require("@playwright/test");
+const { expectTreeReady } = require("../helpers/tree");
+
+async function openNavigation(page) {
+    const toggle = page.locator("#tree_panel_toggle_btn");
+    if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+}
+
+test.describe("Selector de facetas", () => {
+    test("escritorio: abre un panel superpuesto y cambia de faceta", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        const trigger = page.getByRole("button", { name: /LIBRETA \/ VISTAS/ });
+        await expect(trigger).toBeVisible();
+        await trigger.click();
+        const menu = page.locator("#facet-menu");
+        await expect(menu).toBeVisible();
+        await expect(menu).toHaveAttribute("role", "dialog");
+        const menuBounds = await menu.boundingBox();
+        const menuIsPainted = await page.evaluate(({ x, y }) => {
+            const element = document.elementFromPoint(x, y);
+            return Boolean(element && element.closest("#facet-menu"));
+        }, { x: menuBounds.x + menuBounds.width - 12, y: menuBounds.y + 12 });
+        expect(menuIsPainted).toBe(true);
+        await menu.getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        await expect(page.locator("#facet-heading")).toHaveText("// BIBLIOTECA");
+        await expect(page.locator('#tree_root > li[data-cat="software"]')).toBeVisible();
+        await expect(page.locator('#tree_root > li[data-cat="modding"]')).toBeHidden();
+    });
+
+    test("móvil: el menú ocupa todo el viewport y permanece oculto al cerrarse", async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await openNavigation(page);
+        const trigger = page.locator("#facet-trigger");
+        await expect(trigger).toBeVisible();
+        await trigger.click();
+        const menu = page.locator("#facet-menu");
+        await expect(menu).toBeVisible();
+        await expect(menu).toHaveAttribute("aria-modal", "true");
+        expect(await menu.evaluate(element => element.parentElement === document.body)).toBe(true);
+        const triggerBounds = await trigger.boundingBox();
+        expect(triggerBounds).not.toBeNull();
+        expect(triggerBounds.height).toBeLessThan(56);
+        const bounds = await menu.boundingBox();
+        expect(bounds).not.toBeNull();
+        expect(bounds.x).toBe(0);
+        expect(bounds.y).toBe(0);
+        expect(bounds.width).toBe(390);
+        expect(bounds.height).toBe(844);
+        await menu.getByRole("button", { name: /Diccionario técnico/ }).click();
+        await expect(menu).toBeHidden();
+        await expect(trigger).toBeFocused();
+        await expect(menu).toHaveAttribute("aria-modal", "false");
+        await expect(trigger).toHaveAttribute("aria-expanded", "false");
+        await expect(trigger).toBeVisible();
+        await expect(page.locator("#facet-heading")).toHaveText("// DICCIONARIO");
+        await expect(page.locator("#facet-secondary-view")).toBeVisible();
+        await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
+        await page.locator(".facet-dictionary-search").fill("KERNEL");
+        const kernelTerm = page.locator(".facet-dictionary-term").filter({ hasText: /^Kernel$/ });
+        await expect(kernelTerm).toHaveCount(1);
+        await expect(kernelTerm).toHaveAttribute("aria-expanded", "false");
+        await kernelTerm.click();
+        await expect(kernelTerm).toHaveAttribute("aria-expanded", "true");
+        const kernelEntry = kernelTerm.locator("xpath=ancestor::article[1]");
+        await expect(kernelEntry.locator(".facet-dictionary-definition")).toContainText("Parte central del sistema operativo");
+        const relatedConcepts = kernelEntry.locator(".facet-dictionary-related");
+        await expect(relatedConcepts).toBeVisible();
+        await relatedConcepts.getByRole("button", { name: "Namespace" }).click();
+        const namespaceTerm = page.locator(".facet-dictionary-term").filter({ hasText: /^Namespace$/ });
+        await expect(namespaceTerm).toHaveCount(1);
+        await page.locator(".facet-dictionary-search").fill("Sistemas");
+        await expect(page.locator(".facet-dictionary-status")).not.toHaveText("0 conceptos");
+    });
+
+    test("el diccionario recuerda la última faceta y los artículos no aparecen en el árbol", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await expect(page.locator("#facet-heading")).toHaveText("// DICCIONARIO");
+        await page.reload();
+        await expectTreeReady(page);
+        await expect(page.locator("#facet-heading")).toHaveText("// DICCIONARIO");
+        await expect(page.locator("#tree_root")).toBeHidden();
+        await expect(page.locator("#facet-secondary-view")).toBeVisible();
+    });
+
+    test("los artículos técnicos de nivel 2 se navegan desde rutas derivadas del glosario", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        const search = page.locator(".facet-dictionary-search");
+        await search.fill("API");
+        const entry = page.locator(".facet-dictionary-term").filter({ hasText: /^API$/ })
+            .locator("xpath=ancestor::article[1]");
+        await expect(entry).toHaveCount(1);
+        await entry.getByRole("link", { name: /Desarrollo técnico/ }).click();
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("API");
+    });
+
+    test("Escape cierra el selector y devuelve el foco al activador", async ({ page }) => {
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await openNavigation(page);
+        await page.locator("#facet-trigger").click();
+        await expect(page.locator("#facet-menu")).toBeVisible();
+        await page.keyboard.press("Escape");
+        await expect(page.locator("#facet-menu")).toBeHidden();
+        await expect(page.locator("#facet-trigger")).toBeFocused();
+    });
+    test("primera aparición: una sola definición interactiva por ficha", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#tree_search").fill("Docker Desktop");
+        const appLink = page.getByRole("link", { name: /Docker Desktop/ });
+        await expect(appLink).toBeVisible();
+        await appLink.click();
+        const content = page.frameLocator("#page_frame");
+        await expect(content.locator("h1").first()).toHaveText("Docker Desktop");
+        const term = content.locator('.glossary-term[data-concept-id="contenedor"]');
+        await expect(term).toHaveCount(1);
+        await expect(term).toHaveText("contenedores");
+        await expect(content.locator('.glossary-term[data-concept-id="namespace"]')).toHaveCount(1);
+        await expect(content.locator('.glossary-term[data-concept-id="cgroups"]')).toHaveCount(1);
+        await term.focus();
+        await expect(term).toBeFocused();
+        await expect(term).toHaveAttribute("aria-expanded", "false");
+        await term.press("Enter");
+        await expect(term).toHaveAttribute("aria-expanded", "true");
+        await term.press("Space");
+        await expect(term).toHaveAttribute("aria-expanded", "false");
+        await term.press("Space");
+        await expect(term).toHaveAttribute("aria-expanded", "true");
+        await term.click();
+        await expect(term).toHaveAttribute("aria-expanded", "false");
+        await expect(term).toHaveAttribute("aria-label", /Entorno de ejecución aislado/);
+    });
+
+});
