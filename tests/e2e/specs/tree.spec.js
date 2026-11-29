@@ -75,9 +75,12 @@ test.describe("Controles del árbol", () => {
         }
 
         const platformNodes = moddingNode.locator(":scope > ul.subtree > li");
-        const windowsNode = platformNodes.filter({ has: page.locator("a").filter({ hasText: /^Windows$/ }) });
-        const linuxNode = platformNodes.filter({ has: page.locator("a").filter({ hasText: /^Linux$/ }) });
-        const androidNode = platformNodes.filter({ has: page.locator("a").filter({ hasText: /^Android$/ }) });
+        const windowsNode = platformNodes.nth(0);
+        const linuxNode = platformNodes.nth(1);
+        const androidNode = platformNodes.nth(2);
+        await expect(windowsNode.locator(":scope > a")).toHaveText("Windows");
+        await expect(linuxNode.locator(":scope > a")).toHaveText("Linux");
+        await expect(androidNode.locator(":scope > a")).toHaveText("Android");
         await windowsNode.locator(":scope > button[aria-expanded]").click();
         await linuxNode.locator(":scope > button[aria-expanded]").click();
         await androidNode.locator(":scope > button[aria-expanded]").click();
