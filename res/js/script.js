@@ -505,8 +505,9 @@ function collapseAllSubtrees() {
 ============================== */
 function initTreeState(targetRoot) {
 
-    var tree = targetRoot || getActiveTreeRoot();
-    var subtrees = tree ? tree.querySelectorAll(".subtree") : [];
+    var tree = document.querySelector(".tree");
+    var scope = targetRoot || getActiveTreeRoot();
+    var subtrees = scope ? scope.querySelectorAll(".subtree") : [];
 
     if (tree) {
         tree.classList.add("no-anim");
