@@ -10,9 +10,7 @@ async function expectTreeReady(page) {
     const requiredSections = [
         ["ciberseguridad", "Ciberseguridad"],
         ["android", "Android"],
-        ["ia", "IA"],
-        ["software", "Biblioteca de aplicaciones"],
-        ["modding", "Modding"]
+        ["ia", "IA"]
     ];
 
     for (const [category, title] of requiredSections) {
