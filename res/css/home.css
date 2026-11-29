@@ -479,6 +479,7 @@
     }
 
     .home-visual-card {
+        box-sizing: border-box;
         width: 150px;
         padding: 9px 10px;
         column-gap: 7px;
@@ -526,8 +527,9 @@
         left: 1%;
     }
 
-    .home-visual-card--right {
-        right: -4%;
+    .home-visual-card--right,
+    .home-visual-card--bottom-right {
+        right: 1%;
     }
 }
 
