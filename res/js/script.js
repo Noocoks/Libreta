@@ -503,7 +503,7 @@ function collapseAllSubtrees() {
 /* ==============================
    INIT TREE
 ============================== */
-function initTreeState(targetRoot) {
+function initTreeState(targetRoot, deferReady) {
 
     var tree = document.querySelector(".tree");
     var scope = targetRoot || getActiveTreeRoot();
@@ -529,12 +529,14 @@ function initTreeState(targetRoot) {
 
     void document.body.offsetHeight;
 
-    requestAnimationFrame(function () {
-        if (tree) {
-            tree.classList.remove("no-anim");
-            tree.classList.add("ready");
-        }
-    });
+    if (!deferReady) {
+        requestAnimationFrame(function () {
+            if (tree) {
+                tree.classList.remove("no-anim");
+                tree.classList.add("ready");
+            }
+        });
+    }
 }
 
 /* ==============================
@@ -730,7 +732,7 @@ function buildTree(data, rootId) {
         root.appendChild(createTreeNode(section));
     }
 
-    initTreeState(root);
+    initTreeState(root, true);
 }
 
 function loadTree() {
@@ -762,6 +764,8 @@ function loadTree() {
     }).concat([glossaryPromise])).then(function (results) {
         updateGlossaryArticlePaths(results[3]);
         treeData = { title: "Libreta", sections: results[0].sections.concat(results[1].sections, results[2].sections) };
+        // Publicar el estado ready solo cuando los tres árboles estén montados.
+        initTreeState(getActiveTreeRoot());
         loadRecentPages();
         window.dispatchEvent(new CustomEvent("libreta:tree-ready"));
         var panelToggle = document.getElementById("tree_panel_toggle_btn");
