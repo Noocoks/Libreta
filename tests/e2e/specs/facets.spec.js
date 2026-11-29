@@ -27,6 +27,8 @@ test.describe("Selector de facetas", () => {
         await menu.getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
         await expect(page.locator("#facet-heading")).toHaveText("BIBLIOTECA");
         await expect(page.locator("#tree_root")).toBeHidden();
+        await expect(page.locator("#library_tree_root")).toBeVisible();
+        await expect(page.locator("#library_tree_root")).toContainText("Catálogo de aplicaciones");
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
     });
 
@@ -91,12 +93,45 @@ test.describe("Selector de facetas", () => {
         await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
         await expect(page.locator("#facet-heading")).toHaveText("MODDING");
         await expect(tree).toBeHidden();
+        await expect(page.locator("#modding_tree_root")).toBeVisible();
+        await expect(page.locator("#modding_tree_root")).toContainText("Windows");
+        await expect(page.locator("#modding_tree_root")).toContainText("Linux");
+        await expect(page.locator("#modding_tree_root")).toContainText("Android");
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Modding");
 
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /^Índice/ }).click();
         await expect(tree).toBeVisible();
         await expect(tree.locator(':scope > li[data-cat="software"], :scope > li[data-cat="modding"]')).toHaveCount(0);
+    });
+
+    test("cada faceta conserva su árbol y su expansión de forma independiente", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        const library = page.locator("#library_tree_root");
+        await expect(library).toBeVisible();
+        await expect(library.locator(":scope > li").first()).toContainText("Catálogo de aplicaciones");
+        await library.locator(":scope > li").first().locator("button").click();
+        await expect(library.locator(":scope > li").first().locator("ul.subtree")).not.toHaveClass(/hide/);
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
+        const modding = page.locator("#modding_tree_root");
+        await expect(modding).toBeVisible();
+        await expect(modding.locator(":scope > li")).toHaveCount(3);
+        const windows = modding.locator(":scope > li").filter({ hasText: /^Windows/ });
+        await windows.locator("button").click();
+        await expect(windows.locator("ul.subtree")).not.toHaveClass(/hide/);
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        await expect(library.locator(":scope > li").first().locator("ul.subtree")).not.toHaveClass(/hide/);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
+        await expect(windows.locator("ul.subtree")).not.toHaveClass(/hide/);
     });
 
     test("el diccionario recuerda la última faceta y los artículos no aparecen en el árbol", async ({ page }) => {
