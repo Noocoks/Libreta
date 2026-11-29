@@ -34,9 +34,10 @@ test.describe("Controles del árbol", () => {
         await expect(toggle).toHaveAttribute("aria-expanded", initialExpanded);
     });
     test("Biblioteca tiene un árbol propio y permite abrir el catálogo", async ({ page }) => {
+        const libraryPanelToggle = page.locator("#tree_panel_toggle_btn");
+        if (await libraryPanelToggle.getAttribute("aria-expanded") !== "true") await libraryPanelToggle.click();
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
-        const libraryPanelToggle = page.locator("#tree_panel_toggle_btn");
         if (await libraryPanelToggle.getAttribute("aria-expanded") !== "true") await libraryPanelToggle.click();
 
         const libraryRoot = page.locator("#library_tree_root");
@@ -55,9 +56,10 @@ test.describe("Controles del árbol", () => {
     });
 
     test("Modding tiene un árbol propio y ofrece sus plataformas", async ({ page }) => {
+        const moddingPanelToggle = page.locator("#tree_panel_toggle_btn");
+        if (await moddingPanelToggle.getAttribute("aria-expanded") !== "true") await moddingPanelToggle.click();
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
-        const moddingPanelToggle = page.locator("#tree_panel_toggle_btn");
         if (await moddingPanelToggle.getAttribute("aria-expanded") !== "true") await moddingPanelToggle.click();
 
         const moddingRoot = page.locator("#modding_tree_root");
