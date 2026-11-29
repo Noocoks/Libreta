@@ -83,3 +83,50 @@ body.facet-menu-open{overflow:hidden}
 .tree-app-logo{padding:2px;border-radius:4px;background:#f3f3f3}
 @media(min-width:901px){.tree-panel.facet-menu-expanded{overflow:visible}}
 @media(prefers-reduced-motion:reduce){.glossary-term::after{transition:none}}
+
+
+/* Estados del diccionario: carga, búsqueda vacía y recuperación accesible. */
+.facet-dictionary-status {
+    min-height: 1.4em;
+    color: var(--muted);
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
+}
+.facet-dictionary-empty {
+    margin: .5rem 0;
+    padding: 1rem;
+    border: 1px dashed rgba(133, 148, 163, .28);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .02);
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.6;
+}
+.facet-dictionary-retry {
+    min-height: 38px;
+    padding: .55rem .85rem;
+    border: 1px solid rgba(209, 74, 104, .5);
+    border-radius: 7px;
+    background: rgba(121, 0, 24, .18);
+    color: var(--text);
+    font-weight: 700;
+}
+.facet-dictionary-retry:hover {
+    border-color: var(--accent-light);
+    background: rgba(121, 0, 24, .3);
+}
+.facet-dictionary-term:focus-visible,
+.facet-dictionary-related button:focus-visible,
+.facet-dictionary-more:focus-visible,
+.facet-dictionary-retry:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .facet-menu,
+    .facet-option,
+    .facet-trigger {
+        scroll-behavior: auto;
+        transition: none !important;
+    }
+}

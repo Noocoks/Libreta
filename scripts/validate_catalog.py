@@ -74,7 +74,7 @@ class CatalogParser(HTMLParser):
 def validate_catalog(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     try:
-        tree = json.loads((root / "res/json/tree.json").read_text(encoding="utf-8"))
+        tree = json.loads((root / "res/json/library-tree.json").read_text(encoding="utf-8"))
         catalog_text = (root / CATALOG).read_text(encoding="utf-8")
         library_js = (root / "res/js/application-library.js").read_text(encoding="utf-8")
         icon_readme = (root / "images/apps/README.md").read_text(encoding="utf-8")
@@ -120,9 +120,9 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
         missing_tree = sorted(catalog_apps - tree_apps)
         missing_catalog = sorted(tree_apps - catalog_apps)
         if missing_tree:
-            errors.append("Fichas no registradas en tree.json: " + ", ".join(missing_tree))
+            errors.append("Fichas no registradas en library-tree.json: " + ", ".join(missing_tree))
         if missing_catalog:
-            errors.append("Entradas del árbol ausentes del catálogo: " + ", ".join(missing_catalog))
+            errors.append("Entradas de la biblioteca ausentes del catálogo: " + ", ".join(missing_catalog))
 
     if not parser.cards:
         errors.append("El catálogo no puede quedarse sin aplicaciones.")

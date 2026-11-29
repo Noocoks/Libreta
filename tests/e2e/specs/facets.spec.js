@@ -25,9 +25,11 @@ test.describe("Selector de facetas", () => {
         }, { x: menuBounds.x + menuBounds.width - 12, y: menuBounds.y + 12 });
         expect(menuIsPainted).toBe(true);
         await menu.getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
-        await expect(page.locator("#facet-heading")).toHaveText("// BIBLIOTECA");
-        await expect(page.locator('#tree_root > li[data-cat="software"]')).toBeVisible();
-        await expect(page.locator('#tree_root > li[data-cat="modding"]')).toBeHidden();
+        await expect(page.locator("#facet-heading")).toHaveText("BIBLIOTECA");
+        await expect(page.locator("#tree_root")).toBeHidden();
+        await expect(page.locator("#library_tree_root")).toBeVisible();
+        await expect(page.locator("#library_tree_root")).toContainText("Catálogo de aplicaciones");
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
     });
 
     test("móvil: el menú ocupa todo el viewport y permanece oculto al cerrarse", async ({ page }) => {
@@ -57,7 +59,7 @@ test.describe("Selector de facetas", () => {
         await expect(menu).toHaveAttribute("aria-modal", "false");
         await expect(trigger).toHaveAttribute("aria-expanded", "false");
         await expect(trigger).toBeVisible();
-        await expect(page.locator("#facet-heading")).toHaveText("// DICCIONARIO");
+        await expect(page.locator("#facet-heading")).toHaveText("DICCIONARIO");
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
         await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
         await page.locator(".facet-dictionary-search").fill("KERNEL");
@@ -77,16 +79,75 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator(".facet-dictionary-status")).not.toHaveText("0 conceptos");
     });
 
+    test("Biblioteca y Modding son facetas independientes y no aparecen en el índice", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+
+        const tree = page.locator("#tree_root");
+        await expect(tree.locator(':scope > li[data-cat="software"]')).toHaveCount(0);
+        await expect(tree.locator(':scope > li[data-cat="modding"]')).toHaveCount(0);
+        await expect(page.locator("#facet-heading")).toHaveText("ÍNDICE");
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
+        await expect(page.locator("#facet-heading")).toHaveText("MODDING");
+        await expect(tree).toBeHidden();
+        await expect(page.locator("#modding_tree_root")).toBeVisible();
+        await expect(page.locator("#modding_tree_root")).toContainText("Windows");
+        await expect(page.locator("#modding_tree_root")).toContainText("Linux");
+        await expect(page.locator("#modding_tree_root")).toContainText("Android");
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Modding");
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /^Índice/ }).click();
+        await expect(tree).toBeVisible();
+        await expect(tree.locator(':scope > li[data-cat="software"], :scope > li[data-cat="modding"]')).toHaveCount(0);
+    });
+
+    test("cada faceta conserva su árbol y su expansión de forma independiente", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        const library = page.locator("#library_tree_root");
+        await expect(library).toBeVisible();
+        await expect(library.locator(":scope > li").first()).toContainText("Catálogo de aplicaciones");
+        await library.locator(":scope > li").first().locator(":scope > button[aria-expanded]").click();
+        await expect(library.locator(":scope > li").first().locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
+        const modding = page.locator("#modding_tree_root");
+        await expect(modding).toBeVisible();
+        await expect(modding.locator(":scope > li")).toHaveCount(1);
+        const moddingRoot = modding.locator(":scope > li").first();
+        await moddingRoot.locator(":scope > button[aria-expanded]").click();
+        const platformNodes = moddingRoot.locator(":scope > ul.subtree > li");
+        const windows = platformNodes.nth(0);
+        await expect(windows.locator(":scope > a")).toHaveText("Windows");
+        await windows.locator(":scope > button[aria-expanded]").click();
+        await expect(windows.locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        await expect(library.locator(":scope > li").first().locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
+        await expect(windows.locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
+    });
+
     test("el diccionario recuerda la última faceta y los artículos no aparecen en el árbol", async ({ page }) => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
-        await expect(page.locator("#facet-heading")).toHaveText("// DICCIONARIO");
+        await expect(page.locator("#facet-heading")).toHaveText("DICCIONARIO");
         await page.reload();
         await expectTreeReady(page);
-        await expect(page.locator("#facet-heading")).toHaveText("// DICCIONARIO");
+        await expect(page.locator("#facet-heading")).toHaveText("DICCIONARIO");
         await expect(page.locator("#tree_root")).toBeHidden();
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
     });
@@ -102,7 +163,9 @@ test.describe("Selector de facetas", () => {
         const entry = page.locator(".facet-dictionary-term").filter({ hasText: /^API$/ })
             .locator("xpath=ancestor::article[1]");
         await expect(entry).toHaveCount(1);
-        await entry.getByRole("link", { name: /Desarrollo técnico/ }).click();
+        const technicalLink = page.locator('.facet-dictionary-more[aria-label="Abrir desarrollo técnico de API"]');
+        await expect(technicalLink).toBeVisible();
+        await technicalLink.click();
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("API");
     });
 
@@ -120,8 +183,11 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
         await page.locator("#tree_search").fill("Docker Desktop");
-        const appLink = page.getByRole("link", { name: /Docker Desktop/ });
+        const appLink = page.locator("#library_tree_root a").filter({ hasText: /Docker Desktop/ });
         await expect(appLink).toBeVisible();
         await appLink.click();
         const content = page.frameLocator("#page_frame");
@@ -143,6 +209,58 @@ test.describe("Selector de facetas", () => {
         await term.click();
         await expect(term).toHaveAttribute("aria-expanded", "false");
         await expect(term).toHaveAttribute("aria-label", /Entorno de ejecución aislado/);
+    });
+
+
+    test("el diccionario conserva búsqueda y conceptos desplegados al cambiar de faceta", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+
+        const search = page.locator(".facet-dictionary-search");
+        await search.fill("kernel");
+        const kernel = page.locator(".facet-dictionary-term").filter({ hasText: /^Kernel$/ });
+        await expect(kernel).toHaveAttribute("aria-expanded", "false");
+        await kernel.click();
+        await expect(kernel).toHaveAttribute("aria-expanded", "true");
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /^Índice/ }).click();
+        await expect(page.locator("#tree_root")).toBeVisible();
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await expect(search).toHaveValue("kernel");
+        await expect(kernel).toHaveAttribute("aria-expanded", "true");
+    });
+
+    test("el diccionario explica claramente cuando una búsqueda no devuelve resultados", async ({ page }) => {
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await openNavigation(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await page.locator(".facet-dictionary-search").fill("termino-que-no-existe-92831");
+        await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
+        await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos que coincidan");
+    });
+
+    test("la portada mantiene las cuatro facetas dentro del ancho en móviles estrechos", async ({ page }) => {
+        for (const width of [320, 360, 390, 768]) {
+            await page.setViewportSize({ width, height: 844 });
+            await page.goto("index.html");
+            const cards = page.locator(".home-visual-card");
+            await expect(cards).toHaveCount(4);
+            const bounds = await cards.evaluateAll(elements => elements.map(element => {
+                const rect = element.getBoundingClientRect();
+                return { left: rect.left, right: rect.right, width: rect.width };
+            }));
+            expect(bounds.every(rect => rect.left >= 0 && rect.right <= width)).toBe(true);
+            const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+            expect(documentWidth).toBeLessThanOrEqual(width);
+        }
     });
 
 });

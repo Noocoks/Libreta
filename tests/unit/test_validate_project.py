@@ -44,6 +44,11 @@ class TreeValidationTests(unittest.TestCase):
         _, errors = validate_tree_data(data, self.root)
         self.assertTrue(any("Ruta duplicada" in error for error in errors))
 
+    def test_rejects_removed_show_in_index_field(self):
+        node = {**self.valid["sections"][0], "showInIndex": False}
+        _, errors = validate_tree_data({**self.valid, "sections": [node]}, self.root)
+        self.assertTrue(any("claves no permitidas" in error for error in errors))
+
     def test_rejects_unknown_fields_and_bad_tags(self):
         node = {**self.valid["sections"][0], "unexpected": True, "tags": ["", " " * 61]}
         _, errors = validate_tree_data({**self.valid, "sections": [node]}, self.root)

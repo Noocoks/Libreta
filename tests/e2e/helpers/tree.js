@@ -5,14 +5,13 @@ const { expect } = require("@playwright/test");
  * New sections may be added without making unrelated navigation tests brittle.
  */
 async function expectTreeReady(page) {
+    await page.waitForFunction(() => window.__libretaTreeReady === true);
     await expect(page.locator(".tree.ready")).toBeVisible();
 
     const requiredSections = [
         ["ciberseguridad", "Ciberseguridad"],
         ["android", "Android"],
-        ["ia", "IA"],
-        ["software", "Biblioteca de aplicaciones"],
-        ["modding", "Modding"]
+        ["ia", "IA"]
     ];
 
     for (const [category, title] of requiredSections) {
@@ -20,6 +19,9 @@ async function expectTreeReady(page) {
         await expect(node).toHaveCount(1);
         await expect(node.locator(":scope > a")).toContainText(title);
     }
+
+    await expect(page.locator('#library_tree_root > li[data-cat="software"]')).toHaveCount(1);
+    await expect(page.locator('#modding_tree_root > li[data-cat="modding"]')).toHaveCount(1);
 }
 
 module.exports = { expectTreeReady };

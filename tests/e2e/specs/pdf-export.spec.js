@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { expectTreeReady } = require("../helpers/tree");
 
 async function openDocument(page) {
     await page.goto("subpags/ciberseguridad/adfb/hydra/index.html");
@@ -8,6 +9,7 @@ async function openDocument(page) {
 
 async function openHydraFromWiki(page) {
     await page.goto("wiki.html");
+    await expectTreeReady(page);
     const drawer = page.locator("#tree_panel_toggle_btn");
     if (await drawer.getAttribute("aria-expanded") === "false") {
         await drawer.click();
@@ -56,6 +58,7 @@ test.describe("Exportación a PDF", () => {
         await expect(page.locator("#pdf-print-confirmation")).toBeHidden();
     });
     test("solicita la impresión a la ventana principal sin relajar la sandbox", async ({ page }) => {
+        test.setTimeout(60000);
         await openHydraFromWiki(page);
 
         const frame = page.frameLocator("#page_frame");

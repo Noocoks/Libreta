@@ -288,13 +288,18 @@
 }
 
 .home-visual-card--right {
-    top: 43%;
-    right: -1%;
+    top: 12%;
+    right: 1%;
 }
 
 .home-visual-card--bottom {
     bottom: 10%;
-    left: 8%;
+    left: 1%;
+}
+
+.home-visual-card--bottom-right {
+    right: 1%;
+    bottom: 10%;
 }
 
 .home-visual-index {
@@ -448,7 +453,7 @@
 
     .home-title {
         margin: 22px 0 18px;
-        font-size: clamp(2.75rem, 13vw, 4.2rem);
+        font-size: clamp(2.1rem, 10.2vw, 3.25rem);
     }
 
     .home-lead {
@@ -469,17 +474,29 @@
     }
 
     .home-visual {
-        width: min(100%, 370px);
+        width: min(100%, 370px, calc(100vw - 64px));
         margin-top: 15px;
     }
 
+    .home-visual-card--top,
+    .home-visual-card--bottom {
+        left: 4%;
+    }
+
+    .home-visual-card--right,
+    .home-visual-card--bottom-right {
+        right: 4%;
+    }
+
     .home-visual-card {
+        box-sizing: border-box;
         width: 150px;
         padding: 9px 10px;
         column-gap: 7px;
     }
 
-    .home-visual-card--right {
+    .home-visual-card--right,
+    .home-visual-card--bottom-right {
         right: -2%;
     }
 
@@ -512,16 +529,14 @@
         width: 135px;
     }
 
-    .home-visual-card--top {
-        left: -1%;
-    }
-
+    .home-visual-card--top,
     .home-visual-card--bottom {
-        left: 2%;
+        left: 4%;
     }
 
-    .home-visual-card--right {
-        right: -4%;
+    .home-visual-card--right,
+    .home-visual-card--bottom-right {
+        right: 4%;
     }
 }
 
