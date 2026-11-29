@@ -229,6 +229,29 @@ def strict_json_loads(source: str) -> object:
     )
 
 
+def dictionary_page_paths(root: Path = ROOT) -> set[str]:
+    """Rutas documentales del diccionario: páginas consultables, no nodos del árbol."""
+    paths = {"subpags/diccionario/index.html"}
+    glossary_file = root / "res/json/glossary.json"
+    try:
+        data = json.loads(glossary_file.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return paths
+    concepts = data.get("concepts", []) if isinstance(data, dict) else []
+    if not isinstance(concepts, list):
+        return paths
+    for concept in concepts:
+        if not isinstance(concept, dict):
+            continue
+        path = concept.get("path")
+        if not isinstance(path, str) or not path.startswith("subpags/diccionario/") or not path.endswith("/index.html"):
+            continue
+        parts = path.split("/")
+        if "\\" not in path and all(part not in {"", ".", ".."} for part in parts):
+            paths.add(path)
+    return paths
+
+
 def check_json() -> dict[str, dict]:
     datasets: dict[str, dict] = {}
     for label, tree_file in TREE_FILES.items():
