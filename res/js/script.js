@@ -676,6 +676,7 @@ function isValidTreeNode(node) {
         typeof node.path !== "string" ||
         !node.path.trim() ||
         (node.cat !== undefined && typeof node.cat !== "string") ||
+        (node.showInIndex !== undefined && typeof node.showInIndex !== "boolean") ||
         (node.tags !== undefined && (
             !Array.isArray(node.tags) ||
             !node.tags.every(function (tag) {
@@ -710,11 +711,11 @@ function buildTree(data) {
     if (!isValidTree(data)) return;
 
     for (var i = 0; i < data.sections.length; i++) {
-
-        root.appendChild(
-            createTreeNode(data.sections[i])
-        );
-
+        var section = data.sections[i];
+        // Las facetas independientes mantienen sus rutas y sus datos en tree.json,
+        // pero no forman parte del índice general.
+        if (section.showInIndex === false) continue;
+        root.appendChild(createTreeNode(section));
     }
 
     initTreeState();
