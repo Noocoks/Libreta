@@ -12,14 +12,14 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-TREE_FILE = ROOT / "res/json/tree.json"
+TREE_FILES = {"índice": ROOT / "res/json/tree.json", "biblioteca": ROOT / "res/json/library-tree.json", "modding": ROOT / "res/json/modding-tree.json"}
 ERRORS: list[str] = []
 MAX_TREE_BYTES = 256 * 1024
 MAX_TREE_NODES = 500
 MAX_TREE_DEPTH = 12
 MAX_CHILDREN = 100
 MAX_TAGS = 20
-NODE_KEYS = {"name", "path", "cat", "tags", "children", "showInIndex"}
+NODE_KEYS = {"name", "path", "cat", "tags", "children"}
 PATH_SEGMENT = re.compile(r"^[A-Za-z0-9._-]+$")
 
 
@@ -95,12 +95,6 @@ def validate_tree_data(data: object, root: Path | None = None) -> tuple[set[str]
             if unknown:
                 errors.append(f"{location} contiene claves no permitidas: {sorted(unknown)}.")
 
-            if "showInIndex" in node and (
-                parent != "sections" or not isinstance(node["showInIndex"], bool)
-            ):
-                errors.append(
-                    f"{location}.showInIndex solo puede ser booleano y declararse en una categoría principal."
-                )
 
             name = node.get("name")
             if (not isinstance(name, str) or not name.strip() or len(name) > 120
@@ -235,56 +229,40 @@ def strict_json_loads(source: str) -> object:
     )
 
 
-def check_json() -> dict:
-    try:
-        raw = TREE_FILE.read_bytes()
-        if len(raw) > MAX_TREE_BYTES:
-            ERRORS.append(f"tree.json supera el límite de {MAX_TREE_BYTES} bytes.")
-            return {}
-        data = strict_json_loads(raw.decode("utf-8"))
-    except (OSError, UnicodeDecodeError, ValueError, RecursionError) as error:
-        ERRORS.append(f"tree.json no es válido: {error}")
-        return {}
-    if not isinstance(data, dict):
-        ERRORS.append("tree.json debe contener un objeto JSON.")
-        return {}
-    return data
-
-
-def dictionary_page_paths(root: Path = ROOT) -> set[str]:
-    """Rutas documentales del diccionario: páginas consultables, no nodos del árbol."""
-    paths = {"subpags/diccionario/index.html"}
-    glossary_file = root / "res/json/glossary.json"
-    try:
-        data = json.loads(glossary_file.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        return paths
-    concepts = data.get("concepts", []) if isinstance(data, dict) else []
-    if not isinstance(concepts, list):
-        return paths
-    for concept in concepts:
-        if not isinstance(concept, dict):
+def check_json() -> dict[str, dict]:
+    datasets: dict[str, dict] = {}
+    for label, tree_file in TREE_FILES.items():
+        try:
+            raw = tree_file.read_bytes()
+            if len(raw) > MAX_TREE_BYTES:
+                ERRORS.append(f"{tree_file.name} supera el límite de {MAX_TREE_BYTES} bytes.")
+                continue
+            data = strict_json_loads(raw.decode("utf-8"))
+        except (OSError, UnicodeDecodeError, ValueError, RecursionError) as error:
+            ERRORS.append(f"{tree_file.name} no es válido: {error}")
             continue
-        path = concept.get("path")
-        if not isinstance(path, str) or not path.startswith("subpags/diccionario/") or not path.endswith("/index.html"):
+        if not isinstance(data, dict):
+            ERRORS.append(f"{tree_file.name} debe contener un objeto JSON.")
             continue
-        parts = path.split("/")
-        if "\\" not in path and all(part not in {"", ".", ".."} for part in parts):
-            paths.add(path)
-    return paths
+        datasets[label] = data
+    return datasets
 
 
-def check_tree(data: dict) -> set[str]:
-    tree_paths, validation_errors = validate_tree_data(data)
-    ERRORS.extend(validation_errors)
+def check_tree(datasets: dict[str, dict]) -> set[str]:
+    all_paths: set[str] = set()
+    for label, data in datasets.items():
+        tree_paths, validation_errors = validate_tree_data(data)
+        ERRORS.extend(f"{label}: {error}" for error in validation_errors)
+        for path in sorted(all_paths.intersection(tree_paths)):
+            ERRORS.append(f"Ruta duplicada entre árboles de navegación: {path}")
+        all_paths.update(tree_paths)
     content_pages = {
         path.relative_to(ROOT).as_posix()
         for path in (ROOT / "subpags").rglob("*.html")
     }
-    for relative in sorted(content_pages - tree_paths - dictionary_page_paths()):
-        ERRORS.append(f"Página HTML no incluida en tree.json: {relative}")
-    return tree_paths
-
+    for relative in sorted(content_pages - all_paths - dictionary_page_paths()):
+        ERRORS.append(f"Página HTML no incluida en ningún árbol de navegación: {relative}")
+    return all_paths
 
 def check_local_references() -> int:
     checked = 0
@@ -323,11 +301,11 @@ def check_python_syntax() -> int:
 
 
 def main() -> int:
-    data = check_json()
-    tree_paths = check_tree(data) if data else set()
+    datasets = check_json()
+    tree_paths = check_tree(datasets) if datasets else set()
     references = check_local_references()
     python_files = check_python_syntax()
-    print(f"Rutas declaradas en tree.json: {len(tree_paths)}")
+    print(f"Rutas declaradas en los árboles de navegación: {len(tree_paths)}")
     print(f"Referencias locales HTML comprobadas: {references}")
     print(f"Archivos Python compilados: {python_files}")
     if ERRORS:
