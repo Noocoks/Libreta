@@ -70,6 +70,7 @@ SPDX permite expresiones compuestas. Por ejemplo, `MIT OR Apache-2.0` indica alt
 
 - `licenseSpdx` es una referencia de licencia de código, no un campo para escribir «gratuito», «open source» o «propietario».
 - `licenseRepository` identifica el repositorio principal cuya metadata puede contrastarse automáticamente; debe estar incluido también en `sources`.
+- La licencia detectada por GitHub es solo una señal auxiliar. La auditoría compara únicamente cuando la API devuelve un identificador individual reconocido por la lista admitida; valores como `NOASSERTION`, `Other` y etiquetas heredadas como `GPL-2.0` se ignoran para evitar falsos positivos. Cualquier discrepancia se revisa manualmente.
 - La ausencia de `licenseSpdx` significa que todavía no existe una línea base confirmada; no significa que la aplicación carezca de licencia.
 - La auditoría documental mantiene esos casos en revisión manual y solo compara el identificador cuando existe una referencia confirmada y un `licenseRepository` explícito que identifica el repositorio principal del producto. No compara repositorios auxiliares, plugins, mods ni dependencias.
 - La ficha de cada aplicación debe explicar también el modelo de distribución y las condiciones de la versión gratuita, si las hay.
