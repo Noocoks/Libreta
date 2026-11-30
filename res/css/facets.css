@@ -191,3 +191,7 @@ body.facet-menu-open{overflow:hidden}
 .glossary-directory-grid>a>b{margin-top:auto;padding-top:.8rem;color:#e18a9d;font-size:.68rem}
 .glossary-directory-note{margin:1.2rem 0 0;padding:.85rem 1rem;border-left:2px solid rgba(209,74,104,.65);background:rgba(121,0,24,.08);color:#aab4be;font-size:.76rem;line-height:1.65}
 @media(prefers-reduced-motion:reduce){.glossary-directory-grid>a{transition:none}}
+
+/* Coincidencias de búsqueda: contraste visible sin depender solo del color. */
+.facet-search-match{padding:0 .06em;border-radius:2px;background:rgba(209,74,104,.28);color:#fff;text-decoration:underline;text-decoration-color:#e18a9d;text-decoration-thickness:1px;text-underline-offset:2px}
+.facet-dictionary-entry :focus-visible{outline:2px solid var(--accent-light);outline-offset:3px}
