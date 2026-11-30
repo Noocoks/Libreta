@@ -75,6 +75,27 @@ Los siguientes iconos de aplicación se toman del tema [Papirus](https://github.
 
 `winutil.png` se extrae sin modificar del favicon oficial del proyecto [Chris Titus Tech WinUtil](https://github.com/ChrisTitusTech/winutil/blob/main/docs/public/favicon.svg), que contiene el PNG original embebido. Se incluye la licencia MIT del repositorio en `LICENSE-WINUTIL.txt`; el nombre y la marca siguen perteneciendo a sus titulares.
 
+## Iconos obtenidos de fuentes oficiales
+
+Los iconos de esta sección se extraen de los ejecutables o paquetes de distribución de cada aplicación. Los paquetes WinGet se descargan mediante su manifiesto y verificación de hash; los recursos directos proceden de los canales oficiales indicados. Los nombres, logotipos y marcas siguen perteneciendo a sus titulares: no se atribuye al proyecto Libreta una licencia sobre esos recursos y se usan únicamente para identificar el software.
+
+| Archivo | Procedencia |
+| --- | --- |
+| `autoruns.ico` | Microsoft Sysinternals — https://learn.microsoft.com/sysinternals/downloads/autoruns |
+| `process-explorer-procexp.ico` | Microsoft Sysinternals — https://learn.microsoft.com/sysinternals/downloads/process-explorer |
+| `rammap.ico` | Microsoft Sysinternals — https://learn.microsoft.com/sysinternals/downloads/rammap |
+| `display-driver-uninstaller-ddu.ico` | Wagnardsoft — repositorio oficial de DDU |
+| `peace.ico` | Peace Equalizer APO Extension — proyecto oficial en SourceForge |
+| `voicemeeter.png` | VB-Audio — recursos visuales oficiales y guía de uso |
+| `bulk-rename-utility.ico` | Instalador oficial verificado por WinGet: TGRMNSoftware.BulkRenameUtility |
+| `cpu-z.ico` | Instalador oficial verificado por WinGet: CPUID.CPU-Z |
+| `geek-uninstaller.ico` | Instalador oficial verificado por WinGet: GeekUninstaller.GeekUninstaller |
+| `lightshot.ico` | Instalador oficial verificado por WinGet: Skillbrains.Lightshot |
+| `o-o-shutup10.ico` | Instalador oficial verificado por WinGet: OO-Software.ShutUp10 |
+| `pdfgear.ico` | Instalador oficial verificado por WinGet: PDFgear.PDFgear |
+| `recuva.ico` | Instalador oficial verificado por WinGet: Piriform.Recuva |
+| `revo-uninstaller.ico` | Instalador oficial verificado por WinGet: RevoUninstaller.RevoUninstaller |
+| `winstep-nexus-dock.ico` | Instalador oficial verificado por WinGet: WinStep.Nexus |
 ## Criterios de mantenimiento
 
 - No redibujar ni deformar las marcas.
