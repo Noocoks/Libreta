@@ -21,6 +21,7 @@
     var glossary = null;
     var glossaryPromise = null;
     var dictionaryUpdate = null;
+    var facetSearchValues = { index: "", dictionary: "", library: "", modding: "" };
     var sharedSearch = document.getElementById("tree_search");
     var treeControls = document.querySelector(".index-controls");
     var searchPanel = document.querySelector(".index-search");
@@ -234,8 +235,11 @@
     function setFacet(name, remember) {
         if (!Object.prototype.hasOwnProperty.call(labels, name)) return;
         var changed = active !== name;
+        if (sharedSearch && changed) {
+            facetSearchValues[active] = sharedSearch.value;
+            sharedSearch.value = facetSearchValues[name] || "";
+        }
         active = name;
-        if (sharedSearch && changed) sharedSearch.value = "";
         if (treeControls) treeControls.hidden = name === "dictionary";
         if (sharedSearch) {
             sharedSearch.setAttribute("aria-label", name === "dictionary" ? "Buscar en el diccionario técnico" : name === "library" ? "Buscar en la biblioteca de aplicaciones" : name === "modding" ? "Buscar en Modding" : "Buscar en el índice");
@@ -258,6 +262,7 @@
             var rootId = name === "library" ? "library_tree_root" : name === "modding" ? "modding_tree_root" : "tree_root";
             if (typeof window.libretaSetActiveTree === "function") window.libretaSetActiveTree(rootId);
             Object.keys(roots).forEach(function (key) { roots[key].hidden = roots[key].id !== rootId; });
+            if (sharedSearch && sharedSearch.value) filterTree(sharedSearch.value);
             if (name === "library" || name === "modding") {
                 if (typeof navigate === "function") navigate(paths[name], true);
                 var panel = document.querySelector(".tree-panel");
