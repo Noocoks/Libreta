@@ -73,7 +73,7 @@ class CatalogParser(HTMLParser):
 
 MAX_SVG_BYTES = 512 * 1024
 SVG_ACTIVE_ELEMENTS = {"script", "foreignobject", "iframe", "object", "embed", "audio", "video"}
-SVG_URL_FUNCTION = re.compile(r"url\\(\\s*(['\\\"]?)(.*?)\\1\\s*\\)", re.IGNORECASE)
+SVG_URL_FUNCTION = re.compile(r"url\(\s*(.*?)\s*\)", re.IGNORECASE)
 
 
 def validate_svg_file(svg_path: Path, root: Path = ROOT) -> list[str]:
@@ -86,7 +86,7 @@ def validate_svg_file(svg_path: Path, root: Path = ROOT) -> list[str]:
     relative = svg_path.relative_to(root).as_posix()
     if len(raw) > MAX_SVG_BYTES:
         return [f"SVG demasiado grande (máximo {MAX_SVG_BYTES} bytes): {relative}."]
-    if re.search(rb"<!\\s*(DOCTYPE|ENTITY)\\b", raw, re.IGNORECASE):
+    if re.search(rb"<!\s*(DOCTYPE|ENTITY)\b", raw, re.IGNORECASE):
         return [f"DOCTYPE o entidades XML no permitidas en {relative}."]
     try:
         svg = ET.fromstring(raw)
@@ -110,7 +110,7 @@ def validate_svg_file(svg_path: Path, root: Path = ROOT) -> list[str]:
             if local_attribute in {"href", "src"} and value and not value.startswith("#"):
                 errors.append(f"Referencia externa SVG no permitida en {relative}: {value[:100]!r}.")
             for match in SVG_URL_FUNCTION.finditer(value or ""):
-                target = match.group(2).strip()
+                target = match.group(1).strip().strip("\'\"")
                 if not re.fullmatch(r"#[A-Za-z_][A-Za-z0-9_.:-]*", target):
                     errors.append(f"CSS url() externo o no local no permitido en {relative}: {target[:100]!r}.")
     return errors
