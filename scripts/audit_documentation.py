@@ -13,6 +13,11 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+if __package__:
+    from scripts.validate_catalog import is_supported_spdx_license_id
+else:
+    from validate_catalog import is_supported_spdx_license_id
+
 ROOT = Path(__file__).resolve().parent.parent
 AUDIT_FILE = ROOT / "res/json/application-audit.json"
 REVIEW_MONTHS = 6
@@ -185,7 +190,8 @@ def check_live_sources(data: object, token: str | None = None) -> list[dict]:
                 if source == record.get("licenseRepository"):
                     expected_license = record.get("licenseSpdx")
                     actual_license = result.get("license_spdx")
-                    if expected_license and actual_license not in {None, "", "NOASSERTION", "Other"} and expected_license != actual_license:
+                    if (expected_license and is_supported_spdx_license_id(actual_license)
+                            and expected_license != actual_license):
                         findings.append({"severity": "review", "kind": "license-changed", "name": name, "message": f"El SPDX del repositorio principal ha cambiado: ficha {expected_license}, GitHub {actual_license} ({source})."})
             else:
                 result = next((item for item in results if item["kind"] == "http" and item["url"] == source), {})
