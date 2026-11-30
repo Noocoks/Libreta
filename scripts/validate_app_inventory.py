@@ -15,7 +15,7 @@ ICON_MAP = re.compile(r'var icons\s*=\s*\{([^}]+)\}', re.S)
 ICON_ENTRY = re.compile(r'"([a-z0-9-]+)"\s*:\s*"([a-z0-9-]+)"')
 ICON_EXTENSIONS = re.compile(r'var iconExtensions\s*=\s*\{([^}]+)\}', re.S)
 ICON_EXTENSION_ENTRY = re.compile(r'"([a-z0-9-]+)"\s*:\s*"(svg|png|ico|gif)"')
-ROW = re.compile(r'^\|\s*(.*?)\s*\|\s*([a-z0-9-]+)\s*\|$', re.M)
+ROW = re.compile(r'^\|\s*(.*?)\s*\|\s*([a-z0-9]+(?:-[a-z0-9]+)*)\s*\|$', re.M)
 
 
 def validate_inventory(root: Path = ROOT) -> tuple[list[str], list[str]]:
