@@ -23,6 +23,15 @@ AUDIT_FILE = ROOT / "res/json/application-audit.json"
 REVIEW_MONTHS = 6
 
 
+def repository_license_mismatch(expected: object, observed: object) -> bool:
+    """Compara solo IDs individuales conocidos; ignora NOASSERTION y etiquetas heredadas."""
+    return bool(
+        is_supported_spdx_license_id(expected)
+        and is_supported_spdx_license_id(observed)
+        and expected != observed
+    )
+
+
 def subtract_months(value: date, months: int) -> date:
     month_index = value.year * 12 + value.month - 1 - months
     year, month_zero = divmod(month_index, 12)
@@ -190,8 +199,7 @@ def check_live_sources(data: object, token: str | None = None) -> list[dict]:
                 if source == record.get("licenseRepository"):
                     expected_license = record.get("licenseSpdx")
                     actual_license = result.get("license_spdx")
-                    if (expected_license and is_supported_spdx_license_id(actual_license)
-                            and expected_license != actual_license):
+                    if repository_license_mismatch(expected_license, actual_license):
                         findings.append({"severity": "review", "kind": "license-changed", "name": name, "message": f"El SPDX del repositorio principal ha cambiado: ficha {expected_license}, GitHub {actual_license} ({source})."})
             else:
                 result = next((item for item in results if item["kind"] == "http" and item["url"] == source), {})
