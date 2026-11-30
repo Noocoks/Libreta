@@ -61,7 +61,7 @@ def audit_documentation(data: object, root: Path = ROOT, as_of: date | None = No
 
         if not isinstance(record.get("licenseSpdx"), str) or not record.get("licenseSpdx").strip():
             findings.append({
-                "severity": "review",
+                "severity": "manual",
                 "kind": "license-baseline-missing",
                 "name": name,
                 "message": "No hay una licencia SPDX de referencia registrada; confirmar la licencia en la fuente primaria antes de habilitar la comparación automática.",
@@ -224,7 +224,7 @@ def render_report(findings: list[dict], as_of: date) -> str:
         for item in manual:
             if item["name"] not in seen:
                 seen.add(item["name"])
-                lines.append(f"- **{item['name']}** — confirmar licencia, versión, actividad del proyecto y fuentes oficiales.")
+                lines.append(f"- **{item['name']}** — confirmar licencia, versión, actividad del proyecto y fuentes oficiales; registrar SPDX de referencia cuando exista.")
     else:
         lines.append("No hay fichas que requieran revisión humana.")
     lines.extend([
