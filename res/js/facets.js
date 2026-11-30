@@ -118,7 +118,7 @@
         var source = String(value || "");
         if (!tokens || !tokens.length) { element.textContent = source; return; }
         var escaped = tokens.slice().sort(function (a, b) { return b.length - a.length; })
-            .map(function (token) { return token.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&"); });
+            .map(function (token) { return token.replace(/[^a-z0-9 ]/gi, function (character) { return "\\" + character; }); });
         var expression = new RegExp("(" + escaped.join("|") + ")", "ig");
         var cursor = 0, match;
         while ((match = expression.exec(source)) !== null) {
