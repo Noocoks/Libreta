@@ -62,9 +62,18 @@ function Get-WingetIcon {
     $downloadDir = Join-Path $tempRoot $Slug
     New-Item -ItemType Directory -Path $downloadDir -Force | Out-Null
     $arguments = @('download', '--id', $PackageId, '--exact', '--source', $Source, '--download-directory', $downloadDir, '--accept-source-agreements', '--accept-package-agreements')
-    if ($Source -eq 'winget') { $arguments += @('--architecture', 'x64') }
-    & winget @arguments 2>&1 | ForEach-Object { Write-Host $_ }
-    if ($LASTEXITCODE -ne 0) { throw "WinGet no pudo descargar $PackageId (código $LASTEXITCODE)." }
+    $arguments += @('--disable-interactivity')
+    $stdout = Join-Path $downloadDir 'winget-stdout.log'
+    $stderr = Join-Path $downloadDir 'winget-stderr.log'
+    $wingetPath = (Get-Command winget).Source
+    $process = Start-Process -FilePath $wingetPath -ArgumentList $arguments -PassThru -NoNewWindow -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+    if (-not $process.WaitForExit(180000)) {
+        $process.Kill()
+        throw "WinGet agotó el límite de 180 segundos al descargar $PackageId."
+    }
+    if (Test-Path $stdout) { Get-Content $stdout | ForEach-Object { Write-Host $_ } }
+    if (Test-Path $stderr) { Get-Content $stderr | ForEach-Object { Write-Host $_ } }
+    if ($process.ExitCode -ne 0) { throw "WinGet no pudo descargar $PackageId (código $($process.ExitCode))." }
 
     $packageFiles = Get-ChildItem -Path $downloadDir -Recurse -File
     foreach ($file in $packageFiles) {
@@ -97,7 +106,7 @@ function Get-WingetIcon {
 function Get-OfficialZipIcon {
     param([string]$Slug, [string]$Url, [string]$ExecutablePattern, [string]$Source)
     $archive = Join-Path $tempRoot ($Slug + '.zip')
-    Invoke-WebRequest -Uri $Url -OutFile $archive -MaximumRedirection 10
+    Invoke-WebRequest -Uri $Url -OutFile $archive -MaximumRedirection 10 -TimeoutSec 60
     $destination = Join-Path $tempRoot ($Slug + '-expanded')
     Expand-PackageFile -Path $archive -Destination $destination
     $candidate = Get-ChildItem -Path $destination -Recurse -File -Filter '*.exe' |
@@ -108,13 +117,13 @@ function Get-OfficialZipIcon {
 function Get-OfficialExeIcon {
     param([string]$Slug, [string]$Url, [string]$Source)
     $executable = Join-Path $tempRoot ($Slug + '-download.exe')
-    Invoke-WebRequest -Uri $Url -OutFile $executable -MaximumRedirection 10
+    Invoke-WebRequest -Uri $Url -OutFile $executable -MaximumRedirection 10 -TimeoutSec 60
     Save-ExecutableIcon -Slug $Slug -Executable $executable -Source $Source
 }
 function Get-OfficialFile {
     param([string]$Slug, [string]$Url, [string]$Extension, [string]$Source)
     $download = Join-Path $tempRoot ($Slug + '.' + $Extension)
-    Invoke-WebRequest -Uri $Url -OutFile $download -MaximumRedirection 10
+    Invoke-WebRequest -Uri $Url -OutFile $download -MaximumRedirection 10 -TimeoutSec 60
     Register-IconAsset -Slug $Slug -Extension $Extension -TempPath $download -Source $Source
 }
 function Invoke-Safely {
@@ -132,6 +141,7 @@ Invoke-Safely 'RAMMap' { Get-OfficialZipIcon -Slug 'rammap' -Url 'https://downlo
 Invoke-Safely 'Display Driver Uninstaller' { Get-OfficialFile -Slug 'display-driver-uninstaller-ddu' -Url 'https://raw.githubusercontent.com/Wagnard/display-drivers-uninstaller/WPF/display-driver-uninstaller/Display%20Driver%20Uninstaller/Resources/DDU.ico' -Extension 'ico' -Source 'Wagnardsoft — repositorio oficial de DDU' }
 Invoke-Safely 'NeuralAgent' { Get-OfficialFile -Slug 'neuralagent' -Url 'https://getneuralagent.com/_next/static/media/neuralagent_logo_white.5f096375.png' -Extension 'png' -Source 'NeuralAgent — sitio oficial' }
 Invoke-Safely 'Peace Equalizer' { Get-OfficialExeIcon -Slug 'peace' -Url 'https://sourceforge.net/projects/peace-equalizer-apo-extension/files/latest/download' -Source 'Peace Equalizer APO Extension — proyecto oficial en SourceForge' }
+Invoke-Safely 'VoiceMeeter' { Get-OfficialFile -Slug 'voicemeeter' -Url 'https://voicemeeter.com/wp-content/uploads/VoiceMeeter-logo-white-transparent-background.png' -Extension 'png' -Source 'VB-Audio — recursos visuales oficiales y guía de uso' }
 
 $packages = @(
     @{ Slug = 'bulk-rename-utility'; Id = 'TGRMNSoftware.BulkRenameUtility'; Pattern = '(?i)Bulk.?Rename.*\.exe$' },
@@ -143,7 +153,6 @@ $packages = @(
     @{ Slug = 'pdfgear'; Id = 'PDFgear.PDFgear'; Pattern = '(?i)PDFgear.*\.exe$' },
     @{ Slug = 'recuva'; Id = 'Piriform.Recuva'; Pattern = '(?i)^recuva.*\.exe$' },
     @{ Slug = 'revo-uninstaller'; Id = 'RevoUninstaller.RevoUninstaller'; Pattern = '(?i)^RevoUnin.*\.exe$' },
-    @{ Slug = 'voicemeeter'; Id = 'VB-Audio.Voicemeeter'; Pattern = '(?i)^voicemeeter.*\.exe$' },
     @{ Slug = 'winstep-nexus-dock'; Id = 'WinStep.Nexus'; Pattern = '(?i)^Nexus.*\.exe$' },
     @{ Slug = 'wiztree'; Id = 'AntibodySoftware.WizTree'; Pattern = '(?i)^WizTree.*\.exe$' }
 )
