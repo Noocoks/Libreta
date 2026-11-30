@@ -15,6 +15,14 @@ async function chooseFacet(page, name) {
     if (mobile) await openNavigation(page);
 }
 
+async function openApplicationCatalog(page) {
+    const root = page.locator("#library_tree_root");
+    const node = root.locator(':scope > li[data-cat="software"]');
+    const toggle = node.locator(":scope > button[aria-expanded]");
+    if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+    await node.locator(":scope > ul.subtree > li > a").filter({ hasText: "Catálogo de aplicaciones" }).click();
+}
+
 test.describe("Selector de facetas", () => {
     test("escritorio: abre un panel superpuesto y cambia de faceta", async ({ page }) => {
         await page.setViewportSize({ width: 1366, height: 900 });
@@ -266,7 +274,7 @@ test.describe("Selector de facetas", () => {
         await expectTreeReady(page);
         await chooseFacet(page, /Biblioteca de aplicaciones/);
         await openNavigation(page);
-        await page.locator("#library_tree_root").getByRole("link", { name: /Catálogo de aplicaciones/ }).click();
+        await openApplicationCatalog(page);
         const library = page.frameLocator("#page_frame");
         await expect(library.locator("#application-filter-category")).toHaveCount(1);
         const steam = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Steam$/ }) });
