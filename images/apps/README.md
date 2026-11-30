@@ -4,7 +4,7 @@ Los recursos se guardan localmente para evitar dependencias de CDNs y conservar 
 
 ## Simple Icons
 
-La mayoría de los SVG proceden del proyecto [Simple Icons](https://github.com/simple-icons/simple-icons), distribuido bajo CC0 1.0. Se utilizan sus glifos vectoriales de marca sin alterar la geometría. El repositorio de Libreta no reclama titularidad sobre marcas ni logotipos.
+La mayoría de los SVG proceden del proyecto [Simple Icons](https://github.com/simple-icons/simple-icons), distribuido bajo CC0 1.0. Se utilizan sus glifos vectoriales de marca sin alterar la geometría. En esta ampliación se incorporan Files, Rainmeter, LibreWolf, ShareX, DaVinci Resolve, VLC, DeepL, Apache NetBeans, Notepad++ y NVIDIA (para NVIDIA Profile Inspector). El repositorio de Libreta no reclama titularidad sobre marcas ni logotipos.
 
 ## Recursos oficiales de los proyectos
 
