@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-11-30",
   "policy": "free-functional-tier",
   "applications": [
     {
@@ -552,7 +552,8 @@
         "https://brave.com/shields/"
       ],
       "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseSpdx": "MPL-2.0"
+      "licenseSpdx": "MPL-2.0",
+      "licenseRepository": "https://github.com/brave/brave-browser"
     },
     {
       "id": "firefox",
@@ -806,10 +807,12 @@
         "https://www.blender.org/download/",
         "https://www.blender.org/download/requirements/",
         "https://www.blender.org/press/blender-5-3-release/",
-        "https://www.blender.org/about/license/"
+        "https://www.blender.org/about/license/",
+        "https://github.com/blender/blender"
       ],
       "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseSpdx": "GPL-3.0-or-later"
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/blender/blender"
     },
     {
       "id": "gimp",
@@ -916,10 +919,12 @@
         "https://www.videolan.org/vlc/download-windows.html",
         "https://wiki.videolan.org/Documentation:Documentation/",
         "https://www.videolan.org/developers/vlc.html",
-        "https://images.videolan.org/press/lgpl-modules.html"
+        "https://images.videolan.org/press/lgpl-modules.html",
+        "https://github.com/videolan/vlc"
       ],
       "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseSpdx": "GPL-2.0-or-later"
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": "https://github.com/videolan/vlc"
     },
     {
       "id": "kdenlive",
