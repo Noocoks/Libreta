@@ -162,7 +162,7 @@
             if (status) {
                 status.textContent = failures.length
                     ? "No se pudieron consultar " + failures.length + " fichas: " + failures.slice(0, 5).join(", ") + (failures.length > 5 ? "…" : "") + ". Los datos no disponibles no se consideran verificados."
-                    : "Filtros basados en la información publicada en cada ficha. Los datos no documentados se mantienen como tales.";
+                    : "El filtro de licencia usa metadatos estructurados confirmados; las aplicaciones sin clasificación explícita figuran como no documentadas.";
             }
         }).catch(function (error) {
             metadataLoaded = true;
