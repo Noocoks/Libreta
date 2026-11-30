@@ -54,3 +54,7 @@ Los logotipos oficiales se mantienen como recursos identificativos de sus respec
 | `ditto.png` | [Ditto, repositorio oficial](https://github.com/sabrogden/Ditto/blob/master/DittoSetup/appx/ditto.png) |
 | `bulk-crap-uninstaller.ico` | [Bulk Crap Uninstaller, repositorio oficial](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/blob/master/source/BulkCrapUninstaller/Resources/logo.ico) |
 | `playnite.png` | [Playnite, repositorio oficial](https://github.com/JosefNemec/Playnite/blob/master/source/Playnite.DesktopApp/Themes/Desktop/Default/Images/applogo.png) |
+
+| `winscp.ico` | [WinSCP, repositorio oficial](https://github.com/winscp/winscp/blob/master/source/resource/Application.ico) |
+| `magpie.png` | [Magpie, repositorio oficial](https://github.com/Blinue/Magpie/blob/dev/src/Magpie/Icons/PNG/Magpie%20Icon%20Full%20Enabled/256.png) |
+| `responsively-app.svg` | [Responsively App, repositorio oficial](https://github.com/responsively-org/responsively-app/blob/main/desktop-app/assets/icon.svg) |
