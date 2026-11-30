@@ -554,7 +554,8 @@
       ],
       "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
       "licenseSpdx": "MPL-2.0",
-      "licenseRepository": "https://github.com/brave/brave-core"
+      "licenseRepository": "https://github.com/brave/brave-core",
+      "licenseModel": "libre"
     },
     {
       "id": "firefox",
@@ -813,7 +814,8 @@
       ],
       "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
       "licenseSpdx": "GPL-3.0-or-later",
-      "licenseRepository": "https://github.com/blender/blender"
+      "licenseRepository": "https://github.com/blender/blender",
+      "licenseModel": "libre"
     },
     {
       "id": "gimp",
@@ -925,7 +927,8 @@
       ],
       "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
       "licenseSpdx": "GPL-2.0-or-later",
-      "licenseRepository": "https://github.com/videolan/vlc"
+      "licenseRepository": "https://github.com/videolan/vlc",
+      "licenseModel": "libre"
     },
     {
       "id": "kdenlive",
