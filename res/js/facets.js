@@ -192,21 +192,40 @@
                     relatedBox.className = "facet-dictionary-related";
                     relatedBox.hidden = !isExpanded;
                     if ((item.related || []).length) {
-                        var relatedLabel = document.createElement("span");
-                        relatedLabel.textContent = "Conceptos relacionados";
-                        relatedBox.appendChild(relatedLabel);
-                        item.related.forEach(function (id) {
-                            var relatedItem = data.concepts.find(function (candidate) { return candidate.id === id; });
-                            if (!relatedItem) return;
-                            var relatedButton = document.createElement("button");
-                            relatedButton.type = "button";
-                            relatedButton.textContent = relatedItem.term;
-                            relatedButton.addEventListener("click", function () {
-                                if (sharedSearch) sharedSearch.value = relatedItem.term;
-                                update(relatedItem.term);
-                                if (sharedSearch) sharedSearch.focus();
+                        var relationLabels = {
+                            prerequisites: "Prerrequisitos",
+                            complementary: "Mecanismos complementarios",
+                            related: "Conceptos relacionados"
+                        };
+                        var relationGroups = [];
+                        var typedRelations = item.relationTypes || {};
+                        var typedIds = [];
+                        Object.keys(relationLabels).forEach(function (kind) {
+                            var ids = Array.isArray(typedRelations[kind]) ? typedRelations[kind] : [];
+                            if (ids.length) {
+                                relationGroups.push({ label: relationLabels[kind], ids: ids });
+                                typedIds = typedIds.concat(ids);
+                            }
+                        });
+                        var genericIds = item.related.filter(function (id) { return typedIds.indexOf(id) === -1; });
+                        if (genericIds.length) relationGroups.push({ label: "Conceptos relacionados", ids: genericIds });
+                        relationGroups.forEach(function (group) {
+                            var relatedLabel = document.createElement("span");
+                            relatedLabel.textContent = group.label;
+                            relatedBox.appendChild(relatedLabel);
+                            group.ids.forEach(function (id) {
+                                var relatedItem = data.concepts.find(function (candidate) { return candidate.id === id; });
+                                if (!relatedItem) return;
+                                var relatedButton = document.createElement("button");
+                                relatedButton.type = "button";
+                                relatedButton.textContent = relatedItem.term;
+                                relatedButton.addEventListener("click", function () {
+                                    if (sharedSearch) sharedSearch.value = relatedItem.term;
+                                    update(relatedItem.term);
+                                    if (sharedSearch) sharedSearch.focus();
+                                });
+                                relatedBox.appendChild(relatedButton);
                             });
-                            relatedBox.appendChild(relatedButton);
                         });
                     }
                     button.addEventListener("click", function () {
