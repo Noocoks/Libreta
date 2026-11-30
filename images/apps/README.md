@@ -41,3 +41,11 @@ Estos recursos se conservan desde los repositorios oficiales de sus respectivos 
 | `unigetui.svg` | [UniGetUI, repositorio oficial](https://github.com/Devolutions/UniGetUI/blob/main/media/assets/devolutions-unigetui-icon.svg) |
 
 Los logotipos oficiales se mantienen como recursos identificativos de sus respectivos productos; no se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas.
+
+| `rufus.png` | [Rufus, repositorio oficial](https://github.com/pbatard/rufus/blob/master/res/appstore/Images/Square44x44Logo.targetsize-256.png) |
+| `ventoy.png` | [Ventoy, repositorio oficial](https://github.com/ventoy/Ventoy/blob/master/ICON/logo_256.png) |
+| `eartrumpet.png` | [EarTrumpet, repositorio oficial](https://github.com/File-New-Project/EarTrumpet/blob/master/EarTrumpet.Package/Assets/Square44x44Logo.targetsize-256.png) |
+| `spicetify.png` | [Spicetify, repositorio oficial](https://github.com/spicetify/cli/blob/main/.github/assets/logo.png) |
+| `screentogif.ico` | [ScreenToGif, repositorio oficial](https://github.com/NickeManarin/ScreenToGif/blob/master/ScreenToGif/Resources/Logo.ico) |
+| `flow-launcher.svg` | [Flow Launcher, repositorio oficial](https://github.com/Flow-Launcher/Flow.Launcher/blob/dev/Artworks/Logo/logo.svg) |
+| `powertoys.png` | [Microsoft PowerToys, repositorio oficial](https://github.com/microsoft/PowerToys/blob/main/src/PackageIdentity/Images/Square150x150Logo.png) |
