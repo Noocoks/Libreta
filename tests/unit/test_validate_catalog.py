@@ -4,7 +4,7 @@ from datetime import date
 from pathlib import Path
 
 from scripts.validate_catalog import CatalogParser, validate_svg_file, MAX_SVG_BYTES
-from scripts.audit_documentation import audit_documentation
+from scripts.audit_documentation import audit_documentation, github_repository_url
 
 
 class CatalogParserTests(unittest.TestCase):
@@ -143,6 +143,14 @@ class DocumentationAuditTests(unittest.TestCase):
         record = {**self.record, "lastVerified": "2026-11-29"}
         findings = audit_documentation({"applications": [record]}, self.root, date(2026, 11, 30))
         self.assertFalse(any(item["kind"] == "review-overdue" for item in findings))
+
+    def test_extracts_only_real_github_repository_sources(self):
+        self.assertEqual(
+            github_repository_url("https://github.com/blender/blender/releases"),
+            "https://api.github.com/repos/blender/blender",
+        )
+        self.assertIsNone(github_repository_url("https://github.com/topics/security"))
+        self.assertIsNone(github_repository_url("https://example.org/project"))
 
     def test_flags_missing_pages_and_invalid_sources(self):
         record = {**self.record, "path": "subpags/software/apps/missing.html", "sources": ["javascript:alert(1)"]}
