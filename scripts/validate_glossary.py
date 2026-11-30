@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GLOSSARY = ROOT / "res/json/glossary.json"
 ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-ALLOWED_KEYS = {"id", "term", "aliases", "definition", "category", "level", "path", "related"}
+ALLOWED_KEYS = {"id", "term", "aliases", "definition", "category", "level", "path", "related", "relationTypes"}
 
 
 def normalize(value: str) -> str:
@@ -80,10 +80,27 @@ def validate(data: object, root: Path = ROOT) -> list[str]:
         related = item.get("related", [])
         if not isinstance(related, list) or len(related) > 20 or not all(isinstance(value, str) for value in related):
             errors.append(f"{where}.related debe ser una lista de hasta 20 identificadores.")
+            related = []
         elif len(set(related)) != len(related) or identifier in related:
             errors.append(f"{where}.related contiene duplicados o una autorreferencia.")
         elif isinstance(identifier, str):
             related_by_id[identifier] = related
+
+        relation_types = item.get("relationTypes", {})
+        allowed_relation_types = {"prerequisites", "complementary", "related"}
+        if not isinstance(relation_types, dict) or set(relation_types) - allowed_relation_types:
+            errors.append(f"{where}.relationTypes contiene grupos no permitidos.")
+        else:
+            typed_targets: list[str] = []
+            for relation_name, targets in relation_types.items():
+                if not isinstance(targets, list) or len(targets) > 20 or not all(isinstance(value, str) for value in targets):
+                    errors.append(f"{where}.relationTypes.{relation_name} debe ser una lista de identificadores.")
+                    continue
+                typed_targets.extend(targets)
+            if len(set(typed_targets)) != len(typed_targets):
+                errors.append(f"{where}.relationTypes repite conceptos entre grupos.")
+            if any(target not in related for target in typed_targets):
+                errors.append(f"{where}.relationTypes solo puede clasificar conceptos declarados en related.")
         path = item.get("path")
         if level in (2, 3) and not path:
             errors.append(f"{where}: los niveles 2 y 3 necesitan artículo propio.")
