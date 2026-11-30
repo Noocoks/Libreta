@@ -63,3 +63,6 @@ Los logotipos oficiales se mantienen como recursos identificativos de sus respec
 | `capframex.png` | [CapFrameX, repositorio oficial](https://github.com/CXWorld/CapFrameX/blob/master/source/CapFrameX/Icons/CX_Icon.png) |
 | `text-grab.png` | [Text Grab, repositorio oficial](https://github.com/TheJoeFin/Text-Grab/blob/main/Text-Grab-Package/Images/Square44x44Logo.targetsize-256.png) |
 | `visual-studio-code.ico` | [Visual Studio Code, repositorio oficial](https://github.com/microsoft/vscode/blob/main/resources/win32/code.ico) |
+
+| `fluentflyout.png` | [FluentFlyout, repositorio oficial](https://github.com/unchihugo/FluentFlyout/blob/master/FluentFlyoutMSIX/Images/Square150x150Logo.scale-200.png) |
+| `fan-control.gif` | [Fan Control, repositorio oficial de distribución](https://github.com/Rem0o/FanControl.Releases/blob/master/Images/logo.gif) |

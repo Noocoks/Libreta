@@ -340,6 +340,8 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
                 errors.append(f"PNG no válido: {icon_path.relative_to(root)}.")
             elif extension == "ico" and not raw_icon.startswith(b"\x00\x00\x01\x00"):
                 errors.append(f"ICO no válido: {icon_path.relative_to(root)}.")
+            elif extension == "gif" and not raw_icon.startswith((b"GIF87a", b"GIF89a")):
+                errors.append(f"GIF no válido: {icon_path.relative_to(root)}.")
     if "CC0 1.0" not in icon_readme or "simple-icons" not in icon_readme.lower():
         errors.append("La procedencia y licencia de los logotipos debe documentar Simple Icons y CC0 1.0.")
     return errors
