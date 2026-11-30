@@ -15,7 +15,7 @@ CATALOG = "subpags/software/apps/index.html"
 ICON_MAP = re.compile(r'var icons\s*=\s*\{([^}]+)\}', re.S)
 ICON_ENTRY = re.compile(r'"([a-z0-9-]+)"\s*:\s*"([a-z0-9-]+)"')
 ICON_EXTENSIONS = re.compile(r'var iconExtensions\s*=\s*\{([^}]+)\}', re.S)
-ICON_EXTENSION_ENTRY = re.compile(r'"([a-z0-9-]+)"\s*:\s*"(svg|png|ico)"')
+ICON_EXTENSION_ENTRY = re.compile(r'"([a-z0-9-]+)"\s*:\s*"(svg|png|ico|gif)"')
 
 
 class CatalogParser(HTMLParser):
