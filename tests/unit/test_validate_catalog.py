@@ -152,6 +152,12 @@ class DocumentationAuditTests(unittest.TestCase):
         self.assertIsNone(github_repository_url("https://github.com/topics/security"))
         self.assertIsNone(github_repository_url("https://example.org/project"))
 
+    def test_flags_missing_license_baseline_for_human_verification(self):
+        findings = audit_documentation({"applications": [dict(self.record)]}, self.root, date(2026, 11, 30))
+        baseline = [item for item in findings if item["kind"] == "license-baseline-missing"]
+        self.assertEqual(len(baseline), 1)
+        self.assertEqual(baseline[0]["severity"], "review")
+
     def test_flags_missing_pages_and_invalid_sources(self):
         record = {**self.record, "path": "subpags/software/apps/missing.html", "sources": ["javascript:alert(1)"]}
         findings = audit_documentation({"applications": [record]}, self.root, date(2026, 11, 30))
