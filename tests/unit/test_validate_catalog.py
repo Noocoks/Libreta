@@ -156,7 +156,7 @@ class DocumentationAuditTests(unittest.TestCase):
         findings = audit_documentation({"applications": [dict(self.record)]}, self.root, date(2026, 11, 30))
         baseline = [item for item in findings if item["kind"] == "license-baseline-missing"]
         self.assertEqual(len(baseline), 1)
-        self.assertEqual(baseline[0]["severity"], "review")
+        self.assertEqual(baseline[0]["severity"], "manual")
 
     def test_flags_missing_pages_and_invalid_sources(self):
         record = {**self.record, "path": "subpags/software/apps/missing.html", "sources": ["javascript:alert(1)"]}
