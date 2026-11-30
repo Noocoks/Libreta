@@ -6,7 +6,12 @@ import re
 import sys
 from pathlib import Path
 
-from scripts.validate_catalog import CatalogParser
+# Funciona tanto al ejecutar el archivo directamente desde el workflow como al
+# importarlo desde las pruebas unitarias del paquete raíz.
+if __package__:
+    from scripts.validate_catalog import CatalogParser
+else:
+    from validate_catalog import CatalogParser
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = "subpags/software/apps/index.html"
