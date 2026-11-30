@@ -96,6 +96,8 @@ Los iconos de esta sección se extraen de los ejecutables o paquetes de distribu
 | `recuva.ico` | Instalador oficial verificado por WinGet: Piriform.Recuva |
 | `revo-uninstaller.ico` | Instalador oficial verificado por WinGet: RevoUninstaller.RevoUninstaller |
 | `winstep-nexus-dock.ico` | Instalador oficial verificado por WinGet: WinStep.Nexus |
+| `everything.ico` | voidtools — paquete oficial de iconos de Everything |
+
 ## Criterios de mantenimiento
 
 - No redibujar ni deformar las marcas.
