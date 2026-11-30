@@ -75,9 +75,9 @@ Los siguientes iconos de aplicación se toman del tema [Papirus](https://github.
 
 `winutil.png` se extrae sin modificar del favicon oficial del proyecto [Chris Titus Tech WinUtil](https://github.com/ChrisTitusTech/winutil/blob/main/docs/public/favicon.svg), que contiene el PNG original embebido. Se incluye la licencia MIT del repositorio en `LICENSE-WINUTIL.txt`; el nombre y la marca siguen perteneciendo a sus titulares.
 
-## Iconos obtenidos de fuentes oficiales
+## Iconos añadidos y procedencia verificada
 
-Los iconos de esta sección se extraen de los ejecutables o paquetes de distribución de cada aplicación. Los paquetes WinGet se descargan mediante su manifiesto y verificación de hash; los recursos directos proceden de los canales oficiales indicados. Los nombres, logotipos y marcas siguen perteneciendo a sus titulares: no se atribuye al proyecto Libreta una licencia sobre esos recursos y se usan únicamente para identificar el software.
+Los recursos se han obtenido de la distribución oficial de cada aplicación cuando ha sido posible. Cuando se ha recurrido a un repositorio comunitario o a una ficha pública, la tabla lo indica expresamente. Los nombres, logotipos y marcas siguen perteneciendo a sus titulares; no se atribuye al proyecto Libreta una licencia sobre esos recursos y se usan únicamente para identificar el software.
 
 | Archivo | Procedencia |
 | --- | --- |

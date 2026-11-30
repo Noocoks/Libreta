@@ -20,68 +20,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  prepare-icons:
-    name: Check icon acquisition request
-    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login == 'Noocoks' }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    outputs:
-      requested: ${{ steps.check.outputs.requested }}
-    steps:
-      - name: Checkout pull request head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.ref }}
-          persist-credentials: false
-      - name: Check one-shot marker
-        id: check
-        shell: bash
-        run: |
-          subject="$(git log -1 --format=%s)"
-          if [[ "$subject" == *"[fetch-icons]"* ]]; then
-            echo "requested=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "requested=false" >> "$GITHUB_OUTPUT"
-          fi
-
-  acquire-icons:
-    name: Acquire verified application icons
-    needs: prepare-icons
-    if: ${{ needs.prepare-icons.outputs.requested == 'true' }}
-    runs-on: windows-latest
-    timeout-minutes: 35
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout pull request head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.ref }}
-          persist-credentials: false
-      - name: Download and extract official application icons
-        shell: pwsh
-        run: ./scripts/fetch_application_icons.ps1
-      - name: Commit and push verified icon assets
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add images/apps res/js/application-library.js
-          git diff --cached --quiet
-          if ($LASTEXITCODE -ne 0) {
-            git commit -m "Add verified application icon assets"
-            $auth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$env:GH_TOKEN"))
-            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:$env:PR_HEAD_REF"
-          } else {
-            Write-Host "No new icon assets to commit."
-          }
-
   validate:
     name: Validate project
     runs-on: ubuntu-latest
