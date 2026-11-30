@@ -161,7 +161,10 @@
             var details = category.querySelector("details");
             if (details) details.open = Boolean(query || categoryValue || needsMetadata);
         });
-        result.textContent = visible + (visible === 1 ? " resultado" : " resultados");
+        var hasFilters = Boolean(query || categoryValue || platformValue || licenseValue || profileValue || portableValue);
+        result.textContent = !hasFilters
+            ? visible + " aplicaciones disponibles"
+            : visible + (visible === 1 ? " resultado" : " resultados");
     }
 
     input.addEventListener("input", filter);
