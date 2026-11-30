@@ -3,7 +3,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from scripts.validate_catalog import CatalogParser, validate_svg_file, MAX_SVG_BYTES, is_supported_spdx_license_id
+from scripts.validate_catalog import CatalogParser, validate_svg_file, MAX_SVG_BYTES, is_supported_spdx_license_id, is_supported_license_model
 from scripts.audit_documentation import audit_documentation, github_repository_url, repository_license_mismatch
 
 
@@ -128,6 +128,18 @@ class SpdxIdentifierTests(unittest.TestCase):
     def test_rejects_composite_expression_until_supported(self):
         self.assertFalse(is_supported_spdx_license_id('MIT OR Apache-2.0'))
         self.assertFalse(is_supported_spdx_license_id('GPL-2.0-only WITH Classpath-exception-2.0'))
+
+class LicenseModelMetadataTests(unittest.TestCase):
+    def test_accepts_supported_distribution_models(self):
+        for model in ("libre", "proprietary", "freeware", "freemium", "unknown"):
+            with self.subTest(model=model):
+                self.assertTrue(is_supported_license_model(model))
+
+    def test_rejects_unrecognized_distribution_models(self):
+        for model in ("free", "open-source", "paid", "", None):
+            with self.subTest(model=model):
+                self.assertFalse(is_supported_license_model(model))
+
 
 class DocumentationAuditTests(unittest.TestCase):
     def setUp(self):
