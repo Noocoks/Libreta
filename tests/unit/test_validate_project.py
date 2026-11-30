@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.validate_project import strict_json_loads, resolve_local_reference, validate_tree_data, dictionary_page_paths
+from scripts.validate_project import strict_json_loads, resolve_local_reference, validate_tree_data, dictionary_page_paths, compatibility_redirect_paths
 
 
 class TreeValidationTests(unittest.TestCase):
@@ -109,6 +109,17 @@ class TreeValidationTests(unittest.TestCase):
             {"subpags/diccionario/index.html", "subpags/diccionario/kernel/index.html"},
         )
 
+    def test_compatibility_redirects_are_allowed_only_when_they_reach_the_new_destination(self):
+        old_page = self.root / "subpags" / "windows" / "index.html"
+        old_page.parent.mkdir(parents=True, exist_ok=True)
+        old_page.write_text('<a href="../software/index.html">Open library</a>', encoding="utf-8")
+        new_page = self.root / "subpags" / "software" / "index.html"
+        new_page.parent.mkdir(parents=True, exist_ok=True)
+        new_page.write_text("<h1>Library</h1>", encoding="utf-8")
+        self.assertEqual(compatibility_redirect_paths(self.root), {"subpags/windows/index.html"})
+
+        old_page.write_text("<p>Orphaned content</p>", encoding="utf-8")
+        self.assertEqual(compatibility_redirect_paths(self.root), set())
     def test_strict_json_accepts_standard_json(self):
         self.assertEqual(
             strict_json_loads('{"title":"Libreta","sections":[]}'),
