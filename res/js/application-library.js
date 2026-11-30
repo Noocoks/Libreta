@@ -71,7 +71,7 @@
 
     function cardSlug(card) {
         var link = card.querySelector(".library-card-link");
-        return link ? (link.getAttribute("href") || "").split("/").pop().replace(/\\.html$/, "") : "";
+        return link ? (link.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "") : "";
     }
 
     function requestParentMetadata() {
