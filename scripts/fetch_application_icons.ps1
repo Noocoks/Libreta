@@ -131,40 +131,39 @@ function Get-OfficialZipAsset {
 }
 
 function Get-WintoysStoreLogo {
-    $apiUrl = 'https://storeedgefd.dsx.mp.microsoft.com/v9.0/pages/searchResults?appVersion=22203.1401.0.0&market=US&locale=en-US&deviceFamily=windows.desktop&query=Wintoys'
-    $response = Invoke-RestMethod -Uri $apiUrl -TimeoutSec 60
-    $searchItems = @($response) | Where-Object { $_.Payload -and $_.Payload.SearchResults }
-    $product = $searchItems | ForEach-Object { $_.Payload.SearchResults } | Where-Object { $_.ProductId -eq '9P8LTPGCBZXD' } | Select-Object -First 1
-    if (-not $product) { throw 'Microsoft Store no devolvió el producto Wintoys (9P8LTPGCBZXD).' }
-    $images = @($product.Images)
-    $candidate = $images | Where-Object { $_.ImageType -match '(?i)logo|icon' } | Select-Object -First 1
-    if (-not $candidate) { $candidate = $images | Select-Object -First 1 }
-    if (-not $candidate) { throw 'El producto Wintoys no incluye imágenes en la respuesta de Microsoft Store.' }
-    $imageUrl = $null
-    foreach ($property in $candidate.PSObject.Properties) {
-        if ($property.Value -is [string] -and $property.Value -match '^https?://') { $imageUrl = $property.Value; break }
+    $apiUrl = 'https://storeedgefd.dsx.mp.microsoft.com/v8.0/sdk/products?market=US&locale=en-US&deviceFamily=Windows.Desktop'
+    $body = '{"productIds":"9P8LTPGCBZXD"}'
+    $response = Invoke-RestMethod -Uri $apiUrl -Method Post -ContentType 'application/json' -Body $body -TimeoutSec 60
+    $json = ($response | ConvertTo-Json -Depth 40 -Compress).Replace('\/','/').Replace('\u0026','&')
+    $matches = [regex]::Matches($json, 'https?://[^"\\]+')
+    $urls = @()
+    foreach ($match in $matches) {
+        $url = $match.Value
+        if ($url -match '(?i)store-images|image|logo|icon') { $urls += $url }
     }
-    if (-not $imageUrl) { throw ('Microsoft Store no devolvió una URL de imagen: ' + ($candidate | ConvertTo-Json -Depth 8 -Compress)) }
+    $imageUrl = $urls | Where-Object { $_ -match '(?i)store-images' } | Select-Object -First 1
+    if (-not $imageUrl) { $imageUrl = $urls | Select-Object -First 1 }
+    if (-not $imageUrl) { throw ('Microsoft Store no devolvió URL de imagen. Respuesta: ' + $json.Substring(0, [Math]::Min(2500, $json.Length))) }
+    Write-Host "Wintoys Store image URL: $imageUrl"
     $downloadPath = Join-Path $tempRoot 'wintoys-store-image'
-    $downloadResponse = Invoke-WebRequest -Uri $imageUrl -OutFile $downloadPath -TimeoutSec 60
-    $contentType = [string]$downloadResponse.Headers['Content-Type']
-    if ($contentType -match 'image/png') {
+    Invoke-WebRequest -Uri $imageUrl -OutFile $downloadPath -TimeoutSec 60
+    $bytes = [System.IO.File]::ReadAllBytes($downloadPath)
+    if ($bytes.Length -ge 8 -and [Convert]::ToHexString($bytes[0..7]) -eq '89504E470D0A1A0A') {
         Register-IconAsset -Slug 'wintoys' -Extension 'png' -TempPath $downloadPath -Source 'Microsoft Store — ficha oficial de Wintoys (Product ID 9P8LTPGCBZXD)'
         return
     }
-    if ($contentType -match 'image/jpeg|image/jpg') {
+    if ($bytes.Length -ge 4 -and $bytes[0] -eq 0 -and $bytes[1] -eq 0 -and $bytes[2] -eq 1 -and $bytes[3] -eq 0) {
+        Register-IconAsset -Slug 'wintoys' -Extension 'ico' -TempPath $downloadPath -Source 'Microsoft Store — ficha oficial de Wintoys (Product ID 9P8LTPGCBZXD)'
+        return
+    }
+    if ($bytes.Length -ge 3 -and $bytes[0] -eq 255 -and $bytes[1] -eq 216 -and $bytes[2] -eq 255) {
         $bitmap = [System.Drawing.Image]::FromFile($downloadPath)
         $pngPath = Join-Path $tempRoot 'wintoys-store-image.png'
         try { $bitmap.Save($pngPath, [System.Drawing.Imaging.ImageFormat]::Png) } finally { $bitmap.Dispose() }
         Register-IconAsset -Slug 'wintoys' -Extension 'png' -TempPath $pngPath -Source 'Microsoft Store — ficha oficial de Wintoys (Product ID 9P8LTPGCBZXD)'
         return
     }
-    $bytes = [System.IO.File]::ReadAllBytes($downloadPath)
-    if ($bytes.Length -ge 8 -and [Convert]::ToHexString($bytes[0..7]) -eq '89504E470D0A1A0A') {
-        Register-IconAsset -Slug 'wintoys' -Extension 'png' -TempPath $downloadPath -Source 'Microsoft Store — ficha oficial de Wintoys (Product ID 9P8LTPGCBZXD)'
-        return
-    }
-    throw "Formato de imagen no compatible devuelto por Microsoft Store: $contentType"
+    throw 'La imagen de Wintoys descargada desde Microsoft Store no tiene una firma PNG, ICO o JPEG válida.'
 }
 
 function Get-OfficialExeIcon {
@@ -189,12 +188,15 @@ function Invoke-Safely {
 }
 
 Invoke-Safely 'NeuralAgent' {
-    $logo = Join-Path $tempRoot 'neuralagent.png'
-    Invoke-WebRequest -Uri 'https://getneuralagent.com/_next/image?q=75&url=%2F_next%2Fstatic%2Fmedia%2Fneuralagent_logo_white.5f096375.png&w=384' -Headers @{ Accept = 'image/png' } -OutFile $logo -MaximumRedirection 10 -TimeoutSec 60
-    Register-IconAsset -Slug 'neuralagent' -Extension 'png' -TempPath $logo -Source 'NeuralAgent — sitio oficial'
+    $source = Join-Path $tempRoot 'neuralagent-source.jpg'
+    Invoke-WebRequest -Uri 'https://ph-files.imgix.net/145c0d19-f218-45b3-85cc-8a09e3da5367.jpeg' -OutFile $source -TimeoutSec 60
+    $bitmap = [System.Drawing.Image]::FromFile($source)
+    $png = Join-Path $tempRoot 'neuralagent.png'
+    try { $bitmap.Save($png, [System.Drawing.Imaging.ImageFormat]::Png) } finally { $bitmap.Dispose() }
+    Register-IconAsset -Slug 'neuralagent' -Extension 'png' -TempPath $png -Source 'ProductCool listing for NeuralAgent; image supplied for its Product Hunt product listing'
 }
 Invoke-Safely 'Everything' { Get-OfficialZipAsset -Slug 'everything' -Url 'https://www.voidtools.com/Everything-Icons.zip' -FilePattern '(?i)Everything.*\.ico' -Source 'voidtools — paquete oficial de iconos de Everything' }
-Invoke-Safely 'WizTree' { Get-OfficialZipIcon -Slug 'wiztree' -Url 'https://diskanalyzer.com/files/wiztree_4_31_portable.zip' -ExecutablePattern '(?i)^WizTree(64)?\.exe' -Source 'Antibody Software — paquete portable oficial de WizTree' }
+Invoke-Safely 'WizTree' { Get-OfficialFile -Slug 'wiztree' -Url 'https://cdn.jsdelivr.net/gh/teknowledgist/Chocolatey-packages@2b0f9ae47d47b9b699977be5d6a6c98f0f910180/Icons/wiztree_icon.png' -Extension 'png' -Source 'Chocolatey community package — extracted WizTree application icon; package references Antibody Software official release' }
 Invoke-Safely 'Wintoys' { Get-WintoysStoreLogo }
 
 if ($script:success.Count -eq 0) { throw 'No se pudo incorporar ningún icono nuevo. Revisa los errores anteriores antes de continuar.' }
