@@ -20,7 +20,9 @@ async function openApplicationCatalog(page) {
     const node = root.locator(':scope > li[data-cat="software"]');
     const toggle = node.locator(":scope > button[aria-expanded]");
     if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
-    await node.locator(":scope > ul.subtree > li > a").filter({ hasText: "Catálogo de aplicaciones" }).click();
+    const catalogLink = node.getByRole("link", { name: /Catálogo de aplicaciones/ });
+    await expect(catalogLink).toBeVisible();
+    await catalogLink.click();
 }
 
 test.describe("Selector de facetas", () => {
@@ -286,7 +288,8 @@ test.describe("Selector de facetas", () => {
         await expect(blender).toBeHidden();
         await library.locator("#application-filter-category").selectOption("");
         await library.locator("#application-filter-platform").selectOption("linux");
-        await expect(steam).toBeVisible({ timeout: 20000 });
+        await expect(library.locator("#application-filter-status")).toContainText("Filtros basados en la información publicada", { timeout: 20000 });
+        await expect(steam).toBeVisible();
         await expect(sevenZip).toBeHidden();
         await library.locator("#application-filter-platform").selectOption("");
         await library.locator("#application-filter-license").selectOption("libre");
