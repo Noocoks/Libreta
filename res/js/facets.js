@@ -110,6 +110,28 @@
         return String(value || "").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
 
+    function searchTokens(value) {
+        return normalize(value).trim().split(/\\s+/).filter(Boolean);
+    }
+
+    function appendHighlightedText(element, value, tokens) {
+        var source = String(value || "");
+        if (!tokens || !tokens.length) { element.textContent = source; return; }
+        var escaped = tokens.slice().sort(function (a, b) { return b.length - a.length; })
+            .map(function (token) { return token.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\    function renderDictionary() {"); });
+        var expression = new RegExp("(" + escaped.join("|") + ")", "ig");
+        var cursor = 0, match;
+        while ((match = expression.exec(source)) !== null) {
+            if (match.index > cursor) element.appendChild(document.createTextNode(source.slice(cursor, match.index)));
+            var mark = document.createElement("mark");
+            mark.className = "facet-search-match";
+            mark.textContent = match[0];
+            element.appendChild(mark);
+            cursor = expression.lastIndex;
+        }
+        if (cursor < source.length) element.appendChild(document.createTextNode(source.slice(cursor)));
+    }
+
     function renderDictionary() {
         // Mantén búsqueda y conceptos desplegados al cambiar temporalmente de faceta.
         if (secondary.dataset.dictionaryInitialized === "true") return;
@@ -132,9 +154,11 @@
 
         getGlossary().then(function (data) {
             function update(searchValue) {
-                var query = normalize(String(searchValue === undefined && sharedSearch ? sharedSearch.value : searchValue || "").trim());
+                var query = String(searchValue === undefined && sharedSearch ? sharedSearch.value : searchValue || "").trim();
+                var tokens = searchTokens(query);
                 var matches = data.concepts.filter(function (item) {
-                    return !query || normalize([item.term, item.category, item.definition].concat(item.aliases).join(" ")).indexOf(query) !== -1;
+                    var searchable = normalize([item.term, item.category, item.definition].concat(item.aliases).join(" "));
+                    return !tokens.length || tokens.every(function (token) { return searchable.indexOf(token) !== -1; });
                 }).sort(function (a, b) { return a.term.localeCompare(b.term, "es"); });
                 results.replaceChildren();
                 status.textContent = matches.length + (matches.length === 1 ? " concepto" : " conceptos");
@@ -152,17 +176,17 @@
                     var button = document.createElement("button");
                     button.type = "button";
                     button.className = "facet-dictionary-term";
-                    button.textContent = item.term;
+                    appendHighlightedText(button, item.term, tokens);
                     var isExpanded = expandedIds.has(item.id);
                     button.setAttribute("aria-expanded", String(isExpanded));
                     button.setAttribute("aria-controls", "facet-definition-" + item.id);
                     var category = document.createElement("span");
                     category.className = "facet-dictionary-category";
-                    category.textContent = item.category;
+                    appendHighlightedText(category, item.category, tokens);
                     var definition = document.createElement("p");
                     definition.className = "facet-dictionary-definition";
                     definition.id = "facet-definition-" + item.id;
-                    definition.textContent = item.definition;
+                    appendHighlightedText(definition, item.definition, tokens);
                     definition.hidden = !isExpanded;
                     var relatedBox = document.createElement("div");
                     relatedBox.className = "facet-dictionary-related";
