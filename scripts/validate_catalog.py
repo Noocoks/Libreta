@@ -336,9 +336,9 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
                 continue
             if len(raw_icon) > 2 * 1024 * 1024:
                 errors.append(f"Icono raster demasiado grande (máximo 2 MiB): {icon_path.relative_to(root)}.")
-            elif extension == "png" and not raw_icon.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+            elif extension == "png" and not raw_icon.startswith(b"\x89PNG\r\n\x1a\n"):
                 errors.append(f"PNG no válido: {icon_path.relative_to(root)}.")
-            elif extension == "ico" and not raw_icon.startswith(b"\\x00\\x00\\x01\\x00"):
+            elif extension == "ico" and not raw_icon.startswith(b"\x00\x00\x01\x00"):
                 errors.append(f"ICO no válido: {icon_path.relative_to(root)}.")
     if "CC0 1.0" not in icon_readme or "simple-icons" not in icon_readme.lower():
         errors.append("La procedencia y licencia de los logotipos debe documentar Simple Icons y CC0 1.0.")
