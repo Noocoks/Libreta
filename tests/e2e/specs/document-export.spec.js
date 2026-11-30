@@ -30,17 +30,18 @@ test.describe("Exportación PDF y bloques de código", () => {
 
         const exportButton = documentFrame.getByRole("button", { name: "Imprimir / Guardar como PDF" });
         await expect(exportButton).toBeVisible();
-        const closedSection = documentFrame.locator(".page details:not([open])").last();
-        await expect(closedSection).toHaveCount(1);
+        const testSection = documentFrame.locator(".page details").last();
+        await expect(testSection).toHaveCount(1);
+        await expect(testSection).not.toHaveAttribute("open", "");
 
         await exportButton.click();
-        await expect(closedSection).toHaveAttribute("open", "");
+        await expect(testSection).toHaveAttribute("open", "");
 
         // La ficha se encuentra en un iframe: el padre completa el ciclo con print-finished.
         await page.locator("#page_frame").evaluate(frame => {
             frame.contentWindow.postMessage({ type: "print-finished" }, window.location.origin);
         });
-        await expect(closedSection).not.toHaveAttribute("open", "");
+        await expect(testSection).not.toHaveAttribute("open", "");
     });
 
     test("los bloques conservan el código original, los controles y la numeración alineada", async ({ page }) => {
