@@ -3,7 +3,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from scripts.validate_catalog import CatalogParser, validate_svg_file, MAX_SVG_BYTES
+from scripts.validate_catalog import CatalogParser, validate_svg_file, MAX_SVG_BYTES, is_supported_spdx_license_id
 from scripts.audit_documentation import audit_documentation, github_repository_url
 
 
@@ -113,6 +113,18 @@ class SvgValidationTests(unittest.TestCase):
         self.assertTrue(any("demasiado grande" in error for error in validate_svg_file(self.svg, self.root)))
 
 
+class SpdxIdentifierTests(unittest.TestCase):
+    def test_accepts_common_official_spdx_identifier(self):
+        self.assertTrue(is_supported_spdx_license_id('MIT'))
+        self.assertTrue(is_supported_spdx_license_id('GPL-3.0-or-later'))
+
+    def test_rejects_unknown_identifier(self):
+        self.assertFalse(is_supported_spdx_license_id('MadeUp-License-1.0'))
+
+    def test_rejects_composite_expression_until_supported(self):
+        self.assertFalse(is_supported_spdx_license_id('MIT OR Apache-2.0'))
+        self.assertFalse(is_supported_spdx_license_id('GPL-2.0-only WITH Classpath-exception-2.0'))
+
 class DocumentationAuditTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -136,7 +148,7 @@ class DocumentationAuditTests(unittest.TestCase):
         data = {"applications": [dict(self.record)]}
         findings = audit_documentation(data, self.root, date(2026, 11, 30))
         self.assertTrue(any(item["kind"] == "review-overdue" for item in findings))
-        self.assertTrue(any(item["kind"] == "license-and-project-status" for item in findings))
+        self.assertTrue(any(item["kind"] == "license-baseline-missing" for item in findings))
         self.assertEqual(data["applications"][0]["lastVerified"], "2026-05-30")
 
     def test_does_not_flag_a_recent_document_as_overdue(self):
