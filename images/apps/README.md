@@ -97,6 +97,8 @@ Los iconos de esta sección se extraen de los ejecutables o paquetes de distribu
 | `revo-uninstaller.ico` | Instalador oficial verificado por WinGet: RevoUninstaller.RevoUninstaller |
 | `winstep-nexus-dock.ico` | Instalador oficial verificado por WinGet: WinStep.Nexus |
 | `everything.ico` | voidtools — paquete oficial de iconos de Everything |
+| `neuralagent.png` | ProductCool listing for NeuralAgent; image supplied for its Product Hunt product listing |
+| `wiztree.png` | Chocolatey community package — extracted WizTree application icon; package references Antibody Software official release |
 
 ## Criterios de mantenimiento
 
