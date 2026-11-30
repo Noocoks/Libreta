@@ -32,7 +32,9 @@ Registrar sistemas operativos, arquitecturas, versiones mínimas, dependencias y
 ### 6. Licencia y distribución
 
 Identificar por separado:
-- licencia del software (por ejemplo, SPDX cuando exista);
+- licencia del software (por ejemplo, SPDX cuando exista), mediante `licenseSpdx` en `application-audit.json` cuando esté confirmada;
+- modelo de distribución normalizado (`licenseModel`: `libre`, `proprietary`, `freeware`, `freemium` o `unknown`), repetido en la ficha como `<meta name="application-license-model" content="…">`;
+- mantener el mismo valor en el registro JSON y en la metaetiqueta de la ficha; si no está confirmado, omitir ambos y el filtro lo tratará como `unknown`;
 - modelo de distribución (libre, freeware, propietario o freemium);
 - condiciones o límites de la modalidad gratuita;
 - diferencias entre el programa, sus servicios y sus componentes de terceros.
