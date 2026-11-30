@@ -62,7 +62,7 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator("#facet-heading")).toHaveText("DICCIONARIO");
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
         await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
-        await page.locator(".facet-dictionary-search").fill("KERNEL");
+        await page.locator("#tree_search").fill("KERNEL");
         const kernelTerm = page.locator(".facet-dictionary-term").filter({ hasText: /^Kernel$/ });
         await expect(kernelTerm).toHaveCount(1);
         await expect(kernelTerm).toHaveAttribute("aria-expanded", "false");
@@ -75,7 +75,7 @@ test.describe("Selector de facetas", () => {
         await relatedConcepts.getByRole("button", { name: "Namespace" }).click();
         const namespaceTerm = page.locator(".facet-dictionary-term").filter({ hasText: /^Namespace$/ });
         await expect(namespaceTerm).toHaveCount(1);
-        await page.locator(".facet-dictionary-search").fill("Sistemas");
+        await page.locator("#tree_search").fill("Sistemas");
         await expect(page.locator(".facet-dictionary-status")).not.toHaveText("0 conceptos");
     });
 
@@ -158,7 +158,7 @@ test.describe("Selector de facetas", () => {
         await expectTreeReady(page);
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
-        const search = page.locator(".facet-dictionary-search");
+        const search = page.locator("#tree_search");
         await search.fill("API");
         const entry = page.locator(".facet-dictionary-term").filter({ hasText: /^API$/ })
             .locator("xpath=ancestor::article[1]");
@@ -219,7 +219,7 @@ test.describe("Selector de facetas", () => {
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
 
-        const search = page.locator(".facet-dictionary-search");
+        const search = page.locator("#tree_search");
         await search.fill("kernel");
         const kernel = page.locator(".facet-dictionary-term").filter({ hasText: /^Kernel$/ });
         await expect(kernel).toHaveAttribute("aria-expanded", "false");
@@ -242,7 +242,7 @@ test.describe("Selector de facetas", () => {
         await openNavigation(page);
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
-        await page.locator(".facet-dictionary-search").fill("termino-que-no-existe-92831");
+        await page.locator("#tree_search").fill("termino-que-no-existe-92831");
         await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
         await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos que coincidan");
     });
