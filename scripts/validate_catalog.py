@@ -102,13 +102,25 @@ def validate_svg_file(svg_path: Path, root: Path = ROOT) -> list[str]:
         if local_tag in SVG_ACTIVE_ELEMENTS:
             errors.append(f"Elemento SVG activo no permitido en {relative}: {local_tag}.")
         if local_tag == "style":
-            errors.append(f"Hoja de estilos embebida no permitida en {relative}.")
+            css = element.text or ""
+            if re.search(r"@import|expression\\s*\\(|behavior\\s*:|-moz-binding", css, re.IGNORECASE):
+                errors.append(f"Construcción CSS activa o importación no permitida en {relative}.")
+            for match in SVG_URL_FUNCTION.finditer(css):
+                target = match.group(1).strip().strip("\\'\\\"")
+                if not re.fullmatch(r"#[A-Za-z_][A-Za-z0-9_.:-]*", target):
+                    errors.append(f"CSS url() externo o no local no permitido en {relative}: {target[:100]!r}.")
         for attribute, value in element.attrib.items():
             local_attribute = attribute.rsplit("}", 1)[-1].lower()
             if local_attribute.startswith("on"):
                 errors.append(f"Evento inline SVG no permitido en {relative}.")
             if local_attribute in {"href", "src"} and value and not value.startswith("#"):
-                errors.append(f"Referencia externa SVG no permitida en {relative}: {value[:100]!r}.")
+                embedded_image = re.fullmatch(
+                    r"data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}",
+                    value,
+                    re.IGNORECASE,
+                )
+                if not embedded_image or len(value) > 350_000:
+                    errors.append(f"Referencia externa SVG no permitida en {relative}: {value[:100]!r}.")
             for match in SVG_URL_FUNCTION.finditer(value or ""):
                 target = match.group(1).strip().strip("\'\"")
                 if not re.fullmatch(r"#[A-Za-z_][A-Za-z0-9_.:-]*", target):
