@@ -58,3 +58,8 @@ Los logotipos oficiales se mantienen como recursos identificativos de sus respec
 | `winscp.ico` | [WinSCP, repositorio oficial](https://github.com/winscp/winscp/blob/master/source/resource/Application.ico) |
 | `magpie.png` | [Magpie, repositorio oficial](https://github.com/Blinue/Magpie/blob/dev/src/Magpie/Icons/PNG/Magpie%20Icon%20Full%20Enabled/256.png) |
 | `responsively-app.svg` | [Responsively App, repositorio oficial](https://github.com/responsively-org/responsively-app/blob/main/desktop-app/assets/icon.svg) |
+
+| `handbrake.png` | [HandBrake, repositorio oficial](https://github.com/HandBrake/HandBrake/blob/master/graphics/Logo/HandBrake-v1-128x128.png) |
+| `capframex.png` | [CapFrameX, repositorio oficial](https://github.com/CXWorld/CapFrameX/blob/master/source/CapFrameX/Icons/CX_Icon.png) |
+| `text-grab.png` | [Text Grab, repositorio oficial](https://github.com/TheJoeFin/Text-Grab/blob/main/Text-Grab-Package/Images/Square44x44Logo.targetsize-256.png) |
+| `visual-studio-code.ico` | [Visual Studio Code, repositorio oficial](https://github.com/microsoft/vscode/blob/main/resources/win32/code.ico) |
