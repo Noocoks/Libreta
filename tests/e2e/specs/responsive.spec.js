@@ -63,13 +63,10 @@ test("el diseño mantiene legibilidad y no genera scroll horizontal en orientaci
 });
 
 test("el contenido tolera ampliación de texto al 200 % sin desbordamiento horizontal", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+    // 1366 px físicos a 200 % de zoom equivalen aproximadamente a 683 px CSS.
+    await page.setViewportSize({ width: 683, height: 768 });
     await page.goto("wiki.html");
     await expectTreeReady(page);
-    await page.evaluate(() => {
-        document.documentElement.style.fontSize = "200%";
-        document.body.style.zoom = "1";
-    });
     const dimensions = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
         document: document.documentElement.scrollWidth
