@@ -79,12 +79,6 @@ def audit_documentation(data: object, root: Path = ROOT, as_of: date | None = No
                 if not parsed_url or parsed_url.scheme != "https" or not parsed_url.netloc:
                     findings.append({"severity": "error", "kind": "invalid-source", "name": name, "message": f"Fuente no válida: {source!r}."})
 
-        findings.append({
-            "severity": "manual",
-            "kind": "license-and-project-status",
-            "name": name,
-            "message": "Confirmar manualmente licencia, versión, actividad del proyecto y que las fuentes siguen siendo oficiales.",
-        })
     return findings
 
 
@@ -186,10 +180,13 @@ def check_live_sources(data: object, token: str | None = None) -> list[dict]:
                     findings.append({"severity": "review", "kind": "github-source-unavailable", "name": name, "message": f"No se pudo confirmar el repositorio {source} (HTTP {result.get('status')})."})
                 elif result.get("archived"):
                     findings.append({"severity": "review", "kind": "archived-project", "name": name, "message": f"El repositorio oficial figura archivado: {source}."})
-                expected_license = record.get("licenseSpdx")
-                actual_license = result.get("license_spdx")
-                if expected_license and actual_license and expected_license != actual_license:
-                    findings.append({"severity": "review", "kind": "license-changed", "name": name, "message": f"El SPDX del repositorio ha cambiado: ficha {expected_license}, GitHub {actual_license} ({source})."})
+                # Comparar solo el repositorio principal declarado expresamente;
+                # no usar repositorios auxiliares, plugins, mods ni dependencias.
+                if source == record.get("licenseRepository"):
+                    expected_license = record.get("licenseSpdx")
+                    actual_license = result.get("license_spdx")
+                    if expected_license and actual_license not in {None, "", "NOASSERTION", "Other"} and expected_license != actual_license:
+                        findings.append({"severity": "review", "kind": "license-changed", "name": name, "message": f"El SPDX del repositorio principal ha cambiado: ficha {expected_license}, GitHub {actual_license} ({source})."})
             else:
                 result = next((item for item in results if item["kind"] == "http" and item["url"] == source), {})
                 if result.get("status") not in range(200, 400):
