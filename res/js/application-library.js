@@ -241,6 +241,7 @@
 (function(){
 "use strict";
 var icons={
+"droidcam":"droidcam","freefilesync":"freefilesync","java-jdk":"java-jdk","jdownloader":"jdownloader",
 "blender":"blender","gimp":"gimp","krita":"krita","obs-studio":"obsstudio",
 "docker-desktop":"docker","steam":"steam","brave":"brave","firefox":"firefox",
 "audacity":"audacity","7-zip":"7zip","qbittorrent":"qbittorrent",

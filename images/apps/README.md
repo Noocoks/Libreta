@@ -52,6 +52,17 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 
 Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
 
+## Iconos de aplicaciones de Papirus
+
+Los siguientes iconos de aplicación se toman del tema [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme), distribuido bajo GNU GPL v3. Se conserva el diseño original y se incluye una copia de su licencia en `LICENSE-PAPIRUS.txt`. Son iconos de aplicación del tema, no se presentan como logotipos oficiales del editor:
+
+| Archivo | Procedencia |
+| --- | --- |
+| `droidcam.svg` | [Papirus — DroidCam](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/blob/master/Papirus/48x48/apps/droidcam.svg) |
+| `freefilesync.svg` | [Papirus — FreeFileSync](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/blob/master/Papirus/48x48/apps/freefilesync.svg) |
+| `java-jdk.svg` | [Papirus — Java JDK](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/blob/master/Papirus/48x48/apps/java-jdk.svg) |
+| `jdownloader.svg` | [Papirus — JDownloader](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/blob/master/Papirus/48x48/apps/jdownloader.svg) |
+
 ## Criterios de mantenimiento
 
 - No redibujar ni deformar las marcas.
