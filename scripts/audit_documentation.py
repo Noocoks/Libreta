@@ -5,9 +5,13 @@ from __future__ import annotations
 import argparse
 import calendar
 import json
+import os
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIT_FILE = ROOT / "res/json/application-audit.json"
@@ -76,6 +80,115 @@ def audit_documentation(data: object, root: Path = ROOT, as_of: date | None = No
     return findings
 
 
+def github_repository_url(source: str) -> str | None:
+    try:
+        parsed = urlsplit(source)
+    except ValueError:
+        return None
+    if parsed.hostname != "github.com":
+        return None
+    parts = [part for part in parsed.path.split("/") if part]
+    if len(parts) < 2 or parts[0].lower() in {"topics", "collections", "marketplace", "sponsors", "orgs", "users"}:
+        return None
+    return "https://api.github.com/repos/" + parts[0] + "/" + parts[1]
+
+
+def check_http_source(url: str, timeout: int = 8) -> dict:
+    headers = {"User-Agent": "Libreta-Documentation-Audit/1.0"}
+    try:
+        request = Request(url, headers=headers, method="HEAD")
+        with urlopen(request, timeout=timeout) as response:
+            return {"url": url, "status": response.status, "final_url": response.geturl()}
+    except HTTPError as error:
+        if error.code not in {405, 501}:
+            return {"url": url, "status": error.code, "error": str(error)}
+    except (URLError, TimeoutError, ValueError) as error:
+        return {"url": url, "status": None, "error": str(error)}
+    try:
+        headers["Range"] = "bytes=0-0"
+        request = Request(url, headers=headers, method="GET")
+        with urlopen(request, timeout=timeout) as response:
+            return {"url": url, "status": response.status, "final_url": response.geturl()}
+    except (HTTPError, URLError, TimeoutError, ValueError) as error:
+        return {"url": url, "status": getattr(error, "code", None), "error": str(error)}
+
+
+def check_github_repository(api_url: str, token: str | None = None, timeout: int = 8) -> dict:
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "Libreta-Documentation-Audit/1.0"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    try:
+        request = Request(api_url, headers=headers)
+        with urlopen(request, timeout=timeout) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+            license_data = payload.get("license") or {}
+            return {
+                "url": api_url,
+                "status": response.status,
+                "archived": payload.get("archived") is True,
+                "license_spdx": license_data.get("spdx_id"),
+            }
+    except (HTTPError, URLError, TimeoutError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as error:
+        return {"url": api_url, "status": getattr(error, "code", None), "error": str(error)}
+
+
+def check_live_sources(data: object, token: str | None = None) -> list[dict]:
+    """Comprueba enlaces HTTP y estado archivado/licencia SPDX de repositorios GitHub."""
+    records = data.get("applications", []) if isinstance(data, dict) else []
+    urls = sorted({
+        source
+        for record in records if isinstance(record, dict)
+        for source in (record.get("sources") or []) if isinstance(source, str)
+    })
+    github_urls = sorted({repo for url in urls if (repo := github_repository_url(url))})
+    github_source_urls = {
+        url for url in urls if github_repository_url(url) is not None
+    }
+    external_urls = [url for url in urls if url not in github_source_urls]
+    results: list[dict] = []
+    with ThreadPoolExecutor(max_workers=12) as executor:
+        futures = {executor.submit(check_http_source, url): ("http", url) for url in external_urls}
+        futures.update({
+            executor.submit(check_github_repository, url, token): ("github", url)
+            for url in github_urls
+        })
+        for future in as_completed(futures):
+            kind, original = futures[future]
+            try:
+                result = future.result()
+            except Exception as error:
+                result = {"url": original, "status": None, "error": str(error)}
+            result["kind"] = kind
+            results.append(result)
+
+    findings: list[dict] = []
+    repo_results = {item["url"]: item for item in results if item["kind"] == "github"}
+    source_to_repo = {url: github_repository_url(url) for url in urls}
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        name = str(record.get("name") or record.get("id") or "Aplicación desconocida")
+        for source in record.get("sources") or []:
+            if not isinstance(source, str):
+                continue
+            repo_url = source_to_repo.get(source)
+            if repo_url:
+                result = repo_results.get(repo_url, {})
+                if result.get("status") != 200:
+                    findings.append({"severity": "review", "kind": "github-source-unavailable", "name": name, "message": f"No se pudo confirmar el repositorio {source} (HTTP {result.get('status')})."})
+                elif result.get("archived"):
+                    findings.append({"severity": "review", "kind": "archived-project", "name": name, "message": f"El repositorio oficial figura archivado: {source}."})
+                expected_license = record.get("licenseSpdx")
+                actual_license = result.get("license_spdx")
+                if expected_license and actual_license and expected_license != actual_license:
+                    findings.append({"severity": "review", "kind": "license-changed", "name": name, "message": f"El SPDX del repositorio ha cambiado: ficha {expected_license}, GitHub {actual_license} ({source})."})
+            else:
+                result = next((item for item in results if item["kind"] == "http" and item["url"] == source), {})
+                if result.get("status") not in range(200, 400):
+                    findings.append({"severity": "review", "kind": "official-link-review", "name": name, "message": f"Comprobar manualmente el enlace {source} (HTTP {result.get('status')})."})
+    return findings
+
+
 def render_report(findings: list[dict], as_of: date) -> str:
     automatic = [item for item in findings if item["severity"] in {"error", "review"}]
     manual = [item for item in findings if item["severity"] == "manual"]
@@ -118,6 +231,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--as-of", help="Fecha ISO fija para pruebas o auditorías reproducibles.")
     parser.add_argument("--output", type=Path, help="Guarda el informe Markdown en esta ruta.")
+    parser.add_argument("--check-links", action="store_true", help="Comprueba enlaces externos y estado de repositorios GitHub.")
     args = parser.parse_args()
     try:
         today = date.fromisoformat(args.as_of) if args.as_of else date.today()
@@ -126,6 +240,8 @@ def main() -> int:
         print(f"No se pudo ejecutar la auditoría documental: {error}")
         return 1
     findings = audit_documentation(data, ROOT, today)
+    if args.check_links:
+        findings.extend(check_live_sources(data, os.environ.get("GITHUB_TOKEN")))
     report = render_report(findings, today)
     if args.output:
         destination = args.output if args.output.is_absolute() else ROOT / args.output
