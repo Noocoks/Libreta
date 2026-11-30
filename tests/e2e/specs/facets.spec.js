@@ -19,7 +19,7 @@ async function openApplicationCatalog(page) {
     // La selección de la faceta inicia primero la carga de la portada de Software.
     // Esperar su señal de página lista evita que esa navegación tardía sobrescriba
     // en WebKit la navegación posterior al catálogo.
-    await expect(page).toHaveURL(/#subpags\\/software\\/index\\.html$/);
+    await expect(page).toHaveURL(/#subpags\/software\/index\.html$/);
     await expect(page.locator(".page-panel")).toHaveClass(/is-entering/);
 
     const root = page.locator("#library_tree_root");
@@ -30,7 +30,7 @@ async function openApplicationCatalog(page) {
     await expect(catalogLink).toBeVisible();
     await catalogLink.click();
 
-    await expect(page).toHaveURL(/#subpags\\/software\\/apps\\/index\\.html$/);
+    await expect(page).toHaveURL(/#subpags\/software\/apps\/index\.html$/);
     await expect(page.locator(".page-panel")).toHaveClass(/is-entering/);
     const library = page.frameLocator("#page_frame");
     await expect(library.locator(".library-filter-grid")).toHaveCount(1);
