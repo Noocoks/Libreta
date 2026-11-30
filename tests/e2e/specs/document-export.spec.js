@@ -18,16 +18,15 @@ async function openHydra(page) {
 }
 
 test.describe("Exportación PDF y bloques de código", () => {
-    test("prepara todas las secciones plegadas para imprimir y restaura el estado al cancelar", async ({ page }) => {
+    test("despliega las secciones plegadas para imprimir y las restaura al finalizar", async ({ page }) => {
         const documentFrame = await openHydra(page);
-        // Añade una sección plegada de prueba para comprobar el ciclo de preparación/restauración
-        // sin depender de que una ficha concreta mantenga siempre acordeones.
-        const folded = documentFrame.locator(".page").evaluate(element => {
+
+        // Se crea un acordeón temporal para que la prueba no dependa del contenido editorial actual.
+        await documentFrame.locator(".page").evaluate(element => {
             const details = document.createElement("details");
             details.innerHTML = "<summary>Sección de prueba</summary><p>Contenido completo de prueba</p>";
             element.appendChild(details);
         });
-        await folded;
 
         const exportButton = documentFrame.getByRole("button", { name: "Imprimir / Guardar como PDF" });
         await expect(exportButton).toBeVisible();
@@ -36,11 +35,12 @@ test.describe("Exportación PDF y bloques de código", () => {
 
         await exportButton.click();
         await expect(closedSection).toHaveAttribute("open", "");
-        const confirmation = page.getByRole("group", { name: "Confirmar impresión" });
-        await expect(confirmation).toBeVisible();
-        await confirmation.getByRole("button", { name: "Cancelar" }).click();
+
+        // La ficha se encuentra en un iframe: el padre completa el ciclo con print-finished.
+        await page.locator("#page_frame").evaluate(frame => {
+            frame.contentWindow.postMessage({ type: "print-finished" }, window.location.origin);
+        });
         await expect(closedSection).not.toHaveAttribute("open", "");
-        await expect(confirmation).toBeHidden();
     });
 
     test("los bloques conservan el código original, los controles y la numeración alineada", async ({ page }) => {
