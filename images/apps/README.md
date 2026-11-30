@@ -17,7 +17,6 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `windhawk.svg` | [Windhawk](https://github.com/ramensoftware/windhawk/blob/main/src/windhawk-core/ui/icons/main-icon-no-background.svg) |
 | `seelen-ui.svg` | [Seelen UI](https://github.com/eythaann/Seelen-UI/blob/master/src/static/icons/app/icon.svg) |
 | `quicklook.svg` | [QuickLook](https://github.com/QL-Win/QuickLook/blob/master/QuickLook/Resources/app.svg) |
-| `seelen-ui.svg` | [Seelen UI](https://github.com/eythaann/Seelen-UI/blob/master/src/static/icons/app/icon.svg) |
 | `nilesoft-shell.png` | [Nilesoft Shell](https://github.com/moudey/Shell/blob/main/packages/assets/logo-256.png) |
 | `translucenttb.png` | [TranslucentTB](https://github.com/TranslucentTB/TranslucentTB/blob/release/AppPackage/Assets-Release/Square44x44Logo.targetsize-256.png) |
 | `lively-wallpaper.png` | [Lively Wallpaper](https://github.com/lively-community/lively/blob/core-separation/assets/icons/appicon_538.png) |
