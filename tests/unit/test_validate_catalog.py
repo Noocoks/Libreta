@@ -4,7 +4,7 @@ from datetime import date
 from pathlib import Path
 
 from scripts.validate_catalog import CatalogParser, validate_svg_file, MAX_SVG_BYTES, is_supported_spdx_license_id
-from scripts.audit_documentation import audit_documentation, github_repository_url
+from scripts.audit_documentation import audit_documentation, github_repository_url, repository_license_mismatch
 
 
 class CatalogParserTests(unittest.TestCase):
@@ -121,6 +121,10 @@ class SpdxIdentifierTests(unittest.TestCase):
     def test_rejects_unknown_identifier(self):
         self.assertFalse(is_supported_spdx_license_id('MadeUp-License-1.0'))
 
+    def test_repository_comparison_ignores_ambiguous_github_license_metadata(self):
+        self.assertFalse(repository_license_mismatch('GPL-2.0-or-later', 'GPL-2.0'))
+        self.assertFalse(repository_license_mismatch('GPL-3.0-or-later', 'NOASSERTION'))
+        self.assertTrue(repository_license_mismatch('MIT', 'Apache-2.0'))
     def test_rejects_composite_expression_until_supported(self):
         self.assertFalse(is_supported_spdx_license_id('MIT OR Apache-2.0'))
         self.assertFalse(is_supported_spdx_license_id('GPL-2.0-only WITH Classpath-exception-2.0'))
