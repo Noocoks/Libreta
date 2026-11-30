@@ -111,14 +111,14 @@
     }
 
     function searchTokens(value) {
-        return normalize(value).trim().split(/\\s+/).filter(Boolean);
+        return normalize(value).trim().split(/\s+/).filter(Boolean);
     }
 
     function appendHighlightedText(element, value, tokens) {
         var source = String(value || "");
         if (!tokens || !tokens.length) { element.textContent = source; return; }
         var escaped = tokens.slice().sort(function (a, b) { return b.length - a.length; })
-            .map(function (token) { return token.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\    function renderDictionary() {"); });
+            .map(function (token) { return token.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&"); });
         var expression = new RegExp("(" + escaped.join("|") + ")", "ig");
         var cursor = 0, match;
         while ((match = expression.exec(source)) !== null) {
