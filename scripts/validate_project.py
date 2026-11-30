@@ -252,6 +252,30 @@ def dictionary_page_paths(root: Path = ROOT) -> set[str]:
     return paths
 
 
+
+def compatibility_redirect_paths(root: Path = ROOT) -> set[str]:
+    """Conserva páginas antiguas solo si enlazan a su destino de sustitución."""
+    redirects = {
+        "subpags/windows/index.html": "../software/index.html",
+        "subpags/windows/apps/index.html": "../../software/apps/index.html",
+    }
+    valid: set[str] = set()
+    for source, expected_reference in redirects.items():
+        page = root / source
+        if not page.is_file():
+            continue
+        parser = LocalReferenceParser()
+        try:
+            parser.feed(page.read_text(encoding="utf-8"))
+            parser.close()
+        except (OSError, UnicodeDecodeError):
+            continue
+        expected_target = resolve_local_reference(page, expected_reference, root)
+        if expected_target and expected_target.is_file() and expected_reference in parser.references:
+            valid.add(source)
+    return valid
+
+
 def check_json() -> dict[str, dict]:
     datasets: dict[str, dict] = {}
     for label, tree_file in TREE_FILES.items():
@@ -283,7 +307,8 @@ def check_tree(datasets: dict[str, dict]) -> set[str]:
         path.relative_to(ROOT).as_posix()
         for path in (ROOT / "subpags").rglob("*.html")
     }
-    for relative in sorted(content_pages - all_paths - dictionary_page_paths()):
+    allowed_compatibility = compatibility_redirect_paths()
+    for relative in sorted(content_pages - all_paths - dictionary_page_paths() - allowed_compatibility):
         ERRORS.append(f"Página HTML no incluida en ningún árbol de navegación: {relative}")
     return all_paths
 
