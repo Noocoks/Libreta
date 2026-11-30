@@ -37,10 +37,9 @@ test.describe("Exportación PDF y bloques de código", () => {
         await exportButton.click();
         await expect(testSection).toHaveAttribute("open", "");
 
-        // La ficha se encuentra en un iframe: el padre completa el ciclo con print-finished.
-        await page.locator("#page_frame").evaluate(frame => {
-            frame.contentWindow.postMessage({ type: "print-finished" }, window.location.origin);
-        });
+        // Simula el fin del diálogo de impresión en la ventana padre.
+        // El handler real envía print-finished al iframe, que restaura los acordeones.
+        await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
         await expect(testSection).not.toHaveAttribute("open", "");
     });
 
