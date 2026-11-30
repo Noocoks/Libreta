@@ -133,11 +133,7 @@
             function update(searchValue) {
                 var query = normalize(String(searchValue === undefined && sharedSearch ? sharedSearch.value : searchValue || "").trim());
                 var matches = data.concepts.filter(function (item) {
-                    var relatedNames = (item.related || []).map(function (id) {
-                        var related = data.concepts.find(function (candidate) { return candidate.id === id; });
-                        return related ? related.term : "";
-                    });
-                    return !query || normalize([item.term, item.category, item.definition].concat(item.aliases, relatedNames).join(" ")).indexOf(query) !== -1;
+                    return !query || normalize([item.term, item.category, item.definition].concat(item.aliases).join(" ")).indexOf(query) !== -1;
                 }).sort(function (a, b) { return a.term.localeCompare(b.term, "es"); });
                 results.replaceChildren();
                 status.textContent = matches.length + (matches.length === 1 ? " concepto" : " conceptos");
