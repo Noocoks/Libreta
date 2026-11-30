@@ -59,6 +59,14 @@ def audit_documentation(data: object, root: Path = ROOT, as_of: date | None = No
         elif parsed <= cutoff:
             findings.append({"severity": "review", "kind": "review-overdue", "name": name, "message": f"Última revisión: {parsed.isoformat()}; superar el umbral de seis meses requiere revisión."})
 
+        if not isinstance(record.get("licenseSpdx"), str) or not record.get("licenseSpdx").strip():
+            findings.append({
+                "severity": "review",
+                "kind": "license-baseline-missing",
+                "name": name,
+                "message": "No hay una licencia SPDX de referencia registrada; confirmar la licencia en la fuente primaria antes de habilitar la comparación automática.",
+            })
+
         sources = record.get("sources")
         if not isinstance(sources, list) or not sources:
             findings.append({"severity": "review", "kind": "sources-missing", "name": name, "message": "No hay fuentes oficiales registradas; comprobarlas manualmente."})
