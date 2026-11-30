@@ -169,6 +169,31 @@ test.describe("Selector de facetas", () => {
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("API");
     });
 
+    test("el buscador compartido consulta solo el contenido de la faceta activa", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+
+        const search = page.locator("#tree_search");
+        await expect(search).toHaveAttribute("aria-label", "Buscar en el diccionario técnico");
+        await search.fill("Hydra");
+        await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
+        await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos");
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /^Índice/ }).click();
+        await expect(search).toHaveValue("");
+        await search.fill("Hydra");
+        await expect(page.locator("#tree_root a").filter({ hasText: /^Hydra$/ })).toBeVisible();
+
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await expect(search).toHaveValue("Hydra");
+        await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
+        await expect(page.locator("#tree_root")).toBeHidden();
+    });
     test("Escape cierra el selector y devuelve el foco al activador", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
