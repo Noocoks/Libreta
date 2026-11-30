@@ -308,7 +308,7 @@ test.describe("Selector de facetas", () => {
             await openNavigation(page);
             await chooseFacet(page, /Biblioteca de aplicaciones/);
             await openNavigation(page);
-            await page.locator("#library_tree_root").getByRole("link", { name: /Catálogo de aplicaciones/ }).click();
+            await openApplicationCatalog(page);
             const library = page.frameLocator("#page_frame");
             await expect(library.locator("#application-filter-category")).toHaveCount(1);
             const metrics = await library.locator(".library-filter-grid").evaluate(element => {
