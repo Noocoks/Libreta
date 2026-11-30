@@ -25,4 +25,22 @@ test.describe("Biblioteca de aplicaciones", () => {
             await expect(page.locator("[data-app-card]").filter({ has: page.locator('a[href="./' + slug + '.html"]') })).toBeVisible();
         }
     });
+
+    test("el filtro de licencia usa metadatos estructurados y no infiere desde el texto", async ({ page }) => {
+        await page.goto("subpags/software/apps/index.html");
+        const filter = page.locator("#application-filter-license");
+        await filter.selectOption("libre");
+        await expect(page.locator("#application-results")).toHaveText("3 resultados");
+        for (const slug of ["brave", "blender", "vlc"]) {
+            const card = page.locator("[data-app-card]").filter({ has: page.locator('a[href="./' + slug + '.html"]') });
+            await expect(card).toBeVisible();
+        }
+        const deeplCard = page.locator("[data-app-card]").filter({ has: page.locator('a[href="./deepl.html"]') });
+        await expect(deeplCard).toBeHidden();
+        await filter.selectOption("unknown");
+        await expect(page.locator("#application-results")).toHaveText("103 resultados");
+        await expect(deeplCard).toBeVisible();
+        await expect(page.locator("#application-filter-status")).toContainText("metadatos estructurados confirmados");
+    });
+
 });
