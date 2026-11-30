@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from scripts.validate_catalog import CatalogParser, validate_svg_file, MAX_SVG_BYTES
+from scripts.audit_documentation import audit_documentation
 
 
 class CatalogParserTests(unittest.TestCase):
@@ -151,6 +152,45 @@ class SvgValidationTests(unittest.TestCase):
         ))
         self.svg.write_bytes(b"<svg viewBox='0 0 10 10'></svg>" + b" " * MAX_SVG_BYTES)
         self.assertTrue(any("demasiado grande" in error for error in validate_svg_file(self.svg, self.root)))
+
+
+class DocumentationAuditTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        page = self.root / "subpags" / "software" / "apps" / "demo.html"
+        page.parent.mkdir(parents=True)
+        page.write_text("<h1>Demo</h1>", encoding="utf-8")
+        self.record = {
+            "id": "demo",
+            "name": "Demo",
+            "path": "subpags/software/apps/demo.html",
+            "status": "verified",
+            "lastVerified": "2026-05-30",
+            "sources": ["https://example.org/official"]
+        }
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_flags_documents_older_than_six_months_without_mutating_data(self):
+        data = {"applications": [dict(self.record)]}
+        findings = audit_documentation(data, self.root, date(2026, 11, 30))
+        self.assertTrue(any(item["kind"] == "review-overdue" for item in findings))
+        self.assertTrue(any(item["kind"] == "license-and-project-status" for item in findings))
+        self.assertEqual(data["applications"][0]["lastVerified"], "2026-05-30")
+
+    def test_does_not_flag_a_recent_document_as_overdue(self):
+        record = {**self.record, "lastVerified": "2026-11-29"}
+        findings = audit_documentation({"applications": [record]}, self.root, date(2026, 11, 30))
+        self.assertFalse(any(item["kind"] == "review-overdue" for item in findings))
+
+    def test_flags_missing_pages_and_invalid_sources(self):
+        record = {**self.record, "path": "subpags/software/apps/missing.html", "sources": ["javascript:alert(1)"]}
+        findings = audit_documentation({"applications": [record]}, self.root, date(2026, 11, 30))
+        kinds = {item["kind"] for item in findings}
+        self.assertIn("missing-page", kinds)
+        self.assertIn("invalid-source", kinds)
 
 
 if __name__ == "__main__":
