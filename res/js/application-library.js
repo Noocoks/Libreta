@@ -38,7 +38,7 @@
         });
         var audienceText = audience ? audience.textContent.replace(/^[^:]+:\s*/, "") : "";
         var platformText = norm((platform ? platform.textContent.replace(/^[^:]+:\s*/, "") : "") + " " + sectionText(doc, /compatibilidad y estado/i));
-        var licenseText = norm(sectionText(doc, /licencia|modelo de distribucion/i));
+        var licenseModelMeta = doc.querySelector('meta[name="application-license-model"]');
         var installText = norm(sectionText(doc, /instalacion|configuracion/i));
         var platforms = [];
         if (/windows|win32|win64/.test(platformText)) platforms.push("windows");
@@ -47,11 +47,9 @@
         if (/android/.test(platformText)) platforms.push("android");
         if (/ios|ipados|iphone|ipad/.test(platformText)) platforms.push("ios");
 
-        var license = "unknown";
-        if (/freemium/.test(licenseText)) license = "freemium";
-        else if (/gpl|lgpl|agpl|apache license|mit license|bsd [23]|mpl|open source|codigo abierto|software libre/.test(licenseText)) license = "libre";
-        else if (/propietari|closed source/.test(licenseText)) license = "proprietary";
-        else if (/freeware|gratuit|sin coste|sin costo/.test(licenseText)) license = "freeware";
+        var allowedLicenseModels = ["libre", "proprietary", "freeware", "freemium", "unknown"];
+        var license = licenseModelMeta ? (licenseModelMeta.getAttribute("content") || "").trim() : "unknown";
+        if (allowedLicenseModels.indexOf(license) === -1) license = "unknown";
 
         var profileText = norm(audienceText);
         var profiles = [];
