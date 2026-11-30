@@ -22,7 +22,7 @@ test.describe("Biblioteca de aplicaciones", () => {
     test("las nuevas aplicaciones aparecen en sus fichas técnicas y categorías", async ({ page }) => {
         await page.goto("subpags/software/apps/index.html");
         for (const slug of ["mixxx", "inkscape", "freecad", "kdenlive", "dbeaver-community", "joplin", "vscodium", "kde-connect", "syncthing"]) {
-            await expect(page.locator('[data-app-card] a[href="./' + slug + '.html"]')).toHaveCount(1);
+            await expect(page.locator("[data-app-card]").filter({ has: page.locator('a[href="./' + slug + '.html"]') })).toBeVisible();
         }
     });
 });
