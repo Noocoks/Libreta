@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 from scripts.validate_catalog import CatalogParser, validate_svg_file, MAX_SVG_BYTES
