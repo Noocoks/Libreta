@@ -297,7 +297,7 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
                 re.IGNORECASE,
             )
             page_model = model_meta.group(1) if model_meta else None
-            if license_model is not None and page_model != license_model:
+            if (license_model is not None and page_model != license_model) or (page_model is not None and license_model is None):
                 errors.append(
                     f"licenseModel desincronizado para {record.get('id')!r}: "
                     "application-audit.json y la ficha deben coincidir."
