@@ -265,6 +265,31 @@ test.describe("Selector de facetas", () => {
     });
 
 
+    test("la biblioteca filtra por categoría, plataforma y licencia desde las fichas", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        const library = page.frameLocator("#page_frame");
+        await expect(library.locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
+        const steam = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Steam$/ }) });
+        const sevenZip = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^7-Zip$/ }) });
+        const blender = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Blender$/ }) });
+
+        await library.locator("#application-filter-category").selectOption({ label: "Videojuegos y experiencia gaming" });
+        await expect(steam).toBeVisible();
+        await expect(blender).toBeHidden();
+        await library.locator("#application-filter-category").selectOption("");
+        await library.locator("#application-filter-platform").selectOption("linux");
+        await expect(steam).toBeVisible({ timeout: 20000 });
+        await expect(sevenZip).toBeHidden();
+        await library.locator("#application-filter-platform").selectOption("");
+        await library.locator("#application-filter-license").selectOption("libre");
+        await expect(blender).toBeVisible({ timeout: 20000 });
+        await expect(steam).toBeHidden();
+    });
+
     test("el diccionario conserva búsqueda y conceptos desplegados al cambiar de faceta", async ({ page }) => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
