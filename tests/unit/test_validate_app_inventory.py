@@ -45,7 +45,8 @@ class ApplicationInventoryTests(unittest.TestCase):
         self.write_inventory([("Alpha", "alpha"), ("Beta Tool", "beta-tool")])
         errors, notices = validate_inventory(self.root)
         self.assertEqual(errors, [])
-        self.assertTrue(any("1/2" in notice for notice in notices))
+        self.assertEqual(len(notices), 1)
+        self.assertEqual(notices[0], "Faltan logos en 1 de 2 aplicaciones (1 con logo local).")
 
     def test_short_inventory_is_an_error(self):
         self.write_inventory([("Alpha", "alpha")])
@@ -61,7 +62,9 @@ class ApplicationInventoryTests(unittest.TestCase):
         self.write_inventory([("Alpha", "alpha"), ("Beta Tool", "beta-tool")])
         errors, notices = validate_inventory(self.root)
         self.assertEqual(errors, [])
-        self.assertTrue(any("sin logo" in notice for notice in notices))
+        self.assertEqual(len(notices), 1)
+        self.assertEqual(notices[0], "Faltan logos en 1 de 2 aplicaciones (1 con logo local).")
+        self.assertNotIn("beta-tool", notices[0])
 
 
 if __name__ == "__main__":

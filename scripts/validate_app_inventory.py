@@ -83,10 +83,11 @@ def validate_inventory(root: Path = ROOT) -> tuple[list[str], list[str]]:
             with_logo += 1
         else:
             missing_logos.append(slug)
-    if missing_logos:
+    missing_count = len(missing_logos)
+    if missing_count:
         notices.append(
-            f"{with_logo}/{len(actual)} aplicaciones tienen un logo local asignado; "
-            f"{len(missing_logos)} siguen sin logo: {', '.join(sorted(missing_logos))}."
+            f"Faltan logos en {missing_count} de {len(actual)} aplicaciones "
+            f"({with_logo} con logo local)."
         )
     else:
         notices.append(f"Todas las aplicaciones tienen logo local asignado ({with_logo}/{len(actual)}).")
