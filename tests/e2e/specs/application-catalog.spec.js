@@ -6,7 +6,7 @@ test.describe("Biblioteca de aplicaciones", () => {
         const cards = page.locator("[data-app-card]");
         const total = await cards.count();
         expect(total).toBeGreaterThan(0);
-        await expect(page.locator("#application-results")).toHaveText(total + " aplicaciones disponibles");
+        await expect(page.locator("#application-results")).toHaveText(total + " resultados");
         for (const slug of ["mydockfinder", "wallpaper-engine", "lossless-scaling", "anima-engine", "file-pilot"]) {
             await expect(page.locator('[data-app-card] a[href="./' + slug + '.html"]')).toHaveCount(0);
         }
