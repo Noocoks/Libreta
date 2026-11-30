@@ -309,6 +309,18 @@ test.describe("Selector de facetas", () => {
     });
 
     test("los filtros de la Biblioteca se adaptan a móvil, tablet y escritorio", async ({ page }) => {
+        // Cargar el catálogo una sola vez: repetir toda la navegación para cada
+        // viewport vuelve a descargar sus 106 iconos y hace expirar el timeout
+        // global de WebKit sin aportar cobertura responsive adicional.
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await chooseFacet(page, /Biblioteca de aplicaciones/);
+        await openApplicationCatalog(page);
+
+        const library = page.frameLocator("#page_frame");
+        await expect(library.locator("#application-filter-category")).toHaveCount(1);
+
         for (const viewport of [
             { width: 320, height: 740 },
             { width: 390, height: 844 },
@@ -317,13 +329,6 @@ test.describe("Selector de facetas", () => {
             { width: 1366, height: 900 }
         ]) {
             await page.setViewportSize(viewport);
-            await page.goto("wiki.html");
-            await expectTreeReady(page);
-            await openNavigation(page);
-            await chooseFacet(page, /Biblioteca de aplicaciones/);
-            await openNavigation(page);
-            await openApplicationCatalog(page);
-            const library = page.frameLocator("#page_frame");
             await expect(library.locator("#application-filter-category")).toHaveCount(1);
             const metrics = await library.locator(".library-filter-grid").evaluate(element => {
                 const rect = element.getBoundingClientRect();
