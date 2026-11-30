@@ -35,7 +35,7 @@
             return label && norm(label.textContent).indexOf("plataformas") !== -1;
         });
         var audienceText = audience ? audience.textContent.replace(/^[^:]+:\s*/, "") : "";
-        var platformText = platform ? norm(platform.textContent.replace(/^[^:]+:\s*/, "")) : "";
+        var platformText = norm((platform ? platform.textContent.replace(/^[^:]+:\s*/, "") : "") + " " + sectionText(doc, /compatibilidad y estado/i));
         var licenseText = norm(sectionText(doc, /licencia|modelo de distribucion/i));
         var installText = norm(sectionText(doc, /instalacion|configuracion/i));
         var platforms = [];
