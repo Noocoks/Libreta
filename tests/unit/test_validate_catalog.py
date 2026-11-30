@@ -83,13 +83,21 @@ class SvgValidationTests(unittest.TestCase):
             '<svg viewBox="0 0 10 10"><path fill="url(https://evil.invalid/a.svg#x)"/></svg>',
             '<svg viewBox="0 0 10 10"><image href="https://evil.invalid/a.png"/></svg>',
             '<svg viewBox="0 0 10 10"><path style="fill:url(data:image/svg+xml,x)"/></svg>',
+            '<svg viewBox="0 0 10 10"><style>@import url(https://evil.invalid/x.css);</style></svg>',
+            '<svg viewBox="0 0 10 10"><style>path{fill:url(https://evil.invalid/x.svg)}</style></svg>',
         ):
             with self.subTest(source=source):
                 self.assertTrue(self.validate(source))
 
-    def test_rejects_embedded_styles_and_active_content(self):
+    def test_accepts_embedded_styles_with_local_references(self):
+        errors = self.validate(
+            '<svg viewBox="0 0 10 10"><defs><linearGradient id="paint"/></defs>'
+            '<style>path{fill:url(#paint)}</style><path d="M0 0h10v10z"/></svg>'
+        )
+        self.assertEqual(errors, [])
+
+    def test_rejects_active_svg_content(self):
         for source in (
-            '<svg viewBox="0 0 10 10"><style>path{fill:red}</style></svg>',
             '<svg viewBox="0 0 10 10"><script>alert(1)</script></svg>',
             '<svg viewBox="0 0 10 10"><path onload="alert(1)"/></svg>',
             '<svg viewBox="0 0 10 10"><foreignObject/></svg>',
