@@ -298,8 +298,7 @@ test.describe("Selector de facetas", () => {
             await page.goto("wiki.html");
             await expectTreeReady(page);
             await openNavigation(page);
-            await page.locator("#facet-trigger").click();
-            await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+            await chooseFacet(page, /Biblioteca de aplicaciones/);
             await openNavigation(page);
             await page.locator("#library_tree_root").getByRole("link", { name: /Catálogo de aplicaciones/ }).click();
             const library = page.frameLocator("#page_frame");
@@ -363,8 +362,7 @@ test.describe("Selector de facetas", () => {
             await page.goto("wiki.html");
             await expectTreeReady(page);
             await openNavigation(page);
-            await page.locator("#facet-trigger").click();
-            await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+            await chooseFacet(page, /Diccionario técnico/);
             await openNavigation(page);
             await page.locator("#tree_search").fill("API");
             await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
