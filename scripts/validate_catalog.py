@@ -258,6 +258,12 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
             continue
         if record.get("status") not in allowed_status:
             errors.append(f"Estado de auditoría desconocido para {record.get('id')!r}.")
+        license_spdx = record.get("licenseSpdx")
+        if license_spdx is not None and (
+            not isinstance(license_spdx, str) or
+            not re.fullmatch(r"[A-Za-z0-9.+-]{1,80}", license_spdx)
+        ):
+            errors.append(f"licenseSpdx no válido para {record.get('id')!r}.")
         sources = record.get("sources")
         if not isinstance(sources, list) or not all(
             isinstance(url, str) and url.startswith("https://") for url in sources
