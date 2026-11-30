@@ -25,3 +25,19 @@ Estos recursos se conservan desde los repositorios oficiales de sus respectivos 
 - Mantener la relación de aspecto con `object-fit: contain`.
 - Si no existe un recurso fiable o no se puede comprobar su procedencia, no mostrar un falso logotipo: se conserva el fallback tipográfico de la tarjeta.
 - Los SVG locales se validan para rechazar scripts, elementos activos y referencias externas.
+
+## Recursos oficiales añadidos
+
+| Archivo | Procedencia |
+| --- | --- |
+| `nilesoft-shell.png` | [Nilesoft Shell, repositorio oficial](https://github.com/moudey/Shell/blob/main/packages/assets/logo-256.png) |
+| `translucenttb.png` | [TranslucentTB, repositorio oficial](https://github.com/TranslucentTB/TranslucentTB/blob/release/AppPackage/Assets-Release/Square44x44Logo.targetsize-256.png) |
+| `lively-wallpaper.png` | [Lively Wallpaper, repositorio oficial](https://github.com/lively-community/lively/blob/core-separation/assets/icons/appicon_538.png) |
+| `twinkle-tray.png` | [Twinkle Tray, repositorio oficial](https://github.com/xanderfrangos/twinkle-tray/blob/master/src/assets/logo-512.png) |
+| `system-informer.png` | [System Informer, repositorio oficial](https://github.com/winsiderss/systeminformer/blob/master/SystemInformer/resources/systeminformer-128x128.png) |
+| `scrcpy.svg` | [scrcpy, repositorio oficial](https://github.com/Genymobile/scrcpy/blob/master/app/data/scrcpy.svg) |
+| `upscayl.svg` | [Upscayl, repositorio oficial](https://github.com/upscayl/upscayl/blob/main/docs/logo/logo.svg) |
+| `losslesscut.svg` | [LosslessCut, repositorio oficial](https://github.com/mifi/lossless-cut/blob/master/src/renderer/src/icon.svg) |
+| `unigetui.svg` | [UniGetUI, repositorio oficial](https://github.com/Devolutions/UniGetUI/blob/main/media/assets/devolutions-unigetui-icon.svg) |
+
+Los logotipos oficiales se mantienen como recursos identificativos de sus respectivos productos; no se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas.

@@ -184,8 +184,9 @@ var icons={
 "tailscale":"tailscale","rustdesk":"rustdesk","localsend":"localsend",
 "obsidian":"obsidian","libreoffice":"libreoffice","autohotkey":"autohotkey",
 "epic-games-store":"epicgames","ubisoft-connect":"ubisoft","bitwarden":"bitwarden",
-"keepassxc":"keepassxc","proton-vpn":"protonvpn","winamp":"winamp","inkscape":"inkscape","kdenlive":"kdenlive","dbeaver-community":"dbeaver","joplin":"joplin","vscodium":"vscodium","syncthing":"syncthing","freecad":"freecad","mixxx":"mixxx","files":"files","rainmeter":"rainmeter","librewolf":"librewolf","sharex":"sharex","davinci-resolve":"davinciresolve","vlc":"vlcmediaplayer","deepl":"deepl","apache-netbeans":"apachenetbeanside","notepad":"notepadplusplus","nvidia-profile-inspector":"nvidia","kde-connect":"kdeconnect","windhawk":"windhawk","seelen-ui":"seelen-ui","quicklook":"quicklook","curseforge":"curseforge","msi-afterburner":"msi","heroic-games-launcher":"heroic"
+"keepassxc":"keepassxc","proton-vpn":"protonvpn","winamp":"winamp","inkscape":"inkscape","kdenlive":"kdenlive","dbeaver-community":"dbeaver","joplin":"joplin","vscodium":"vscodium","syncthing":"syncthing","freecad":"freecad","mixxx":"mixxx","files":"files","rainmeter":"rainmeter","librewolf":"librewolf","sharex":"sharex","davinci-resolve":"davinciresolve","vlc":"vlcmediaplayer","deepl":"deepl","apache-netbeans":"apachenetbeanside","notepad":"notepadplusplus","nvidia-profile-inspector":"nvidia","nilesoft-shell":"nilesoft-shell","translucenttb":"translucenttb","lively-wallpaper":"lively-wallpaper","twinkle-tray":"twinkle-tray","system-informer":"system-informer","scrcpy":"scrcpy","upscayl":"upscayl","losslesscut":"losslesscut","unigetui":"unigetui","kde-connect":"kdeconnect","windhawk":"windhawk","seelen-ui":"seelen-ui","quicklook":"quicklook","curseforge":"curseforge","msi-afterburner":"msi","heroic-games-launcher":"heroic"
 };
+var iconExtensions={"nilesoft-shell":"png","translucenttb":"png","lively-wallpaper":"png","twinkle-tray":"png","system-informer":"png"};
 document.querySelectorAll("[data-app-card]").forEach(function(card){
 var link=card.querySelector(".library-card-link");
 var top=card.querySelector(".library-card-top");
@@ -195,7 +196,7 @@ var icon=icons[file];
 if(!icon)return;
 var image=document.createElement("img");
 image.className="library-app-logo";
-image.src="/Libreta/images/apps/"+icon+".svg";
+image.src="/Libreta/images/apps/"+icon+"."+(iconExtensions[file]||"svg");
 image.alt="";
 image.setAttribute("aria-hidden","true");
 image.loading="lazy";
