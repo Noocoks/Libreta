@@ -77,6 +77,23 @@ MAX_SVG_BYTES = 512 * 1024
 SVG_ACTIVE_ELEMENTS = {"script", "foreignobject", "iframe", "object", "embed", "audio", "video"}
 SVG_URL_FUNCTION = re.compile(r"url\(\s*(.*?)\s*\)", re.IGNORECASE)
 
+# Subconjunto habitual de identificadores SPDX admitidos en licenseSpdx.
+# Las expresiones compuestas (AND/OR/WITH) se reservan para una futura ampliación.
+SUPPORTED_SPDX_LICENSE_IDS = {
+    "0BSD", "AGPL-3.0-only", "AGPL-3.0-or-later", "Apache-2.0",
+    "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0", "CC0-1.0", "CC-BY-4.0",
+    "CDDL-1.0", "EPL-2.0", "EUPL-1.2", "GFDL-1.3-only",
+    "GFDL-1.3-or-later", "GPL-2.0-only", "GPL-2.0-or-later",
+    "GPL-3.0-only", "GPL-3.0-or-later", "ISC", "LGPL-2.1-only",
+    "LGPL-2.1-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later",
+    "MIT", "MPL-2.0", "Unlicense", "Zlib",
+}
+
+
+def is_supported_spdx_license_id(value: object) -> bool:
+    """True solo para identificadores individuales incluidos en la lista habitual admitida."""
+    return isinstance(value, str) and value in SUPPORTED_SPDX_LICENSE_IDS
+
 
 def validate_svg_file(svg_path: Path, root: Path = ROOT) -> list[str]:
     """Valida un SVG local con límites y sin CSS ni referencias activas externas."""
@@ -261,12 +278,28 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
         if record.get("status") not in allowed_status:
             errors.append(f"Estado de auditoría desconocido para {record.get('id')!r}.")
         license_spdx = record.get("licenseSpdx")
-        if license_spdx is not None and (
-            not isinstance(license_spdx, str) or
-            not re.fullmatch(r"[A-Za-z0-9.+-]{1,80}", license_spdx)
-        ):
-            errors.append(f"licenseSpdx no válido para {record.get('id')!r}.")
+        if license_spdx is not None and not is_supported_spdx_license_id(license_spdx):
+            errors.append(
+                f"licenseSpdx no admitido para {record.get('id')!r}: "
+                "debe ser un identificador individual de la lista SPDX habitual; "
+                "las expresiones compuestas aún no están soportadas."
+            )
         sources = record.get("sources")
+        license_repository = record.get("licenseRepository")
+        if license_repository is not None and (
+            not isinstance(license_repository, str)
+            or not license_repository.startswith("https://github.com/")
+            or license_repository not in sources
+        ):
+            errors.append(
+                f"licenseRepository no válido para {record.get('id')!r}: "
+                "debe ser un repositorio GitHub principal incluido en sources."
+            )
+        if license_spdx is not None and not license_repository:
+            errors.append(
+                f"La ficha {record.get('id')!r} necesita licenseRepository "
+                "para comparar la licencia con el repositorio principal."
+            )
         if not isinstance(sources, list) or not all(
             isinstance(url, str) and url.startswith("https://") for url in sources
         ):
