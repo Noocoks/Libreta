@@ -30,3 +30,4 @@ jobs:
         run: |
           python scripts/audit_documentation.py --check-links --output /tmp/documentation-review.md
           cat /tmp/documentation-review.md
+          cat /tmp/documentation-review.md >> "$GITHUB_STEP_SUMMARY"
