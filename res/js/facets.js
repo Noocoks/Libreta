@@ -20,6 +20,11 @@
     var previousFocus = null;
     var glossary = null;
     var glossaryPromise = null;
+    var dictionaryUpdate = null;
+    var sharedSearch = document.getElementById("tree_search");
+    var treeControls = document.querySelector(".index-controls");
+    var searchPanel = document.querySelector(".index-search");
+    if (searchPanel && secondary.parentElement) searchPanel.insertAdjacentElement("afterend", secondary);
 
     function placeMenu(open, mobile) {
         var destination = mobile && open ? document.body : switcher;
@@ -114,12 +119,6 @@
         var intro = document.createElement("p");
         intro.className = "facet-view-intro";
         intro.textContent = "Consulta términos técnicos, siglas y conceptos relacionados.";
-        var search = document.createElement("input");
-        search.type = "search";
-        search.className = "facet-dictionary-search";
-        search.placeholder = "Buscar concepto, sigla o alias…";
-        search.setAttribute("aria-label", "Buscar en el diccionario técnico");
-        search.autocomplete = "off";
         var status = document.createElement("p");
         status.className = "facet-dictionary-status";
         status.setAttribute("role", "status");
@@ -128,17 +127,17 @@
         results.className = "facet-dictionary-results";
         var expandedIds = new Set();
         status.textContent = "Cargando conceptos…";
-        secondary.append(intro, search, status, results);
+        secondary.append(intro, status, results);
 
         getGlossary().then(function (data) {
-            function update() {
-                var query = normalize(search.value.trim());
+            function update(searchValue) {
+                var query = normalize(String(searchValue === undefined && sharedSearch ? sharedSearch.value : searchValue || "").trim());
                 var matches = data.concepts.filter(function (item) {
                     var relatedNames = (item.related || []).map(function (id) {
                         var related = data.concepts.find(function (candidate) { return candidate.id === id; });
                         return related ? related.term : "";
                     });
-                    return !query || normalize([item.term, item.category].concat(item.aliases, relatedNames).join(" ")).indexOf(query) !== -1;
+                    return !query || normalize([item.term, item.category, item.definition].concat(item.aliases, relatedNames).join(" ")).indexOf(query) !== -1;
                 }).sort(function (a, b) { return a.term.localeCompare(b.term, "es"); });
                 results.replaceChildren();
                 status.textContent = matches.length + (matches.length === 1 ? " concepto" : " conceptos");
@@ -182,9 +181,9 @@
                             relatedButton.type = "button";
                             relatedButton.textContent = relatedItem.term;
                             relatedButton.addEventListener("click", function () {
-                                search.value = relatedItem.term;
-                                update();
-                                search.focus();
+                                if (sharedSearch) sharedSearch.value = relatedItem.term;
+                                update(relatedItem.term);
+                                if (sharedSearch) sharedSearch.focus();
                             });
                             relatedBox.appendChild(relatedButton);
                         });
@@ -213,8 +212,8 @@
                     results.appendChild(card);
                 });
             }
-            search.addEventListener("input", update);
-            update();
+            dictionaryUpdate = update;
+            update(sharedSearch ? sharedSearch.value : "");
         }).catch(function (error) {
             status.textContent = "El diccionario no está disponible.";
             var retry = document.createElement("button");
@@ -230,9 +229,22 @@
         });
     }
 
+    window.libretaHandleFacetSearch = function (value) {
+        if (active !== "dictionary") return false;
+        if (dictionaryUpdate) dictionaryUpdate(value);
+        return true;
+    };
+
     function setFacet(name, remember) {
         if (!Object.prototype.hasOwnProperty.call(labels, name)) return;
+        var changed = active !== name;
         active = name;
+        if (sharedSearch && changed) sharedSearch.value = "";
+        if (treeControls) treeControls.hidden = name === "dictionary";
+        if (sharedSearch) {
+            sharedSearch.setAttribute("aria-label", name === "dictionary" ? "Buscar en el diccionario técnico" : name === "library" ? "Buscar en la biblioteca de aplicaciones" : name === "modding" ? "Buscar en Modding" : "Buscar en el índice");
+            sharedSearch.placeholder = name === "dictionary" ? "Buscar conceptos, siglas o definiciones…" : name === "library" ? "Buscar aplicaciones…" : name === "modding" ? "Buscar modificaciones…" : "Buscar en el índice…";
+        }
         current.textContent = labels[name];
         heading.textContent = headings[name];
         options.forEach(function (option) {
@@ -244,6 +256,7 @@
             Object.keys(roots).forEach(function (key) { roots[key].hidden = true; });
             secondary.hidden = false;
             renderDictionary();
+            if (dictionaryUpdate) dictionaryUpdate(sharedSearch ? sharedSearch.value : "");
         } else {
             secondary.hidden = true;
             var rootId = name === "library" ? "library_tree_root" : name === "modding" ? "modding_tree_root" : "tree_root";
