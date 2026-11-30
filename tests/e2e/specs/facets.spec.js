@@ -205,12 +205,12 @@ test.describe("Selector de facetas", () => {
         await expectTreeReady(page);
         await chooseFacet(page, /Diccionario técnico/);
         const search = page.locator("#tree_search");
-        await search.fill("API aplicaciones");
+        await search.fill("API programa");
         const api = page.locator(".facet-dictionary-entry").filter({ has: page.locator(".facet-dictionary-term", { hasText: /^API$/ }) });
         await expect(api).toHaveCount(1);
         await expect(api.locator(".facet-dictionary-term mark")).toContainText("API");
         await api.locator(".facet-dictionary-term").click();
-        await expect(api.locator(".facet-dictionary-definition mark")).toContainText("aplicaciones");
+        await expect(api.locator(".facet-dictionary-definition mark")).toContainText("programa");
         await expect(api.locator(".facet-dictionary-definition mark")).toHaveCount(1);
     });
 
