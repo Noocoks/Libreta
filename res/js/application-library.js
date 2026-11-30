@@ -14,6 +14,8 @@
 
     var metadata = new Map();
     var metadataPromise = null;
+    var metadataLoaded = false;
+    var metadataRequestSequence = 0;
     function norm(value) {
         return String(value || "").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
@@ -67,48 +69,109 @@
         return { platforms: platforms, license: license, profiles: profiles, portable: portable };
     }
 
-    function loadCardMetadata(card) {
-        if (metadata.has(card)) return Promise.resolve(metadata.get(card));
+    function cardSlug(card) {
         var link = card.querySelector(".library-card-link");
-        if (!link) {
-            var empty = { platforms: [], license: "unknown", profiles: [], portable: "unknown" };
-            metadata.set(card, empty);
-            return Promise.resolve(empty);
-        }
+        return link ? (link.getAttribute("href") || "").split("/").pop().replace(/\\.html$/, "") : "";
+    }
+
+    function requestParentMetadata() {
+        return new Promise(function (resolve, reject) {
+            var parentOrigin = "";
+            try { parentOrigin = new URL(document.referrer).origin; } catch (error) { /* El origen se valida mediante source. */ }
+            var requestId = "application-metadata-" + Date.now() + "-" + (++metadataRequestSequence);
+            var slugs = cards.map(cardSlug);
+            var timeout = window.setTimeout(function () {
+                window.removeEventListener("message", receive);
+                reject(new Error("El documento principal no respondió a la consulta de metadatos."));
+            }, 30000);
+
+            function receive(event) {
+                if (event.source !== window.parent ||
+                    (parentOrigin && event.origin !== parentOrigin) ||
+                    !event.data || typeof event.data !== "object" ||
+                    event.data.type !== "application-metadata-response" ||
+                    event.data.requestId !== requestId) return;
+                window.clearTimeout(timeout);
+                window.removeEventListener("message", receive);
+                resolve(Array.isArray(event.data.items) ? event.data.items : []);
+            }
+
+            window.addEventListener("message", receive);
+            window.parent.postMessage({
+                type: "application-metadata-request",
+                requestId: requestId,
+                slugs: slugs
+            }, parentOrigin || "*");
+        });
+    }
+
+    function loadCardMetadata(card) {
+        if (metadata.has(card)) return Promise.resolve({ card: card, value: metadata.get(card) });
+        var link = card.querySelector(".library-card-link");
+        if (!link) return Promise.resolve({ card: card, error: "La tarjeta no contiene un enlace a su ficha." });
         return fetch(link.href, { credentials: "same-origin" })
             .then(function (response) {
                 if (!response.ok) throw new Error("HTTP " + response.status);
                 return response.text();
             })
-            .then(extractMetadata)
-            .catch(function () {
-                return { platforms: [], license: "unknown", profiles: [], portable: "unknown" };
+            .then(function (html) {
+                return { card: card, value: extractMetadata(html) };
             })
-            .then(function (value) {
-                metadata.set(card, value);
-                return value;
+            .catch(function (error) {
+                return { card: card, error: error && error.message ? error.message : "Error de lectura" };
             });
     }
 
     function loadAllMetadata() {
         if (metadataPromise) return metadataPromise;
-        var queue = cards.slice();
-        var completed = 0;
         if (status) status.textContent = "Consultando metadatos de las fichas…";
-        function nextBatch() {
-            var batch = queue.splice(0, 8);
-            if (!batch.length) return Promise.resolve();
-            return Promise.all(batch.map(loadCardMetadata)).then(function () {
-                completed += batch.length;
-                if (status) status.textContent = "Metadatos consultados: " + completed + " / " + cards.length;
-                return nextBatch();
+
+        var sourcePromise;
+        if (window.parent !== window) {
+            sourcePromise = requestParentMetadata().then(function (items) {
+                var bySlug = new Map();
+                items.forEach(function (item) {
+                    if (item && typeof item.slug === "string") bySlug.set(item.slug, item);
+                });
+                return cards.map(function (card) {
+                    var slug = cardSlug(card);
+                    var item = bySlug.get(slug);
+                    if (!item || typeof item.html !== "string") {
+                        return { card: card, error: item && item.error ? item.error : "La ficha no llegó desde el documento principal." };
+                    }
+                    try {
+                        return { card: card, value: extractMetadata(item.html) };
+                    } catch (error) {
+                        return { card: card, error: "No se pudieron interpretar sus metadatos." };
+                    }
+                });
             });
+        } else {
+            sourcePromise = Promise.all(cards.map(loadCardMetadata));
         }
-        metadataPromise = nextBatch().then(function () {
-            if (status) status.textContent = "Filtros basados en la información publicada en cada ficha. Los datos no documentados se mantienen como tales.";
-        }).catch(function () {
-            metadataPromise = null;
-            if (status) status.textContent = "No se pudieron consultar todas las fichas. Los resultados sin metadatos se mostrarán como no documentados.";
+
+        metadataPromise = sourcePromise.then(function (results) {
+            var failures = [];
+            results.forEach(function (item) {
+                if (item && item.card && item.value) {
+                    metadata.set(item.card, item.value);
+                } else if (item && item.card) {
+                    metadata.set(item.card, { platforms: [], license: "unknown", profiles: [], portable: "unknown" });
+                    failures.push(cardSlug(item.card));
+                }
+            });
+            metadataLoaded = true;
+            if (status) {
+                status.textContent = failures.length
+                    ? "No se pudieron consultar " + failures.length + " fichas: " + failures.slice(0, 5).join(", ") + (failures.length > 5 ? "…" : "") + ". Los datos no disponibles no se consideran verificados."
+                    : "Filtros basados en la información publicada en cada ficha. Los datos no documentados se mantienen como tales.";
+            }
+        }).catch(function (error) {
+            metadataLoaded = true;
+            cards.forEach(function (card) {
+                if (!metadata.has(card)) metadata.set(card, { platforms: [], license: "unknown", profiles: [], portable: "unknown" });
+            });
+            if (status) status.textContent = "No se pudieron consultar las fichas: " + (error && error.message ? error.message : "error desconocido") + ".";
         });
         return metadataPromise;
     }
@@ -135,7 +198,7 @@
         var profileValue = profileFilter ? profileFilter.value : "";
         var portableValue = portableFilter ? portableFilter.value : "";
         var needsMetadata = Boolean(platformValue || licenseValue || profileValue || portableValue);
-        if (needsMetadata && metadata.size < cards.length) {
+        if (needsMetadata && !metadataLoaded) {
             loadAllMetadata().then(filter);
             return;
         }

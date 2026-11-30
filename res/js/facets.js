@@ -357,5 +357,61 @@
         if (active !== "index") setFacet(active, false);
     });
 
+    /* El iframe de documentación conserva un origen opaco por sandbox.
+       Las fichas se consultan desde esta ventana (mismo origen) y se devuelven
+       al catálogo sin relajar el sandbox ni habilitar allow-same-origin. */
+    (function installApplicationMetadataProxy() {
+        var frame = document.getElementById("page_frame");
+        if (!frame) return;
+
+        window.addEventListener("message", function (event) {
+            var data = event.data;
+            if (event.source !== frame.contentWindow || event.origin !== "null" ||
+                !data || typeof data !== "object" ||
+                data.type !== "application-metadata-request" ||
+                typeof data.requestId !== "string" || data.requestId.length > 100 ||
+                !Array.isArray(data.slugs)) return;
+
+            var slugs = Array.from(new Set(data.slugs.filter(function (slug) {
+                return typeof slug === "string" && /^[a-z0-9-]{1,80}$/.test(slug);
+            }))).slice(0, 106);
+
+            var script = document.querySelector('script[src*="/res/js/facets.js"]');
+            var projectRoot = script
+                ? new URL("../../", script.src)
+                : new URL("./", document.baseURI);
+
+            function fetchOne(slug) {
+                var url = new URL("subpags/software/apps/" + slug + ".html", projectRoot);
+                return fetch(url.href, { credentials: "same-origin" })
+                    .then(function (response) {
+                        if (!response.ok) throw new Error("HTTP " + response.status);
+                        return response.text();
+                    })
+                    .then(function (html) { return { slug: slug, html: html }; })
+                    .catch(function (error) {
+                        return { slug: slug, error: error && error.message ? error.message : "Error de lectura" };
+                    });
+            }
+
+            function fetchBatches(index, collected) {
+                var batch = slugs.slice(index, index + 8);
+                if (!batch.length) return Promise.resolve(collected);
+                return Promise.all(batch.map(fetchOne)).then(function (items) {
+                    return fetchBatches(index + batch.length, collected.concat(items));
+                });
+            }
+
+            fetchBatches(0, []).then(function (items) {
+                if (frame.contentWindow !== event.source) return;
+                frame.contentWindow.postMessage({
+                    type: "application-metadata-response",
+                    requestId: data.requestId,
+                    items: items
+                }, "*");
+            });
+        });
+    })();
+
     window.libretaSetFacet = function (name) { setFacet(name, true); };
 })();
