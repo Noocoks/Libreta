@@ -271,12 +271,32 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
             errors.append(f"La ficha excluida {excluded.get('id')!r} ha reaparecido en el catálogo.")
 
     allowed_status = {"verified", "partial", "pending"}
+    allowed_license_models = {"libre", "proprietary", "freeware", "freemium", "unknown"}
     for record in audit_records:
         if not isinstance(record, dict):
             errors.append("Entrada de auditoría no válida.")
             continue
         if record.get("status") not in allowed_status:
             errors.append(f"Estado de auditoría desconocido para {record.get('id')!r}.")
+        license_model = record.get("licenseModel")
+        if license_model is not None and license_model not in allowed_license_models:
+            errors.append(f"licenseModel no válido para {record.get('id')!r}.")
+        detail_path = record.get("path")
+        if isinstance(detail_path, str) and (root / detail_path).is_file():
+            detail_html = (root / detail_path).read_text(encoding="utf-8")
+            model_meta = re.search(
+                r'<meta\\s+name=["\\']application-license-model["\\']\\s+content=["\\']([^"\\']+)["\\']',
+                detail_html,
+                re.IGNORECASE,
+            )
+            page_model = model_meta.group(1) if model_meta else None
+            if license_model is not None and page_model != license_model:
+                errors.append(
+                    f"licenseModel desincronizado para {record.get('id')!r}: "
+                    "application-audit.json y la ficha deben coincidir."
+                )
+            if page_model is not None and page_model not in allowed_license_models:
+                errors.append(f"application-license-model no válido en {detail_path}.")
         license_spdx = record.get("licenseSpdx")
         if license_spdx is not None and not is_supported_spdx_license_id(license_spdx):
             errors.append(
