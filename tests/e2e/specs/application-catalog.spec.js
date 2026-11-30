@@ -21,6 +21,7 @@ test.describe("Biblioteca de aplicaciones", () => {
 
     test("las nuevas aplicaciones aparecen en sus fichas técnicas y categorías", async ({ page }) => {
         await page.goto("subpags/software/apps/index.html");
+        await page.locator("[data-library-category] details").evaluateAll(details => details.forEach(detail => { detail.open = true; }));
         for (const slug of ["mixxx", "inkscape", "freecad", "kdenlive", "dbeaver-community", "joplin", "vscodium", "kde-connect", "syncthing"]) {
             await expect(page.locator("[data-app-card]").filter({ has: page.locator('a[href="./' + slug + '.html"]') })).toBeVisible();
         }
@@ -28,6 +29,7 @@ test.describe("Biblioteca de aplicaciones", () => {
 
     test("el filtro de licencia usa metadatos estructurados y no infiere desde el texto", async ({ page }) => {
         await page.goto("subpags/software/apps/index.html");
+        await page.locator("[data-library-category] details").evaluateAll(details => details.forEach(detail => { detail.open = true; }));
         const filter = page.locator("#application-filter-license");
         await filter.selectOption("libre");
         await expect(page.locator("#application-results")).toHaveText("3 resultados");
