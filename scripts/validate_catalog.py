@@ -71,6 +71,51 @@ class CatalogParser(HTMLParser):
             self.current["title"] += data
 
 
+MAX_SVG_BYTES = 512 * 1024
+SVG_ACTIVE_ELEMENTS = {"script", "foreignobject", "iframe", "object", "embed", "audio", "video"}
+SVG_URL_FUNCTION = re.compile(r"url\\(\\s*(['\\\"]?)(.*?)\\1\\s*\\)", re.IGNORECASE)
+
+
+def validate_svg_file(svg_path: Path, root: Path = ROOT) -> list[str]:
+    """Valida un SVG local con límites y sin CSS ni referencias activas externas."""
+    errors: list[str] = []
+    try:
+        raw = svg_path.read_bytes()
+    except OSError as error:
+        return [f"No se pudo leer el SVG {svg_path}: {error}."]
+    relative = svg_path.relative_to(root).as_posix()
+    if len(raw) > MAX_SVG_BYTES:
+        return [f"SVG demasiado grande (máximo {MAX_SVG_BYTES} bytes): {relative}."]
+    if re.search(rb"<!\\s*(DOCTYPE|ENTITY)\\b", raw, re.IGNORECASE):
+        return [f"DOCTYPE o entidades XML no permitidas en {relative}."]
+    try:
+        svg = ET.fromstring(raw)
+    except ET.ParseError as error:
+        return [f"SVG no válido ({relative}): {error}."]
+    if svg.tag.rsplit("}", 1)[-1].lower() != "svg":
+        errors.append(f"El documento no tiene raíz SVG: {relative}.")
+        return errors
+    if not (svg.attrib.get("viewBox") or (svg.attrib.get("width") and svg.attrib.get("height"))):
+        errors.append(f"SVG sin dimensiones/viewBox válidos: {relative}.")
+    for element in svg.iter():
+        local_tag = element.tag.rsplit("}", 1)[-1].lower()
+        if local_tag in SVG_ACTIVE_ELEMENTS:
+            errors.append(f"Elemento SVG activo no permitido en {relative}: {local_tag}.")
+        if local_tag == "style":
+            errors.append(f"Hoja de estilos embebida no permitida en {relative}.")
+        for attribute, value in element.attrib.items():
+            local_attribute = attribute.rsplit("}", 1)[-1].lower()
+            if local_attribute.startswith("on"):
+                errors.append(f"Evento inline SVG no permitido en {relative}.")
+            if local_attribute in {"href", "src"} and value and not value.startswith("#"):
+                errors.append(f"Referencia externa SVG no permitida en {relative}: {value[:100]!r}.")
+            for match in SVG_URL_FUNCTION.finditer(value or ""):
+                target = match.group(2).strip()
+                if not re.fullmatch(r"#[A-Za-z_][A-Za-z0-9_.:-]*", target):
+                    errors.append(f"CSS url() externo o no local no permitido en {relative}: {target[:100]!r}.")
+    return errors
+
+
 def validate_catalog(root: Path = ROOT) -> list[str]:
     errors: list[str] = []
     try:
@@ -258,24 +303,7 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
             if not icon_path.is_file():
                 errors.append(f"Icono asignado a {app_slug} inexistente: {icon_path.relative_to(root)}.")
                 continue
-            try:
-                document = ET.parse(icon_path)
-                svg = document.getroot()
-            except ET.ParseError as error:
-                errors.append(f"SVG no válido ({icon_path.relative_to(root)}): {error}.")
-                continue
-            if not svg.tag.endswith("svg") or not (svg.attrib.get("viewBox") or (svg.attrib.get("width") and svg.attrib.get("height"))):
-                errors.append(f"SVG sin raíz o dimensiones/viewBox válidos: {icon_path.relative_to(root)}.")
-            for element in svg.iter():
-                local_tag = element.tag.rsplit("}", 1)[-1].lower()
-                if local_tag in {"script", "foreignobject", "iframe", "object"}:
-                    errors.append(f"Elemento SVG activo no permitido en {icon_path.relative_to(root)}: {local_tag}.")
-                for attribute, value in element.attrib.items():
-                    local_attribute = attribute.rsplit("}", 1)[-1].lower()
-                    if local_attribute.startswith("on"):
-                        errors.append(f"Evento inline SVG no permitido en {icon_path.relative_to(root)}.")
-                    if local_attribute in {"href", "src"} and value and not (value.startswith("#") or value.startswith("data:image/png;base64,") or value.startswith("data:image/jpeg;base64,") or value.startswith("data:image/webp;base64,")):
-                        errors.append(f"Referencia externa en SVG no permitida en {icon_path.relative_to(root)}.")
+            errors.extend(validate_svg_file(icon_path, root))
     if "CC0 1.0" not in icon_readme or "simple-icons" not in icon_readme.lower():
         errors.append("La procedencia y licencia de los logotipos debe documentar Simple Icons y CC0 1.0.")
     return errors
