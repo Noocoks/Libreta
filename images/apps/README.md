@@ -63,6 +63,10 @@ Los siguientes iconos de aplicación se toman del tema [Papirus](https://github.
 | `java-jdk.svg` | [Papirus — Java JDK](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/blob/master/Papirus/48x48/apps/java-jdk.svg) |
 | `jdownloader.svg` | [Papirus — JDownloader](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/blob/master/Papirus/48x48/apps/jdownloader.svg) |
 
+## Icono comunitario de Sunshine
+
+`sunshine.svg` procede de [Homarr Dashboard Icons](https://github.com/homarr-labs/dashboard-icons/blob/main/svg/sunshine.svg), proyecto distribuido bajo Apache 2.0. Es una representación comunitaria para identificación del software, no un recurso oficial de LizardByte. La licencia del repositorio se conserva en `LICENSE-HOMARR.txt`; las marcas siguen perteneciendo a sus titulares.
+
 ## Criterios de mantenimiento
 
 - No redibujar ni deformar las marcas.
