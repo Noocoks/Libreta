@@ -549,11 +549,12 @@
         "https://brave.com/",
         "https://github.com/brave/brave-browser",
         "https://support.brave.com/",
-        "https://brave.com/shields/"
+        "https://brave.com/shields/",
+        "https://github.com/brave/brave-core"
       ],
       "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
       "licenseSpdx": "MPL-2.0",
-      "licenseRepository": "https://github.com/brave/brave-browser"
+      "licenseRepository": "https://github.com/brave/brave-core"
     },
     {
       "id": "firefox",
