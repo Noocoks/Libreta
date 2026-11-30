@@ -286,10 +286,11 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
             )
         sources = record.get("sources")
         license_repository = record.get("licenseRepository")
+        valid_sources = sources if isinstance(sources, list) else []
         if license_repository is not None and (
             not isinstance(license_repository, str)
             or not license_repository.startswith("https://github.com/")
-            or license_repository not in sources
+            or license_repository not in valid_sources
         ):
             errors.append(
                 f"licenseRepository no válido para {record.get('id')!r}: "
