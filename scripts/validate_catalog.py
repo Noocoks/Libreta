@@ -103,7 +103,7 @@ def validate_svg_file(svg_path: Path, root: Path = ROOT) -> list[str]:
             errors.append(f"Elemento SVG activo no permitido en {relative}: {local_tag}.")
         if local_tag == "style":
             css = element.text or ""
-            if re.search(r"@import|expression\\s*\\(|behavior\\s*:|-moz-binding", css, re.IGNORECASE):
+            if re.search(r"@import|expression\s*\(|behavior\s*:|-moz-binding", css, re.IGNORECASE):
                 errors.append(f"Construcción CSS activa o importación no permitida en {relative}.")
             for match in SVG_URL_FUNCTION.finditer(css):
                 target = match.group(1).strip().strip("\\'\\\"")
