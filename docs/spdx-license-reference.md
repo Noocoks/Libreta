@@ -5,7 +5,7 @@
 Esta referencia reúne identificadores SPDX habituales para clasificar las licencias de las aplicaciones de la Biblioteca. Es una lista de partida, no una lista cerrada ni una clasificación por popularidad estadística. El validador admite actualmente el subconjunto enumerado en `SUPPORTED_SPDX_LICENSE_IDS`; si una aplicación utiliza otra licencia, se consulta la fuente oficial y se amplía esa lista tras comprobar el identificador en el catálogo SPDX.
 
 Fuente normativa y catálogo completo: https://spdx.org/licenses/  
-Versión consultada: SPDX License List 3.29.0 (16-09-2026).
+Versión consultada: SPDX License List 3.28.0 (20-02-2026).
 
 ## Licencias permisivas
 
