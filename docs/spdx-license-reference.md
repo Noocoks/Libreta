@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Esta referencia reúne identificadores SPDX habituales para clasificar las licencias de las aplicaciones de la Biblioteca. Es una lista de partida, no una lista cerrada ni una clasificación por popularidad estadística. Si una aplicación utiliza otra licencia, se consulta la fuente oficial del proyecto y se incorpora el identificador correcto cuando esté incluido en SPDX.
+Esta referencia reúne identificadores SPDX habituales para clasificar las licencias de las aplicaciones de la Biblioteca. Es una lista de partida, no una lista cerrada ni una clasificación por popularidad estadística. El validador admite actualmente el subconjunto enumerado en `SUPPORTED_SPDX_LICENSE_IDS`; si una aplicación utiliza otra licencia, se consulta la fuente oficial y se amplía esa lista tras comprobar el identificador en el catálogo SPDX.
 
 Fuente normativa y catálogo completo: https://spdx.org/licenses/  
 Versión consultada: SPDX License List 3.29.0 (16-09-2026).
@@ -55,7 +55,7 @@ No deben confundirse con la licencia del código de la aplicación. Pueden ser r
 
 1. Consultar primero la web oficial, el repositorio oficial, el archivo LICENSE/COPYING o la documentación legal del desarrollador.
 2. Registrar el identificador exacto, incluida la versión y la distinción `-only` / `-or-later` cuando corresponda. No sustituirlos por abreviaturas antiguas o ambiguas como `GPL-3.0`, `GPL-2.0+` o `LGPL-3.0+`.
-3. Si el proyecto ofrece varias licencias, registrar la expresión SPDX correcta (`OR` cuando el usuario puede elegir; `AND` cuando se aplican conjuntamente) solo si la fuente primaria confirma esa relación.
+3. El campo `licenseSpdx` admite actualmente un único identificador, no expresiones compuestas. Si el proyecto ofrece varias licencias, no introducir `OR`, `AND` o `WITH` en ese campo: dejarlo pendiente y explicar la situación en la ficha hasta implementar y probar soporte de expresiones SPDX.
 4. Si el programa combina componentes con licencias distintas, describirlo en la ficha. No reducir automáticamente todas las dependencias a una única licencia del producto.
 5. Separar siempre la licencia del código del modelo de distribución: software libre, freeware, freemium, comercial o propietario no son identificadores SPDX.
 6. Si la licencia es propietaria, freeware o un contrato personalizado, no inventar un identificador SPDX ni asignar MIT/GPL por el hecho de que la aplicación sea gratuita. Documentar el modelo y las condiciones en la ficha; dejar `licenseSpdx` sin valor si no existe un identificador aplicable.
@@ -64,13 +64,14 @@ No deben confundirse con la licencia del código de la aplicación. Pueden ser r
 
 ## Expresiones y excepciones
 
-SPDX permite expresiones compuestas. Por ejemplo, `MIT OR Apache-2.0` indica alternativas, mientras que `MIT AND Apache-2.0` indica que ambas licencias aplican. Las excepciones se expresan con `WITH`, por ejemplo `GPL-2.0-only WITH Classpath-exception-2.0`. No construir estas expresiones sin respaldo explícito en las fuentes del proyecto.
+SPDX permite expresiones compuestas. Por ejemplo, `MIT OR Apache-2.0` indica alternativas, mientras que `MIT AND Apache-2.0` indica que ambas licencias aplican. Las excepciones se expresan con `WITH`, por ejemplo `GPL-2.0-only WITH Classpath-exception-2.0`. **Libreta todavía no acepta estas expresiones en `licenseSpdx`**: el campo almacena un identificador individual del subconjunto habitual validado. No introducir expresiones hasta que el validador y sus pruebas incorporen formalmente la gramática SPDX.
 
 ## Relación con el inventario de Libreta
 
 - `licenseSpdx` es una referencia de licencia de código, no un campo para escribir «gratuito», «open source» o «propietario».
+- `licenseRepository` identifica el repositorio principal cuya metadata puede contrastarse automáticamente; debe estar incluido también en `sources`.
 - La ausencia de `licenseSpdx` significa que todavía no existe una línea base confirmada; no significa que la aplicación carezca de licencia.
-- La auditoría documental mantiene esos casos en revisión manual y solo compara el identificador cuando existe una referencia confirmada.
+- La auditoría documental mantiene esos casos en revisión manual y solo compara el identificador cuando existe una referencia confirmada y un `licenseRepository` explícito que identifica el repositorio principal del producto. No compara repositorios auxiliares, plugins, mods ni dependencias.
 - La ficha de cada aplicación debe explicar también el modelo de distribución y las condiciones de la versión gratuita, si las hay.
 
 ## Fuentes
