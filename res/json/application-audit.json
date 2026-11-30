@@ -551,7 +551,8 @@
         "https://support.brave.com/",
         "https://brave.com/shields/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos."
+      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
+      "licenseSpdx": "MPL-2.0"
     },
     {
       "id": "firefox",
