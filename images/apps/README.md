@@ -71,6 +71,10 @@ Los siguientes iconos de aplicación se toman del tema [Papirus](https://github.
 
 `vysor.svg` procede del tema [ii-icon-pack](https://github.com/P3DROVFX/ii-icon-pack), distribuido bajo GNU GPL v3. Se conserva como icono comunitario de identificación, no como logotipo oficial del editor. La licencia GPL v3 ya se incluye en `LICENSE-PAPIRUS.txt`.
 
+## Icono oficial de WinUtil
+
+`winutil.png` se extrae sin modificar del favicon oficial del proyecto [Chris Titus Tech WinUtil](https://github.com/ChrisTitusTech/winutil/blob/main/docs/public/favicon.svg), que contiene el PNG original embebido. Se incluye la licencia MIT del repositorio en `LICENSE-WINUTIL.txt`; el nombre y la marca siguen perteneciendo a sus titulares.
+
 ## Criterios de mantenimiento
 
 - No redibujar ni deformar las marcas.

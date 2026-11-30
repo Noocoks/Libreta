@@ -241,7 +241,7 @@
 (function(){
 "use strict";
 var icons={
-"vysor":"vysor","sunshine":"sunshine","droidcam":"droidcam","freefilesync":"freefilesync","java-jdk":"java-jdk","jdownloader":"jdownloader",
+"winutil-chris-titus-tech":"winutil","vysor":"vysor","sunshine":"sunshine","droidcam":"droidcam","freefilesync":"freefilesync","java-jdk":"java-jdk","jdownloader":"jdownloader",
 "blender":"blender","gimp":"gimp","krita":"krita","obs-studio":"obsstudio",
 "docker-desktop":"docker","steam":"steam","brave":"brave","firefox":"firefox",
 "audacity":"audacity","7-zip":"7zip","qbittorrent":"qbittorrent",
@@ -250,7 +250,7 @@ var icons={
 "epic-games-store":"epicgames","ubisoft-connect":"ubisoft","bitwarden":"bitwarden",
 "keepassxc":"keepassxc","proton-vpn":"protonvpn","winamp":"winamp","inkscape":"inkscape","kdenlive":"kdenlive","dbeaver-community":"dbeaver","joplin":"joplin","vscodium":"vscodium","syncthing":"syncthing","freecad":"freecad","mixxx":"mixxx","files":"files","rainmeter":"rainmeter","librewolf":"librewolf","sharex":"sharex","davinci-resolve":"davinciresolve","vlc":"vlcmediaplayer","deepl":"deepl","apache-netbeans":"apachenetbeanside","notepad":"notepadplusplus","nvidia-profile-inspector":"nvidia","nilesoft-shell":"nilesoft-shell","translucenttb":"translucenttb","lively-wallpaper":"lively-wallpaper","twinkle-tray":"twinkle-tray","system-informer":"system-informer","scrcpy":"scrcpy","upscayl":"upscayl","losslesscut":"losslesscut","unigetui":"unigetui","rufus":"rufus","ventoy":"ventoy","eartrumpet":"eartrumpet","spicetify":"spicetify","screentogif":"screentogif","flow-launcher":"flow-launcher","powertoys":"powertoys","buzz":"buzz","ditto":"ditto","bulk-crap-uninstaller":"bulk-crap-uninstaller","playnite":"playnite","winscp":"winscp","magpie":"magpie","responsively-app":"responsively-app","handbrake":"handbrake","capframex":"capframex","text-grab":"text-grab","visual-studio-code":"visual-studio-code","fluentflyout":"fluentflyout","fan-control":"fan-control","openrgb":"openrgb","littlebigmouse":"littlebigmouse","crystaldiskinfo":"crystaldiskinfo","kde-connect":"kdeconnect","windhawk":"windhawk","seelen-ui":"seelen-ui","quicklook":"quicklook","curseforge":"curseforge","msi-afterburner":"msi","heroic-games-launcher":"heroic"
 };
-var iconExtensions={"nilesoft-shell":"png","translucenttb":"png","lively-wallpaper":"png","twinkle-tray":"png","system-informer":"png","rufus":"png","ventoy":"png","eartrumpet":"png","spicetify":"png","screentogif":"ico","powertoys":"png","ditto":"png","bulk-crap-uninstaller":"ico","playnite":"png","winscp":"ico","magpie":"png","visual-studio-code":"ico","handbrake":"png","capframex":"png","text-grab":"png","fluentflyout":"png","fan-control":"gif","openrgb":"ico","littlebigmouse":"ico","crystaldiskinfo":"ico"};
+var iconExtensions={"winutil-chris-titus-tech":"png","nilesoft-shell":"png","translucenttb":"png","lively-wallpaper":"png","twinkle-tray":"png","system-informer":"png","rufus":"png","ventoy":"png","eartrumpet":"png","spicetify":"png","screentogif":"ico","powertoys":"png","ditto":"png","bulk-crap-uninstaller":"ico","playnite":"png","winscp":"ico","magpie":"png","visual-studio-code":"ico","handbrake":"png","capframex":"png","text-grab":"png","fluentflyout":"png","fan-control":"gif","openrgb":"ico","littlebigmouse":"ico","crystaldiskinfo":"ico"};
 document.querySelectorAll("[data-app-card]").forEach(function(card){
 var link=card.querySelector(".library-card-link");
 var top=card.querySelector(".library-card-top");
