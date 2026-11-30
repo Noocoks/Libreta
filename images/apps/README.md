@@ -66,3 +66,7 @@ Los logotipos oficiales se mantienen como recursos identificativos de sus respec
 
 | `fluentflyout.png` | [FluentFlyout, repositorio oficial](https://github.com/unchihugo/FluentFlyout/blob/master/FluentFlyoutMSIX/Images/Square150x150Logo.scale-200.png) |
 | `fan-control.gif` | [Fan Control, repositorio oficial de distribución](https://github.com/Rem0o/FanControl.Releases/blob/master/Images/logo.gif) |
+
+| `openrgb.ico` | [OpenRGB, repositorio oficial](https://github.com/CalcProgrammer1/OpenRGB/blob/master/qt/OpenRGB.ico) |
+| `littlebigmouse.ico` | [LittleBigMouse, repositorio oficial](https://github.com/mgth/LittleBigMouse/blob/master/LittleBigMouse.Ui/LittleBigMouse.Ui.Avalonia/Assets/lbm-logo.ico) |
+| `crystaldiskinfo.ico` | [CrystalDiskInfo, repositorio oficial](https://github.com/hiyohiyo/CrystalDiskInfo/blob/master/resA/DiskInfo.ico) |
