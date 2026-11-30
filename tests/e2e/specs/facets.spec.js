@@ -290,6 +290,36 @@ test.describe("Selector de facetas", () => {
         await expect(steam).toBeHidden();
     });
 
+    test("los filtros de la Biblioteca se adaptan a móvil, tablet y escritorio", async ({ page }) => {
+        for (const viewport of [
+            { width: 320, height: 740 },
+            { width: 390, height: 844 },
+            { width: 768, height: 1024 },
+            { width: 1024, height: 768 },
+            { width: 1366, height: 900 }
+        ]) {
+            await page.setViewportSize(viewport);
+            await page.goto("wiki.html");
+            await expectTreeReady(page);
+            await page.locator("#facet-trigger").click();
+            await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+            const library = page.frameLocator("#page_frame");
+            await expect(library.locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
+            const metrics = await library.locator(".library-filter-grid").evaluate(element => {
+                const rect = element.getBoundingClientRect();
+                return {
+                    viewport: document.documentElement.clientWidth,
+                    document: document.documentElement.scrollWidth,
+                    left: rect.left,
+                    right: rect.right
+                };
+            });
+            expect(metrics.document).toBeLessThanOrEqual(metrics.viewport);
+            expect(metrics.left).toBeGreaterThanOrEqual(0);
+            expect(metrics.right).toBeLessThanOrEqual(metrics.viewport);
+        }
+    });
+
     test("el diccionario conserva búsqueda y conceptos desplegados al cambiar de faceta", async ({ page }) => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
