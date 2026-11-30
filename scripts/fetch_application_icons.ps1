@@ -159,6 +159,11 @@ Invoke-Safely 'Everything' { Get-OfficialZipAsset -Slug 'everything' -Url 'https
 Invoke-Safely 'WizTree' { Get-OfficialZipIcon -Slug 'wiztree' -Url 'https://diskanalyzer.com/files/wiztree_4_31_portable.zip' -ExecutablePattern '(?i)^WizTree(64)?\.exe$' -Source 'Antibody Software — paquete portable oficial de WizTree' }
 Invoke-Safely 'Wintoys' { Get-WintoysStoreLogo }
 
+
+Invoke-Safely 'Everything' { Get-OfficialZipAsset -Slug 'everything' -Url 'https://www.voidtools.com/Everything-Icons.zip' -FilePattern '(?i)Everything.*\.ico$' -Source 'voidtools — paquete oficial de iconos de Everything' }
+Invoke-Safely 'WizTree' { Get-OfficialZipIcon -Slug 'wiztree' -Url 'https://diskanalyzer.com/files/wiztree_4_31_portable.zip' -ExecutablePattern '(?i)^WizTree(64)?\.exe$' -Source 'Antibody Software — paquete portable oficial de WizTree' }
+Invoke-Safely 'Wintoys' { Get-WintoysStoreLogo }
+
 $packages = @(
     @{ Slug = 'bulk-rename-utility'; Id = 'TGRMNSoftware.BulkRenameUtility'; Pattern = '(?i)Bulk.?Rename.*\.exe$' },
     @{ Slug = 'cpu-z'; Id = 'CPUID.CPU-Z'; Pattern = '(?i)^cpuz.*\.exe$' },
@@ -270,6 +275,61 @@ function Get-WintoysStoreLogo {
     throw "Formato de imagen no compatible devuelto por Microsoft Store: $contentType"
 }
 
+
+function Get-OfficialZipAsset {
+    param([string]$Slug, [string]$Url, [string]$FilePattern, [string]$Source)
+    if ((Test-Path (Join-Path $appsDir ($Slug + '.ico'))) -or (Test-Path (Join-Path $appsDir ($Slug + '.png')))) { Write-Host "[SKIP] $Slug already has a local icon."; return }
+    $archive = Join-Path $tempRoot ($Slug + '-assets.zip')
+    Invoke-WebRequest -Uri $Url -OutFile $archive -MaximumRedirection 10 -TimeoutSec 60
+    $destination = Join-Path $tempRoot ($Slug + '-assets-expanded')
+    Expand-PackageFile -Path $archive -Destination $destination
+    $files = Get-ChildItem -Path $destination -Recurse -File | Where-Object { $_.Extension -match '(?i)^\.(ico|png)$' }
+    $candidate = $files | Where-Object { $_.Name -match $FilePattern } | Sort-Object Length -Descending | Select-Object -First 1
+    if (-not $candidate) { $candidate = $files | Where-Object { $_.Extension -ieq '.ico' } | Sort-Object Length -Descending | Select-Object -First 1 }
+    if (-not $candidate) { $candidate = $files | Sort-Object Length -Descending | Select-Object -First 1 }
+    if (-not $candidate) { throw "El paquete de iconos oficial de $Slug no contiene ICO ni PNG." }
+    $extension = $candidate.Extension.TrimStart('.').ToLowerInvariant()
+    Register-IconAsset -Slug $Slug -Extension $extension -TempPath $candidate.FullName -Source $Source
+}
+
+function Get-WintoysStoreLogo {
+    if ((Test-Path (Join-Path $appsDir 'wintoys.ico')) -or (Test-Path (Join-Path $appsDir 'wintoys.png'))) { Write-Host '[SKIP] Wintoys already has a local icon.'; return }
+    $apiUrl = 'https://storeedgefd.dsx.mp.microsoft.com/v9.0/pages/searchResults?appVersion=22203.1401.0.0&market=US&locale=en-US&deviceFamily=windows.desktop&query=Wintoys'
+    $response = Invoke-RestMethod -Uri $apiUrl -TimeoutSec 60
+    $searchItems = @($response) | Where-Object { $_.Payload -and $_.Payload.SearchResults }
+    $product = $searchItems | ForEach-Object { $_.Payload.SearchResults } | Where-Object { $_.ProductId -eq '9P8LTPGCBZXD' } | Select-Object -First 1
+    if (-not $product) { throw 'Microsoft Store no devolvió el producto Wintoys (9P8LTPGCBZXD).' }
+    $images = @($product.Images)
+    $candidate = $images | Where-Object { $_.ImageType -match '(?i)logo|icon' } | Select-Object -First 1
+    if (-not $candidate) { $candidate = $images | Select-Object -First 1 }
+    if (-not $candidate) { throw 'El producto Wintoys no incluye imágenes en la respuesta de Microsoft Store.' }
+    $imageUrl = $null
+    foreach ($property in $candidate.PSObject.Properties) {
+        if ($property.Value -is [string] -and $property.Value -match '^https?://') { $imageUrl = $property.Value; break }
+    }
+    if (-not $imageUrl) { throw ('Microsoft Store no devolvió una URL de imagen: ' + ($candidate | ConvertTo-Json -Depth 8 -Compress)) }
+    $downloadPath = Join-Path $tempRoot 'wintoys-store-image'
+    $downloadResponse = Invoke-WebRequest -Uri $imageUrl -OutFile $downloadPath -TimeoutSec 60
+    $contentType = [string]$downloadResponse.Headers['Content-Type']
+    if ($contentType -match 'image/png') {
+        Register-IconAsset -Slug 'wintoys' -Extension 'png' -TempPath $downloadPath -Source 'Microsoft Store — ficha oficial de Wintoys (Product ID 9P8LTPGCBZXD)'
+        return
+    }
+    if ($contentType -match 'image/jpeg|image/jpg') {
+        $bitmap = [System.Drawing.Image]::FromFile($downloadPath)
+        $pngPath = Join-Path $tempRoot 'wintoys-store-image.png'
+        try { $bitmap.Save($pngPath, [System.Drawing.Imaging.ImageFormat]::Png) } finally { $bitmap.Dispose() }
+        Register-IconAsset -Slug 'wintoys' -Extension 'png' -TempPath $pngPath -Source 'Microsoft Store — ficha oficial de Wintoys (Product ID 9P8LTPGCBZXD)'
+        return
+    }
+    $bytes = [System.IO.File]::ReadAllBytes($downloadPath)
+    if ($bytes.Length -ge 8 -and [Convert]::ToHexString($bytes[0..7]) -eq '89504E470D0A1A0A') {
+        Register-IconAsset -Slug 'wintoys' -Extension 'png' -TempPath $downloadPath -Source 'Microsoft Store — ficha oficial de Wintoys (Product ID 9P8LTPGCBZXD)'
+        return
+    }
+    throw "Formato de imagen no compatible devuelto por Microsoft Store: $contentType"
+}
+
 function Get-OfficialExeIcon {
     param([string]$Slug, [string]$Url, [string]$Source)
     $executable = Join-Path $tempRoot ($Slug + '-download.exe')
@@ -295,7 +355,11 @@ Invoke-Safely 'Autoruns' { Get-OfficialZipIcon -Slug 'autoruns' -Url 'https://do
 Invoke-Safely 'Process Explorer' { Get-OfficialZipIcon -Slug 'process-explorer-procexp' -Url 'https://download.sysinternals.com/files/ProcessExplorer.zip' -ExecutablePattern '(?i)^procexp64?\.exe$' -Source 'Microsoft Sysinternals — https://learn.microsoft.com/sysinternals/downloads/process-explorer' }
 Invoke-Safely 'RAMMap' { Get-OfficialZipIcon -Slug 'rammap' -Url 'https://download.sysinternals.com/files/RAMMap.zip' -ExecutablePattern '(?i)^RAMMap64?\.exe$' -Source 'Microsoft Sysinternals — https://learn.microsoft.com/sysinternals/downloads/rammap' }
 Invoke-Safely 'Display Driver Uninstaller' { Get-OfficialFile -Slug 'display-driver-uninstaller-ddu' -Url 'https://raw.githubusercontent.com/Wagnard/display-drivers-uninstaller/WPF/display-driver-uninstaller/Display%20Driver%20Uninstaller/Resources/DDU.ico' -Extension 'ico' -Source 'Wagnardsoft — repositorio oficial de DDU' }
-Invoke-Safely 'NeuralAgent' { Get-OfficialFile -Slug 'neuralagent' -Url 'https://getneuralagent.com/_next/static/media/neuralagent_logo_white.5f096375.png' -Extension 'png' -Source 'NeuralAgent — sitio oficial' }
+Invoke-Safely 'NeuralAgent' {
+    $logo = Join-Path $tempRoot 'neuralagent.png'
+    Invoke-WebRequest -Uri 'https://getneuralagent.com/_next/image?q=75&url=%2F_next%2Fstatic%2Fmedia%2Fneuralagent_logo_white.5f096375.png&w=384' -Headers @{ Accept = 'image/png' } -OutFile $logo -MaximumRedirection 10 -TimeoutSec 60
+    Register-IconAsset -Slug 'neuralagent' -Extension 'png' -TempPath $logo -Source 'NeuralAgent — sitio oficial'
+}
 Invoke-Safely 'Peace Equalizer' { Get-OfficialExeIcon -Slug 'peace' -Url 'https://sourceforge.net/projects/peace-equalizer-apo-extension/files/latest/download' -Source 'Peace Equalizer APO Extension — proyecto oficial en SourceForge' }
 Invoke-Safely 'VoiceMeeter' { Get-OfficialFile -Slug 'voicemeeter' -Url 'https://voicemeeter.com/wp-content/uploads/VoiceMeeter-logo-white-transparent-background.png' -Extension 'png' -Source 'VB-Audio — recursos visuales oficiales y guía de uso' }
 
@@ -308,7 +372,7 @@ $packages = @(
     @{ Slug = 'pdfgear'; Id = 'PDFgear.PDFgear'; Pattern = '(?i)PDFgear.*\.exe$' },
     @{ Slug = 'recuva'; Id = 'Piriform.Recuva'; Pattern = '(?i)^recuva.*\.exe$' },
     @{ Slug = 'revo-uninstaller'; Id = 'RevoUninstaller.RevoUninstaller'; Pattern = '(?i)^RevoUnin.*\.exe$' },
-    @{ Slug = 'winstep-nexus-dock'; Id = 'WinStep.Nexus'; Pattern = '(?i)^Nexus.*\.exe$' },
+    @{ Slug = 'winstep-nexus-dock'; Id = 'WinStep.Nexus'; Pattern = '(?i)^Nexus.*\.exe$' }
 )
 foreach ($package in $packages) {
     Invoke-Safely $package.Slug { Get-WingetIcon -Slug $package.Slug -PackageId $package.Id -ExecutablePattern $package.Pattern }
