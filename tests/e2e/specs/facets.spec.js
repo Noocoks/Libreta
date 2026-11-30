@@ -209,6 +209,19 @@ test.describe("Selector de facetas", () => {
         await expect(api.locator(".facet-dictionary-definition mark")).toHaveCount(1);
     });
 
+    test("muestra relaciones técnicas agrupadas por tipo", async ({ page }) => {
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await page.locator("#tree_search").fill("contenedor");
+        const entry = page.locator(".facet-dictionary-entry").filter({ has: page.locator(".facet-dictionary-term", { hasText: /^Contenedor$/ }) });
+        await entry.locator(".facet-dictionary-term").click();
+        await expect(entry.locator(".facet-dictionary-related")).toContainText("Prerrequisitos");
+        await expect(entry.locator(".facet-dictionary-related")).toContainText("Mecanismos complementarios");
+        await expect(entry.locator(".facet-dictionary-related button")).toContainText(["Kernel", "Namespace", "cgroups"]);
+    });
+
     test("Escape cierra el selector y devuelve el foco al activador", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
