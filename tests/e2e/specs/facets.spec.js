@@ -7,6 +7,14 @@ async function openNavigation(page) {
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
 }
 
+async function chooseFacet(page, name) {
+    const mobile = await page.evaluate(() => window.matchMedia("(max-width: 900px)").matches);
+    if (mobile) await openNavigation(page);
+    await page.locator("#facet-trigger").click();
+    await page.locator("#facet-menu").getByRole("button", { name }).click();
+    if (mobile) await openNavigation(page);
+}
+
 test.describe("Selector de facetas", () => {
     test("escritorio: abre un panel superpuesto y cambia de faceta", async ({ page }) => {
         await page.setViewportSize({ width: 1366, height: 900 });
@@ -90,8 +98,7 @@ test.describe("Selector de facetas", () => {
         await expect(tree.locator(':scope > li[data-cat="modding"]')).toHaveCount(0);
         await expect(page.locator("#facet-heading")).toHaveText("ÍNDICE");
 
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
+        await chooseFacet(page, /Modding/);
         await expect(page.locator("#facet-heading")).toHaveText("MODDING");
         await expect(tree).toBeHidden();
         await expect(page.locator("#modding_tree_root")).toBeVisible();
@@ -100,8 +107,7 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator("#modding_tree_root")).toContainText("Android");
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Modding");
 
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /^Índice/ }).click();
+        await chooseFacet(page, /^Índice/);
         await expect(tree).toBeVisible();
         await expect(tree.locator(':scope > li[data-cat="software"], :scope > li[data-cat="modding"]')).toHaveCount(0);
     });
@@ -110,16 +116,14 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        await chooseFacet(page, /Biblioteca de aplicaciones/);
         const library = page.locator("#library_tree_root");
         await expect(library).toBeVisible();
         await expect(library.locator(":scope > li").first()).toContainText("Catálogo de aplicaciones");
         await library.locator(":scope > li").first().locator(":scope > button[aria-expanded]").click();
         await expect(library.locator(":scope > li").first().locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
 
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
+        await chooseFacet(page, /Modding/);
         const modding = page.locator("#modding_tree_root");
         await expect(modding).toBeVisible();
         await expect(modding.locator(":scope > li")).toHaveCount(1);
@@ -131,11 +135,9 @@ test.describe("Selector de facetas", () => {
         await windows.locator(":scope > button[aria-expanded]").click();
         await expect(windows.locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
 
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        await chooseFacet(page, /Biblioteca de aplicaciones/);
         await expect(library.locator(":scope > li").first().locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
+        await chooseFacet(page, /Modding/);
         await expect(windows.locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
     });
 
@@ -143,8 +145,7 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await chooseFacet(page, /Diccionario técnico/);
         await expect(page.locator("#facet-heading")).toHaveText("DICCIONARIO");
         await page.reload();
         await expectTreeReady(page);
@@ -157,8 +158,7 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await chooseFacet(page, /Diccionario técnico/);
         const search = page.locator("#tree_search");
         await search.fill("API");
         const entry = page.locator(".facet-dictionary-term").filter({ hasText: /^API$/ })
@@ -174,8 +174,7 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await chooseFacet(page, /Diccionario técnico/);
 
         const search = page.locator("#tree_search");
         await expect(search).toHaveAttribute("aria-label", "Buscar en el diccionario técnico");
@@ -183,14 +182,12 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
         await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos");
 
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /^Índice/ }).click();
+        await chooseFacet(page, /^Índice/);
         await expect(search).toHaveValue("");
         await search.fill("Hydra");
         await expect(page.locator("#tree_root a").filter({ hasText: /^Hydra$/ })).toBeVisible();
 
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await chooseFacet(page, /Diccionario técnico/);
         await expect(search).toHaveValue("Hydra");
         await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
         await expect(page.locator("#tree_root")).toBeHidden();
@@ -198,8 +195,7 @@ test.describe("Selector de facetas", () => {
     test("resalta coincidencias y admite búsquedas por varios términos", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await chooseFacet(page, /Diccionario técnico/);
         const search = page.locator("#tree_search");
         await search.fill("API aplicaciones");
         const api = page.locator(".facet-dictionary-entry").filter({ has: page.locator(".facet-dictionary-term", { hasText: /^API$/ }) });
@@ -213,8 +209,7 @@ test.describe("Selector de facetas", () => {
     test("muestra relaciones técnicas agrupadas por tipo", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await chooseFacet(page, /Diccionario técnico/);
         await page.locator("#tree_search").fill("contenedor");
         const entry = page.locator(".facet-dictionary-entry").filter({ has: page.locator(".facet-dictionary-term", { hasText: /^Contenedor$/ }) });
         await entry.locator(".facet-dictionary-term").click();
@@ -237,8 +232,7 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        await chooseFacet(page, /Biblioteca de aplicaciones/);
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
         await page.locator("#tree_search").fill("Docker Desktop");
         const appLink = page.locator("#library_tree_root a").filter({ hasText: /Docker Desktop/ });
@@ -270,8 +264,7 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        await chooseFacet(page, /Biblioteca de aplicaciones/);
         await openNavigation(page);
         await page.locator("#library_tree_root").getByRole("link", { name: /Catálogo de aplicaciones/ }).click();
         const library = page.frameLocator("#page_frame");
@@ -330,8 +323,7 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await chooseFacet(page, /Diccionario técnico/);
 
         const search = page.locator("#tree_search");
         await search.fill("kernel");
@@ -340,12 +332,10 @@ test.describe("Selector de facetas", () => {
         await kernel.click();
         await expect(kernel).toHaveAttribute("aria-expanded", "true");
 
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /^Índice/ }).click();
+        await chooseFacet(page, /^Índice/);
         await expect(page.locator("#tree_root")).toBeVisible();
 
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await chooseFacet(page, /Diccionario técnico/);
         await expect(search).toHaveValue("kernel");
         await expect(kernel).toHaveAttribute("aria-expanded", "true");
     });
@@ -354,8 +344,7 @@ test.describe("Selector de facetas", () => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
         await openNavigation(page);
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await chooseFacet(page, /Diccionario técnico/);
         await page.locator("#tree_search").fill("termino-que-no-existe-92831");
         await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
         await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos que coincidan");
@@ -397,8 +386,7 @@ test.describe("Selector de facetas", () => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
         await openNavigation(page);
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await chooseFacet(page, /Diccionario técnico/);
         await openNavigation(page);
         await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
         await page.locator("#tree_search").fill("API");
