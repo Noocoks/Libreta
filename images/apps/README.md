@@ -49,3 +49,8 @@ Los logotipos oficiales se mantienen como recursos identificativos de sus respec
 | `screentogif.ico` | [ScreenToGif, repositorio oficial](https://github.com/NickeManarin/ScreenToGif/blob/master/ScreenToGif/Resources/Logo.ico) |
 | `flow-launcher.svg` | [Flow Launcher, repositorio oficial](https://github.com/Flow-Launcher/Flow.Launcher/blob/dev/Artworks/Logo/logo.svg) |
 | `powertoys.png` | [Microsoft PowerToys, repositorio oficial](https://github.com/microsoft/PowerToys/blob/main/src/PackageIdentity/Images/Square150x150Logo.png) |
+
+| `buzz.svg` | [Buzz, repositorio oficial](https://github.com/chidiwilliams/buzz/blob/main/share/icons/io.github.chidiwilliams.Buzz.svg) |
+| `ditto.png` | [Ditto, repositorio oficial](https://github.com/sabrogden/Ditto/blob/master/DittoSetup/appx/ditto.png) |
+| `bulk-crap-uninstaller.ico` | [Bulk Crap Uninstaller, repositorio oficial](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/blob/master/source/BulkCrapUninstaller/Resources/logo.ico) |
+| `playnite.png` | [Playnite, repositorio oficial](https://github.com/JosefNemec/Playnite/blob/master/source/Playnite.DesktopApp/Themes/Desktop/Default/Images/applogo.png) |
