@@ -55,6 +55,7 @@ test.describe("Selector de facetas", () => {
         expect(bounds.height).toBe(844);
         await menu.getByRole("button", { name: /Diccionario técnico/ }).click();
         await expect(menu).toBeHidden();
+        await openNavigation(page);
         await expect(trigger).toBeFocused();
         await expect(menu).toHaveAttribute("aria-modal", "false");
         await expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -271,8 +272,10 @@ test.describe("Selector de facetas", () => {
         await expectTreeReady(page);
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+        await openNavigation(page);
+        await page.locator("#library_tree_root").getByRole("link", { name: /Catálogo de aplicaciones/ }).click();
         const library = page.frameLocator("#page_frame");
-        await expect(library.locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
+        await expect(library.locator("#application-filter-category")).toHaveCount(1);
         const steam = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Steam$/ }) });
         const sevenZip = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^7-Zip$/ }) });
         const blender = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Blender$/ }) });
@@ -301,10 +304,13 @@ test.describe("Selector de facetas", () => {
             await page.setViewportSize(viewport);
             await page.goto("wiki.html");
             await expectTreeReady(page);
+            await openNavigation(page);
             await page.locator("#facet-trigger").click();
             await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
+            await openNavigation(page);
+            await page.locator("#library_tree_root").getByRole("link", { name: /Catálogo de aplicaciones/ }).click();
             const library = page.frameLocator("#page_frame");
-            await expect(library.locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
+            await expect(library.locator("#application-filter-category")).toHaveCount(1);
             const metrics = await library.locator(".library-filter-grid").evaluate(element => {
                 const rect = element.getBoundingClientRect();
                 return {
@@ -367,8 +373,10 @@ test.describe("Selector de facetas", () => {
             await page.setViewportSize(viewport);
             await page.goto("wiki.html");
             await expectTreeReady(page);
+            await openNavigation(page);
             await page.locator("#facet-trigger").click();
             await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+            await openNavigation(page);
             await page.locator("#tree_search").fill("API");
             await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
             const metrics = await page.evaluate(() => ({
@@ -388,8 +396,10 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 768, height: 1024 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
+        await openNavigation(page);
         await page.locator("#facet-trigger").click();
         await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await openNavigation(page);
         await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
         await page.locator("#tree_search").fill("API");
         await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
