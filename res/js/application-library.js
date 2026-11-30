@@ -1,4 +1,176 @@
-(function(){"use strict";var input=document.getElementById("application-search"),result=document.getElementById("application-results"),cards=Array.prototype.slice.call(document.querySelectorAll("[data-app-card]")),categories=Array.prototype.slice.call(document.querySelectorAll("[data-library-category]"));if(!input||!result)return;function norm(v){return String(v||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"")}function filter(){var q=norm(input.value.trim()),visible=0;categories.forEach(function(cat){var n=0;cat.querySelectorAll("[data-app-card]").forEach(function(card){var haystack=card.getAttribute("data-search")||card.textContent;var match=!q||norm(haystack).indexOf(q)!==-1;card.hidden=!match;if(match){visible++;n++}});cat.hidden=n===0;var d=cat.querySelector("details");if(d)d.open=Boolean(q&&n>0)});result.textContent=q?visible+(visible===1?" resultado":" resultados"):cards.length+" aplicaciones disponibles"}input.addEventListener("input",filter);input.addEventListener("search",filter)})();
+(function () {
+    "use strict";
+    var input = document.getElementById("application-search");
+    var result = document.getElementById("application-results");
+    var status = document.getElementById("application-filter-status");
+    var cards = Array.prototype.slice.call(document.querySelectorAll("[data-app-card]"));
+    var categories = Array.prototype.slice.call(document.querySelectorAll("[data-library-category]"));
+    var categoryFilter = document.getElementById("application-filter-category");
+    var platformFilter = document.getElementById("application-filter-platform");
+    var licenseFilter = document.getElementById("application-filter-license");
+    var profileFilter = document.getElementById("application-filter-profile");
+    var portableFilter = document.getElementById("application-filter-portable");
+    if (!input || !result) return;
+
+    var metadata = new Map();
+    var metadataPromise = null;
+    function norm(value) {
+        return String(value || "").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    function sectionText(doc, headingPattern) {
+        var section = Array.prototype.slice.call(doc.querySelectorAll(".application-detail-section")).find(function (candidate) {
+            var heading = candidate.querySelector("h2");
+            return headingPattern.test(heading ? heading.textContent : "");
+        });
+        return section ? section.textContent : "";
+    }
+    function extractMetadata(html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var audience = Array.prototype.slice.call(doc.querySelectorAll(".application-audience")).find(function (item) {
+            var label = item.querySelector("strong");
+            return label && norm(label.textContent).indexOf("publico objetivo") !== -1;
+        });
+        var platform = Array.prototype.slice.call(doc.querySelectorAll(".application-audience")).find(function (item) {
+            var label = item.querySelector("strong");
+            return label && norm(label.textContent).indexOf("plataformas") !== -1;
+        });
+        var audienceText = audience ? audience.textContent.replace(/^[^:]+:\s*/, "") : "";
+        var platformText = platform ? norm(platform.textContent.replace(/^[^:]+:\s*/, "")) : "";
+        var licenseText = norm(sectionText(doc, /licencia|modelo de distribucion/i));
+        var installText = norm(sectionText(doc, /instalacion|configuracion/i));
+        var platforms = [];
+        if (/windows|win32|win64/.test(platformText)) platforms.push("windows");
+        if (/macos|mac os|os x/.test(platformText)) platforms.push("macos");
+        if (/gnu\/linux|linux|steamos|ubuntu|debian/.test(platformText)) platforms.push("linux");
+        if (/android/.test(platformText)) platforms.push("android");
+        if (/ios|ipados|iphone|ipad/.test(platformText)) platforms.push("ios");
+
+        var license = "unknown";
+        if (/freemium/.test(licenseText)) license = "freemium";
+        else if (/gpl|lgpl|agpl|apache license|mit license|bsd [23]|mpl|open source|codigo abierto|software libre/.test(licenseText)) license = "libre";
+        else if (/propietari|closed source/.test(licenseText)) license = "proprietary";
+        else if (/freeware|gratuit|sin coste|sin costo/.test(licenseText)) license = "freeware";
+
+        var profileText = norm(audienceText);
+        var profiles = [];
+        if (/jugador|videojuego|gaming|gamer/.test(profileText)) profiles.push("gaming");
+        if (/desarrollador|programador|desarrollo|programacion/.test(profileText)) profiles.push("development");
+        if (/artista|disen|creador|animador|modelado|fotograf|ilustr/.test(profileText)) profiles.push("creative");
+        if (/administrador|tecnico|soporte|sistemas|redes|mantenimiento/.test(profileText)) profiles.push("admin");
+        if (/seguridad|privacidad|ciberseguridad|credenciales/.test(profileText)) profiles.push("security");
+        if (/audio|musica|video|edicion|streaming|sonido/.test(profileText)) profiles.push("multimedia");
+        if (/productividad|oficina|organizacion|notas|estudiante|profesional|documentos/.test(profileText)) profiles.push("productivity");
+
+        var portable = "unknown";
+        if (/no (?:dispone|existe|hay|incluye).{0,45}(?:portable|portatil)|(?:portable|portatil).{0,35}no disponible/.test(installText)) portable = "no";
+        else if (/portable|portatil/.test(installText)) portable = "yes";
+        return { platforms: platforms, license: license, profiles: profiles, portable: portable };
+    }
+
+    function loadCardMetadata(card) {
+        if (metadata.has(card)) return Promise.resolve(metadata.get(card));
+        var link = card.querySelector(".library-card-link");
+        if (!link) {
+            var empty = { platforms: [], license: "unknown", profiles: [], portable: "unknown" };
+            metadata.set(card, empty);
+            return Promise.resolve(empty);
+        }
+        return fetch(link.href, { credentials: "same-origin" })
+            .then(function (response) {
+                if (!response.ok) throw new Error("HTTP " + response.status);
+                return response.text();
+            })
+            .then(extractMetadata)
+            .catch(function () {
+                return { platforms: [], license: "unknown", profiles: [], portable: "unknown" };
+            })
+            .then(function (value) {
+                metadata.set(card, value);
+                return value;
+            });
+    }
+
+    function loadAllMetadata() {
+        if (metadataPromise) return metadataPromise;
+        var queue = cards.slice();
+        var completed = 0;
+        if (status) status.textContent = "Consultando metadatos de las fichas…";
+        function nextBatch() {
+            var batch = queue.splice(0, 8);
+            if (!batch.length) return Promise.resolve();
+            return Promise.all(batch.map(loadCardMetadata)).then(function () {
+                completed += batch.length;
+                if (status) status.textContent = "Metadatos consultados: " + completed + " / " + cards.length;
+                return nextBatch();
+            });
+        }
+        metadataPromise = nextBatch().then(function () {
+            if (status) status.textContent = "Filtros basados en la información publicada en cada ficha. Los datos no documentados se mantienen como tales.";
+        }).catch(function () {
+            metadataPromise = null;
+            if (status) status.textContent = "No se pudieron consultar todas las fichas. Los resultados sin metadatos se mostrarán como no documentados.";
+        });
+        return metadataPromise;
+    }
+
+    if (categoryFilter) {
+        var seenCategories = new Set();
+        categories.forEach(function (category) {
+            var title = category.querySelector(".library-category-title");
+            var value = title ? title.textContent.trim() : "";
+            if (!value || seenCategories.has(value)) return;
+            seenCategories.add(value);
+            var option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            categoryFilter.appendChild(option);
+        });
+    }
+
+    function filter() {
+        var query = norm(input.value.trim());
+        var categoryValue = categoryFilter ? categoryFilter.value : "";
+        var platformValue = platformFilter ? platformFilter.value : "";
+        var licenseValue = licenseFilter ? licenseFilter.value : "";
+        var profileValue = profileFilter ? profileFilter.value : "";
+        var portableValue = portableFilter ? portableFilter.value : "";
+        var needsMetadata = Boolean(platformValue || licenseValue || profileValue || portableValue);
+        if (needsMetadata && metadata.size < cards.length) {
+            loadAllMetadata().then(filter);
+            return;
+        }
+
+        var visible = 0;
+        categories.forEach(function (category) {
+            var count = 0;
+            category.querySelectorAll("[data-app-card]").forEach(function (card) {
+                var haystack = card.getAttribute("data-search") || card.textContent;
+                var meta = metadata.get(card) || { platforms: [], license: "unknown", profiles: [], portable: "unknown" };
+                var categoryTitle = category.querySelector(".library-category-title");
+                var categoryName = categoryTitle ? categoryTitle.textContent.trim() : "";
+                var matches = (!query || norm(haystack).indexOf(query) !== -1) &&
+                    (!categoryValue || categoryName === categoryValue) &&
+                    (!platformValue || meta.platforms.indexOf(platformValue) !== -1) &&
+                    (!licenseValue || meta.license === licenseValue) &&
+                    (!profileValue || meta.profiles.indexOf(profileValue) !== -1) &&
+                    (!portableValue || meta.portable === portableValue);
+                card.hidden = !matches;
+                if (matches) { visible++; count++; }
+            });
+            category.hidden = count === 0;
+            var details = category.querySelector("details");
+            if (details) details.open = Boolean(query || categoryValue || needsMetadata);
+        });
+        result.textContent = visible + (visible === 1 ? " resultado" : " resultados");
+    }
+
+    input.addEventListener("input", filter);
+    input.addEventListener("search", filter);
+    [categoryFilter, platformFilter, licenseFilter, profileFilter, portableFilter].forEach(function (control) {
+        if (control) control.addEventListener("change", filter);
+    });
+    filter();
+})();
 /* Logotipos vectoriales de marca disponibles localmente. */
 (function(){
 "use strict";
