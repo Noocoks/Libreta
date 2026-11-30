@@ -67,6 +67,10 @@ Los siguientes iconos de aplicación se toman del tema [Papirus](https://github.
 
 `sunshine.svg` procede de [Homarr Dashboard Icons](https://github.com/homarr-labs/dashboard-icons/blob/main/svg/sunshine.svg), proyecto distribuido bajo Apache 2.0. Es una representación comunitaria para identificación del software, no un recurso oficial de LizardByte. La licencia del repositorio se conserva en `LICENSE-HOMARR.txt`; las marcas siguen perteneciendo a sus titulares.
 
+## Icono comunitario de Vysor
+
+`vysor.svg` procede del tema [ii-icon-pack](https://github.com/P3DROVFX/ii-icon-pack), distribuido bajo GNU GPL v3. Se conserva como icono comunitario de identificación, no como logotipo oficial del editor. La licencia GPL v3 ya se incluye en `LICENSE-PAPIRUS.txt`.
+
 ## Criterios de mantenimiento
 
 - No redibujar ni deformar las marcas.
