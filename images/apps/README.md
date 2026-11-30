@@ -99,6 +99,7 @@ Los iconos de esta sección se extraen de los ejecutables o paquetes de distribu
 | `everything.ico` | voidtools — paquete oficial de iconos de Everything |
 | `neuralagent.png` | ProductCool listing for NeuralAgent; image supplied for its Product Hunt product listing |
 | `wiztree.png` | Chocolatey community package — extracted WizTree application icon; package references Antibody Software official release |
+| `wintoys.png` | Microsoft Store — ficha oficial de Wintoys (Product ID 9P8LTPGCBZXD), tile 300 px |
 
 ## Criterios de mantenimiento
 
