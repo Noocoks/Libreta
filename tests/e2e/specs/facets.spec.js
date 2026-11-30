@@ -287,6 +287,51 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos que coincidan");
     });
 
+    test("el diccionario no desborda en los anchos y orientaciones de referencia", async ({ page }) => {
+        for (const viewport of [
+            { width: 320, height: 740 },
+            { width: 390, height: 844 },
+            { width: 768, height: 1024 },
+            { width: 1024, height: 768 },
+            { width: 1366, height: 900 },
+            { width: 844, height: 390 }
+        ]) {
+            await page.setViewportSize(viewport);
+            await page.goto("wiki.html");
+            await expectTreeReady(page);
+            await page.locator("#facet-trigger").click();
+            await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+            await page.locator("#tree_search").fill("API");
+            await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
+            const metrics = await page.evaluate(() => ({
+                viewport: document.documentElement.clientWidth,
+                document: document.documentElement.scrollWidth,
+                cards: Array.from(document.querySelectorAll(".facet-dictionary-entry")).map(card => {
+                    const rect = card.getBoundingClientRect();
+                    return { left: rect.left, right: rect.right };
+                })
+            }));
+            expect(metrics.document).toBeLessThanOrEqual(metrics.viewport);
+            expect(metrics.cards.every(card => card.left >= 0 && card.right <= metrics.viewport)).toBe(true);
+        }
+    });
+
+    test("el diccionario conserva el contenido al ampliar el tamaño de texto al 200 %", async ({ page }) => {
+        await page.setViewportSize({ width: 768, height: 1024 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await page.locator("#facet-trigger").click();
+        await page.locator("#facet-menu").getByRole("button", { name: /Diccionario técnico/ }).click();
+        await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+        await page.locator("#tree_search").fill("API");
+        await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
+        const width = await page.evaluate(() => ({
+            viewport: document.documentElement.clientWidth,
+            document: document.documentElement.scrollWidth
+        }));
+        expect(width.document).toBeLessThanOrEqual(width.viewport);
+    });
+
     test("la portada mantiene las cuatro facetas dentro del ancho en móviles estrechos", async ({ page }) => {
         for (const width of [320, 360, 390, 768]) {
             await page.setViewportSize({ width, height: 844 });
