@@ -2,10 +2,21 @@
 
 > Estado: investigación inicial. Este documento es una cola editorial; no significa que todas las aplicaciones estén aprobadas para publicación. Antes de crear una ficha se comprobarán mantenimiento, compatibilidad real, modalidad gratuita, licencia, privacidad, descarga oficial y solapamiento con el catálogo existente.
 
+## Política de coste y licencia (criterio preferente)
+
+La prioridad editorial será:
+
+1. **Código abierto / software libre:** primera opción. Registrar licencia exacta cuando esté confirmada (SPDX cuando proceda).
+2. **Gratuito y propietario:** aceptable si ofrece gratuitamente la función principal descrita, sin caducidad ni obligación de suscripción. Identificarlo claramente como freeware, no como open source.
+3. **Freemium:** aceptable solo si el nivel gratuito es realmente útil y no bloquea la función esencial que justifica recomendar la aplicación. Explicar límites y funciones de pago.
+4. **De pago / prueba temporal:** excluir por defecto. Solo considerar una excepción si resuelve una necesidad importante sin una alternativa libre o gratuita razonable; la excepción debe justificarse y no presentarse como recomendación principal.
+
+No recomendar compras, suscripciones, licencias premium ni pruebas que luego exijan pagar para conservar la función básica. Antes de publicar, comprobar que el precio y las condiciones siguen vigentes. «Gratis» no equivale a «código abierto», y «open source» no garantiza por sí solo que todos los servicios, complementos o funciones estén libres de coste.
+
 ## Criterios de inclusión
 
 - Resolver una necesidad concreta, aunque sea pequeña: comodidad, accesibilidad, productividad, organización, captura, personalización o experiencia de uso.
-- Tener una modalidad gratuita funcional y una fuente oficial verificable. No se incluyen productos exclusivamente de pago ni pruebas temporales como si fueran gratuitos.
+- Priorizar software libre y de código abierto. Aceptar freeware y freemium solo según la política de coste anterior y con límites transparentes; excluir pruebas temporales y productos de pago por defecto.
 - Mantener actividad razonable o, si es una utilidad estable sin desarrollo frecuente, justificar que sigue siendo funcional y segura.
 - Evitar duplicados: si dos aplicaciones cubren la misma tarea, explicar qué aporta cada una y presentar alternativas, no una lista inflada.
 - Clasificar por el uso principal y el perfil destinatario, no por una asociación técnica secundaria.
