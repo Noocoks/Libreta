@@ -2,7 +2,7 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **106 aplicaciones**.
+Total registrado: **107 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
 | --- | --- |
@@ -71,6 +71,7 @@ Total registrado: **106 aplicaciones**.
 | PDFgear | pdfgear |
 | Peace | peace |
 | Playnite | playnite |
+| Portmaster | portmaster |
 | PowerToys | powertoys |
 | Process Explorer (Procexp) | process-explorer-procexp |
 | Proton VPN | proton-vpn |
