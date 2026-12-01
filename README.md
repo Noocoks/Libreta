@@ -85,7 +85,7 @@ La información se organiza en árboles y espacios especializados para que cada 
 | **Ciberseguridad** | Reconocimiento, redes, OSINT, auditoría, análisis y prácticas de seguridad. |
 | **Android** | ADB, Fastboot, herramientas, sistemas, personalización y procedimientos. |
 | **Inteligencia artificial** | Modelos, APIs, asistentes, integración y automatización. |
-| **Diccionario** | Conceptos técnicos, definiciones, alias y relaciones entre términos. |
+| **Diccionario** | 21 conceptos técnicos, definiciones, alias y relaciones entre términos. |
 | **Biblioteca de aplicaciones** | Catálogo general de software organizado por sectores y casos de uso. |
 | **Modding** | Recursos, herramientas y documentación específica de modificación y personalización. |
 
@@ -324,9 +324,9 @@ npm run test:e2e
 npm run test:e2e:responsive
 
 # Un motor concreto
-npx playwright test --project="Firefox Desktop"
-npx playwright test --project="Chromium Desktop"
-npx playwright test --project="WebKit Desktop"
+npm run test:e2e:firefox
+npm run test:e2e:chromium
+npm run test:e2e:webkit
 
 # Ver el informe HTML
 npm run test:e2e:report
