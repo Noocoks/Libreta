@@ -7,7 +7,9 @@
     var categories = Array.prototype.slice.call(document.querySelectorAll("[data-library-category]"));
     var categoryFilter = document.getElementById("application-filter-category");
     var platformFilter = document.getElementById("application-filter-platform");
-    var licenseFilter = document.getElementById("application-filter-license");
+    var licenseTypeFilter = document.getElementById("application-filter-license-type");
+    var licenseStatusFilter = document.getElementById("application-filter-license-status");
+    var pricingFilter = document.getElementById("application-filter-pricing");
     var profileFilter = document.getElementById("application-filter-profile");
     var portableFilter = document.getElementById("application-filter-portable");
     if (!input || !result) return;
@@ -38,7 +40,8 @@
         });
         var audienceText = audience ? audience.textContent.replace(/^[^:]+:\s*/, "") : "";
         var platformText = norm((platform ? platform.textContent.replace(/^[^:]+:\s*/, "") : "") + " " + sectionText(doc, /compatibilidad y estado/i));
-        var licenseModelMeta = doc.querySelector('meta[name="application-license-model"]');
+        var licenseTypeMeta = doc.querySelector('meta[name="application-license-type"]');
+        var pricingMeta = doc.querySelector('meta[name="application-pricing-model"]');
         var installText = norm(sectionText(doc, /instalacion|configuracion/i));
         var platforms = [];
         if (/windows|win32|win64/.test(platformText)) platforms.push("windows");
@@ -47,9 +50,12 @@
         if (/android/.test(platformText)) platforms.push("android");
         if (/ios|ipados|iphone|ipad/.test(platformText)) platforms.push("ios");
 
-        var allowedLicenseModels = ["libre", "proprietary", "freeware", "freemium", "unknown"];
-        var license = licenseModelMeta ? (licenseModelMeta.getAttribute("content") || "").trim() : "unknown";
-        if (allowedLicenseModels.indexOf(license) === -1) license = "unknown";
+        var allowedLicenseTypes = ["open-source", "proprietary", "source-available", "unknown"];
+        var allowedPricingModels = ["free", "freemium", "paid", "subscription", "trial", "unknown"];
+        var licenseType = licenseTypeMeta ? (licenseTypeMeta.getAttribute("content") || "").trim() : null;
+        var pricingModel = pricingMeta ? (pricingMeta.getAttribute("content") || "").trim() : "unknown";
+        if (licenseType !== null && allowedLicenseTypes.indexOf(licenseType) === -1) licenseType = null;
+        if (allowedPricingModels.indexOf(pricingModel) === -1) pricingModel = "unknown";
 
         var profileText = norm(audienceText);
         var profiles = [];
@@ -64,7 +70,7 @@
         var portable = "unknown";
         if (/no (?:dispone|existe|hay|incluye).{0,45}(?:portable|portatil)|(?:portable|portatil).{0,35}no disponible/.test(installText)) portable = "no";
         else if (/portable|portatil/.test(installText)) portable = "yes";
-        return { platforms: platforms, license: license, profiles: profiles, portable: portable };
+        return { platforms: platforms, licenseType: licenseType, licenseStatus: "unverified", pricingModel: pricingModel, profiles: profiles, portable: portable };
     }
 
     function cardSlug(card) {
@@ -138,7 +144,7 @@
                         return { card: card, error: item && item.error ? item.error : "La ficha no llegó desde el documento principal." };
                     }
                     try {
-                        return { card: card, value: extractMetadata(item.html) };
+                        return { card: card, value: extractMetadata(item.html), licenseStatus: item.licenseStatus };
                     } catch (error) {
                         return { card: card, error: "No se pudieron interpretar sus metadatos." };
                     }
@@ -148,13 +154,32 @@
             sourcePromise = Promise.all(cards.map(loadCardMetadata));
         }
 
-        metadataPromise = sourcePromise.then(function (results) {
+        var licenseStatusPromise = window.parent === window
+            ? fetch("../../../res/json/application-audit.json", { credentials: "same-origin" })
+                .then(function (response) {
+                    if (!response.ok) throw new Error("HTTP " + response.status);
+                    return response.json();
+                })
+                .then(function (audit) {
+                    var bySlug = new Map();
+                    (Array.isArray(audit.applications) ? audit.applications : []).forEach(function (record) {
+                        if (record && typeof record.id === "string" && (record.licenseStatus === "verified" || record.licenseStatus === "unverified")) {
+                            bySlug.set(record.id, record.licenseStatus);
+                        }
+                    });
+                    return bySlug;
+                })
+            : Promise.resolve(null);
+        metadataPromise = Promise.all([sourcePromise, licenseStatusPromise]).then(function (loaded) {
+            var results = loaded[0];
+            var licenseStatuses = loaded[1];
             var failures = [];
             results.forEach(function (item) {
                 if (item && item.card && item.value) {
+                    item.value.licenseStatus = item.licenseStatus || (licenseStatuses && licenseStatuses.get(cardSlug(item.card))) || "unverified";
                     metadata.set(item.card, item.value);
                 } else if (item && item.card) {
-                    metadata.set(item.card, { platforms: [], license: "unknown", profiles: [], portable: "unknown" });
+                    metadata.set(item.card, { platforms: [], licenseType: null, licenseStatus: (item && item.licenseStatus) || (licenseStatuses && licenseStatuses.get(cardSlug(item.card))) || "unverified", pricingModel: "unknown", profiles: [], portable: "unknown" });
                     failures.push(cardSlug(item.card));
                 }
             });
@@ -162,14 +187,14 @@
             if (status) {
                 status.textContent = failures.length
                     ? "No se pudieron consultar " + failures.length + " fichas: " + failures.slice(0, 5).join(", ") + (failures.length > 5 ? "…" : "") + ". Los datos no disponibles no se consideran verificados."
-                    : "Filtros basados en la información publicada; el filtro de licencia usa metadatos estructurados confirmados y las aplicaciones sin clasificación explícita figuran como no documentadas.";
+                    : "La licencia pendiente de revisión se distingue de una clasificación desconocida tras la revisión; el precio se muestra por separado.";
             }
         }).catch(function (error) {
             metadataLoaded = true;
             cards.forEach(function (card) {
-                if (!metadata.has(card)) metadata.set(card, { platforms: [], license: "unknown", profiles: [], portable: "unknown" });
+                if (!metadata.has(card)) metadata.set(card, { platforms: [], licenseType: null, licenseStatus: "unverified", pricingModel: "unknown", profiles: [], portable: "unknown" });
             });
-            if (status) status.textContent = "No se pudieron consultar las fichas: " + (error && error.message ? error.message : "error desconocido") + ".";
+            if (status) status.textContent = "No se pudieron consultar los metadatos de licencia: " + (error && error.message ? error.message : "error desconocido") + ".";
         });
         return metadataPromise;
     }
@@ -192,10 +217,12 @@
         var query = norm(input.value.trim());
         var categoryValue = categoryFilter ? categoryFilter.value : "";
         var platformValue = platformFilter ? platformFilter.value : "";
-        var licenseValue = licenseFilter ? licenseFilter.value : "";
+        var licenseTypeValue = licenseTypeFilter ? licenseTypeFilter.value : "";
+        var licenseStatusValue = licenseStatusFilter ? licenseStatusFilter.value : "";
+        var pricingValue = pricingFilter ? pricingFilter.value : "";
         var profileValue = profileFilter ? profileFilter.value : "";
         var portableValue = portableFilter ? portableFilter.value : "";
-        var needsMetadata = Boolean(platformValue || licenseValue || profileValue || portableValue);
+        var needsMetadata = Boolean(platformValue || licenseTypeValue || licenseStatusValue || pricingValue || profileValue || portableValue);
         if (needsMetadata && !metadataLoaded) {
             loadAllMetadata().then(filter);
             return;
@@ -206,13 +233,15 @@
             var count = 0;
             category.querySelectorAll("[data-app-card]").forEach(function (card) {
                 var haystack = card.getAttribute("data-search") || card.textContent;
-                var meta = metadata.get(card) || { platforms: [], license: "unknown", profiles: [], portable: "unknown" };
+                var meta = metadata.get(card) || { platforms: [], licenseType: null, licenseStatus: "unverified", pricingModel: "unknown", profiles: [], portable: "unknown" };
                 var categoryTitle = category.querySelector(".library-category-title");
                 var categoryName = categoryTitle ? categoryTitle.textContent.trim() : "";
                 var matches = (!query || norm(haystack).indexOf(query) !== -1) &&
                     (!categoryValue || categoryName === categoryValue) &&
                     (!platformValue || meta.platforms.indexOf(platformValue) !== -1) &&
-                    (!licenseValue || meta.license === licenseValue) &&
+                    (!licenseTypeValue || meta.licenseType === licenseTypeValue) &&
+                    (!licenseStatusValue || meta.licenseStatus === licenseStatusValue) &&
+                    (!pricingValue || meta.pricingModel === pricingValue) &&
                     (!profileValue || meta.profiles.indexOf(profileValue) !== -1) &&
                     (!portableValue || meta.portable === portableValue);
                 card.hidden = !matches;
@@ -222,7 +251,7 @@
             var details = category.querySelector("details");
             if (details) details.open = Boolean(query || categoryValue || needsMetadata);
         });
-        var hasFilters = Boolean(query || categoryValue || platformValue || licenseValue || profileValue || portableValue);
+        var hasFilters = Boolean(query || categoryValue || platformValue || licenseTypeValue || licenseStatusValue || pricingValue || profileValue || portableValue);
         result.textContent = !hasFilters
             ? visible + " aplicaciones disponibles"
             : visible + (visible === 1 ? " resultado" : " resultados");
@@ -230,7 +259,7 @@
 
     input.addEventListener("input", filter);
     input.addEventListener("search", filter);
-    [categoryFilter, platformFilter, licenseFilter, profileFilter, portableFilter].forEach(function (control) {
+    [categoryFilter, platformFilter, licenseTypeFilter, licenseStatusFilter, pricingFilter, profileFilter, portableFilter].forEach(function (control) {
         if (control) control.addEventListener("change", filter);
     });
     filter();
@@ -239,6 +268,7 @@
 (function(){
 "use strict";
 var icons={
+"portmaster":"portmaster",
 "wintoys":"wintoys",
 "neuralagent":"neuralagent",
 "wiztree":"wiztree",

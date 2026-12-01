@@ -372,9 +372,12 @@
                 typeof data.requestId !== "string" || data.requestId.length > 100 ||
                 !Array.isArray(data.slugs)) return;
 
+            // Límite defensivo con margen para ampliar la Biblioteca sin truncar
+            // silenciosamente las fichas actuales al añadir nuevas aplicaciones.
+            var MAX_APPLICATION_METADATA_SLUGS = 250;
             var slugs = Array.from(new Set(data.slugs.filter(function (slug) {
                 return typeof slug === "string" && /^[a-z0-9-]{1,80}$/.test(slug);
-            }))).slice(0, 106);
+            }))).slice(0, MAX_APPLICATION_METADATA_SLUGS);
 
             var script = document.querySelector('script[src*="/res/js/facets.js"]');
             var projectRoot = script
@@ -402,8 +405,30 @@
                 });
             }
 
-            fetchBatches(0, []).then(function (items) {
+            var auditPromise = fetch(new URL("res/json/application-audit.json", projectRoot).href, { credentials: "same-origin" })
+                .then(function (response) {
+                    if (!response.ok) throw new Error("HTTP " + response.status);
+                    return response.json();
+                })
+                .then(function (audit) {
+                    var statuses = new Map();
+                    (Array.isArray(audit.applications) ? audit.applications : []).forEach(function (record) {
+                        if (record && typeof record.id === "string" &&
+                            (record.licenseStatus === "verified" || record.licenseStatus === "unverified")) {
+                            statuses.set(record.id, record.licenseStatus);
+                        }
+                    });
+                    return statuses;
+                })
+                .catch(function () { return new Map(); });
+
+            Promise.all([fetchBatches(0, []), auditPromise]).then(function (loaded) {
                 if (frame.contentWindow !== event.source) return;
+                var items = loaded[0];
+                var statuses = loaded[1];
+                items.forEach(function (item) {
+                    item.licenseStatus = statuses.get(item.slug) || "unverified";
+                });
                 frame.contentWindow.postMessage({
                     type: "application-metadata-response",
                     requestId: data.requestId,

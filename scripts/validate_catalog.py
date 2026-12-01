@@ -84,7 +84,7 @@ SUPPORTED_SPDX_LICENSE_IDS = {
     "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0", "CC0-1.0", "CC-BY-4.0",
     "CDDL-1.0", "EPL-2.0", "EUPL-1.2", "GFDL-1.3-only",
     "GFDL-1.3-or-later", "GPL-2.0-only", "GPL-2.0-or-later",
-    "GPL-3.0-only", "GPL-3.0-or-later", "ISC", "LGPL-2.1-only",
+    "GPL-3.0", "GPL-3.0-only", "GPL-3.0-or-later", "ISC", "LGPL-2.1-only",
     "LGPL-2.1-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later",
     "MIT", "MPL-2.0", "Unlicense", "Zlib",
 }
@@ -95,12 +95,47 @@ def is_supported_spdx_license_id(value: object) -> bool:
     return isinstance(value, str) and value in SUPPORTED_SPDX_LICENSE_IDS
 
 
-SUPPORTED_LICENSE_MODELS = {"libre", "proprietary", "freeware", "freemium", "unknown"}
+SUPPORTED_LICENSE_TYPES = {"open-source", "proprietary", "source-available", "unknown"}
+SUPPORTED_PRICING_MODELS = {"free", "freemium", "paid", "subscription", "trial", "unknown"}
+SUPPORTED_LICENSE_STATUSES = {"verified", "unverified"}
 
 
-def is_supported_license_model(value: object) -> bool:
-    """Comprueba un modelo de distribución explícito y normalizado."""
-    return isinstance(value, str) and value in SUPPORTED_LICENSE_MODELS
+def is_supported_license_type(value: object) -> bool:
+    """Comprueba la naturaleza de la licencia, no el precio del producto."""
+    return isinstance(value, str) and value in SUPPORTED_LICENSE_TYPES
+
+
+def is_supported_pricing_model(value: object) -> bool:
+    """Comprueba el modelo económico o de acceso al producto."""
+    return isinstance(value, str) and value in SUPPORTED_PRICING_MODELS
+
+def validate_license_metadata(record: dict) -> list[str]:
+    """Valida coherencia entre verificación de licencia, tipo, SPDX y repositorio."""
+    errors: list[str] = []
+    app_id = record.get("id")
+    status = record.get("licenseStatus")
+    license_type = record.get("licenseType")
+    spdx = record.get("licenseSpdx")
+    repository = record.get("licenseRepository")
+
+    if status not in SUPPORTED_LICENSE_STATUSES:
+        errors.append(f"licenseStatus no válido para {app_id!r}; usa verified o unverified.")
+    elif status == "unverified":
+        if license_type is not None or spdx is not None or repository is not None:
+            errors.append(f"Metadatos de licencia contradictorios para {app_id!r}: una licencia sin verificar no puede declarar tipo, SPDX ni repositorio.")
+    elif not is_supported_license_type(license_type):
+        errors.append(f"licenseType obligatorio y válido para {app_id!r} cuando licenseStatus es verified.")
+
+    if license_type == "open-source" and not spdx:
+        errors.append(f"La aplicación {app_id!r} marcada open-source necesita licenseSpdx confirmado.")
+    if spdx is not None and not is_supported_spdx_license_id(spdx):
+        errors.append(f"licenseSpdx no admitido para {app_id!r}: {spdx!r}.")
+    if repository is not None:
+        if not isinstance(repository, str) or not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?", repository):
+            errors.append(f"licenseRepository no válido para {app_id!r}: debe ser la URL canónica del repositorio principal.")
+    if spdx is not None and not repository:
+        errors.append(f"La ficha {app_id!r} necesita licenseRepository para contrastar la licencia SPDX.")
+    return errors
 
 
 def validate_svg_file(svg_path: Path, root: Path = ROOT) -> list[str]:
@@ -285,25 +320,35 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
             continue
         if record.get("status") not in allowed_status:
             errors.append(f"Estado de auditoría desconocido para {record.get('id')!r}.")
-        license_model = record.get("licenseModel")
-        if license_model is not None and not is_supported_license_model(license_model):
-            errors.append(f"licenseModel no válido para {record.get('id')!r}.")
+        if "licenseModel" in record:
+            errors.append(f"Campo obsoleto licenseModel en {record.get('id')!r}; usa licenseType y pricingModel.")
+        errors.extend(validate_license_metadata(record))
+        license_type = record.get("licenseType")
+        pricing_model = record.get("pricingModel")
+        if license_type is not None and not is_supported_license_type(license_type):
+            errors.append(f"licenseType no válido para {record.get('id')!r}.")
+        if pricing_model is not None and not is_supported_pricing_model(pricing_model):
+            errors.append(f"pricingModel no válido para {record.get('id')!r}.")
         detail_path = record.get("path")
         if isinstance(detail_path, str) and (root / detail_path).is_file():
             detail_html = (root / detail_path).read_text(encoding="utf-8")
-            model_meta = re.search(
-                r'<meta\s+name=["\']application-license-model["\']\s+content=["\']([^"\']+)["\']',
-                detail_html,
-                re.IGNORECASE,
-            )
-            page_model = model_meta.group(1) if model_meta else None
-            if (license_model is not None and page_model != license_model) or (page_model is not None and license_model is None):
-                errors.append(
-                    f"licenseModel desincronizado para {record.get('id')!r}: "
-                    "application-audit.json y la ficha deben coincidir."
+            for field, meta_name, expected, validator_fn in (
+                ("licenseType", "application-license-type", license_type, is_supported_license_type),
+                ("pricingModel", "application-pricing-model", pricing_model, is_supported_pricing_model),
+            ):
+                meta_match = re.search(
+                    rf'<meta\s+name=["\']{re.escape(meta_name)}["\']\s+content=["\']([^"\']+)["\']',
+                    detail_html,
+                    re.IGNORECASE,
                 )
-            if page_model is not None and not is_supported_license_model(page_model):
-                errors.append(f"application-license-model no válido en {detail_path}.")
+                actual = meta_match.group(1) if meta_match else None
+                if actual != expected:
+                    errors.append(
+                        f"{field} desincronizado para {record.get('id')!r}: "
+                        f"el JSON y {meta_name} deben coincidir."
+                    )
+                if actual is not None and not validator_fn(actual):
+                    errors.append(f"{meta_name} no válido en {detail_path}.")
         license_spdx = record.get("licenseSpdx")
         if license_spdx is not None and not is_supported_spdx_license_id(license_spdx):
             errors.append(
@@ -311,6 +356,20 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
                 "debe ser un identificador individual de la lista SPDX habitual; "
                 "las expresiones compuestas aún no están soportadas."
             )
+        if isinstance(detail_path, str) and (root / detail_path).is_file():
+            spdx_meta = re.search(
+                r'<meta\s+name=["\']application-license-spdx["\']\s+content=["\']([^"\']+)["\']',
+                detail_html,
+                re.IGNORECASE,
+            )
+            page_spdx = spdx_meta.group(1) if spdx_meta else None
+            if page_spdx != license_spdx:
+                errors.append(
+                    f"licenseSpdx desincronizado para {record.get('id')!r}: "
+                    "application-audit.json y application-license-spdx deben coincidir."
+                )
+            if page_spdx is not None and not is_supported_spdx_license_id(page_spdx):
+                errors.append(f"application-license-spdx no válido en {detail_path}.")
         sources = record.get("sources")
         license_repository = record.get("licenseRepository")
         valid_sources = sources if isinstance(sources, list) else []
@@ -340,7 +399,7 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
             errors.append(f"La ficha parcialmente verificada {record.get('id')!r} necesita fecha y fuentes.")
         if record.get("status") == "pending" and record.get("lastVerified") is not None:
             errors.append(f"La ficha pendiente {record.get('id')!r} no puede tener fecha de verificación.")
-    if audit.get("version") != 1 or not isinstance(audit.get("updated"), str):
+    if audit.get("version") != 3 or not isinstance(audit.get("updated"), str):
         errors.append("Metadatos de application-audit.json no válidos.")
     else:
         try:

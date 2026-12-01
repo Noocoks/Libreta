@@ -3,7 +3,11 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from scripts.validate_catalog import CatalogParser, validate_svg_file, MAX_SVG_BYTES, is_supported_spdx_license_id, is_supported_license_model
+from scripts.validate_catalog import (
+    CatalogParser, validate_svg_file, MAX_SVG_BYTES,
+    is_supported_spdx_license_id, is_supported_license_type, is_supported_pricing_model,
+    validate_license_metadata,
+)
 from scripts.audit_documentation import audit_documentation, github_repository_url, repository_license_mismatch
 
 
@@ -117,6 +121,7 @@ class SpdxIdentifierTests(unittest.TestCase):
     def test_accepts_common_official_spdx_identifier(self):
         self.assertTrue(is_supported_spdx_license_id('MIT'))
         self.assertTrue(is_supported_spdx_license_id('GPL-3.0-or-later'))
+        self.assertTrue(is_supported_spdx_license_id('GPL-3.0'))  # Identificador heredado devuelto por GitHub para Portmaster
 
     def test_rejects_unknown_identifier(self):
         self.assertFalse(is_supported_spdx_license_id('MadeUp-License-1.0'))
@@ -129,16 +134,53 @@ class SpdxIdentifierTests(unittest.TestCase):
         self.assertFalse(is_supported_spdx_license_id('MIT OR Apache-2.0'))
         self.assertFalse(is_supported_spdx_license_id('GPL-2.0-only WITH Classpath-exception-2.0'))
 
-class LicenseModelMetadataTests(unittest.TestCase):
-    def test_accepts_supported_distribution_models(self):
-        for model in ("libre", "proprietary", "freeware", "freemium", "unknown"):
-            with self.subTest(model=model):
-                self.assertTrue(is_supported_license_model(model))
+class LicenseMetadataTests(unittest.TestCase):
+    def test_accepts_supported_license_types(self):
+        for value in ("open-source", "proprietary", "source-available", "unknown"):
+            with self.subTest(value=value):
+                self.assertTrue(is_supported_license_type(value))
 
-    def test_rejects_unrecognized_distribution_models(self):
-        for model in ("free", "open-source", "paid", "", None):
-            with self.subTest(model=model):
-                self.assertFalse(is_supported_license_model(model))
+    def test_rejects_pricing_terms_as_license_types(self):
+        for value in ("free", "freemium", "paid", "subscription", "", None):
+            with self.subTest(value=value):
+                self.assertFalse(is_supported_license_type(value))
+
+    def test_accepts_supported_pricing_models(self):
+        for value in ("free", "freemium", "paid", "subscription", "trial", "unknown"):
+            with self.subTest(value=value):
+                self.assertTrue(is_supported_pricing_model(value))
+
+    def test_rejects_license_types_as_pricing_models(self):
+        for value in ("open-source", "proprietary", "source-available", "libre", "", None):
+            with self.subTest(value=value):
+                self.assertFalse(is_supported_pricing_model(value))
+
+
+class LicenseStatusTests(unittest.TestCase):
+    def test_accepts_unverified_without_inventing_license_details(self):
+        self.assertEqual(validate_license_metadata({"id": "demo", "licenseStatus": "unverified"}), [])
+
+    def test_accepts_verified_open_source_with_spdx_and_canonical_repository(self):
+        record = {"id": "demo", "licenseStatus": "verified", "licenseType": "open-source", "licenseSpdx": "MIT", "licenseRepository": "https://github.com/example/demo"}
+        self.assertEqual(validate_license_metadata(record), [])
+
+    def test_rejects_unverified_record_with_inferred_license_claims(self):
+        errors = validate_license_metadata({"id": "demo", "licenseStatus": "unverified", "licenseType": "open-source"})
+        self.assertTrue(any("sin verificar" in error for error in errors))
+
+    def test_rejects_verified_without_license_type(self):
+        errors = validate_license_metadata({"id": "demo", "licenseStatus": "verified"})
+        self.assertTrue(any("licenseType obligatorio" in error for error in errors))
+
+    def test_rejects_open_source_without_confirmed_spdx(self):
+        errors = validate_license_metadata({"id": "demo", "licenseStatus": "verified", "licenseType": "open-source"})
+        self.assertTrue(any("necesita licenseSpdx" in error for error in errors))
+
+    def test_rejects_noncanonical_github_repository_urls(self):
+        for url in ("https://github.com/example/demo/tree/main", "https://github.com/example", "https://github.com.example.invalid/example/demo"):
+            with self.subTest(url=url):
+                errors = validate_license_metadata({"id": "demo", "licenseStatus": "verified", "licenseType": "proprietary", "licenseRepository": url})
+                self.assertTrue(any("URL canónica" in error for error in errors))
 
 
 class DocumentationAuditTests(unittest.TestCase):
@@ -179,6 +221,12 @@ class DocumentationAuditTests(unittest.TestCase):
         )
         self.assertIsNone(github_repository_url("https://github.com/topics/security"))
         self.assertIsNone(github_repository_url("https://example.org/project"))
+
+    def test_distinguishes_unverified_license_from_unknown_classification(self):
+        record = {**self.record, "licenseStatus": "unverified"}
+        findings = audit_documentation({"applications": [record]}, self.root, date(2026, 11, 30))
+        self.assertTrue(any(item["kind"] == "license-unverified" for item in findings))
+        self.assertFalse(any(item["kind"] == "license-baseline-missing" for item in findings))
 
     def test_flags_missing_license_baseline_for_human_verification(self):
         findings = audit_documentation({"applications": [dict(self.record)]}, self.root, date(2026, 11, 30))

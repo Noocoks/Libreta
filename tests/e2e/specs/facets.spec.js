@@ -1,5 +1,8 @@
 const { test, expect } = require("@playwright/test");
 const { expectTreeReady } = require("../helpers/tree");
+const { applicationAudit } = require("../helpers/application-catalog-data");
+const licenseStatusCount = value => applicationAudit.applications.filter(record => record.licenseStatus === value).length;
+const resultLabel = count => count + (count === 1 ? " resultado" : " resultados");
 
 async function openNavigation(page) {
     const toggle = page.locator("#tree_panel_toggle_btn");
@@ -299,18 +302,23 @@ test.describe("Selector de facetas", () => {
         await expect(blender).toBeHidden();
         await library.locator("#application-filter-category").selectOption("");
         await library.locator("#application-filter-platform").selectOption("linux");
-        await expect(library.locator("#application-filter-status")).toContainText("Filtros basados en la información publicada", { timeout: 20000 });
+        await expect(library.locator("#application-filter-status")).toContainText("pendiente de revisión", { timeout: 20000 });
         await expect(steam).toBeVisible();
         await expect(sevenZip).toBeHidden();
         await library.locator("#application-filter-platform").selectOption("");
-        await library.locator("#application-filter-license").selectOption("libre");
+        await library.locator("#application-filter-license-type").selectOption("open-source");
         await expect(blender).toBeVisible({ timeout: 20000 });
         await expect(steam).toBeHidden();
+        await library.locator("#application-filter-license-type").selectOption("");
+        await library.locator("#application-filter-license-status").selectOption("unverified");
+        await expect(library.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("unverified")));
+        await library.locator("#application-filter-license-status").selectOption("verified");
+        await expect(library.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("verified")));
     });
 
     test("los filtros de la Biblioteca se adaptan a móvil, tablet y escritorio", async ({ page }) => {
         // Cargar el catálogo una sola vez: repetir toda la navegación para cada
-        // viewport vuelve a descargar sus 106 iconos y hace expirar el timeout
+        // viewport vuelve a descargar los iconos del catálogo y hace expirar el timeout
         // global de WebKit sin aportar cobertura responsive adicional.
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
