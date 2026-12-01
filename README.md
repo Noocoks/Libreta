@@ -247,7 +247,7 @@ Playwright ejecuta la batería completa en tres motores. La cobertura responsive
 
 La batería comprueba interacciones de la interfaz, navegación, búsqueda, comportamiento responsive y componentes documentales. Los diagnósticos de Playwright se conservan como artefactos cuando el workflow se ejecuta.
 
-La ejecución de CI utiliza la imagen oficial de Playwright correspondiente a la versión fijada por el proyecto. Esta imagen ya incorpora Chromium, Firefox, WebKit y sus bibliotecas nativas: se evita instalar navegadores y descargar dependencias del sistema en cada job. Los tres motores se ejecutan en un único runner para no repetir instalaciones. Se evita lanzar una segunda copia de toda la batería en un viewport responsive, porque los casos móviles ya fijan sus dimensiones y se validan en responsive.spec.js.
+La ejecución de CI utiliza la imagen oficial de Playwright correspondiente a la versión fijada por el proyecto. Esta imagen ya incorpora Chromium, Firefox, WebKit y sus bibliotecas nativas: se evita instalar navegadores y descargar dependencias del sistema en cada job. Los tres motores se ejecutan en jobs paralelos. Chromium y Firefox instalan únicamente su navegador correspondiente; WebKit utiliza la imagen oficial de Playwright, que ya incluye sus bibliotecas nativas y evita el paso lento de apt-get. Se evita lanzar una segunda copia de toda la batería en un viewport responsive, porque los casos móviles ya fijan sus dimensiones y se validan en responsive.spec.js.
 
 Las pruebas de navegador se complementan con una fase previa de regresión: sintaxis JavaScript y pruebas unitarias.
 
