@@ -47,7 +47,7 @@ test.describe("Biblioteca de aplicaciones", () => {
         await licenseType.selectOption("unknown");
         await expect(page.locator("#application-results")).toHaveText("103 resultados");
         await expect(deeplCard).toBeVisible();
-        await expect(page.locator("#application-filter-status")).toContainText("metadatos explícitos");
+        await expect(page.locator("#application-filter-status")).toContainText("metadatos estructurados confirmados");
 
         await licenseType.selectOption("");
         await pricing.selectOption("free");
