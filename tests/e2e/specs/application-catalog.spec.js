@@ -27,22 +27,36 @@ test.describe("Biblioteca de aplicaciones", () => {
         }
     });
 
-    test("el filtro de licencia usa metadatos estructurados y no infiere desde el texto", async ({ page }) => {
+    test("los filtros separan naturaleza de licencia y modelo económico mediante metadatos explícitos", async ({ page }) => {
         await page.goto("subpags/software/apps/index.html");
         await page.locator("[data-library-category] details").evaluateAll(details => details.forEach(detail => { detail.open = true; }));
-        const filter = page.locator("#application-filter-license");
-        await filter.selectOption("libre");
-        await expect(page.locator("#application-results")).toHaveText("3 resultados");
-        for (const slug of ["brave", "blender", "vlc"]) {
+
+        const licenseType = page.locator("#application-filter-license-type");
+        const pricing = page.locator("#application-filter-pricing");
+        const deeplCard = page.locator("[data-app-card]").filter({ has: page.locator('a[href="./deepl.html"]') });
+        const portmasterCard = page.locator("[data-app-card]").filter({ has: page.locator('a[href="./portmaster.html"]') });
+
+        await licenseType.selectOption("open-source");
+        await expect(page.locator("#application-results")).toHaveText("4 resultados");
+        for (const slug of ["brave", "blender", "vlc", "portmaster"]) {
             const card = page.locator("[data-app-card]").filter({ has: page.locator('a[href="./' + slug + '.html"]') });
             await expect(card).toBeVisible();
         }
-        const deeplCard = page.locator("[data-app-card]").filter({ has: page.locator('a[href="./deepl.html"]') });
         await expect(deeplCard).toBeHidden();
-        await filter.selectOption("unknown");
+
+        await licenseType.selectOption("unknown");
         await expect(page.locator("#application-results")).toHaveText("103 resultados");
         await expect(deeplCard).toBeVisible();
-        await expect(page.locator("#application-filter-status")).toContainText("metadatos estructurados confirmados");
+        await expect(page.locator("#application-filter-status")).toContainText("metadatos explícitos");
+
+        await licenseType.selectOption("");
+        await pricing.selectOption("free");
+        await expect(page.locator("#application-results")).toHaveText("3 resultados");
+        await expect(portmasterCard).toBeHidden();
+
+        await pricing.selectOption("freemium");
+        await expect(page.locator("#application-results")).toHaveText("1 resultado");
+        await expect(portmasterCard).toBeVisible();
     });
 
 });
