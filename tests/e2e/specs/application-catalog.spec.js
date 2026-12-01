@@ -3,7 +3,8 @@ const { applicationAudit } = require("../helpers/application-catalog-data");
 
 const applicationRecords = applicationAudit.applications;
 const metadataCount = (field, value) => applicationRecords.filter(record => record[field] === value).length;
-const unknownLicenseCount = applicationRecords.filter(record => !record.licenseType || record.licenseType === "unknown").length;
+const unknownLicenseCount = applicationRecords.filter(record => record.licenseStatus === "verified" && record.licenseType === "unknown").length;
+const licenseStatusCount = value => applicationRecords.filter(record => record.licenseStatus === value).length;
 const resultLabel = count => count + (count === 1 ? " resultado" : " resultados");
 
 test.describe("Biblioteca de aplicaciones", () => {
@@ -39,6 +40,7 @@ test.describe("Biblioteca de aplicaciones", () => {
 
         const licenseType = page.locator("#application-filter-license-type");
         const pricing = page.locator("#application-filter-pricing");
+        const licenseStatus = page.locator("#application-filter-license-status");
         const deeplCard = page.locator("[data-app-card]").filter({ has: page.locator('a[href="./deepl.html"]') });
         const portmasterCard = page.locator("[data-app-card]").filter({ has: page.locator('a[href="./portmaster.html"]') });
 
@@ -52,8 +54,14 @@ test.describe("Biblioteca de aplicaciones", () => {
 
         await licenseType.selectOption("unknown");
         await expect(page.locator("#application-results")).toHaveText(resultLabel(unknownLicenseCount));
+        await licenseType.selectOption("");
+        await licenseStatus.selectOption("unverified");
+        await expect(page.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("unverified")));
         await expect(deeplCard).toBeVisible();
-        await expect(page.locator("#application-filter-status")).toContainText("metadatos estructurados confirmados");
+        await licenseStatus.selectOption("verified");
+        await expect(page.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("verified")));
+        await licenseStatus.selectOption("");
+        await expect(page.locator("#application-filter-status")).toContainText("pendiente de revisión");
 
         await licenseType.selectOption("");
         await pricing.selectOption("free");
