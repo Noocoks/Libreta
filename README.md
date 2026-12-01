@@ -237,17 +237,17 @@ El workflow quality-checks.yml valida, entre otras cosas:
 
 ### Pruebas E2E
 
-Playwright cubre seis proyectos:
+Playwright ejecuta la batería completa en tres motores. La cobertura responsive no se consigue repitiendo toda la suite con un viewport móvil fijo: las pruebas específicas ajustan explícitamente sus dimensiones y se ejecutan en cada motor.
 
-| Motor | Escritorio | Responsive |
-|---|:---:|:---:|
-| Chromium | ✓ | ✓ |
-| Firefox | ✓ | ✓ |
-| WebKit | ✓ | ✓ |
+| Motor | Cobertura |
+|---|---|
+| Chromium | Suite completa + breakpoints responsive |
+| Firefox | Suite completa + breakpoints responsive |
+| WebKit | Suite completa + breakpoints responsive |
 
 La batería comprueba interacciones de la interfaz, navegación, búsqueda, comportamiento responsive y componentes documentales. Los diagnósticos de Playwright se conservan como artefactos cuando el workflow se ejecuta.
 
-La ejecución de CI utiliza la imagen oficial de Playwright correspondiente a la versión fijada por el proyecto. Esta imagen ya incorpora Chromium, Firefox, WebKit y sus bibliotecas nativas: se evita instalar navegadores y descargar dependencias del sistema en cada job. Los seis proyectos se ejecutan en un único runner para no repetir instalaciones.
+La ejecución de CI utiliza la imagen oficial de Playwright correspondiente a la versión fijada por el proyecto. Esta imagen ya incorpora Chromium, Firefox, WebKit y sus bibliotecas nativas: se evita instalar navegadores y descargar dependencias del sistema en cada job. Los tres motores se ejecutan en un único runner para no repetir instalaciones. Se evita lanzar una segunda copia de toda la batería en un viewport responsive, porque los casos móviles ya fijan sus dimensiones y se validan en responsive.spec.js.
 
 Las pruebas de navegador se complementan con una fase previa de regresión: sintaxis JavaScript y pruebas unitarias.
 
@@ -319,6 +319,9 @@ python -m unittest discover -s tests/unit -v
 # Todos los proyectos E2E
 npx playwright install
 npm run test:e2e
+
+# Solo las pruebas de breakpoints responsive (en los tres motores)
+npm run test:e2e:responsive
 
 # Un motor concreto
 npx playwright test --project="Firefox Desktop"
