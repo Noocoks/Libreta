@@ -267,13 +267,36 @@ def compatibility_redirect_paths(root: Path = ROOT) -> set[str]:
             continue
         parser = LocalReferenceParser()
         try:
-            parser.feed(page.read_text(encoding="utf-8"))
+            html = page.read_text(encoding="utf-8")
+            parser.feed(html)
             parser.close()
         except (OSError, UnicodeDecodeError):
             continue
         expected_target = resolve_local_reference(page, expected_reference, root)
-        if expected_target and expected_target.is_file() and expected_reference in parser.references:
-            valid.add(source)
+        if not expected_target or not expected_target.is_file() or expected_reference not in parser.references:
+            continue
+
+        # La antigua ficha de Portmaster debe ser una redirección real y canónica,
+        # no una página huérfana que se permita solo por contener un enlace.
+        if source == "subpags/ciberseguridad/portmaster/index.html":
+            refresh = re.search(
+                r'<meta\\b(?=[^>]*http-equiv=["\\']refresh["\\'])'
+                r'(?=[^>]*content=["\\']\\s*0\\s*;\\s*url=([^"\\']+)["\\'])[^>]*>',
+                html,
+                re.IGNORECASE,
+            )
+            canonical = re.search(
+                r'<link\\b(?=[^>]*rel=["\\']canonical["\\'])'
+                r'(?=[^>]*href=["\\']([^"\\']+)["\\'])[^>]*>',
+                html,
+                re.IGNORECASE,
+            )
+            expected_suffix = "/" + expected_target.relative_to(root.resolve()).as_posix()
+            if (not refresh or refresh.group(1).strip() != expected_reference
+                    or not canonical
+                    or not urlsplit(canonical.group(1)).path.endswith(expected_suffix)):
+                continue
+        valid.add(source)
     return valid
 
 
