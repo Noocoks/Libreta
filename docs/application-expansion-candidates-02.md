@@ -45,3 +45,5 @@ Esta segunda pasada cruza candidatas con el inventario maestro de 106 fichas exi
 ## Siguiente control antes de crear fichas
 
 Volver a consultar el inventario maestro y el árbol en la rama de trabajo, confirmar que las candidatas no han entrado por otra PR, verificar versión y licencia actuales, comprobar el perfil de usuario y decidir la categoría final. No modificar contadores manualmente: deben derivarse del catálogo real y pasar los validadores existentes.
+
+> **Seguimiento editorial:** el registro estructurado y la fuente única de estados/puntuaciones está en [`application-candidate-register.json`](application-candidate-register.json). La rúbrica, pesos, umbrales y requisitos de evidencia están definidos en [`application-candidate-scoring.md`](application-candidate-scoring.md). Este documento conserva la descripción funcional y las fuentes iniciales; no dupliques aquí los estados ni las puntuaciones.
