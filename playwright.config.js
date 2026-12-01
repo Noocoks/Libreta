@@ -5,7 +5,9 @@ module.exports = defineConfig({
     fullyParallel: true,
     forbidOnly: Boolean(process.env.CI),
     retries: process.env.CI ? 1 : 0,
-    workers: process.env.CI ? 2 : undefined,
+    // El runner de GitHub dispone de cuatro vCPU; repartir los seis proyectos
+    // en un único job evita reinstalar tres veces Node y los navegadores.
+    workers: process.env.CI ? 4 : undefined,
     reporter: [
         ["list"],
         ["html", {
@@ -50,7 +52,7 @@ module.exports = defineConfig({
         }
     ],
     webServer: {
-        command: "python3 tests/e2e/server.py",
+        command: "node tests/e2e/server.js",
         url: "http://127.0.0.1:4173/Libreta/",
         reuseExistingServer: !process.env.CI,
         timeout: 30_000
