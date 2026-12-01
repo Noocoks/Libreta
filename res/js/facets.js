@@ -372,9 +372,12 @@
                 typeof data.requestId !== "string" || data.requestId.length > 100 ||
                 !Array.isArray(data.slugs)) return;
 
+            // Límite defensivo con margen para ampliar la Biblioteca sin truncar
+            // silenciosamente las fichas actuales al añadir nuevas aplicaciones.
+            var MAX_APPLICATION_METADATA_SLUGS = 250;
             var slugs = Array.from(new Set(data.slugs.filter(function (slug) {
                 return typeof slug === "string" && /^[a-z0-9-]{1,80}$/.test(slug);
-            }))).slice(0, 106);
+            }))).slice(0, MAX_APPLICATION_METADATA_SLUGS);
 
             var script = document.querySelector('script[src*="/res/js/facets.js"]');
             var projectRoot = script
