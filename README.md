@@ -25,7 +25,7 @@ Una base de conocimiento técnica, modular y en evolución continua. Libreta re�
   <img src="https://img.shields.io/badge/STACK-HTML%20·%20CSS%20·%20JS-0D1117?style=flat-square&labelColor=790018" alt="Stack tecnológico"/>
   <img src="https://img.shields.io/badge/APPLICATIONS-107-0D1117?style=flat-square&labelColor=790018" alt="107 aplicaciones"/>
   <img src="https://img.shields.io/badge/CATEGORIES-16-0D1117?style=flat-square&labelColor=790018" alt="16 categorías"/>
-  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_files&label=TRACKED%20FILES&style=flat-square&labelColor=790018&color=0D1117" alt="Archivos contabilizados"/>
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_files&label=SOURCE%20FILES&style=flat-square&labelColor=790018&color=0D1117" alt="Archivos contabilizados"/>
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_lines&label=NONEMPTY%20LINES&style=flat-square&labelColor=790018&color=0D1117" alt="Líneas no vacías"/>
 </p>
 
@@ -263,9 +263,9 @@ Las pruebas de navegador se complementan con una fase previa de regresión: sint
 
 Los workflows parten de permisos globales vacíos y conceden a cada job únicamente los permisos que necesita. Las acciones de terceros se fijan a referencias inmutables en los workflows principales.
 
-### Accesibilidad: automatización y revisión humana
+### Interacción, teclado y revisión manual
 
-Hay comprobaciones automatizadas y una lista de revisión manual para teclado, foco, landmarks, lectores de pantalla, zoom y tamaños de pantalla. Las pruebas automáticas ayudan a detectar regresiones, pero **no sustituyen una sesión real con NVDA o VoiceOver**. Esa revisión manual debe registrarse antes de darla por completada.
+Las comprobaciones automatizadas cubren estructura, nombres y estados de controles, foco y comportamiento responsive. La lista de revisión manual se centra en recorridos reales con teclado, visibilidad del foco, orden de navegación, zoom, lectura visual y estados de la interfaz. No se mantiene una tarea de validación con lectores de pantalla dentro del alcance del proyecto.
 
 ## 06 / AUTOMATIZACIÓN Y MÉTRICAS
 
@@ -282,7 +282,7 @@ El recuento incluye comentarios y excluye líneas vacías. Es una métrica de vo
 
 ### Auditoría documental
 
-Existe una automatización periódica para revisar el estado de la documentación y dejar un resumen en GitHub Actions. Las comprobaciones automáticas ayudan a localizar elementos que necesitan atención; no sustituyen la revisión editorial de fuentes, licencias, cambios de producto o proyectos archivados.
+Existe una automatización mensual que genera una cola de revisión y un resumen en GitHub Actions. El análisis detecta, entre otros puntos, fichas sin fecha válida, revisiones con más de seis meses, rutas ausentes, fuentes no válidas, repositorios archivados y licencias pendientes. El proceso es de solo lectura: no modifica ni elimina fichas. Los avisos requieren evaluación humana y no equivalen por sí solos a un fallo confirmado. Consulta [el procedimiento de mantenimiento](docs/GUIA_BIBLIOTECA_APLICACIONES.md#ciclo-de-mantenimiento) y el [auditor documental](scripts/audit_documentation.py).
 
 ## 07 / DESARROLLO LOCAL
 
@@ -350,11 +350,12 @@ Libreta ha evolucionado desde una wiki de apuntes hacia un sistema documental m�
 
 Las prioridades de mantenimiento son:
 
-1. Seguir investigando y aprobando candidatas antes de crear nuevas fichas.
-2. Completar la revisión manual de accesibilidad con tecnología de asistencia real.
-3. Mantener los validadores actualizados cuando cambien los esquemas o la arquitectura.
-4. Revisar periódicamente enlaces, licencias, compatibilidad y estado de las aplicaciones.
-5. Seguir reduciendo tiempos de CI sin eliminar cobertura ni ocultar fallos.
+1. Investigar y aprobar candidatas antes de crear nuevas fichas.
+2. Reducir las licencias pendientes mediante investigación basada en fuentes primarias.
+3. Mantener los validadores alineados con los esquemas y la arquitectura reales.
+4. Revisar periódicamente enlaces, compatibilidad, precios, funciones y estado de los proyectos.
+5. Medir rendimiento y experiencia con datos reproducibles antes de optimizar.
+6. Reducir tiempos de CI sin eliminar cobertura ni ocultar fallos.
 
 ---
 
