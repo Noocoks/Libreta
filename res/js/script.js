@@ -822,7 +822,9 @@ function clearTreeSearch() {
 
     input.value = "";
 
-    filterTree("");
+    if (!(window.libretaHandleFacetSearch && window.libretaHandleFacetSearch(""))) {
+        filterTree("");
+    }
 
     input.focus();
 }

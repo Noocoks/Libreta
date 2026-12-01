@@ -79,7 +79,16 @@
         "kernel",
         "namespace",
         "cgroups"
-      ]
+      ],
+      "relationTypes": {
+        "prerequisites": [
+          "kernel"
+        ],
+        "complementary": [
+          "namespace",
+          "cgroups"
+        ]
+      }
     },
     {
       "id": "cpu",
@@ -126,7 +135,15 @@
         "contenedor",
         "namespace",
         "kernel"
-      ]
+      ],
+      "relationTypes": {
+        "prerequisites": [
+          "kernel"
+        ],
+        "complementary": [
+          "namespace"
+        ]
+      }
     },
     {
       "id": "dns",
@@ -214,7 +231,16 @@
         "http",
         "tls",
         "csp"
-      ]
+      ],
+      "relationTypes": {
+        "prerequisites": [
+          "tls"
+        ],
+        "related": [
+          "http",
+          "csp"
+        ]
+      }
     },
     {
       "id": "kernel",
@@ -262,7 +288,15 @@
         "contenedor",
         "cgroups",
         "kernel"
-      ]
+      ],
+      "relationTypes": {
+        "prerequisites": [
+          "kernel"
+        ],
+        "complementary": [
+          "cgroups"
+        ]
+      }
     },
     {
       "id": "ram",

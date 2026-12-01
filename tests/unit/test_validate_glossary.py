@@ -32,6 +32,33 @@ class GlossaryValidationTests(unittest.TestCase):
     def test_accepts_valid_concept_and_article(self):
         self.assertEqual(validate(self.valid, self.root), [])
 
+    def test_accepts_typed_relationship_groups(self):
+        item = dict(
+            self.valid["concepts"][0],
+            related=["cgroups", "namespace"],
+            relationTypes={"prerequisites": ["cgroups"], "complementary": ["namespace"]},
+        )
+        other = [
+            {"id": "cgroups", "term": "cgroups", "aliases": [], "definition": "Grupos.", "category": "Linux", "level": 1},
+            {"id": "namespace", "term": "Namespace", "aliases": [], "definition": "Aislamiento.", "category": "Linux", "level": 1},
+        ]
+        data = dict(self.valid, concepts=[item] + other)
+        self.assertEqual(validate(data, self.root), [])
+
+    def test_rejects_unknown_or_unlisted_relationship_groups(self):
+        item = dict(
+            self.valid["concepts"][0],
+            related=["cgroups"],
+            relationTypes={"unknown": ["cgroups"]},
+        )
+        other = {"id": "cgroups", "term": "cgroups", "aliases": [], "definition": "Grupos.", "category": "Linux", "level": 1}
+        errors = validate(dict(self.valid, concepts=[item, other]), self.root)
+        self.assertTrue(any("grupos no permitidos" in error for error in errors))
+
+        item["relationTypes"] = {"prerequisites": ["namespace"]}
+        errors = validate(dict(self.valid, concepts=[item, other]), self.root)
+        self.assertTrue(any("solo puede clasificar" in error for error in errors))
+
     def test_rejects_duplicate_ids(self):
         second = dict(self.valid["concepts"][0], term="Núcleo", path=None, level=1)
         errors = validate(dict(self.valid, concepts=self.valid["concepts"] + [second]), self.root)

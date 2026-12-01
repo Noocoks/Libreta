@@ -1,6 +1,10 @@
+import tempfile
 import unittest
+from datetime import date
+from pathlib import Path
 
-from scripts.validate_catalog import CatalogParser
+from scripts.validate_catalog import CatalogParser, validate_svg_file, MAX_SVG_BYTES, is_supported_spdx_license_id, is_supported_license_model
+from scripts.audit_documentation import audit_documentation, github_repository_url, repository_license_mismatch
 
 
 class CatalogParserTests(unittest.TestCase):
@@ -49,6 +53,145 @@ class CatalogParserTests(unittest.TestCase):
         """)
         self.assertEqual(parser.category_counts, {})
         self.assertEqual(parser.cards[0]["category"], "")
+
+
+class SvgValidationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.svg = self.root / "icon.svg"
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def validate(self, source):
+        self.svg.write_text(source, encoding="utf-8")
+        return validate_svg_file(self.svg, self.root)
+
+    def test_accepts_local_svg_and_internal_url_references(self):
+        errors = self.validate(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">'
+            '<defs><linearGradient id="paint"/></defs>'
+            '<path fill="url(#paint)" d="M0 0h10v10z"/>'
+            '<use href="#shape"/>'
+            '</svg>'
+        )
+        self.assertEqual(errors, [])
+
+    def test_rejects_external_css_urls_and_external_references(self):
+        for source in (
+            '<svg viewBox="0 0 10 10"><path fill="url(https://evil.invalid/a.svg#x)"/></svg>',
+            '<svg viewBox="0 0 10 10"><image href="https://evil.invalid/a.png"/></svg>',
+            '<svg viewBox="0 0 10 10"><path style="fill:url(data:image/svg+xml,x)"/></svg>',
+            '<svg viewBox="0 0 10 10"><style>@import url(https://evil.invalid/x.css);</style></svg>',
+            '<svg viewBox="0 0 10 10"><style>path{fill:url(https://evil.invalid/x.svg)}</style></svg>',
+        ):
+            with self.subTest(source=source):
+                self.assertTrue(self.validate(source))
+
+    def test_accepts_embedded_styles_with_local_references(self):
+        errors = self.validate(
+            '<svg viewBox="0 0 10 10"><defs><linearGradient id="paint"/></defs>'
+            '<style>path{fill:url(#paint)}</style><path d="M0 0h10v10z"/></svg>'
+        )
+        self.assertEqual(errors, [])
+
+    def test_rejects_active_svg_content(self):
+        for source in (
+            '<svg viewBox="0 0 10 10"><script>alert(1)</script></svg>',
+            '<svg viewBox="0 0 10 10"><path onload="alert(1)"/></svg>',
+            '<svg viewBox="0 0 10 10"><foreignObject/></svg>',
+        ):
+            with self.subTest(source=source):
+                self.assertTrue(self.validate(source))
+
+    def test_rejects_doctype_entities_and_oversized_files(self):
+        self.assertTrue(self.validate(
+            '<!DOCTYPE svg [<!ENTITY x "boom">]><svg viewBox="0 0 10 10">&x;</svg>'
+        ))
+        self.svg.write_bytes(b"<svg viewBox='0 0 10 10'></svg>" + b" " * MAX_SVG_BYTES)
+        self.assertTrue(any("demasiado grande" in error for error in validate_svg_file(self.svg, self.root)))
+
+
+class SpdxIdentifierTests(unittest.TestCase):
+    def test_accepts_common_official_spdx_identifier(self):
+        self.assertTrue(is_supported_spdx_license_id('MIT'))
+        self.assertTrue(is_supported_spdx_license_id('GPL-3.0-or-later'))
+
+    def test_rejects_unknown_identifier(self):
+        self.assertFalse(is_supported_spdx_license_id('MadeUp-License-1.0'))
+
+    def test_repository_comparison_ignores_ambiguous_github_license_metadata(self):
+        self.assertFalse(repository_license_mismatch('GPL-2.0-or-later', 'GPL-2.0'))
+        self.assertFalse(repository_license_mismatch('GPL-3.0-or-later', 'NOASSERTION'))
+        self.assertTrue(repository_license_mismatch('MIT', 'Apache-2.0'))
+    def test_rejects_composite_expression_until_supported(self):
+        self.assertFalse(is_supported_spdx_license_id('MIT OR Apache-2.0'))
+        self.assertFalse(is_supported_spdx_license_id('GPL-2.0-only WITH Classpath-exception-2.0'))
+
+class LicenseModelMetadataTests(unittest.TestCase):
+    def test_accepts_supported_distribution_models(self):
+        for model in ("libre", "proprietary", "freeware", "freemium", "unknown"):
+            with self.subTest(model=model):
+                self.assertTrue(is_supported_license_model(model))
+
+    def test_rejects_unrecognized_distribution_models(self):
+        for model in ("free", "open-source", "paid", "", None):
+            with self.subTest(model=model):
+                self.assertFalse(is_supported_license_model(model))
+
+
+class DocumentationAuditTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        page = self.root / "subpags" / "software" / "apps" / "demo.html"
+        page.parent.mkdir(parents=True)
+        page.write_text("<h1>Demo</h1>", encoding="utf-8")
+        self.record = {
+            "id": "demo",
+            "name": "Demo",
+            "path": "subpags/software/apps/demo.html",
+            "status": "verified",
+            "lastVerified": "2026-05-30",
+            "sources": ["https://example.org/official"]
+        }
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_flags_documents_older_than_six_months_without_mutating_data(self):
+        data = {"applications": [dict(self.record)]}
+        findings = audit_documentation(data, self.root, date(2026, 11, 30))
+        self.assertTrue(any(item["kind"] == "review-overdue" for item in findings))
+        self.assertTrue(any(item["kind"] == "license-baseline-missing" for item in findings))
+        self.assertEqual(data["applications"][0]["lastVerified"], "2026-05-30")
+
+    def test_does_not_flag_a_recent_document_as_overdue(self):
+        record = {**self.record, "lastVerified": "2026-11-29"}
+        findings = audit_documentation({"applications": [record]}, self.root, date(2026, 11, 30))
+        self.assertFalse(any(item["kind"] == "review-overdue" for item in findings))
+
+    def test_extracts_only_real_github_repository_sources(self):
+        self.assertEqual(
+            github_repository_url("https://github.com/blender/blender/releases"),
+            "https://api.github.com/repos/blender/blender",
+        )
+        self.assertIsNone(github_repository_url("https://github.com/topics/security"))
+        self.assertIsNone(github_repository_url("https://example.org/project"))
+
+    def test_flags_missing_license_baseline_for_human_verification(self):
+        findings = audit_documentation({"applications": [dict(self.record)]}, self.root, date(2026, 11, 30))
+        baseline = [item for item in findings if item["kind"] == "license-baseline-missing"]
+        self.assertEqual(len(baseline), 1)
+        self.assertEqual(baseline[0]["severity"], "manual")
+
+    def test_flags_missing_pages_and_invalid_sources(self):
+        record = {**self.record, "path": "subpags/software/apps/missing.html", "sources": ["javascript:alert(1)"]}
+        findings = audit_documentation({"applications": [record]}, self.root, date(2026, 11, 30))
+        kinds = {item["kind"] for item in findings}
+        self.assertIn("missing-page", kinds)
+        self.assertIn("invalid-source", kinds)
 
 
 if __name__ == "__main__":

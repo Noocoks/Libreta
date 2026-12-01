@@ -40,3 +40,14 @@
 .category-end a{flex-shrink:0;color:#e6c6ce;font-weight:750;text-decoration-color:#9b344b;text-underline-offset:3px}
 @media(max-width:700px){.category-overview{grid-template-columns:1fr}.category-apps-heading{align-items:start;flex-direction:column;gap:.25rem}.category-end{align-items:flex-start;flex-direction:column}.category-hero::after{right:-.4rem;bottom:-1.6rem;font-size:10rem}}
 @media(prefers-reduced-motion:reduce){.category-app-card,.category-app-open span:last-child{transition:none}.category-app-card:hover{transform:none}}
+
+/* Filtros avanzados de la biblioteca de aplicaciones. */
+.library-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.75rem;margin:.9rem 0 .55rem}
+.library-filter-grid>div{display:grid;gap:.35rem;min-width:0}
+.library-filter-grid label{color:#c6cdd5;font-size:.7rem;font-weight:750;letter-spacing:.025em}
+.library-filter-grid select{width:100%;min-width:0;padding:.65rem .75rem;border:1px solid rgba(133,148,163,.28);border-radius:7px;background:#111820;color:#e8ebee;font:inherit;font-size:.78rem}
+.library-filter-grid select:focus-visible{outline:2px solid var(--accent-light);outline-offset:2px}
+.library-filter-status{margin:.45rem 0;color:#9da8b3;font-size:.7rem;line-height:1.55}
+.library-controls>label{display:block;margin-bottom:.4rem;color:#e5e9ed;font-size:.78rem;font-weight:750}
+@media(max-width:600px){.library-filter-grid{grid-template-columns:1fr 1fr;gap:.65rem}.library-filter-grid>div:last-child{grid-column:1/-1}}
+@media(max-width:360px){.library-filter-grid{grid-template-columns:1fr}}

@@ -20,6 +20,12 @@
     var previousFocus = null;
     var glossary = null;
     var glossaryPromise = null;
+    var dictionaryUpdate = null;
+    var facetSearchValues = { index: "", dictionary: "", library: "", modding: "" };
+    var sharedSearch = document.getElementById("tree_search");
+    var treeControls = document.querySelector(".index-controls");
+    var searchPanel = document.querySelector(".index-search");
+    if (searchPanel && secondary.parentElement) searchPanel.insertAdjacentElement("afterend", secondary);
 
     function placeMenu(open, mobile) {
         var destination = mobile && open ? document.body : switcher;
@@ -104,6 +110,28 @@
         return String(value || "").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
 
+    function searchTokens(value) {
+        return normalize(value).trim().split(/\s+/).filter(Boolean);
+    }
+
+    function appendHighlightedText(element, value, tokens) {
+        var source = String(value || "");
+        if (!tokens || !tokens.length) { element.textContent = source; return; }
+        var escaped = tokens.slice().sort(function (a, b) { return b.length - a.length; })
+            .map(function (token) { return token.replace(/[^a-z0-9 ]/gi, function (character) { return "\\" + character; }); });
+        var expression = new RegExp("(" + escaped.join("|") + ")", "ig");
+        var cursor = 0, match;
+        while ((match = expression.exec(source)) !== null) {
+            if (match.index > cursor) element.appendChild(document.createTextNode(source.slice(cursor, match.index)));
+            var mark = document.createElement("mark");
+            mark.className = "facet-search-match";
+            mark.textContent = match[0];
+            element.appendChild(mark);
+            cursor = expression.lastIndex;
+        }
+        if (cursor < source.length) element.appendChild(document.createTextNode(source.slice(cursor)));
+    }
+
     function renderDictionary() {
         // Mantén búsqueda y conceptos desplegados al cambiar temporalmente de faceta.
         if (secondary.dataset.dictionaryInitialized === "true") return;
@@ -114,12 +142,6 @@
         var intro = document.createElement("p");
         intro.className = "facet-view-intro";
         intro.textContent = "Consulta términos técnicos, siglas y conceptos relacionados.";
-        var search = document.createElement("input");
-        search.type = "search";
-        search.className = "facet-dictionary-search";
-        search.placeholder = "Buscar concepto, sigla o alias…";
-        search.setAttribute("aria-label", "Buscar en el diccionario técnico");
-        search.autocomplete = "off";
         var status = document.createElement("p");
         status.className = "facet-dictionary-status";
         status.setAttribute("role", "status");
@@ -128,17 +150,15 @@
         results.className = "facet-dictionary-results";
         var expandedIds = new Set();
         status.textContent = "Cargando conceptos…";
-        secondary.append(intro, search, status, results);
+        secondary.append(intro, status, results);
 
         getGlossary().then(function (data) {
-            function update() {
-                var query = normalize(search.value.trim());
+            function update(searchValue) {
+                var query = String(searchValue === undefined && sharedSearch ? sharedSearch.value : searchValue || "").trim();
+                var tokens = searchTokens(query);
                 var matches = data.concepts.filter(function (item) {
-                    var relatedNames = (item.related || []).map(function (id) {
-                        var related = data.concepts.find(function (candidate) { return candidate.id === id; });
-                        return related ? related.term : "";
-                    });
-                    return !query || normalize([item.term, item.category].concat(item.aliases, relatedNames).join(" ")).indexOf(query) !== -1;
+                    var searchable = normalize([item.term, item.category, item.definition].concat(item.aliases).join(" "));
+                    return !tokens.length || tokens.every(function (token) { return searchable.indexOf(token) !== -1; });
                 }).sort(function (a, b) { return a.term.localeCompare(b.term, "es"); });
                 results.replaceChildren();
                 status.textContent = matches.length + (matches.length === 1 ? " concepto" : " conceptos");
@@ -156,37 +176,56 @@
                     var button = document.createElement("button");
                     button.type = "button";
                     button.className = "facet-dictionary-term";
-                    button.textContent = item.term;
+                    appendHighlightedText(button, item.term, tokens);
                     var isExpanded = expandedIds.has(item.id);
                     button.setAttribute("aria-expanded", String(isExpanded));
                     button.setAttribute("aria-controls", "facet-definition-" + item.id);
                     var category = document.createElement("span");
                     category.className = "facet-dictionary-category";
-                    category.textContent = item.category;
+                    appendHighlightedText(category, item.category, tokens);
                     var definition = document.createElement("p");
                     definition.className = "facet-dictionary-definition";
                     definition.id = "facet-definition-" + item.id;
-                    definition.textContent = item.definition;
+                    appendHighlightedText(definition, item.definition, tokens);
                     definition.hidden = !isExpanded;
                     var relatedBox = document.createElement("div");
                     relatedBox.className = "facet-dictionary-related";
                     relatedBox.hidden = !isExpanded;
                     if ((item.related || []).length) {
-                        var relatedLabel = document.createElement("span");
-                        relatedLabel.textContent = "Conceptos relacionados";
-                        relatedBox.appendChild(relatedLabel);
-                        item.related.forEach(function (id) {
-                            var relatedItem = data.concepts.find(function (candidate) { return candidate.id === id; });
-                            if (!relatedItem) return;
-                            var relatedButton = document.createElement("button");
-                            relatedButton.type = "button";
-                            relatedButton.textContent = relatedItem.term;
-                            relatedButton.addEventListener("click", function () {
-                                search.value = relatedItem.term;
-                                update();
-                                search.focus();
+                        var relationLabels = {
+                            prerequisites: "Prerrequisitos",
+                            complementary: "Mecanismos complementarios",
+                            related: "Conceptos relacionados"
+                        };
+                        var relationGroups = [];
+                        var typedRelations = item.relationTypes || {};
+                        var typedIds = [];
+                        Object.keys(relationLabels).forEach(function (kind) {
+                            var ids = Array.isArray(typedRelations[kind]) ? typedRelations[kind] : [];
+                            if (ids.length) {
+                                relationGroups.push({ label: relationLabels[kind], ids: ids });
+                                typedIds = typedIds.concat(ids);
+                            }
+                        });
+                        var genericIds = item.related.filter(function (id) { return typedIds.indexOf(id) === -1; });
+                        if (genericIds.length) relationGroups.push({ label: "Conceptos relacionados", ids: genericIds });
+                        relationGroups.forEach(function (group) {
+                            var relatedLabel = document.createElement("span");
+                            relatedLabel.textContent = group.label;
+                            relatedBox.appendChild(relatedLabel);
+                            group.ids.forEach(function (id) {
+                                var relatedItem = data.concepts.find(function (candidate) { return candidate.id === id; });
+                                if (!relatedItem) return;
+                                var relatedButton = document.createElement("button");
+                                relatedButton.type = "button";
+                                relatedButton.textContent = relatedItem.term;
+                                relatedButton.addEventListener("click", function () {
+                                    if (sharedSearch) sharedSearch.value = relatedItem.term;
+                                    update(relatedItem.term);
+                                    if (sharedSearch) sharedSearch.focus();
+                                });
+                                relatedBox.appendChild(relatedButton);
                             });
-                            relatedBox.appendChild(relatedButton);
                         });
                     }
                     button.addEventListener("click", function () {
@@ -213,8 +252,8 @@
                     results.appendChild(card);
                 });
             }
-            search.addEventListener("input", update);
-            update();
+            dictionaryUpdate = update;
+            update(sharedSearch ? sharedSearch.value : "");
         }).catch(function (error) {
             status.textContent = "El diccionario no está disponible.";
             var retry = document.createElement("button");
@@ -230,9 +269,25 @@
         });
     }
 
+    window.libretaHandleFacetSearch = function (value) {
+        if (active !== "dictionary") return false;
+        if (dictionaryUpdate) dictionaryUpdate(value);
+        return true;
+    };
+
     function setFacet(name, remember) {
         if (!Object.prototype.hasOwnProperty.call(labels, name)) return;
+        var changed = active !== name;
+        if (sharedSearch && changed) {
+            facetSearchValues[active] = sharedSearch.value;
+            sharedSearch.value = facetSearchValues[name] || "";
+        }
         active = name;
+        if (treeControls) treeControls.hidden = name === "dictionary";
+        if (sharedSearch) {
+            sharedSearch.setAttribute("aria-label", name === "dictionary" ? "Buscar en el diccionario técnico" : name === "library" ? "Buscar en la biblioteca de aplicaciones" : name === "modding" ? "Buscar en Modding" : "Buscar en el índice");
+            sharedSearch.placeholder = name === "dictionary" ? "Buscar conceptos, siglas o definiciones…" : name === "library" ? "Buscar aplicaciones…" : name === "modding" ? "Buscar modificaciones…" : "Buscar en el índice…";
+        }
         current.textContent = labels[name];
         heading.textContent = headings[name];
         options.forEach(function (option) {
@@ -244,11 +299,13 @@
             Object.keys(roots).forEach(function (key) { roots[key].hidden = true; });
             secondary.hidden = false;
             renderDictionary();
+            if (dictionaryUpdate) dictionaryUpdate(sharedSearch ? sharedSearch.value : "");
         } else {
             secondary.hidden = true;
             var rootId = name === "library" ? "library_tree_root" : name === "modding" ? "modding_tree_root" : "tree_root";
             if (typeof window.libretaSetActiveTree === "function") window.libretaSetActiveTree(rootId);
             Object.keys(roots).forEach(function (key) { roots[key].hidden = roots[key].id !== rootId; });
+            if (sharedSearch && sharedSearch.value) filterTree(sharedSearch.value);
             if (name === "library" || name === "modding") {
                 if (typeof navigate === "function") navigate(paths[name], true);
                 var panel = document.querySelector(".tree-panel");
@@ -299,6 +356,62 @@
     window.addEventListener("libreta:tree-ready", function () {
         if (active !== "index") setFacet(active, false);
     });
+
+    /* El iframe de documentación conserva un origen opaco por sandbox.
+       Las fichas se consultan desde esta ventana (mismo origen) y se devuelven
+       al catálogo sin relajar el sandbox ni habilitar allow-same-origin. */
+    (function installApplicationMetadataProxy() {
+        var frame = document.getElementById("page_frame");
+        if (!frame) return;
+
+        window.addEventListener("message", function (event) {
+            var data = event.data;
+            if (event.source !== frame.contentWindow || event.origin !== "null" ||
+                !data || typeof data !== "object" ||
+                data.type !== "application-metadata-request" ||
+                typeof data.requestId !== "string" || data.requestId.length > 100 ||
+                !Array.isArray(data.slugs)) return;
+
+            var slugs = Array.from(new Set(data.slugs.filter(function (slug) {
+                return typeof slug === "string" && /^[a-z0-9-]{1,80}$/.test(slug);
+            }))).slice(0, 106);
+
+            var script = document.querySelector('script[src*="/res/js/facets.js"]');
+            var projectRoot = script
+                ? new URL("../../", script.src)
+                : new URL("./", document.baseURI);
+
+            function fetchOne(slug) {
+                var url = new URL("subpags/software/apps/" + slug + ".html", projectRoot);
+                return fetch(url.href, { credentials: "same-origin" })
+                    .then(function (response) {
+                        if (!response.ok) throw new Error("HTTP " + response.status);
+                        return response.text();
+                    })
+                    .then(function (html) { return { slug: slug, html: html }; })
+                    .catch(function (error) {
+                        return { slug: slug, error: error && error.message ? error.message : "Error de lectura" };
+                    });
+            }
+
+            function fetchBatches(index, collected) {
+                var batch = slugs.slice(index, index + 8);
+                if (!batch.length) return Promise.resolve(collected);
+                return Promise.all(batch.map(fetchOne)).then(function (items) {
+                    return fetchBatches(index + batch.length, collected.concat(items));
+                });
+            }
+
+            fetchBatches(0, []).then(function (items) {
+                if (frame.contentWindow !== event.source) return;
+                frame.contentWindow.postMessage({
+                    type: "application-metadata-response",
+                    requestId: data.requestId,
+                    items: items
+                }, "*");
+            });
+        });
+    })();
 
     window.libretaSetFacet = function (name) { setFacet(name, true); };
 })();

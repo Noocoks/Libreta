@@ -1,27 +1,110 @@
 # Iconografía de aplicaciones
 
-Los recursos se guardan localmente para evitar dependencias de CDNs y conservar una presentación estable.
+Los recursos se almacenan localmente para evitar dependencias de CDNs, evitar peticiones a terceros desde las fichas y mantener una presentación estable.
 
 ## Simple Icons
 
-La mayoría de los SVG proceden del proyecto [Simple Icons](https://github.com/simple-icons/simple-icons), distribuido bajo CC0 1.0. Se utilizan sus glifos vectoriales de marca sin alterar la geometría. El repositorio de Libreta no reclama titularidad sobre marcas ni logotipos.
+La mayoría de los glifos vectoriales de marca proceden de [Simple Icons](https://github.com/simple-icons/simple-icons), distribuido bajo **CC0 1.0**. Se usan sin alterar su geometría. En esta ampliación se incorporan Files, Rainmeter, LibreWolf, ShareX, DaVinci Resolve, VLC, DeepL, Apache NetBeans, Notepad++ y NVIDIA (marca del fabricante para identificar NVIDIA Profile Inspector).
 
 ## Recursos oficiales de los proyectos
 
+Los siguientes recursos se obtuvieron de los repositorios oficiales de los respectivos proyectos:
+
 | Archivo | Procedencia |
 | --- | --- |
-| `mixxx.svg` | [Mixxx, repositorio oficial](https://github.com/mixxxdj/mixxx/blob/main/res/images/icons/scalable/apps/mixxx.svg) |
-| `kdeconnect.svg` | [KDE Connect, repositorio oficial](https://invent.kde.org/network/kdeconnect-kde/-/blob/master/icons/app/sc-apps-kdeconnect.svg) |
-| `windhawk.svg` | [Windhawk, repositorio oficial](https://github.com/ramensoftware/windhawk/blob/main/src/windhawk-core/ui/icons/main-icon-no-background.svg) |
-| `seelen-ui.svg` | [Seelen UI, repositorio oficial](https://github.com/eythaann/Seelen-UI/blob/master/src/static/icons/app/icon.svg) |
-| `quicklook.svg` | [QuickLook, repositorio oficial](https://github.com/QL-Win/QuickLook/blob/master/QuickLook/Resources/app.svg) |
+| `mixxx.svg` | [Mixxx](https://github.com/mixxxdj/mixxx/blob/main/res/images/icons/scalable/apps/mixxx.svg) |
+| `kdeconnect.svg` | [KDE Connect](https://invent.kde.org/network/kdeconnect-kde/-/blob/master/icons/app/sc-apps-kdeconnect.svg) |
+| `windhawk.svg` | [Windhawk](https://github.com/ramensoftware/windhawk/blob/main/src/windhawk-core/ui/icons/main-icon-no-background.svg) |
+| `seelen-ui.svg` | [Seelen UI](https://github.com/eythaann/Seelen-UI/blob/master/src/static/icons/app/icon.svg) |
+| `quicklook.svg` | [QuickLook](https://github.com/QL-Win/QuickLook/blob/master/QuickLook/Resources/app.svg) |
+| `nilesoft-shell.png` | [Nilesoft Shell](https://github.com/moudey/Shell/blob/main/packages/assets/logo-256.png) |
+| `translucenttb.png` | [TranslucentTB](https://github.com/TranslucentTB/TranslucentTB/blob/release/AppPackage/Assets-Release/Square44x44Logo.targetsize-256.png) |
+| `lively-wallpaper.png` | [Lively Wallpaper](https://github.com/lively-community/lively/blob/core-separation/assets/icons/appicon_538.png) |
+| `twinkle-tray.png` | [Twinkle Tray](https://github.com/xanderfrangos/twinkle-tray/blob/master/src/assets/logo-512.png) |
+| `system-informer.png` | [System Informer](https://github.com/winsiderss/systeminformer/blob/master/SystemInformer/resources/systeminformer-128x128.png) |
+| `scrcpy.svg` | [scrcpy](https://github.com/Genymobile/scrcpy/blob/master/app/data/scrcpy.svg) |
+| `upscayl.svg` | [Upscayl](https://github.com/upscayl/upscayl/blob/main/docs/logo/logo.svg) |
+| `losslesscut.svg` | [LosslessCut](https://github.com/mifi/lossless-cut/blob/master/src/renderer/src/icon.svg) |
+| `unigetui.svg` | [UniGetUI](https://github.com/Devolutions/UniGetUI/blob/main/media/assets/devolutions-unigetui-icon.svg) |
+| `rufus.png` | [Rufus](https://github.com/pbatard/rufus/blob/master/res/appstore/Images/Square44x44Logo.targetsize-256.png) |
+| `ventoy.png` | [Ventoy](https://github.com/ventoy/Ventoy/blob/master/ICON/logo_256.png) |
+| `eartrumpet.png` | [EarTrumpet](https://github.com/File-New-Project/EarTrumpet/blob/master/EarTrumpet.Package/Assets/Square44x44Logo.targetsize-256.png) |
+| `spicetify.png` | [Spicetify](https://github.com/spicetify/cli/blob/main/.github/assets/logo.png) |
+| `screentogif.ico` | [ScreenToGif](https://github.com/NickeManarin/ScreenToGif/blob/master/ScreenToGif/Resources/Logo.ico) |
+| `flow-launcher.svg` | [Flow Launcher](https://github.com/Flow-Launcher/Flow.Launcher/blob/dev/Artworks/Logo/logo.svg) |
+| `powertoys.png` | [Microsoft PowerToys](https://github.com/microsoft/PowerToys/blob/main/src/PackageIdentity/Images/Square150x150Logo.png) |
+| `buzz.svg` | [Buzz](https://github.com/chidiwilliams/buzz/blob/main/share/icons/io.github.chidiwilliams.Buzz.svg) |
+| `ditto.png` | [Ditto](https://github.com/sabrogden/Ditto/blob/master/DittoSetup/appx/ditto.png) |
+| `bulk-crap-uninstaller.ico` | [Bulk Crap Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/blob/master/source/BulkCrapUninstaller/Resources/logo.ico) |
+| `playnite.png` | [Playnite](https://github.com/JosefNemec/Playnite/blob/master/source/Playnite.DesktopApp/Themes/Desktop/Default/Images/applogo.png) |
+| `winscp.ico` | [WinSCP](https://github.com/winscp/winscp/blob/master/source/resource/Application.ico) |
+| `magpie.png` | [Magpie](https://github.com/Blinue/Magpie/blob/dev/src/Magpie/Icons/PNG/Magpie%20Icon%20Full%20Enabled/256.png) |
+| `responsively-app.svg` | [Responsively App](https://github.com/responsively-org/responsively-app/blob/main/desktop-app/assets/icon.svg) |
+| `handbrake.png` | [HandBrake](https://github.com/HandBrake/HandBrake/blob/master/graphics/Logo/HandBrake-v1-128x128.png) |
+| `capframex.png` | [CapFrameX](https://github.com/CXWorld/CapFrameX/blob/master/source/CapFrameX/Icons/CX_Icon.png) |
+| `text-grab.png` | [Text Grab](https://github.com/TheJoeFin/Text-Grab/blob/main/Text-Grab-Package/Images/Square44x44Logo.targetsize-256.png) |
+| `visual-studio-code.ico` | [Visual Studio Code](https://github.com/microsoft/vscode/blob/main/resources/win32/code.ico) |
+| `fluentflyout.png` | [FluentFlyout](https://github.com/unchihugo/FluentFlyout/blob/master/FluentFlyoutMSIX/Images/Square150x150Logo.scale-200.png) |
+| `fan-control.gif` | [Fan Control](https://github.com/Rem0o/FanControl.Releases/blob/master/Images/logo.gif) |
+| `openrgb.ico` | [OpenRGB](https://github.com/CalcProgrammer1/OpenRGB/blob/master/qt/OpenRGB.ico) |
+| `littlebigmouse.ico` | [LittleBigMouse](https://github.com/mgth/LittleBigMouse/blob/master/LittleBigMouse.Ui/LittleBigMouse.Ui.Avalonia/Assets/lbm-logo.ico) |
+| `crystaldiskinfo.ico` | [CrystalDiskInfo](https://github.com/hiyohiyo/CrystalDiskInfo/blob/master/resA/DiskInfo.ico) |
 
-Estos recursos se conservan desde los repositorios oficiales de sus respectivos proyectos. No se presupone que sus logotipos tengan licencia CC0: los derechos de autor y marcas siguen perteneciendo a sus titulares. Se usan únicamente para identificar el software documentado.
+Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
 
-## Mantenimiento
+## Iconos de aplicaciones de Papirus
+
+Los siguientes iconos de aplicación se toman del tema [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme), distribuido bajo GNU GPL v3. Se conserva el diseño original y se incluye una copia de su licencia en `LICENSE-PAPIRUS.txt`. Son iconos de aplicación del tema, no se presentan como logotipos oficiales del editor:
+
+| Archivo | Procedencia |
+| --- | --- |
+| `droidcam.svg` | [Papirus — DroidCam](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/blob/master/Papirus/48x48/apps/droidcam.svg) |
+| `freefilesync.svg` | [Papirus — FreeFileSync](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/blob/master/Papirus/48x48/apps/freefilesync.svg) |
+| `java-jdk.svg` | [Papirus — Java JDK](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/blob/master/Papirus/48x48/apps/java-jdk.svg) |
+| `jdownloader.svg` | [Papirus — JDownloader](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/blob/master/Papirus/48x48/apps/jdownloader.svg) |
+
+## Icono comunitario de Sunshine
+
+`sunshine.svg` procede de [Homarr Dashboard Icons](https://github.com/homarr-labs/dashboard-icons/blob/main/svg/sunshine.svg), proyecto distribuido bajo Apache 2.0. Es una representación comunitaria para identificación del software, no un recurso oficial de LizardByte. La licencia del repositorio se conserva en `LICENSE-HOMARR.txt`; las marcas siguen perteneciendo a sus titulares.
+
+## Icono comunitario de Vysor
+
+`vysor.svg` procede del tema [ii-icon-pack](https://github.com/P3DROVFX/ii-icon-pack), distribuido bajo GNU GPL v3. Se conserva como icono comunitario de identificación, no como logotipo oficial del editor. La licencia GPL v3 ya se incluye en `LICENSE-PAPIRUS.txt`.
+
+## Icono oficial de WinUtil
+
+`winutil.png` se extrae sin modificar del favicon oficial del proyecto [Chris Titus Tech WinUtil](https://github.com/ChrisTitusTech/winutil/blob/main/docs/public/favicon.svg), que contiene el PNG original embebido. Se incluye la licencia MIT del repositorio en `LICENSE-WINUTIL.txt`; el nombre y la marca siguen perteneciendo a sus titulares.
+
+## Iconos añadidos y procedencia verificada
+
+Los recursos se han obtenido de la distribución oficial de cada aplicación cuando ha sido posible. Cuando se ha recurrido a un repositorio comunitario o a una ficha pública, la tabla lo indica expresamente. Los nombres, logotipos y marcas siguen perteneciendo a sus titulares; no se atribuye al proyecto Libreta una licencia sobre esos recursos y se usan únicamente para identificar el software.
+
+| Archivo | Procedencia |
+| --- | --- |
+| `autoruns.ico` | Microsoft Sysinternals — https://learn.microsoft.com/sysinternals/downloads/autoruns |
+| `process-explorer-procexp.ico` | Microsoft Sysinternals — https://learn.microsoft.com/sysinternals/downloads/process-explorer |
+| `rammap.ico` | Microsoft Sysinternals — https://learn.microsoft.com/sysinternals/downloads/rammap |
+| `display-driver-uninstaller-ddu.ico` | Wagnardsoft — repositorio oficial de DDU |
+| `peace.ico` | Peace Equalizer APO Extension — proyecto oficial en SourceForge |
+| `voicemeeter.png` | VB-Audio — recursos visuales oficiales y guía de uso |
+| `bulk-rename-utility.ico` | Instalador oficial verificado por WinGet: TGRMNSoftware.BulkRenameUtility |
+| `cpu-z.ico` | Instalador oficial verificado por WinGet: CPUID.CPU-Z |
+| `geek-uninstaller.ico` | Instalador oficial verificado por WinGet: GeekUninstaller.GeekUninstaller |
+| `lightshot.ico` | Instalador oficial verificado por WinGet: Skillbrains.Lightshot |
+| `o-o-shutup10.ico` | Instalador oficial verificado por WinGet: OO-Software.ShutUp10 |
+| `pdfgear.ico` | Instalador oficial verificado por WinGet: PDFgear.PDFgear |
+| `recuva.ico` | Instalador oficial verificado por WinGet: Piriform.Recuva |
+| `revo-uninstaller.ico` | Instalador oficial verificado por WinGet: RevoUninstaller.RevoUninstaller |
+| `winstep-nexus-dock.ico` | Instalador oficial verificado por WinGet: WinStep.Nexus |
+| `everything.ico` | voidtools — paquete oficial de iconos de Everything |
+| `neuralagent.png` | ProductCool listing for NeuralAgent; image supplied for its Product Hunt product listing |
+| `wiztree.png` | Chocolatey community package — extracted WizTree application icon; package references Antibody Software official release |
+| `wintoys.png` | Microsoft Store — ficha oficial de Wintoys (Product ID 9P8LTPGCBZXD), tile 300 px |
+
+## Criterios de mantenimiento
 
 - No redibujar ni deformar las marcas.
-- No sustituir un logotipo oficial por un icono inventado.
+- No sustituir un logotipo oficial por un icono inventado o de un proyecto homónimo.
 - Mantener la relación de aspecto con `object-fit: contain`.
-- Si no existe un recurso fiable o no se puede comprobar su procedencia, no mostrar un falso logotipo: se conserva el fallback tipográfico de la tarjeta.
-- Los SVG locales se validan para rechazar scripts, elementos activos y referencias externas.
+- Si no existe un recurso fiable o no se puede comprobar su procedencia, conservar el fallback tipográfico de la tarjeta.
+- Los SVG se validan para rechazar scripts, elementos activos y referencias externas. PNG, ICO y GIF se validan por firma y tamaño.

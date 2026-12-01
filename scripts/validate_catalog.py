@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = "subpags/software/apps/index.html"
 ICON_MAP = re.compile(r'var icons\s*=\s*\{([^}]+)\}', re.S)
 ICON_ENTRY = re.compile(r'"([a-z0-9-]+)"\s*:\s*"([a-z0-9-]+)"')
+ICON_EXTENSIONS = re.compile(r'var iconExtensions\s*=\s*\{([^}]+)\}', re.S)
+ICON_EXTENSION_ENTRY = re.compile(r'"([a-z0-9-]+)"\s*:\s*"(svg|png|ico|gif)"')
 
 
 class CatalogParser(HTMLParser):
@@ -69,6 +71,88 @@ class CatalogParser(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self.current is not None and self.in_title:
             self.current["title"] += data
+
+
+MAX_SVG_BYTES = 512 * 1024
+SVG_ACTIVE_ELEMENTS = {"script", "foreignobject", "iframe", "object", "embed", "audio", "video"}
+SVG_URL_FUNCTION = re.compile(r"url\(\s*(.*?)\s*\)", re.IGNORECASE)
+
+# Subconjunto habitual de identificadores SPDX admitidos en licenseSpdx.
+# Las expresiones compuestas (AND/OR/WITH) se reservan para una futura ampliación.
+SUPPORTED_SPDX_LICENSE_IDS = {
+    "0BSD", "AGPL-3.0-only", "AGPL-3.0-or-later", "Apache-2.0",
+    "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0", "CC0-1.0", "CC-BY-4.0",
+    "CDDL-1.0", "EPL-2.0", "EUPL-1.2", "GFDL-1.3-only",
+    "GFDL-1.3-or-later", "GPL-2.0-only", "GPL-2.0-or-later",
+    "GPL-3.0-only", "GPL-3.0-or-later", "ISC", "LGPL-2.1-only",
+    "LGPL-2.1-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later",
+    "MIT", "MPL-2.0", "Unlicense", "Zlib",
+}
+
+
+def is_supported_spdx_license_id(value: object) -> bool:
+    """True solo para identificadores individuales incluidos en la lista habitual admitida."""
+    return isinstance(value, str) and value in SUPPORTED_SPDX_LICENSE_IDS
+
+
+SUPPORTED_LICENSE_MODELS = {"libre", "proprietary", "freeware", "freemium", "unknown"}
+
+
+def is_supported_license_model(value: object) -> bool:
+    """Comprueba un modelo de distribución explícito y normalizado."""
+    return isinstance(value, str) and value in SUPPORTED_LICENSE_MODELS
+
+
+def validate_svg_file(svg_path: Path, root: Path = ROOT) -> list[str]:
+    """Valida un SVG local con límites y sin CSS ni referencias activas externas."""
+    errors: list[str] = []
+    try:
+        raw = svg_path.read_bytes()
+    except OSError as error:
+        return [f"No se pudo leer el SVG {svg_path}: {error}."]
+    relative = svg_path.relative_to(root).as_posix()
+    if len(raw) > MAX_SVG_BYTES:
+        return [f"SVG demasiado grande (máximo {MAX_SVG_BYTES} bytes): {relative}."]
+    if re.search(rb"<!\s*(DOCTYPE|ENTITY)\b", raw, re.IGNORECASE):
+        return [f"DOCTYPE o entidades XML no permitidas en {relative}."]
+    try:
+        svg = ET.fromstring(raw)
+    except ET.ParseError as error:
+        return [f"SVG no válido ({relative}): {error}."]
+    if svg.tag.rsplit("}", 1)[-1].lower() != "svg":
+        errors.append(f"El documento no tiene raíz SVG: {relative}.")
+        return errors
+    if not (svg.attrib.get("viewBox") or (svg.attrib.get("width") and svg.attrib.get("height"))):
+        errors.append(f"SVG sin dimensiones/viewBox válidos: {relative}.")
+    for element in svg.iter():
+        local_tag = element.tag.rsplit("}", 1)[-1].lower()
+        if local_tag in SVG_ACTIVE_ELEMENTS:
+            errors.append(f"Elemento SVG activo no permitido en {relative}: {local_tag}.")
+        if local_tag == "style":
+            css = element.text or ""
+            if re.search(r"@import|expression\s*\(|behavior\s*:|-moz-binding", css, re.IGNORECASE):
+                errors.append(f"Construcción CSS activa o importación no permitida en {relative}.")
+            for match in SVG_URL_FUNCTION.finditer(css):
+                target = match.group(1).strip().strip("\\'\\\"")
+                if not re.fullmatch(r"#[A-Za-z_][A-Za-z0-9_.:-]*", target):
+                    errors.append(f"CSS url() externo o no local no permitido en {relative}: {target[:100]!r}.")
+        for attribute, value in element.attrib.items():
+            local_attribute = attribute.rsplit("}", 1)[-1].lower()
+            if local_attribute.startswith("on"):
+                errors.append(f"Evento inline SVG no permitido en {relative}.")
+            if local_attribute in {"href", "src"} and value and not value.startswith("#"):
+                embedded_image = re.fullmatch(
+                    r"data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}",
+                    value,
+                    re.IGNORECASE,
+                )
+                if not embedded_image or len(value) > 350_000:
+                    errors.append(f"Referencia externa SVG no permitida en {relative}: {value[:100]!r}.")
+            for match in SVG_URL_FUNCTION.finditer(value or ""):
+                target = match.group(1).strip().strip("\'\"")
+                if not re.fullmatch(r"#[A-Za-z_][A-Za-z0-9_.:-]*", target):
+                    errors.append(f"CSS url() externo o no local no permitido en {relative}: {target[:100]!r}.")
+    return errors
 
 
 def validate_catalog(root: Path = ROOT) -> list[str]:
@@ -201,7 +285,49 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
             continue
         if record.get("status") not in allowed_status:
             errors.append(f"Estado de auditoría desconocido para {record.get('id')!r}.")
+        license_model = record.get("licenseModel")
+        if license_model is not None and not is_supported_license_model(license_model):
+            errors.append(f"licenseModel no válido para {record.get('id')!r}.")
+        detail_path = record.get("path")
+        if isinstance(detail_path, str) and (root / detail_path).is_file():
+            detail_html = (root / detail_path).read_text(encoding="utf-8")
+            model_meta = re.search(
+                r'<meta\s+name=["\']application-license-model["\']\s+content=["\']([^"\']+)["\']',
+                detail_html,
+                re.IGNORECASE,
+            )
+            page_model = model_meta.group(1) if model_meta else None
+            if (license_model is not None and page_model != license_model) or (page_model is not None and license_model is None):
+                errors.append(
+                    f"licenseModel desincronizado para {record.get('id')!r}: "
+                    "application-audit.json y la ficha deben coincidir."
+                )
+            if page_model is not None and not is_supported_license_model(page_model):
+                errors.append(f"application-license-model no válido en {detail_path}.")
+        license_spdx = record.get("licenseSpdx")
+        if license_spdx is not None and not is_supported_spdx_license_id(license_spdx):
+            errors.append(
+                f"licenseSpdx no admitido para {record.get('id')!r}: "
+                "debe ser un identificador individual de la lista SPDX habitual; "
+                "las expresiones compuestas aún no están soportadas."
+            )
         sources = record.get("sources")
+        license_repository = record.get("licenseRepository")
+        valid_sources = sources if isinstance(sources, list) else []
+        if license_repository is not None and (
+            not isinstance(license_repository, str)
+            or not license_repository.startswith("https://github.com/")
+            or license_repository not in valid_sources
+        ):
+            errors.append(
+                f"licenseRepository no válido para {record.get('id')!r}: "
+                "debe ser un repositorio GitHub principal incluido en sources."
+            )
+        if license_spdx is not None and not license_repository:
+            errors.append(
+                f"La ficha {record.get('id')!r} necesita licenseRepository "
+                "para comparar la licencia con el repositorio principal."
+            )
         if not isinstance(sources, list) or not all(
             isinstance(url, str) and url.startswith("https://") for url in sources
         ):
@@ -250,32 +376,33 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
             )
 
     match = ICON_MAP.search(library_js)
+    extension_match = ICON_EXTENSIONS.search(library_js)
+    extensions = dict(ICON_EXTENSION_ENTRY.findall(extension_match.group(1))) if extension_match else {}
     if not match:
         errors.append("No se encontró el mapa de iconos del catálogo.")
     else:
         for app_slug, icon_slug in ICON_ENTRY.findall(match.group(1)):
-            icon_path = root / "images/apps" / f"{icon_slug}.svg"
+            extension = extensions.get(app_slug, "svg")
+            icon_path = root / "images/apps" / f"{icon_slug}.{extension}"
             if not icon_path.is_file():
                 errors.append(f"Icono asignado a {app_slug} inexistente: {icon_path.relative_to(root)}.")
                 continue
-            try:
-                document = ET.parse(icon_path)
-                svg = document.getroot()
-            except ET.ParseError as error:
-                errors.append(f"SVG no válido ({icon_path.relative_to(root)}): {error}.")
+            if extension == "svg":
+                errors.extend(validate_svg_file(icon_path, root))
                 continue
-            if not svg.tag.endswith("svg") or not (svg.attrib.get("viewBox") or (svg.attrib.get("width") and svg.attrib.get("height"))):
-                errors.append(f"SVG sin raíz o dimensiones/viewBox válidos: {icon_path.relative_to(root)}.")
-            for element in svg.iter():
-                local_tag = element.tag.rsplit("}", 1)[-1].lower()
-                if local_tag in {"script", "foreignobject", "iframe", "object"}:
-                    errors.append(f"Elemento SVG activo no permitido en {icon_path.relative_to(root)}: {local_tag}.")
-                for attribute, value in element.attrib.items():
-                    local_attribute = attribute.rsplit("}", 1)[-1].lower()
-                    if local_attribute.startswith("on"):
-                        errors.append(f"Evento inline SVG no permitido en {icon_path.relative_to(root)}.")
-                    if local_attribute in {"href", "src"} and value and not (value.startswith("#") or value.startswith("data:image/png;base64,") or value.startswith("data:image/jpeg;base64,") or value.startswith("data:image/webp;base64,")):
-                        errors.append(f"Referencia externa en SVG no permitida en {icon_path.relative_to(root)}.")
+            try:
+                raw_icon = icon_path.read_bytes()
+            except OSError as error:
+                errors.append(f"No se pudo leer el icono {icon_path.relative_to(root)}: {error}.")
+                continue
+            if len(raw_icon) > 2 * 1024 * 1024:
+                errors.append(f"Icono raster demasiado grande (máximo 2 MiB): {icon_path.relative_to(root)}.")
+            elif extension == "png" and not raw_icon.startswith(b"\x89PNG\r\n\x1a\n"):
+                errors.append(f"PNG no válido: {icon_path.relative_to(root)}.")
+            elif extension == "ico" and not raw_icon.startswith(b"\x00\x00\x01\x00"):
+                errors.append(f"ICO no válido: {icon_path.relative_to(root)}.")
+            elif extension == "gif" and not raw_icon.startswith((b"GIF87a", b"GIF89a")):
+                errors.append(f"GIF no válido: {icon_path.relative_to(root)}.")
     if "CC0 1.0" not in icon_readme or "simple-icons" not in icon_readme.lower():
         errors.append("La procedencia y licencia de los logotipos debe documentar Simple Icons y CC0 1.0.")
     return errors

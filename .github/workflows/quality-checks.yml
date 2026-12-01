@@ -63,6 +63,12 @@ jobs:
       - name: Validate glossary concepts, aliases and article references
         run: python scripts/validate_glossary.py
 
+      - name: Validate shared application editorial template
+        run: python scripts/validate_application_template.py
+
+      - name: Check alphabetical application inventory and logo coverage
+        run: python scripts/validate_app_inventory.py
+
       - name: Validate application catalog, tree parity and SVG brand assets
         run: python scripts/validate_catalog.py
 

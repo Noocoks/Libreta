@@ -1175,22 +1175,6 @@
               ]
             }
           ]
-        },
-        {
-          "name": "Accesos heredados",
-          "cat": "legacy",
-          "path": "subpags/windows/index.html",
-          "tags": [
-            "rutas",
-            "compatibilidad"
-          ],
-          "children": [
-            {
-              "name": "Antiguo catálogo de Windows",
-              "cat": "legacy-apps",
-              "path": "subpags/windows/apps/index.html"
-            }
-          ]
         }
       ]
     }
