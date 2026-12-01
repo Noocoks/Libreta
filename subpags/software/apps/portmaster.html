@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portmaster: cortafuegos de aplicaciones para controlar conexiones, bloquear rastreadores y gestionar la privacidad de red en Windows y GNU/Linux.">
+<meta name="application-license-type" content="open-source">
+<meta name="application-pricing-model" content="freemium">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://noocoks.github.io/Libreta/; script-src-attr 'none'; style-src 'self' https://noocoks.github.io/Libreta/; style-src-attr 'none'; style-src-elem 'self' https://noocoks.github.io/Libreta/; img-src 'self' https://noocoks.github.io/Libreta/ data:; font-src 'self' https://noocoks.github.io/Libreta/; connect-src 'self' https://noocoks.github.io/Libreta/; frame-src 'self'; form-action 'self';">
+<title>Portmaster · Biblioteca de aplicaciones</title>
+<link rel="stylesheet" href="/Libreta/res/css/styles.css">
+<script src="/Libreta/res/js/page.js"></script>
+</head>
+<body>
+<main class="page application-detail">
+<hr>
+<nav class="application-breadcrumb" aria-label="Navegación">
+<a href="../index.html">Biblioteca de aplicaciones</a><span aria-hidden="true">›</span><a href="../categories/redes-transferencia-y-acceso-remoto/index.html">Redes, transferencia y acceso remoto</a><span aria-hidden="true">›</span><span>Portmaster</span>
+</nav>
+<header class="application-detail-hero">
+<p class="library-eyebrow">Cortafuegos de aplicaciones y privacidad de red</p>
+<h1>Portmaster</h1>
+<p class="library-lead">Cortafuegos de aplicaciones para Windows y GNU/Linux que permite observar las conexiones de red, aplicar reglas por programa y bloquear dominios de rastreo o contenido no deseado.</p>
+<p class="application-audience"><strong>Público objetivo:</strong> usuarios domésticos y administradores que quieren controlar qué conexiones realizan sus aplicaciones y gestionar la privacidad de red</p>
+<p class="application-audience"><strong>Plataformas:</strong> Windows y GNU/Linux</p>
+</header>
+<section class="application-detail-section">
+<h2>Qué es y cómo funciona</h2>
+<p>Portmaster es una aplicación de escritorio desarrollada por Safing que actúa como cortafuegos a nivel de aplicación. Se integra en la pila de red del sistema para mostrar las conexiones que generan los programas y permitir reglas globales o específicas por aplicación, dominio, dirección IP, país o tipo de conexión.</p>
+<p>En Windows utiliza Windows Filtering Platform (WFP) mediante un controlador; en GNU/Linux se integra con mecanismos como nfqueue y obtiene información de procesos mediante componentes del sistema. Su objetivo es dar visibilidad y control sobre el tráfico del propio equipo, no realizar pruebas de intrusión, explotación ni auditorías ofensivas.</p>
+</section>
+<section class="application-detail-section">
+<h2>Funciones principales</h2>
+<ul>
+<li>Monitorización de conexiones entrantes y salientes por aplicación</li>
+<li>Reglas globales y por aplicación para permitir o bloquear conexiones</li>
+<li>Control de conexiones por dominio, dirección IP, país y ámbito de red</li>
+<li>Bloqueo DNS de dominios asociados a rastreadores, anuncios y malware</li>
+<li>Compatibilidad con DNS cifrado mediante DNS-over-HTTPS y DNS-over-TLS</li>
+<li>Funciones opcionales de pago, como historial avanzado, estadísticas de ancho de banda y Safing Privacy Network (SPN)</li>
+</ul>
+</section>
+<section class="application-detail-section">
+<h2>Instalación y configuración</h2>
+<p>Descarga el instalador desde la web oficial de Safing. Hay paquetes para Windows y distintas distribuciones GNU/Linux; los formatos y pasos disponibles dependen de la plataforma. Consulta la documentación oficial antes de instalarlo o actualizarlo.</p>
+<p>Al empezar, revisa las conexiones en modo de observación y crea reglas de forma gradual. Evita bloquear procesos del sistema sin identificar su función. Como Portmaster interviene en la conectividad del equipo, conserva un método de recuperación y no cambies reglas críticas durante una sesión remota sin acceso alternativo.</p>
+</section>
+<section class="application-detail-section">
+<h2>Compatibilidad y estado</h2>
+<p>La versión actual de la aplicación es Portmaster V2. La disponibilidad de paquetes y los requisitos concretos varían entre Windows y las distribuciones GNU/Linux compatibles; comprueba la página de descarga y la guía de instalación antes de desplegarlo.</p>
+</section>
+<section class="application-detail-section">
+<h2>Licencia y distribución</h2>
+<p>El núcleo de Portmaster es software de código abierto y se distribuye gratuitamente. Algunas funciones y servicios adicionales, entre ellos SPN y determinadas capacidades de historial o estadísticas, son de pago. La licencia del programa y las condiciones de esos servicios deben evaluarse por separado.</p>
+</section>
+<section class="application-detail-section">
+<h2>Seguridad, privacidad y limitaciones</h2>
+<p>Portmaster procesa localmente la actividad de red del equipo; las funciones que utilizan SPN implican infraestructura externa de Safing. Revisa las condiciones y la política de privacidad antes de activar servicios conectados.</p>
+<p>Al intervenir en la pila de red, una regla incorrecta puede interrumpir la conexión de una aplicación o del sistema. También pueden producirse conflictos con otros cortafuegos, VPN o filtros de red. Cambia una opción cada vez y verifica la conectividad después de cada ajuste.</p>
+<p>Es una herramienta de control del tráfico y privacidad del dispositivo, no una suite de hacking ético ni un sustituto de herramientas de auditoría o pentesting.</p>
+</section>
+<section class="application-detail-section">
+<h2>Fuentes oficiales</h2>
+<ul>
+<li><a href="https://safing.io/portmaster/" target="_blank" rel="noopener noreferrer">Portmaster — Safing</a></li>
+<li><a href="https://github.com/safing/portmaster" target="_blank" rel="noopener noreferrer">Repositorio oficial y código fuente</a></li>
+<li><a href="https://docs.safing.io/" target="_blank" rel="noopener noreferrer">Documentación oficial</a></li>
+<li><a href="https://safing.io/download/" target="_blank" rel="noopener noreferrer">Descargas y plataformas compatibles</a></li>
+</ul>
+</section>
+<p class="application-review-note">Verificación editorial: 1 de diciembre de 2026. Las funciones, plataformas y condiciones de los servicios pueden cambiar; consulta las fuentes oficiales antes de instalar o modificar reglas de red.</p>
+<hr>
+</main>
+</body>
+</html>
