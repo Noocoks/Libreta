@@ -2,7 +2,7 @@
 
 > Criterio económico: priorizar software libre/open source; aceptar freeware o freemium únicamente si la función principal es utilizable gratis de forma permanente y sus límites quedan claros. Excluir pruebas temporales y opciones de pago por defecto.
 
-Esta segunda pasada cruza candidatas con el inventario maestro vigente de 106 fichas. No se cuenta como nueva una aplicación que ya tenga ficha.
+Esta segunda pasada cruza candidatas con el inventario maestro de 106 fichas existente en la base de esta PR. La PR #57 propone incorporar Portmaster como la aplicación 107; no se cuenta como candidata nueva de esta ampliación y su ficha debe conservarse en Redes, transferencia y acceso remoto si se integra antes.
 
 ## Corrección del inventario: LibreOffice
 
@@ -22,7 +22,7 @@ Esta segunda pasada cruza candidatas con el inventario maestro vigente de 106 fi
 
 | Aplicación | Situación en Libreta | Decisión |
 | --- | --- | --- |
-| CopyQ | No figura en el inventario consultado; Ditto sí está incluido. | Puede añadirse como alternativa avanzada de portapapeles si la ficha explica diferencias reales: pestañas, edición, etiquetas, filtros, comandos y scripting. Evitar presentarla como imprescindible junto a Ditto. |
+| CopyQ | Ya aparece en la primera lista de candidatas de esta PR; Ditto sí está incluido en el inventario actual. | Mantener una sola entrada en la cola. Considerarla alternativa avanzada a Ditto si la ficha explica diferencias reales: pestañas, edición, etiquetas, filtros, comandos y scripting. |
 | Flow Launcher | Ya existe en el inventario. | No duplicar; revisar si su ficha explica plugins, búsqueda de archivos y lanzador de teclado. |
 | QuickLook | Ya existe en el inventario. | No duplicar; mantenerlo como vista previa rápida con barra espaciadora. |
 | Ditto | Ya existe en el inventario. | No duplicar; comparar con CopyQ si se decide incorporar este último. |
