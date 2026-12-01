@@ -42,15 +42,81 @@ jobs:
       - name: Run unit and glossary interaction regression tests
         run: python -m unittest discover -s tests/unit -v
 
-  browsers:
+  chromium:
     needs: preflight
-    name: Browser tests (Chromium, Firefox and WebKit)
+    name: Browser tests (Chromium)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     permissions:
       contents: read
-    # La imagen oficial ya incluye los tres navegadores y sus bibliotecas nativas.
-    # Evita descargas de navegadores y apt-get en cada ejecución.
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+      - name: Install project dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install chromium
+      - name: Run Chromium suite including responsive breakpoints
+        run: npx playwright test --project=Chromium
+      - name: Upload Chromium diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: playwright-chromium-diagnostics
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  firefox:
+    needs: preflight
+    name: Browser tests (Firefox)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+      - name: Install project dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install Firefox
+        run: npx playwright install firefox
+      - name: Run Firefox suite including responsive breakpoints
+        run: npx playwright test --project=Firefox
+      - name: Upload Firefox diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: playwright-firefox-diagnostics
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  webkit:
+    needs: preflight
+    name: Browser tests (WebKit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    # Imagen oficial con WebKit y sus dependencias nativas ya instaladas.
+    # Así se evita apt-get y la descarga de bibliotecas en cada ejecución.
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
       options: --ipc=host
@@ -68,13 +134,13 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Verify Playwright version
         run: npx --no-install playwright --version
-      - name: Run all desktop and responsive browser projects
-        run: npx playwright test
-      - name: Upload Playwright diagnostics
+      - name: Run WebKit suite including responsive breakpoints
+        run: npx playwright test --project=WebKit
+      - name: Upload WebKit diagnostics
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: playwright-cross-browser-diagnostics
+          name: playwright-webkit-diagnostics
           path: |
             playwright-report/
             test-results/
