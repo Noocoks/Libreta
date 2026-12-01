@@ -59,14 +59,15 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Verify Playwright runtime
+      - name: Verify container runtime
         run: |
           node --version
           npm --version
-          npx --no-install playwright --version
           test -d /ms-playwright
       - name: Install project dependencies
         run: npm ci --no-audit --no-fund
+      - name: Verify Playwright version
+        run: npx --no-install playwright --version
       - name: Run all desktop and responsive browser projects
         run: npx playwright test
       - name: Upload Playwright diagnostics
