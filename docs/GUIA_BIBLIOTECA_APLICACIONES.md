@@ -38,7 +38,7 @@ La prioridad editorial es el software libre y las alternativas gratuitas que res
 
 No equiparar «gratis» con «código abierto». Distinguir el programa principal, servicios en la nube, complementos, contenido de terceros y funciones de pago.
 
-Para candidatas nuevas, aplicar la rúbrica y los umbrales registrados en `res/json/application-candidates.json` y su validador. Una puntuación no sustituye la comprobación de fuentes ni autoriza a inventar datos.
+Para candidatas nuevas, aplicar la rúbrica y los umbrales registrados en `docs/application-candidate-register.json` y su validador. Una puntuación no sustituye la comprobación de fuentes ni autoriza a inventar datos.
 
 ## 4. Investigación y fuentes
 
@@ -139,7 +139,7 @@ Una aplicación obsoleta no se elimina por inercia: documentar el motivo, valora
 - `res/css/application-library.css`: estilos.
 - `res/js/application-library.js`: búsqueda y filtros.
 - `res/json/application-audit.json`: registro editorial y de licencias.
-- `res/json/application-candidates.json`: cola de candidatas.
+- `docs/application-candidate-register.json`: cola de candidatas.
 - `scripts/audit_documentation.py`: auditoría periódica de mantenimiento.
 - `docs/application-editorial-template.md`: plantilla de referencia.
 
