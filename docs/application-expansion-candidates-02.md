@@ -1,5 +1,7 @@
 # Ampliación de la Biblioteca — segunda búsqueda y deduplicación
 
+> Criterio económico: priorizar software libre/open source; aceptar freeware o freemium únicamente si la función principal es utilizable gratis de forma permanente y sus límites quedan claros. Excluir pruebas temporales y opciones de pago por defecto.
+
 Esta segunda pasada cruza candidatas con el inventario maestro vigente de 106 fichas. No se cuenta como nueva una aplicación que ya tenga ficha.
 
 ## Corrección del inventario: LibreOffice
