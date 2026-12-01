@@ -275,7 +275,7 @@ div.tree a:hover {
    DOCUMENTACIÓN Y JERARQUÍA TIPOGRÁFICA
    -------------------------------------------------------------------------- */
 
-/* La lectura no permite seleccionar texto; los bloques de código son la excepción. */
+/* La lectura web no permite seleccionar texto manualmente. */
 div.page,
 div.page * {
     -webkit-user-select: none;
@@ -284,20 +284,21 @@ div.page * {
     user-select: none;
 }
 
-div.page {
-    color: #d4d9de;
-    font-size: 13.5px;
-    line-height: 1.75;
-}
-
-div.page pre,
-div.page pre *,
-div.page code,
-div.page code * {
+/* Los controles editables conservan la selección necesaria para escribir. */
+div.page input,
+div.page textarea,
+div.page select,
+div.page [contenteditable="true"] {
     -webkit-user-select: text;
     -moz-user-select: text;
     -ms-user-select: text;
     user-select: text;
+}
+
+div.page {
+    color: #d4d9de;
+    font-size: 13.5px;
+    line-height: 1.75;
 }
 
 div.page h1,
