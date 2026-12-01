@@ -212,7 +212,7 @@
             var count = 0;
             category.querySelectorAll("[data-app-card]").forEach(function (card) {
                 var haystack = card.getAttribute("data-search") || card.textContent;
-                var meta = metadata.get(card) || { platforms: [], license: "unknown", profiles: [], portable: "unknown" };
+                var meta = metadata.get(card) || { platforms: [], licenseType: "unknown", pricingModel: "unknown", profiles: [], portable: "unknown" };
                 var categoryTitle = category.querySelector(".library-category-title");
                 var categoryName = categoryTitle ? categoryTitle.textContent.trim() : "";
                 var matches = (!query || norm(haystack).indexOf(query) !== -1) &&
