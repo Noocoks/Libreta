@@ -1,16 +1,16 @@
 const { test, expect } = require("@playwright/test");
 
 test.describe("Biblioteca de aplicaciones", () => {
-    test("el catálogo muestra las 16 categorías, las 106 fichas y permite buscar", async ({ page }) => {
+    test("el catálogo muestra las 16 categorías, las 107 fichas y permite buscar", async ({ page }) => {
         await page.goto("subpags/software/apps/index.html");
         const body = page.locator("body");
         await expect(body.getByRole("heading", { name: "Biblioteca de aplicaciones" })).toBeVisible();
         await expect(body.locator(".library-category")).toHaveCount(16);
-        await expect(body.locator("[data-app-card]")).toHaveCount(106);
-        await expect(body.locator(".library-card-link")).toHaveCount(106);
+        await expect(body.locator("[data-app-card]")).toHaveCount(107);
+        await expect(body.locator(".library-card-link")).toHaveCount(107);
 
         const expectedCategoryApps = [
-            { id: 4, name: "DroidCam", count: 8, absent: true },
+            { id: 4, name: "DroidCam", count: 9, absent: true },
             { id: 7, name: "DroidCam", count: 6 },
             { id: 11, name: "LittleBigMouse", count: 5 }
         ];
@@ -31,7 +31,7 @@ test.describe("Biblioteca de aplicaciones", () => {
         await expect(body.locator("#application-results")).toHaveText("1 resultado");
 
         await body.locator("#application-search").fill("");
-        await expect(body.locator("#application-results")).toHaveText("106 aplicaciones disponibles");
+        await expect(body.locator("#application-results")).toHaveText("107 aplicaciones disponibles");
     });
 
     test("la ficha de Steam abre desde su categoría", async ({ page }) => {
