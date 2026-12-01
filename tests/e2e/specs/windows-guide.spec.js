@@ -1,18 +1,26 @@
 const { test, expect } = require("@playwright/test");
+const { applicationAudit, applicationCategories } = require("../helpers/application-catalog-data");
+
+const expectedAppCount = applicationAudit.applications.length;
+const categoryCount = id => {
+    const category = applicationCategories[id - 1];
+    if (!category || !Array.isArray(category.children)) throw new Error("Categoría no encontrada en library-tree.json: " + id);
+    return category.children.length;
+};
 
 test.describe("Biblioteca de aplicaciones", () => {
-    test("el catálogo muestra las 16 categorías, las 107 fichas y permite buscar", async ({ page }) => {
+    test("el catálogo refleja los recuentos del inventario y permite buscar", async ({ page }) => {
         await page.goto("subpags/software/apps/index.html");
         const body = page.locator("body");
         await expect(body.getByRole("heading", { name: "Biblioteca de aplicaciones" })).toBeVisible();
         await expect(body.locator(".library-category")).toHaveCount(16);
-        await expect(body.locator("[data-app-card]")).toHaveCount(107);
-        await expect(body.locator(".library-card-link")).toHaveCount(107);
+        await expect(body.locator("[data-app-card]")).toHaveCount(expectedAppCount);
+        await expect(body.locator(".library-card-link")).toHaveCount(expectedAppCount);
 
         const expectedCategoryApps = [
-            { id: 4, name: "DroidCam", count: 9, absent: true },
-            { id: 7, name: "DroidCam", count: 6 },
-            { id: 11, name: "LittleBigMouse", count: 5 }
+            { id: 4, name: "DroidCam", count: categoryCount(4), absent: true },
+            { id: 7, name: "DroidCam", count: categoryCount(7) },
+            { id: 11, name: "LittleBigMouse", count: categoryCount(11) }
         ];
         for (const category of expectedCategoryApps) {
             const section = body.locator("#library-category-" + category.id);
@@ -35,7 +43,7 @@ test.describe("Biblioteca de aplicaciones", () => {
         await expect(body.locator("#application-results")).toHaveText("1 resultado");
 
         await body.locator("#application-search").fill("");
-        await expect(body.locator("#application-results")).toHaveText("107 aplicaciones disponibles");
+        await expect(body.locator("#application-results")).toHaveText(expectedAppCount + " aplicaciones disponibles");
     });
 
     test("la ficha de Steam abre desde su categoría", async ({ page }) => {
