@@ -37,7 +37,7 @@ La nota ponderada se calcula como suma de cada puntuación multiplicada por su p
 - Fecha de revisión, notas y motivo de la decisión.
 - Comprobación de duplicados exactos contra el inventario; los solapamientos funcionales se evalúan manualmente y se explican en las notas.
 
-La URL oficial registrada es una pista de investigación, no una prueba automática de mantenimiento, licencia o seguridad. Los validadores locales comprueban estructura, duplicados exactos, inventario y coherencia de puntuaciones; no simulan una auditoría humana ni garantizan que una web siga activa.
+La URL oficial registrada es una pista de investigación, no una prueba automática de mantenimiento, licencia o seguridad. Los validadores locales comprueban estructura, duplicados exactos, inventario y coherencia de puntuaciones; no simulan una auditoría humana ni garantizan que una web siga activa. El registro también agrupa solapamientos funcionales conocidos mediante `overlapGroup`, documenta diferencias en `overlapNotes` y enlaza alternativas ya catalogadas mediante `relatedCatalogSlugs`. Esto no decide automáticamente que dos herramientas sean duplicadas: obliga a justificar por qué cada una merece una ficha.
 
 ## Orden de trabajo recomendado
 
