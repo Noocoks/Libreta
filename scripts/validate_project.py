@@ -280,13 +280,13 @@ def compatibility_redirect_paths(root: Path = ROOT) -> set[str]:
         # no una página huérfana que se permita solo por contener un enlace.
         if source == "subpags/ciberseguridad/portmaster/index.html":
             refresh = re.search(
-                r"""<meta\\b(?=[^>]*http-equiv=["']refresh["'])"""
-                r"""(?=[^>]*content=["']\\s*0\\s*;\\s*url=([^"']+)["'])[^>]*>""",
+                r"""<meta\b(?=[^>]*http-equiv=["']refresh["'])"""
+                r"""(?=[^>]*content=["']\s*0\s*;\s*url=([^"']+)["'])[^>]*>""",
                 html,
                 re.IGNORECASE,
             )
             canonical = re.search(
-                r"""<link\\b(?=[^>]*rel=["']canonical["'])"""
+                r"""<link\b(?=[^>]*rel=["']canonical["'])"""
                 r"""(?=[^>]*href=["']([^"']+)["'])[^>]*>""",
                 html,
                 re.IGNORECASE,
