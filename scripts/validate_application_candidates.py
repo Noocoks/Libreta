@@ -68,6 +68,7 @@ def validate_candidate_register(root: Path = ROOT) -> list[str]:
 
     seen_ids: set[str] = set()
     seen_names: set[str] = set()
+    overlap_groups: dict[str, list[dict]] = {}
     for index, item in enumerate(applications):
         location = f"applications[{index}]"
         if not isinstance(item, dict):
@@ -106,6 +107,18 @@ def validate_candidate_register(root: Path = ROOT) -> list[str]:
                 errors.append(f"{location} debe enlazar a un slug existente mediante matchedInventorySlug.")
             elif normalized != inventory_by_slug[matched_slug]:
                 errors.append(f"{location}.matchedInventorySlug no corresponde al nombre de la aplicación.")
+
+        overlap_group = item.get("overlapGroup")
+        related_slugs = item.get("relatedCatalogSlugs", [])
+        if overlap_group is not None:
+            if not isinstance(overlap_group, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", overlap_group):
+                errors.append(f"{location}.overlapGroup debe ser un identificador simple.")
+            else:
+                overlap_groups.setdefault(overlap_group, []).append(item)
+        if not isinstance(related_slugs, list) or any(slug not in inventory_slugs for slug in related_slugs):
+            errors.append(f"{location}.relatedCatalogSlugs debe referenciar únicamente fichas existentes.")
+        if (overlap_group or related_slugs) and not str(item.get("overlapNotes") or "").strip():
+            errors.append(f"{location} necesita overlapNotes para justificar el solapamiento funcional.")
 
         source = item.get("officialSource")
         try:
@@ -147,6 +160,11 @@ def validate_candidate_register(root: Path = ROOT) -> list[str]:
             errors.append(f"{location}: una candidata descartada necesita decisionReason.")
         if status == "approved" and not str(item.get("reviewNotes") or "").strip():
             errors.append(f"{location}: una candidata aprobada necesita reviewNotes.")
+    for group, members in overlap_groups.items():
+        if len(members) > 1:
+            for member in members:
+                if not str(member.get("overlapNotes") or "").strip():
+                    errors.append(f"El grupo funcional {group!r} necesita una nota de diferenciación para cada candidata.")
     return errors
 
 
