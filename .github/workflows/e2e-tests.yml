@@ -58,14 +58,11 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: "3.x"
+      # The hosted Ubuntu image already provides python3 for Playwright's local test server.
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Install Firefox
-        run: npx playwright install --with-deps firefox
+        run: npx playwright install firefox
       - name: Run Firefox desktop and responsive tests
         run: npx playwright test --project="Firefox Desktop" --project="Firefox Responsive"
       - name: Upload Firefox diagnostics
@@ -95,15 +92,10 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: "3.x"
+      # The hosted Ubuntu image already provides python3 for Playwright's local test server.
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Install Chromium
-        # Ubuntu runners already include Chromium's runtime libraries; avoid apt-get's
-        # optional font packages here so a flaky Ubuntu mirror cannot block browser tests.
         run: npx playwright install chromium
       - name: Run Chromium desktop and responsive tests
         run: npx playwright test --project="Chromium Desktop" --project="Chromium Responsive"
@@ -134,14 +126,33 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: "3.x"
+      # The hosted Ubuntu image already provides python3 for Playwright's local test server.
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
+      - name: Install WebKit runtime libraries
+        # Install only the runtime packages reported missing by Playwright,
+        # rather than its much larger generic dependency set.
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-4-1 \
+            libgraphene-1.0-0 \
+            libevent-2.1-7t64 \
+            libopus0 \
+            libgstreamer-plugins-base1.0-0 \
+            libgstreamer-gl1.0-0 \
+            libgstreamer-plugins-bad1.0-0 \
+            libavif16 \
+            libharfbuzz-icu0 \
+            libsoup-3.0-0 \
+            libwayland-server0 \
+            libmanette-0.2-0 \
+            libsecret-1-0 \
+            libhyphen0 \
+            libgles2 \
+            gstreamer1.0-libav
       - name: Install WebKit
-        run: npx playwright install --with-deps webkit
+        run: npx playwright install webkit
       - name: Run WebKit desktop and responsive tests
         run: npx playwright test --project="WebKit Desktop" --project="WebKit Responsive"
       - name: Upload WebKit diagnostics
