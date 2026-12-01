@@ -299,7 +299,7 @@ test.describe("Selector de facetas", () => {
         await expect(blender).toBeHidden();
         await library.locator("#application-filter-category").selectOption("");
         await library.locator("#application-filter-platform").selectOption("linux");
-        await expect(library.locator("#application-filter-status")).toContainText("Filtros basados en la información publicada", { timeout: 20000 });
+        await expect(library.locator("#application-filter-status")).toContainText("pendiente de revisión", { timeout: 20000 });
         await expect(steam).toBeVisible();
         await expect(sevenZip).toBeHidden();
         await library.locator("#application-filter-platform").selectOption("");
