@@ -265,7 +265,7 @@ Los workflows parten de permisos globales vacíos y conceden a cada job únicame
 
 ### Interacción, teclado y revisión manual
 
-Las comprobaciones automatizadas cubren estructura, nombres y estados de controles, foco y comportamiento responsive. La lista de revisión manual se centra en recorridos reales con teclado, visibilidad del foco, orden de navegación, zoom, lectura visual y estados de la interfaz. No se mantiene una tarea de validación con lectores de pantalla dentro del alcance del proyecto.
+Las comprobaciones automatizadas cubren estructura, nombres y estados de controles, foco y comportamiento responsive. La lista de revisión manual se centra en recorridos reales con teclado, visibilidad del foco, orden de navegación, zoom, lectura visual y estados de la interfaz.
 
 ## 06 / AUTOMATIZACIÓN Y MÉTRICAS
 
