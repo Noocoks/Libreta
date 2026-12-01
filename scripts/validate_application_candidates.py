@@ -89,6 +89,8 @@ def validate_candidate_register(root: Path = ROOT) -> list[str]:
             if normalized in seen_names:
                 errors.append(f"Nombre de candidata duplicado: {name}.")
             seen_names.add(normalized)
+            if isinstance(app_id, str) and app_id != normalized.replace(" ", "-"):
+                errors.append(f"{location}.id debe corresponder al nombre normalizado de la candidata.")
         if not isinstance(item.get("category"), str) or not item["category"].strip():
             errors.append(f"{location}.category debe ser texto no vacío.")
         if not isinstance(item.get("purpose"), str) or not item["purpose"].strip():
