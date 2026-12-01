@@ -192,4 +192,57 @@ test.describe("Bloques de código avanzados", () => {
         expect(policy).toContain("style-src-attr 'none'");
         await expect(page.locator(".page [style]")).toHaveCount(0);
     });
+
+    test("impide seleccionar el texto de la página y mantiene íntegro el botón de líneas en escritorio", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await openCodeDocument(page);
+
+        const selection = await page.locator(".page").evaluate(root => {
+            const paragraph = root.querySelector("p");
+            const pre = root.querySelector(".code-block-shell pre");
+            const code = root.querySelector(".code-block-shell code");
+            const editable = document.createElement("textarea");
+            editable.value = "texto editable";
+            root.appendChild(editable);
+            const result = {
+                paragraph: getComputedStyle(paragraph).userSelect,
+                pre: getComputedStyle(pre).userSelect,
+                code: getComputedStyle(code).userSelect,
+                editable: getComputedStyle(editable).userSelect
+            };
+            editable.remove();
+            return result;
+        });
+
+        expect(selection.paragraph).toBe("none");
+        expect(selection.pre).toBe("none");
+        expect(selection.code).toBe("none");
+        expect(selection.editable).toBe("text");
+
+        const toolbar = page.locator(".page .code-block-toolbar").first();
+        const lineButton = toolbar.locator(".code-block-lines-toggle");
+        const copyButton = toolbar.locator(".code-block-copy");
+        const layout = await toolbar.evaluate(element => {
+            const line = element.querySelector(".code-block-lines-toggle").getBoundingClientRect();
+            const copy = element.querySelector(".code-block-copy").getBoundingClientRect();
+            const actions = element.querySelector(".code-block-actions").getBoundingClientRect();
+            return {
+                lineInsideActions: line.left >= actions.left && line.right <= actions.right,
+                copyInsideActions: copy.left >= actions.left && copy.right <= actions.right,
+                buttonsDoNotOverlap: line.right <= copy.left,
+                lineWidth: line.width,
+                lineScrollWidth: element.querySelector(".code-block-lines-toggle").scrollWidth,
+                lineClientWidth: element.querySelector(".code-block-lines-toggle").clientWidth
+            };
+        });
+
+        await expect(lineButton).toBeVisible();
+        await expect(copyButton).toBeVisible();
+        expect(layout.lineInsideActions).toBe(true);
+        expect(layout.copyInsideActions).toBe(true);
+        expect(layout.buttonsDoNotOverlap).toBe(true);
+        expect(layout.lineWidth).toBeGreaterThan(0);
+        expect(layout.lineScrollWidth).toBeLessThanOrEqual(layout.lineClientWidth);
+    });
+
 });

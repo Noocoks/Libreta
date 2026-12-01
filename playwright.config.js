@@ -5,7 +5,9 @@ module.exports = defineConfig({
     fullyParallel: true,
     forbidOnly: Boolean(process.env.CI),
     retries: process.env.CI ? 1 : 0,
-    workers: process.env.CI ? 2 : undefined,
+    // El runner de GitHub dispone de cuatro vCPU. La cobertura responsive
+    // se comprueba mediante breakpoints explícitos dentro de cada motor.
+    workers: process.env.CI ? 4 : undefined,
     reporter: [
         ["list"],
         ["html", {
@@ -20,37 +22,20 @@ module.exports = defineConfig({
     },
     projects: [
         {
-            name: "Firefox Desktop",
-            use: {
-                ...devices["Desktop Firefox"]
-            }
+            name: "Firefox",
+            use: { ...devices["Desktop Firefox"] }
         },
         {
-            name: "Firefox Responsive",
-            use: {
-                ...devices["Desktop Firefox"],
-                viewport: { width: 390, height: 844 }
-            }
-        },
-        {
-            name: "Chromium Desktop",
+            name: "Chromium",
             use: { ...devices["Desktop Chrome"] }
         },
         {
-            name: "Chromium Responsive",
-            use: { ...devices["Desktop Chrome"], viewport: { width: 390, height: 844 } }
-        },
-        {
-            name: "WebKit Desktop",
+            name: "WebKit",
             use: { ...devices["Desktop Safari"] }
-        },
-        {
-            name: "WebKit Responsive",
-            use: { ...devices["Desktop Safari"], viewport: { width: 390, height: 844 } }
         }
     ],
     webServer: {
-        command: "python3 tests/e2e/server.py",
+        command: "node tests/e2e/server.js",
         url: "http://127.0.0.1:4173/Libreta/",
         reuseExistingServer: !process.env.CI,
         timeout: 30_000

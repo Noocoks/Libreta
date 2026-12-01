@@ -1,19 +1,19 @@
 <div align="center">
 
-# CIBERNOTAS
+# LIBRETA
 
-### `// CiberCalvoCabrón · Technical Knowledge Base`
+### // PERSONAL TECHNICAL KNOWLEDGE BASE
 
-**Aprender. Experimentar. Documentar.**
+**Investigar. Aprender. Experimentar. Documentar.**
 
-Una base de conocimiento técnica para documentar herramientas, procedimientos y laboratorios prácticos de ciberseguridad, Android, inteligencia artificial y desarrollo. Cada contenido está organizado para poder consultarse, ampliarse y mantenerse con facilidad.
+Una base de conocimiento técnica, modular y en evolución continua. Libreta reúne documentación práctica, recursos de aprendizaje, herramientas, procedimientos y laboratorios en un único espacio, con especial atención a la ciberseguridad, el desarrollo y la tecnología.
 
 <p>
   <a href="https://noocoks.github.io/Libreta/">
     <img src="https://img.shields.io/badge/ABRIR-LIBRETA-0D1117?style=for-the-badge&labelColor=790018" alt="Abrir Libreta"/>
   </a>
   <a href="https://noocoks.github.io/Libreta/wiki.html">
-    <img src="https://img.shields.io/badge/EXPLORAR-WIKI-0D1117?style=for-the-badge&labelColor=790018" alt="Explorar wiki"/>
+    <img src="https://img.shields.io/badge/EXPLORAR-WIKI-0D1117?style=for-the-badge&labelColor=790018" alt="Explorar la wiki"/>
   </a>
   <a href="https://github.com/Noocoks/Libreta">
     <img src="https://img.shields.io/badge/VER-REPOSITORIO-0D1117?style=for-the-badge&labelColor=790018" alt="Ver repositorio"/>
@@ -22,156 +22,346 @@ Una base de conocimiento técnica para documentar herramientas, procedimientos y
 
 <p>
   <img src="https://img.shields.io/badge/STATUS-ACTIVE-0D1117?style=flat-square&labelColor=790018" alt="Estado activo"/>
-  <img src="https://img.shields.io/badge/STACK-HTML%20·%20CSS%20·%20JS-0D1117?style=flat-square&labelColor=790018" alt="Stack"/>
-  <img src="https://img.shields.io/github/actions/workflow/status/Noocoks/Libreta/project-stats.yml?branch=master&style=flat-square&label=PROJECT%20STATS&labelColor=790018&color=0D1117" alt="Estado de estadísticas automáticas"/>
+  <img src="https://img.shields.io/badge/STACK-HTML%20·%20CSS%20·%20JS-0D1117?style=flat-square&labelColor=790018" alt="Stack tecnológico"/>
+  <img src="https://img.shields.io/badge/APPLICATIONS-107-0D1117?style=flat-square&labelColor=790018" alt="107 aplicaciones"/>
+  <img src="https://img.shields.io/badge/CATEGORIES-16-0D1117?style=flat-square&labelColor=790018" alt="16 categorías"/>
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_files&label=TRACKED%20FILES&style=flat-square&labelColor=790018&color=0D1117" alt="Archivos contabilizados"/>
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_lines&label=NONEMPTY%20LINES&style=flat-square&labelColor=790018&color=0D1117" alt="Líneas no vacías"/>
+</p>
+
+<p>
+  <a href="https://github.com/Noocoks/Libreta/actions/workflows/quality-checks.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Noocoks/Libreta/quality-checks.yml?branch=master&style=flat-square&label=QUALITY&labelColor=790018&color=0D1117" alt="Quality checks"/>
+  </a>
+  <a href="https://github.com/Noocoks/Libreta/actions/workflows/e2e-tests.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Noocoks/Libreta/e2e-tests.yml?branch=master&style=flat-square&label=E2E&labelColor=790018&color=0D1117" alt="End-to-end tests"/>
+  </a>
+  <a href="https://github.com/Noocoks/Libreta/actions/workflows/codeql.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Noocoks/Libreta/codeql.yml?branch=master&style=flat-square&label=CODEQL&labelColor=790018&color=0D1117" alt="CodeQL"/>
+  </a>
 </p>
 
 </div>
 
 ---
 
-## `01 / OVERVIEW`
+## 00 / ÍNDICE
 
-Libreta es una **base de conocimiento estática y ligera**, organizada para consultar información técnica, documentar procedimientos y mantener reunidos recursos de aprendizaje en un único lugar.
+- [01 — Qué es Libreta](#01--qué-es-libreta)
+- [02 — Explorar el contenido](#02--explorar-el-contenido)
+- [03 — Biblioteca de aplicaciones](#03--biblioteca-de-aplicaciones)
+- [04 — Arquitectura](#04--arquitectura)
+- [05 — Calidad, pruebas y seguridad](#05--calidad-pruebas-y-seguridad)
+- [06 — Automatización y métricas](#06--automatización-y-métricas)
+- [07 — Desarrollo local](#07--desarrollo-local)
+- [08 — Criterios editoriales](#08--criterios-editoriales)
+- [09 — Estado y siguientes pasos](#09--estado-y-siguientes-pasos)
 
-No pretende ser un manual cerrado: crece con cada nota, práctica, herramienta y laboratorio que se incorpora.
+## 01 / QUÉ ES LIBRETA
 
-| Área | Contenido |
+Libreta es una **wiki técnica estática**, diseñada para documentar conocimiento de forma organizada y poder ampliarlo sin depender de un CMS, una base de datos o servicios externos en tiempo de ejecución.
+
+El proyecto combina dos objetivos:
+
+1. **Base de conocimiento:** conservar apuntes, guías, procedimientos y referencias técnicas que puedan consultarse y actualizarse.
+2. **Biblioteca práctica:** reunir aplicaciones útiles con fichas individuales, fuentes oficiales, compatibilidad, límites y criterios de licencia claros.
+
+No es un manual cerrado ni un catálogo comercial. El contenido evoluciona con el aprendizaje, las pruebas y la investigación. Se priorizan la utilidad real, la claridad, la trazabilidad de las fuentes y el mantenimiento a largo plazo.
+
+### Principios del proyecto
+
+- **Estático y ligero:** HTML, CSS, JavaScript y datos JSON.
+- **Modular:** contenido, navegación, estilos, lógica, validadores y automatizaciones separados por responsabilidad.
+- **Consultable:** buscador, árboles de navegación, filtros, relaciones y enlaces contextuales.
+- **Verificable:** fuentes primarias, fechas de revisión y validaciones automáticas.
+- **Seguro por diseño:** políticas restrictivas, validación de recursos y mínimo privilegio en CI.
+- **Responsive:** interfaz adaptable a escritorio, tablet y móvil.
+- **Sin dependencias innecesarias:** no se introduce una plataforma compleja cuando una solución estática resuelve el problema.
+
+## 02 / EXPLORAR EL CONTENIDO
+
+La información se organiza en árboles y espacios especializados para que cada área pueda crecer sin mezclar contenidos que cumplen funciones distintas.
+
+| Espacio | Qué contiene |
 |---|---|
-| **Ciberseguridad** | OSINT, reconocimiento, auditoría, redes y phishing |
-| **Android** | ADB, Fastboot, Magisk, ROMs y herramientas |
-| **Inteligencia artificial** | APIs, modelos locales, Python e integración |
-| **Desarrollo** | HTML, CSS, JavaScript, Git y automatización |
-| **Laboratorios** | Prácticas locales, configuraciones y escenarios controlados |
+| **Ciberseguridad** | Reconocimiento, redes, OSINT, auditoría, análisis y prácticas de seguridad. |
+| **Android** | ADB, Fastboot, herramientas, sistemas, personalización y procedimientos. |
+| **Inteligencia artificial** | Modelos, APIs, asistentes, integración y automatización. |
+| **Diccionario** | 21 conceptos técnicos, definiciones, alias y relaciones entre términos. |
+| **Biblioteca de aplicaciones** | Catálogo general de software organizado por sectores y casos de uso. |
+| **Modding** | Recursos, herramientas y documentación específica de modificación y personalización. |
 
-## `02 / EXPLORE THE TOOLKIT`
+### Navegación y consulta
 
-| Área | Herramientas y tecnologías |
-|---|---|
-| Auditoría de credenciales | Hydra · Medusa |
-| Reconocimiento y escaneo | Nmap · Legion |
-| OSINT | ExifTool · Holehe |
-| Laboratorios de phishing | GoPhish · MailHog |
-| IA y desarrollo | Dualvers V2 · OpenAI · Anthropic · Shell-GPT · Python · Git |
-| Android | ADB · Fastboot · Magisk |
+- Árboles de navegación independientes para los distintos espacios.
+- Búsqueda integrada con normalización de acentos y caracteres especiales.
+- Filtros y facetas para acotar el ámbito de búsqueda.
+- Migas de pan, historial, enlaces internos y contenido relacionado.
+- Diccionario con conceptos, alias y referencias a artículos.
+- Paneles y secciones plegables para reducir ruido visual.
+- Interfaz adaptable a distintos tamaños de pantalla.
+- Controles de bloques de código para copiar contenido y mostrar u ocultar numeración de líneas.
 
-*La lista refleja herramientas documentadas en el proyecto; no implica que todas estén integradas en la web.*
+El árbol principal, el de la Biblioteca y el de Modding se mantienen como datos JSON independientes. Así, la navegación no depende de una lista rígida escrita dentro de cada página.
 
-## `03 / PROJECT ARCHITECTURE`
+## 03 / BIBLIOTECA DE APLICACIONES
 
-La estructura separa contenido, presentación, lógica y automatizaciones para que el proyecto pueda crecer sin convertir sus archivos principales en bloques difíciles de mantener.
+**107 aplicaciones · 16 categorías · 48 candidatas registradas**
 
-```text
+La Biblioteca es uno de los espacios que más ha crecido recientemente. No pretende limitarse a herramientas de ciberseguridad: reúne software general de Windows para productividad, desarrollo, creatividad, mantenimiento, personalización, comunicación, juegos y otros usos cotidianos.
+
+**[Abrir la Biblioteca de aplicaciones](https://noocoks.github.io/Libreta/subpags/software/apps/index.html)**
+
+### Qué ofrece
+
+- Índice general compacto y organizado por categorías.
+- Tarjetas enlazadas a fichas técnicas individuales.
+- Identidad visual e iconografía propia para las aplicaciones.
+- Inventario maestro alfabético y comprobación de paridad con el catálogo.
+- Clasificación por sector, público objetivo y utilidad real.
+- Información sobre funciones, instalación, compatibilidad, privacidad y limitaciones.
+- Separación entre aplicaciones generales y herramientas de ciberseguridad.
+
+Una aplicación no tiene que ser enorme para merecer una ficha: también se consideran pequeñas utilidades que mejoran la productividad, la accesibilidad, la comodidad o la experiencia de uso.
+
+### Criterio de selección
+
+La prioridad editorial es el software libre y las alternativas gratuitas que resuelvan necesidades reales:
+
+1. **Software libre / código abierto:** prioridad cuando el proyecto y su licencia están confirmados.
+2. **Freeware:** válido si las funciones esenciales son gratuitas de forma permanente.
+3. **Freemium:** se incluye cuando la modalidad gratuita resulta útil por sí misma y sus límites quedan explicados.
+4. **De pago o prueba temporal:** se excluye por defecto, salvo que exista una razón excepcional y documentada.
+
+No se equipara «gratis» con «código abierto». También se distinguen el programa principal, sus servicios en la nube, complementos y funciones de pago.
+
+### Registro de candidatas
+
+Las nuevas incorporaciones pasan por un registro de investigación antes de convertirse en fichas. Actualmente contiene **48 candidatas**, todavía sujetas a revisión.
+
+La evaluación pondera:
+
+| Criterio | Peso |
+|---|---:|
+| Utilidad | 25 % |
+| Mantenimiento | 20 % |
+| Privacidad | 15 % |
+| Calidad de la modalidad gratuita | 25 % |
+| Diferenciación frente al catálogo | 15 % |
+
+La aprobación exige una puntuación mínima de **3,5/5** y un mínimo de **3/5** en mantenimiento, privacidad y nivel gratuito. También se revisan duplicados, solapamientos funcionales y alternativas ya documentadas.
+
+Estados editoriales: pending-research, researched, approved, rejected y already-in-catalog.
+
+### Licencias: datos separados y transparentes
+
+El esquema de auditoría de licencias está en su **versión 3**. Separa conceptos que no deben confundirse:
+
+- **licenseStatus:** si la licencia se ha investigado y verificado.
+- **licenseType:** naturaleza de la licencia (código abierto, propietaria, código disponible o desconocida).
+- **licenseSpdx:** identificador SPDX cuando se ha confirmado.
+- **licenseRepository:** repositorio principal utilizado como referencia.
+- **pricingModel:** modelo económico (gratuito, freemium, de pago, suscripción, prueba o desconocido).
+
+**Estado registrado a 1 de diciembre de 2026:** 4 aplicaciones tienen metadatos de licencia verificados y 103 continúan pendientes de esa comprobación. Que una ficha tenga sus datos editoriales revisados no significa que su licencia esté verificada. Tampoco se presupone que una aplicación sea propietaria por no haber terminado la investigación.
+
+### Plantilla y validación
+
+Las fichas siguen una plantilla editorial común, adaptable cuando un apartado no aporta valor. El validador comprueba la coherencia entre el catálogo, las fichas, el árbol, el inventario, el mapa de iconos, los metadatos y los recursos SVG.
+
+Portmaster, por ejemplo, se trata como una aplicación general de control de conexiones y firewall, no como una herramienta de hacking ético o pentesting.
+
+## 04 / ARQUITECTURA
+
+Libreta mantiene una arquitectura estática y modular. La separación de responsabilidades permite añadir contenido y herramientas de mantenimiento sin convertir la portada o la wiki en archivos monolíticos.
+
+~~~text
 .
-├── index.html
-├── wiki.html
+├── .github/
+│   └── workflows/       # CI, E2E, CodeQL y automatizaciones
+├── docs/                # Criterios editoriales, auditorías y documentación
 ├── images/
+│   └── apps/            # Iconos e inventario de aplicaciones
 ├── res/
-│   ├── css/
-│   │   ├── styles.css       # Punto de entrada
-│   │   ├── variables.css    # Variables y recursos visuales
-│   │   ├── base.css         # Fundamentos globales y elementos HTML
-│   │   ├── components.css   # Componentes de contenido reutilizables
-│   │   ├── responsive.css   # Adaptación a pantallas
-│   │   ├── home.css         # Portada
-│   │   └── theme.css        # Identidad visual
-│   ├── js/
-│   │   └── project-stats.js # Interfaz de estadísticas
-│   └── json/
-│       ├── tree.json        # Índice de navegación
-│       └── project-stats.json
-├── subpags/
-│   ├── ciberseguridad/
-│   ├── android/
-│   └── ia/
-├── scripts/
-│   └── update_project_stats.py
-└── .github/
-    └── workflows/
-        └── project-stats.yml
-```
+│   ├── css/             # Estilos modulares
+│   ├── js/              # Navegación, búsqueda e interacción
+│   └── json/            # Árboles, catálogo y datos estructurados
+├── scripts/             # Validadores y tareas de mantenimiento
+├── subpags/             # Contenido documental y fichas
+├── tests/
+│   ├── e2e/             # Servidor local y pruebas Playwright
+│   └── unit/            # Pruebas unitarias
+├── Template/            # Plantillas de contenido
+├── index.html           # Landing de entrada
+├── wiki.html            # Interfaz principal de la wiki
+├── playwright.config.js
+├── package.json
+└── README.md
+~~~
 
-### Diseño modular
+### Capa visual
 
-El CSS se divide por responsabilidades, pero la web continúa cargando una única referencia: `res/css/styles.css`. Este archivo importa seis hojas funcionales —`variables.css`, `base.css`, `components.css`, `responsive.css`, `home.css` y `theme.css`— en un orden definido para conservar la cascada. `variables.css` centraliza los valores visuales; `base.css` reúne los fundamentos globales y el layout; `components.css` contiene la estructura base de los componentes de contenido; `responsive.css` adapta la interfaz a cada resolución; `home.css` se ocupa de la portada; y `theme.css` aplica los acabados visuales.
+El CSS se mantiene dividido por responsabilidades y se carga desde un punto de entrada común. La identidad visual conserva el lenguaje oscuro e industrial del proyecto: negro, grises, rojo oscuro y acentos claros, con prioridad para la legibilidad y el contraste.
 
-## `04 / AUTOMATION & PROJECT METRICS`
+### Datos y navegación
 
-Las estadísticas del código no se mantienen a mano. **GitHub Actions las recalcula automáticamente** cuando se hace push a la rama `master`.
+Los archivos JSON mantienen los árboles, el glosario, la auditoría de aplicaciones y las estadísticas. Los scripts de interfaz consumen esos datos para generar navegación, filtros, relaciones y vistas sin duplicar manualmente la misma información en varios lugares.
 
-```text
-PUSH A MASTER
-     │
-     ▼
-GitHub Actions
-     │
-     ▼
-update_project_stats.py
-     │
-     ▼
-project-stats.json
-     │
-     ▼
-Tooltip de información en la wiki
-```
+### Seguridad de recursos
 
-- El script recorre los archivos del proyecto y agrupa las líneas por lenguaje.
-- El resultado se guarda en `res/json/project-stats.json`.
-- La wiki carga ese JSON y presenta el desglose al pasar el cursor o enfocar el icono de información.
-- Se cuentan **líneas no vacías**, incluidos comentarios.
-- Si el resultado no cambia, no se genera un commit innecesario.
-- El workflow también se puede ejecutar manualmente desde la pestaña **Actions** de GitHub.
-- Los controles de calidad de GitHub Actions verifican la estructura y sintaxis de los recursos del proyecto antes de integrar cambios.
+- La validación de SVG limita el tamaño y rechaza elementos activos, eventos inline y referencias externas no permitidas.
+- Se revisan referencias CSS y funciones url() en los SVG.
+- Las fichas se mantienen como documentos estáticos y los enlaces externos se tratan de forma explícita.
+- Los metadatos de licencia se validan antes de aceptarse en el catálogo.
+- Los validadores detectan incoherencias entre índices, árboles, inventarios y ficheros reales.
 
-Formatos contemplados: HTML, CSS, JavaScript, JSON, Python, TXT y Markdown.
+## 05 / CALIDAD, PRUEBAS Y SEGURIDAD
 
-[Ver el workflow de estadísticas](https://github.com/Noocoks/Libreta/actions/workflows/project-stats.yml) · [Consultar los datos generados](https://github.com/Noocoks/Libreta/blob/master/res/json/project-stats.json)
+La automatización ha pasado a ser una parte central del mantenimiento. Los cambios no dependen únicamente de una revisión visual: se ejecutan comprobaciones de estructura, datos, sintaxis, seguridad y comportamiento.
 
-## `05 / CHANGELOG`
+### Quality checks
 
-### Estructura y experiencia
-- Organización de la navegación mediante árbol, categorías y subcategorías.
-- Historial, enlaces internos, breadcrumbs y contenido relacionado.
-- Buscador con soporte para acentos, etiquetas y caracteres especiales.
-- Panel lateral plegable y navegación contextual.
-- Portada y wiki con identidad visual industrial/carmesí.
+El workflow quality-checks.yml valida, entre otras cosas:
 
-### Mantenimiento y escalabilidad
-- Modularización del CSS en seis hojas funcionales, con `styles.css` como punto de entrada.
-- Separación real entre fundamentos globales (`base.css`) y componentes de contenido (`components.css`).
-- Variables visuales centralizadas y capas independientes de tema, portada y adaptación responsive.
-- Separación de scripts, datos JSON y contenido documental.
-- Recuento de líneas automatizado mediante GitHub Actions.
+- Auditoría de dependencias npm.
+- Sintaxis de todos los archivos JSON.
+- Rutas del árbol, enlaces locales y sintaxis Python.
+- Conceptos, alias y referencias del Diccionario.
+- Registro y puntuación de candidatas de la Biblioteca.
+- Plantilla editorial de fichas.
+- Orden y paridad del inventario de aplicaciones.
+- Catálogo, árbol, metadatos de licencia e iconografía SVG.
+- Recursos CSS y fragmentos HTML.
+- Sintaxis JavaScript.
+- Pruebas unitarias de Python.
+- Workflows de GitHub Actions mediante Actionlint.
+- Revisión de seguridad de workflows mediante zizmor.
 
-### Documentación
-- Incorporación progresiva de contenidos de ciberseguridad, OSINT y phishing.
-- Guías y laboratorios relacionados con Hydra, Medusa, Nmap, Legion, ExifTool, Holehe y GoPhish.
-- Documentación de Android, herramientas, sistemas y personalización.
-- Recursos de IA, APIs, modelos locales, Python y automatización.
-- Dualvers V2: valida los nombres de sesión (1–64 caracteres permitidos), rechaza traversal, separadores de ruta y enlaces simbólicos, comprueba que las rutas permanezcan dentro del directorio de sesiones y crea ese directorio con permisos restrictivos (`0700`).
-- Dualvers V2: inicializa bajo demanda el SDK del proveedor seleccionado y comprueba únicamente la clave API necesaria para OpenAI o Anthropic.
+### Pruebas E2E
 
-## `06 / KNOWLEDGE INDEX`
+Playwright ejecuta la batería completa en tres motores. La cobertura responsive no se consigue repitiendo toda la suite con un viewport móvil fijo: las pruebas específicas ajustan explícitamente sus dimensiones y se ejecutan en cada motor.
 
-- **CYBERSECURITY** — OSINT, reconocimiento, escaneo de red, auditoría de credenciales y phishing.
-- **ANDROID** — ADB/Fastboot, Magisk, sistemas alternativos y herramientas.
-- **ARTIFICIAL INTELLIGENCE** — APIs, modelos, asistentes locales e integración.
-- **DEVELOPMENT** — Scripts, entornos, Git, estructura web y automatización.
-- **LABS** — Entornos locales, máquinas virtuales y pruebas controladas.
+| Motor | Cobertura |
+|---|---|
+| Chromium | Suite completa + breakpoints responsive |
+| Firefox | Suite completa + breakpoints responsive |
+| WebKit | Suite completa + breakpoints responsive |
 
-## `07 / PROJECT NOTES`
+La batería comprueba interacciones de la interfaz, navegación, búsqueda, comportamiento responsive y componentes documentales. Los diagnósticos de Playwright se conservan como artefactos cuando el workflow se ejecuta.
 
-- Proyecto personal de documentación técnica y aprendizaje continuo.
-- Desarrollado como sitio estático con HTML, CSS y JavaScript.
-- El contenido se organiza para facilitar la consulta, reutilización y ampliación.
-- Los laboratorios y ejemplos de seguridad están orientados al aprendizaje y a entornos autorizados.
+La ejecución de CI utiliza la imagen oficial de Playwright correspondiente a la versión fijada por el proyecto. Esta imagen ya incorpora Chromium, Firefox, WebKit y sus bibliotecas nativas: se evita instalar navegadores y descargar dependencias del sistema en cada job. Los tres motores se ejecutan en jobs paralelos. Chromium y Firefox instalan únicamente su navegador correspondiente; WebKit utiliza la imagen oficial de Playwright, que ya incluye sus bibliotecas nativas y evita el paso lento de apt-get. Se evita lanzar una segunda copia de toda la batería en un viewport responsive, porque los casos móviles ya fijan sus dimensiones y se validan en responsive.spec.js.
+
+Las pruebas de navegador se complementan con una fase previa de regresión: sintaxis JavaScript y pruebas unitarias.
+
+### Seguridad automatizada
+
+- **CodeQL:** análisis estático del código.
+- **npm audit:** revisión de vulnerabilidades de dependencias.
+- **Actionlint:** validación de workflows.
+- **zizmor:** auditoría de seguridad de GitHub Actions.
+- **Validadores propios:** comprobaciones de estructura, rutas, recursos, licencias, inventarios y datos.
+
+Los workflows parten de permisos globales vacíos y conceden a cada job únicamente los permisos que necesita. Las acciones de terceros se fijan a referencias inmutables en los workflows principales.
+
+### Accesibilidad: automatización y revisión humana
+
+Hay comprobaciones automatizadas y una lista de revisión manual para teclado, foco, landmarks, lectores de pantalla, zoom y tamaños de pantalla. Las pruebas automáticas ayudan a detectar regresiones, pero **no sustituyen una sesión real con NVDA o VoiceOver**. Esa revisión manual debe registrarse antes de darla por completada.
+
+## 06 / AUTOMATIZACIÓN Y MÉTRICAS
+
+### Estadísticas del proyecto
+
+El proyecto genera estadísticas de forma automática mediante GitHub Actions. El script recorre los formatos incluidos, cuenta líneas no vacías y actualiza res/json/project-stats.json cuando detecta cambios.
+
+El JSON es la fuente de verdad para el número de archivos, las líneas contabilizadas y el desglose por lenguaje. El README muestra esos dos totales mediante badges dinámicos para evitar mantener cifras duplicadas que se quedarían obsoletas al crecer el repositorio.
+
+El recuento incluye comentarios y excluye líneas vacías. Es una métrica de volumen del código y la documentación, no una medida de calidad.
+
+- [Workflow de estadísticas](https://github.com/Noocoks/Libreta/actions/workflows/project-stats.yml)
+- [Datos generados y desglose por lenguaje](https://github.com/Noocoks/Libreta/blob/master/res/json/project-stats.json)
+
+### Auditoría documental
+
+Existe una automatización periódica para revisar el estado de la documentación y dejar un resumen en GitHub Actions. Las comprobaciones automáticas ayudan a localizar elementos que necesitan atención; no sustituyen la revisión editorial de fuentes, licencias, cambios de producto o proyectos archivados.
+
+## 07 / DESARROLLO LOCAL
+
+### Requisitos
+
+- Git.
+- Node.js compatible con Playwright (Node 22 o superior recomendado).
+- Python 3 para ejecutar las pruebas unitarias.
+- Navegadores de Playwright para ejecutar E2E en local.
+
+### Preparar el proyecto
+
+~~~bash
+git clone https://github.com/Noocoks/Libreta.git
+cd Libreta
+npm ci
+~~~
+
+### Ejecutar pruebas
+
+~~~bash
+# Pruebas unitarias
+python -m unittest discover -s tests/unit -v
+
+# Todos los proyectos E2E
+npx playwright install
+npm run test:e2e
+
+# Solo las pruebas de breakpoints responsive (en los tres motores)
+npm run test:e2e:responsive
+
+# Un motor concreto
+npm run test:e2e:firefox
+npm run test:e2e:chromium
+npm run test:e2e:webkit
+
+# Ver el informe HTML
+npm run test:e2e:report
+~~~
+
+El servidor de pruebas se inicia automáticamente mediante Playwright. Utiliza tests/e2e/server.js, reproduce el prefijo /Libreta/ de GitHub Pages y aplica únicamente en memoria la excepción CSP necesaria para probar los documentos embebidos. No modifica las políticas ni los archivos publicados.
+
+### Validaciones individuales
+
+Los scripts de scripts/ permiten ejecutar por separado los validadores de proyecto, glosario, candidatas, plantilla, inventario, catálogo y recursos. El workflow de calidad los ejecuta como conjunto para evitar que una modificación deje índices o datos desincronizados.
+
+## 08 / CRITERIOS EDITORIALES
+
+Para mantener una base útil y fiable:
+
+- Priorizar documentación oficial, repositorios y notas de versión.
+- Añadir fecha de revisión cuando la información pueda cambiar.
+- Diferenciar hechos confirmados, recomendaciones y observaciones.
+- No inventar compatibilidad, licencias, precios, funciones o requisitos.
+- No confundir la revisión editorial de una ficha con la verificación de su licencia.
+- Evitar fichas duplicadas y justificar los solapamientos funcionales.
+- No mantener apartados vacíos solo por seguir una plantilla.
+- Separar las herramientas de ciberseguridad del catálogo general cuando su finalidad sea distinta.
+- Documentar prácticas de seguridad para entornos propios o expresamente autorizados.
+- Mantener los validadores alineados con la estructura real del proyecto.
+
+## 09 / ESTADO Y SIGUIENTES PASOS
+
+Libreta ha evolucionado desde una wiki de apuntes hacia un sistema documental más amplio: navegación por espacios, Diccionario, Biblioteca de aplicaciones, fichas individuales, inventarios, criterios de selección, auditorías de licencia y una cadena de validación automatizada.
+
+Las prioridades de mantenimiento son:
+
+1. Seguir investigando y aprobando candidatas antes de crear nuevas fichas.
+2. Completar la revisión manual de accesibilidad con tecnología de asistencia real.
+3. Mantener los validadores actualizados cuando cambien los esquemas o la arquitectura.
+4. Revisar periódicamente enlaces, licencias, compatibilidad y estado de las aplicaciones.
+5. Seguir reduciendo tiempos de CI sin eliminar cobertura ni ocultar fallos.
 
 ---
 
 <div align="center">
 
-### `LEARN · TEST · DOCUMENT · REPEAT`
+### LEARN · BUILD · TEST · DOCUMENT
 
-<sub>Una nota cada vez. Un proyecto en constante evolución.</sub>
+<sub>Una base de conocimiento viva. Un proyecto en constante evolución.</sub>
 
 </div>

@@ -37,50 +37,16 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.x"
-      - name: Check glossary JavaScript syntax
+      - name: Check JavaScript syntax
         run: node --check res/js/page.js
       - name: Run unit and glossary interaction regression tests
         run: python -m unittest discover -s tests/unit -v
-
-  firefox:
-    needs: preflight
-    name: Browser tests (Firefox)
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: "22"
-      # The hosted Ubuntu image already provides python3 for Playwright's local test server.
-      - name: Install dependencies
-        run: npm ci --no-audit --no-fund
-      - name: Install Firefox
-        run: npx playwright install firefox
-      - name: Run Firefox desktop and responsive tests
-        run: npx playwright test --project="Firefox Desktop" --project="Firefox Responsive"
-      - name: Upload Firefox diagnostics
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: playwright-firefox-diagnostics
-          path: |
-            playwright-report/
-            test-results/
-          if-no-files-found: ignore
-          retention-days: 7
 
   chromium:
     needs: preflight
     name: Browser tests (Chromium)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -92,13 +58,12 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
-      # The hosted Ubuntu image already provides python3 for Playwright's local test server.
-      - name: Install dependencies
+      - name: Install project dependencies
         run: npm ci --no-audit --no-fund
       - name: Install Chromium
         run: npx playwright install chromium
-      - name: Run Chromium desktop and responsive tests
-        run: npx playwright test --project="Chromium Desktop" --project="Chromium Responsive"
+      - name: Run Chromium suite including responsive breakpoints
+        run: npx playwright test --project=Chromium
       - name: Upload Chromium diagnostics
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -110,11 +75,11 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  webkit:
+  firefox:
     needs: preflight
-    name: Browser tests (WebKit)
+    name: Browser tests (Firefox)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -126,35 +91,51 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
-      # The hosted Ubuntu image already provides python3 for Playwright's local test server.
-      - name: Install dependencies
+      - name: Install project dependencies
         run: npm ci --no-audit --no-fund
-      - name: Install WebKit runtime libraries
-        # Install only the runtime packages reported missing by Playwright,
-        # rather than its much larger generic dependency set.
+      - name: Install Firefox
+        run: npx playwright install firefox
+      - name: Run Firefox suite including responsive breakpoints
+        run: npx playwright test --project=Firefox
+      - name: Upload Firefox diagnostics
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: playwright-firefox-diagnostics
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  webkit:
+    needs: preflight
+    name: Browser tests (WebKit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    # Imagen oficial con WebKit y sus dependencias nativas ya instaladas.
+    # Así se evita apt-get y la descarga de bibliotecas en cada ejecución.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Verify container runtime
         run: |
-          sudo apt-get update -o Acquire::Retries=3
-          sudo apt-get install -y --no-install-recommends \
-            libgtk-4-1 \
-            libgraphene-1.0-0 \
-            libevent-2.1-7t64 \
-            libopus0 \
-            libgstreamer-plugins-base1.0-0 \
-            libgstreamer-gl1.0-0 \
-            libgstreamer-plugins-bad1.0-0 \
-            libavif16 \
-            libharfbuzz-icu0 \
-            libsoup-3.0-0 \
-            libwayland-server0 \
-            libmanette-0.2-0 \
-            libsecret-1-0 \
-            libhyphen0 \
-            libgles2 \
-            gstreamer1.0-libav
-      - name: Install WebKit
-        run: npx playwright install webkit
-      - name: Run WebKit desktop and responsive tests
-        run: npx playwright test --project="WebKit Desktop" --project="WebKit Responsive"
+          node --version
+          npm --version
+          test -d /ms-playwright
+      - name: Install project dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Verify Playwright version
+        run: npx --no-install playwright --version
+      - name: Run WebKit suite including responsive breakpoints
+        run: npx playwright test --project=WebKit
       - name: Upload WebKit diagnostics
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

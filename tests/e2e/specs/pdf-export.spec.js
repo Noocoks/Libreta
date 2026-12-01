@@ -237,7 +237,7 @@ test.describe("Exportación a PDF", () => {
         await expect(page.locator(".print-details-content")).toBeHidden();
     });
 
-    test("restringe la selección en pantalla sin bloquear código ni texto del PDF", async ({ page }) => {
+    test("bloquea la selección manual en pantalla y la restablece en el PDF", async ({ page }) => {
         await openDocument(page);
 
         const selectionRules = await page.locator(".page").evaluate(pageElement => {
@@ -252,8 +252,8 @@ test.describe("Exportación a PDF", () => {
         });
 
         expect(selectionRules.paragraph).toBe("none");
-        expect(selectionRules.inlineCode).toBe("text");
-        expect(selectionRules.blockCode).toBe("text");
+        expect(selectionRules.inlineCode).toBe("none");
+        expect(selectionRules.blockCode).toBe("none");
 
         await page.emulateMedia({ media: "print" });
         const printSelection = await page.locator(".page").evaluate(pageElement => ({
