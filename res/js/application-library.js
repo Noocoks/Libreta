@@ -144,7 +144,7 @@
                         return { card: card, error: item && item.error ? item.error : "La ficha no llegó desde el documento principal." };
                     }
                     try {
-                        return { card: card, value: extractMetadata(item.html) };
+                        return { card: card, value: extractMetadata(item.html), licenseStatus: item.licenseStatus };
                     } catch (error) {
                         return { card: card, error: "No se pudieron interpretar sus metadatos." };
                     }
@@ -154,30 +154,32 @@
             sourcePromise = Promise.all(cards.map(loadCardMetadata));
         }
 
-        var licenseStatusPromise = fetch("../../../res/json/application-audit.json", { credentials: "same-origin" })
-            .then(function (response) {
-                if (!response.ok) throw new Error("HTTP " + response.status);
-                return response.json();
-            })
-            .then(function (audit) {
-                var bySlug = new Map();
-                (Array.isArray(audit.applications) ? audit.applications : []).forEach(function (record) {
-                    if (record && typeof record.id === "string" && (record.licenseStatus === "verified" || record.licenseStatus === "unverified")) {
-                        bySlug.set(record.id, record.licenseStatus);
-                    }
-                });
-                return bySlug;
-            });
+        var licenseStatusPromise = window.parent === window
+            ? fetch("../../../res/json/application-audit.json", { credentials: "same-origin" })
+                .then(function (response) {
+                    if (!response.ok) throw new Error("HTTP " + response.status);
+                    return response.json();
+                })
+                .then(function (audit) {
+                    var bySlug = new Map();
+                    (Array.isArray(audit.applications) ? audit.applications : []).forEach(function (record) {
+                        if (record && typeof record.id === "string" && (record.licenseStatus === "verified" || record.licenseStatus === "unverified")) {
+                            bySlug.set(record.id, record.licenseStatus);
+                        }
+                    });
+                    return bySlug;
+                })
+            : Promise.resolve(null);
         metadataPromise = Promise.all([sourcePromise, licenseStatusPromise]).then(function (loaded) {
             var results = loaded[0];
             var licenseStatuses = loaded[1];
             var failures = [];
             results.forEach(function (item) {
                 if (item && item.card && item.value) {
-                    item.value.licenseStatus = licenseStatuses.get(cardSlug(item.card)) || "unverified";
+                    item.value.licenseStatus = item.licenseStatus || (licenseStatuses && licenseStatuses.get(cardSlug(item.card))) || "unverified";
                     metadata.set(item.card, item.value);
                 } else if (item && item.card) {
-                    metadata.set(item.card, { platforms: [], licenseType: null, licenseStatus: licenseStatuses.get(cardSlug(item.card)) || "unverified", pricingModel: "unknown", profiles: [], portable: "unknown" });
+                    metadata.set(item.card, { platforms: [], licenseType: null, licenseStatus: (item && item.licenseStatus) || (licenseStatuses && licenseStatuses.get(cardSlug(item.card))) || "unverified", pricingModel: "unknown", profiles: [], portable: "unknown" });
                     failures.push(cardSlug(item.card));
                 }
             });
