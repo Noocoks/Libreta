@@ -3,7 +3,10 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from scripts.validate_catalog import CatalogParser, validate_svg_file, MAX_SVG_BYTES, is_supported_spdx_license_id, is_supported_license_model
+from scripts.validate_catalog import (
+    CatalogParser, validate_svg_file, MAX_SVG_BYTES,
+    is_supported_spdx_license_id, is_supported_license_type, is_supported_pricing_model,
+)
 from scripts.audit_documentation import audit_documentation, github_repository_url, repository_license_mismatch
 
 
@@ -129,16 +132,26 @@ class SpdxIdentifierTests(unittest.TestCase):
         self.assertFalse(is_supported_spdx_license_id('MIT OR Apache-2.0'))
         self.assertFalse(is_supported_spdx_license_id('GPL-2.0-only WITH Classpath-exception-2.0'))
 
-class LicenseModelMetadataTests(unittest.TestCase):
-    def test_accepts_supported_distribution_models(self):
-        for model in ("libre", "proprietary", "freeware", "freemium", "unknown"):
-            with self.subTest(model=model):
-                self.assertTrue(is_supported_license_model(model))
+class LicenseMetadataTests(unittest.TestCase):
+    def test_accepts_supported_license_types(self):
+        for value in ("open-source", "proprietary", "source-available", "unknown"):
+            with self.subTest(value=value):
+                self.assertTrue(is_supported_license_type(value))
 
-    def test_rejects_unrecognized_distribution_models(self):
-        for model in ("free", "open-source", "paid", "", None):
-            with self.subTest(model=model):
-                self.assertFalse(is_supported_license_model(model))
+    def test_rejects_pricing_terms_as_license_types(self):
+        for value in ("free", "freemium", "paid", "subscription", "", None):
+            with self.subTest(value=value):
+                self.assertFalse(is_supported_license_type(value))
+
+    def test_accepts_supported_pricing_models(self):
+        for value in ("free", "freemium", "paid", "subscription", "trial", "unknown"):
+            with self.subTest(value=value):
+                self.assertTrue(is_supported_pricing_model(value))
+
+    def test_rejects_license_types_as_pricing_models(self):
+        for value in ("open-source", "proprietary", "source-available", "libre", "", None):
+            with self.subTest(value=value):
+                self.assertFalse(is_supported_pricing_model(value))
 
 
 class DocumentationAuditTests(unittest.TestCase):
