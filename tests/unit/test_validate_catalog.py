@@ -6,6 +6,7 @@ from pathlib import Path
 from scripts.validate_catalog import (
     CatalogParser, validate_svg_file, MAX_SVG_BYTES,
     is_supported_spdx_license_id, is_supported_license_type, is_supported_pricing_model,
+    validate_license_metadata,
 )
 from scripts.audit_documentation import audit_documentation, github_repository_url, repository_license_mismatch
 
@@ -153,6 +154,33 @@ class LicenseMetadataTests(unittest.TestCase):
         for value in ("open-source", "proprietary", "source-available", "libre", "", None):
             with self.subTest(value=value):
                 self.assertFalse(is_supported_pricing_model(value))
+
+
+class LicenseStatusTests(unittest.TestCase):
+    def test_accepts_unverified_without_inventing_license_details(self):
+        self.assertEqual(validate_license_metadata({"id": "demo", "licenseStatus": "unverified"}), [])
+
+    def test_accepts_verified_open_source_with_spdx_and_canonical_repository(self):
+        record = {"id": "demo", "licenseStatus": "verified", "licenseType": "open-source", "licenseSpdx": "MIT", "licenseRepository": "https://github.com/example/demo"}
+        self.assertEqual(validate_license_metadata(record), [])
+
+    def test_rejects_unverified_record_with_inferred_license_claims(self):
+        errors = validate_license_metadata({"id": "demo", "licenseStatus": "unverified", "licenseType": "open-source"})
+        self.assertTrue(any("sin verificar" in error for error in errors))
+
+    def test_rejects_verified_without_license_type(self):
+        errors = validate_license_metadata({"id": "demo", "licenseStatus": "verified"})
+        self.assertTrue(any("licenseType obligatorio" in error for error in errors))
+
+    def test_rejects_open_source_without_confirmed_spdx(self):
+        errors = validate_license_metadata({"id": "demo", "licenseStatus": "verified", "licenseType": "open-source"})
+        self.assertTrue(any("necesita licenseSpdx" in error for error in errors))
+
+    def test_rejects_noncanonical_github_repository_urls(self):
+        for url in ("https://github.com/example/demo/tree/main", "https://github.com/example", "https://github.com.example.invalid/example/demo"):
+            with self.subTest(url=url):
+                errors = validate_license_metadata({"id": "demo", "licenseStatus": "verified", "licenseType": "proprietary", "licenseRepository": url})
+                self.assertTrue(any("URL canónica" in error for error in errors))
 
 
 class DocumentationAuditTests(unittest.TestCase):
