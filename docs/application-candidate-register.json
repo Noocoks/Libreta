@@ -1,0 +1,882 @@
+{
+  "version": 1,
+  "updated": "2026-12-01",
+  "scoreScale": {
+    "minimum": 0,
+    "maximum": 5
+  },
+  "scoringWeights": {
+    "utility": 0.25,
+    "maintenance": 0.2,
+    "privacy": 0.15,
+    "freeTier": 0.25,
+    "distinctiveness": 0.15
+  },
+  "approvalThreshold": 3.5,
+  "applications": [
+    {
+      "id": "glazewm",
+      "name": "GlazeWM",
+      "category": "Personalización y escritorio",
+      "purpose": "Organizador de ventanas en mosaico controlado por teclado, con reglas y soporte multimonitor.",
+      "officialSource": "https://github.com/glzr-io/glazewm",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "altsnap",
+      "name": "AltSnap",
+      "category": "Personalización y escritorio",
+      "purpose": "Mover y redimensionar ventanas desde cualquier punto usando modificadores del teclado y ratón.",
+      "officialSource": "https://github.com/RamonUnch/AltSnap",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "lightbulb",
+      "name": "LightBulb",
+      "category": "Personalización y escritorio",
+      "purpose": "Ajuste automático de temperatura de color para reducir la luz azul según la hora.",
+      "officialSource": "https://github.com/Tyrrrz/LightBulb",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "f-lux",
+      "name": "f.lux",
+      "category": "Personalización y escritorio",
+      "purpose": "Alternativa consolidada para adaptar la temperatura de color de la pantalla al horario.",
+      "officialSource": "https://justgetflux.com/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "soundswitch",
+      "name": "SoundSwitch",
+      "category": "Personalización y escritorio",
+      "purpose": "Cambiar rápidamente entre dispositivos de reproducción y grabación mediante atajos.",
+      "officialSource": "https://github.com/Belphemur/SoundSwitch",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "x-mouse-button-control",
+      "name": "X-Mouse Button Control",
+      "category": "Personalización y escritorio",
+      "purpose": "Reasignar botones y acciones del ratón por aplicación.",
+      "officialSource": "https://www.highrez.co.uk/downloads/XMouseButtonControl.htm",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "wizfile",
+      "name": "WizFile",
+      "category": "Archivos, compresión y gestión documental",
+      "purpose": "Búsqueda rápida de archivos por nombre en unidades locales.",
+      "officialSource": "https://antibody-software.com/wizfile/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "windirstat",
+      "name": "WinDirStat",
+      "category": "Archivos, compresión y gestión documental",
+      "purpose": "Visualizar qué carpetas y archivos ocupan espacio mediante un mapa jerárquico.",
+      "officialSource": "https://windirstat.net/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "czkawka",
+      "name": "Czkawka",
+      "category": "Archivos, compresión y gestión documental",
+      "purpose": "Detectar duplicados, archivos similares, imágenes redundantes y otros elementos prescindibles.",
+      "officialSource": "https://github.com/qarmin/czkawka",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "dupeguru",
+      "name": "dupeGuru",
+      "category": "Archivos, compresión y gestión documental",
+      "purpose": "Localizar archivos duplicados con comparación por nombre o contenido.",
+      "officialSource": "https://dupeguru.voltaicideas.net/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "peazip",
+      "name": "PeaZip",
+      "category": "Archivos, compresión y gestión documental",
+      "purpose": "Gestor de archivos comprimidos con soporte para numerosos formatos.",
+      "officialSource": "https://peazip.github.io/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "nanazip",
+      "name": "NanaZip",
+      "category": "Archivos, compresión y gestión documental",
+      "purpose": "Integración moderna de compresión y extracción en Windows, basada en 7-Zip.",
+      "officialSource": "https://github.com/M2Team/NanaZip",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "file-converter",
+      "name": "File Converter",
+      "category": "Archivos, compresión y gestión documental",
+      "purpose": "Convertir archivos desde el menú contextual de Windows mediante perfiles sencillos.",
+      "officialSource": "https://github.com/Tichau/FileConverter",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "floorp",
+      "name": "Floorp",
+      "category": "Navegación, privacidad y credenciales",
+      "purpose": "Navegador basado en Firefox con opciones adicionales de personalización.",
+      "officialSource": "https://floorp.app/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "vivaldi",
+      "name": "Vivaldi",
+      "category": "Navegación, privacidad y credenciales",
+      "purpose": "Navegador con gestión avanzada de pestañas, paneles y personalización.",
+      "officialSource": "https://vivaldi.com/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "musicbee",
+      "name": "MusicBee",
+      "category": "Audio, música y producción sonora",
+      "purpose": "Biblioteca musical con organización, etiquetado y reproducción avanzada.",
+      "officialSource": "https://getmusicbee.com/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "foobar2000",
+      "name": "foobar2000",
+      "category": "Audio, música y producción sonora",
+      "purpose": "Reproductor de audio ligero y extensible con amplia compatibilidad de formatos.",
+      "officialSource": "https://www.foobar2000.org/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "mp3tag",
+      "name": "Mp3tag",
+      "category": "Audio, música y producción sonora",
+      "purpose": "Edición por lotes de etiquetas y metadatos de archivos de audio.",
+      "officialSource": "https://www.mp3tag.de/en/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "musicbrainz-picard",
+      "name": "MusicBrainz Picard",
+      "category": "Audio, música y producción sonora",
+      "purpose": "Identificar y etiquetar música mediante huellas acústicas y bases de datos.",
+      "officialSource": "https://picard.musicbrainz.org/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "flameshot",
+      "name": "Flameshot",
+      "category": "Captura, streaming y comunicación audiovisual",
+      "purpose": "Capturas de pantalla con anotación y edición rápida.",
+      "officialSource": "https://flameshot.org/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "greenshot",
+      "name": "Greenshot",
+      "category": "Captura, streaming y comunicación audiovisual",
+      "purpose": "Captura ligera de regiones y ventanas con herramientas de anotación.",
+      "officialSource": "https://getgreenshot.org/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "imageglass",
+      "name": "ImageGlass",
+      "category": "Diseño, ilustración y creación visual",
+      "purpose": "Visor de imágenes moderno y ligero con soporte de numerosos formatos.",
+      "officialSource": "https://imageglass.org/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "irfanview",
+      "name": "IrfanView",
+      "category": "Diseño, ilustración y creación visual",
+      "purpose": "Visor y conversor de imágenes con procesamiento por lotes.",
+      "officialSource": "https://www.irfanview.com/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "xnview-mp",
+      "name": "XnView MP",
+      "category": "Diseño, ilustración y creación visual",
+      "purpose": "Visor, organizador y conversor de imágenes multiplataforma.",
+      "officialSource": "https://www.xnview.com/en/xnviewmp/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "caesium-image-compressor",
+      "name": "Caesium Image Compressor",
+      "category": "Diseño, ilustración y creación visual",
+      "purpose": "Comprimir imágenes y reducir su tamaño con control de calidad.",
+      "officialSource": "https://saerasoft.com/caesium",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "shutter-encoder",
+      "name": "Shutter Encoder",
+      "category": "Vídeo, edición y posproducción",
+      "purpose": "Conversión y procesamiento de vídeo/audio con controles avanzados.",
+      "officialSource": "https://www.shutterencoder.com/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "subtitle-edit",
+      "name": "Subtitle Edit",
+      "category": "Vídeo, edición y posproducción",
+      "purpose": "Crear, sincronizar, corregir y convertir subtítulos.",
+      "officialSource": "https://www.nikse.dk/subtitleedit",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "avidemux",
+      "name": "Avidemux",
+      "category": "Vídeo, edición y posproducción",
+      "purpose": "Cortes, filtros y conversiones sencillas de vídeo sin un flujo de edición complejo.",
+      "officialSource": "https://avidemux.org/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "copyq",
+      "name": "CopyQ",
+      "category": "Productividad, organización y oficina",
+      "purpose": "Historial de portapapeles con búsqueda, pestañas, edición, etiquetas y automatización.",
+      "officialSource": "https://github.com/hluk/CopyQ",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "fluent-search",
+      "name": "Fluent Search",
+      "category": "Productividad, organización y oficina",
+      "purpose": "Búsqueda unificada de aplicaciones, archivos, ventanas y contenido.",
+      "officialSource": "https://fluentsearch.net/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "listary",
+      "name": "Listary",
+      "category": "Productividad, organización y oficina",
+      "purpose": "Búsqueda y acceso rápido a archivos, carpetas y comandos desde el Explorador y diálogos de archivo.",
+      "officialSource": "https://www.listary.com/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "keypirinha",
+      "name": "Keypirinha",
+      "category": "Productividad, organización y oficina",
+      "purpose": "Lanzador de teclado rápido y extensible para aplicaciones, archivos y acciones.",
+      "officialSource": "https://keypirinha.com/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "espanso",
+      "name": "espanso",
+      "category": "Productividad, organización y oficina",
+      "purpose": "Expansor de texto multiplataforma para automatizar fragmentos y escritura repetitiva.",
+      "officialSource": "https://espanso.org/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "beeftext",
+      "name": "Beeftext",
+      "category": "Productividad, organización y oficina",
+      "purpose": "Expansor de texto gratuito para insertar fragmentos mediante abreviaturas.",
+      "officialSource": "https://beeftext.org/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "activitywatch",
+      "name": "ActivityWatch",
+      "category": "Productividad, organización y oficina",
+      "purpose": "Seguimiento local y automático del uso del ordenador para analizar hábitos y tiempo.",
+      "officialSource": "https://activitywatch.net/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "super-productivity",
+      "name": "Super Productivity",
+      "category": "Productividad, organización y oficina",
+      "purpose": "Gestor de tareas y tiempo con integración de proyectos y seguimiento de trabajo.",
+      "officialSource": "https://super-productivity.com/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "pdf24-creator",
+      "name": "PDF24 Creator",
+      "category": "Documentos y PDF",
+      "purpose": "Crear, unir, dividir, comprimir y convertir PDF desde Windows.",
+      "officialSource": "https://tools.pdf24.org/en/creator",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "naps2",
+      "name": "NAPS2",
+      "category": "Documentos y PDF",
+      "purpose": "Escanear documentos, aplicar OCR y guardar en PDF u otros formatos.",
+      "officialSource": "https://www.naps2.com/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "sumatrapdf",
+      "name": "SumatraPDF",
+      "category": "Documentos y PDF",
+      "purpose": "Lector ligero de PDF y otros formatos de documentos y libros.",
+      "officialSource": "https://www.sumatrapdfreader.org/free-pdf-reader",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "calibre",
+      "name": "Calibre",
+      "category": "Documentos y PDF",
+      "purpose": "Gestionar, convertir y sincronizar bibliotecas de libros electrónicos.",
+      "officialSource": "https://calibre-ebook.com/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "duplicati",
+      "name": "Duplicati",
+      "category": "Administración y mantenimiento del sistema",
+      "purpose": "Copias de seguridad cifradas y programadas hacia destinos locales o remotos.",
+      "officialSource": "https://www.duplicati.com/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "kopia",
+      "name": "Kopia",
+      "category": "Administración y mantenimiento del sistema",
+      "purpose": "Copias de seguridad cifradas, deduplicadas y verificables.",
+      "officialSource": "https://kopia.io/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "nvda",
+      "name": "NVDA",
+      "category": "Accesibilidad y confort de uso — posible nueva categoría",
+      "purpose": "Lector de pantalla gratuito para personas ciegas o con baja visión.",
+      "officialSource": "https://www.nvaccess.org/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "thunderbird",
+      "name": "Thunderbird",
+      "category": "Productividad, organización y oficina",
+      "purpose": "Centraliza correo, calendarios y contactos de varias cuentas en un cliente de escritorio gratuito.",
+      "officialSource": "https://www.thunderbird.net/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "pdfsam-basic",
+      "name": "PDFsam Basic",
+      "category": "Documentos y PDF",
+      "purpose": "Une, divide, mezcla, rota y extrae páginas de PDF localmente; la edición Basic es gratuita y de código abierto.",
+      "officialSource": "https://pdfsam.org/es/pdfsam-basic/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "winmerge",
+      "name": "WinMerge",
+      "category": "Productividad / herramientas de comparación",
+      "purpose": "Compara archivos y carpetas y permite revisar diferencias visualmente; especialmente útil para documentos, proyectos y código.",
+      "officialSource": "https://winmerge.org/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "auto-dark-mode",
+      "name": "Auto Dark Mode",
+      "category": "Personalización y escritorio",
+      "purpose": "Programa el cambio entre tema claro y oscuro de Windows y puede sincronizar otros elementos visuales.",
+      "officialSource": "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    },
+    {
+      "id": "balenaetcher",
+      "name": "balenaEtcher",
+      "category": "Administración del sistema y medios extraíbles",
+      "purpose": "Graba imágenes de sistemas operativos en USB y tarjetas SD con un flujo sencillo y verificación de escritura.",
+      "officialSource": "https://etcher.balena.io/",
+      "status": "pending-research",
+      "scores": {
+        "utility": null,
+        "maintenance": null,
+        "privacy": null,
+        "freeTier": null,
+        "distinctiveness": null
+      },
+      "reviewedAt": null,
+      "reviewNotes": "",
+      "decisionReason": ""
+    }
+  ]
+}
