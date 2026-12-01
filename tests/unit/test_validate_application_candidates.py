@@ -78,7 +78,7 @@ class CandidateRegisterTests(unittest.TestCase):
     def test_weighted_score_uses_configured_weights(self):
         scores = {"utility": 5, "maintenance": 4, "privacy": 3, "freeTier": 5, "distinctiveness": 2}
         weights = {"utility": 0.25, "maintenance": 0.2, "privacy": 0.15, "freeTier": 0.25, "distinctiveness": 0.15}
-        self.assertAlmostEqual(weighted_score(scores, weights), 4.0)
+        self.assertAlmostEqual(weighted_score(scores, weights), 4.05)
 
 
 if __name__ == "__main__":
