@@ -238,17 +238,6 @@
             "correo",
             "suplantacion"
           ]
-        },
-        {
-          "name": "Portmaster",
-          "cat": "portmaster",
-          "path": "subpags/ciberseguridad/portmaster/index.html",
-          "tags": [
-            "ciberseguridad",
-            "firewall",
-            "monitorizacion de red",
-            "privacidad"
-          ]
         }
       ],
       "tags": [
