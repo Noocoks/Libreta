@@ -15,6 +15,7 @@ class CandidateRegisterTests(unittest.TestCase):
         self.register = {
             "version": 1,
             "updated": "2026-12-01",
+            "scoreScale": {"minimum": 0, "maximum": 5},
             "scoringWeights": {"utility": 0.25, "maintenance": 0.2, "privacy": 0.15, "freeTier": 0.25, "distinctiveness": 0.15},
             "approvalThreshold": 3.5,
             "applications": [{
@@ -52,6 +53,19 @@ class CandidateRegisterTests(unittest.TestCase):
         errors = validate_candidate_register(self.root)
         self.assertTrue(any("Identificador de candidata duplicado" in error for error in errors))
         self.assertTrue(any("Nombre de candidata duplicado" in error for error in errors))
+
+    def test_rejects_invalid_score_scale(self):
+        self.register["scoreScale"] = {"minimum": 1, "maximum": 5}
+        self.write()
+        self.assertTrue(any("scoreScale" in error for error in validate_candidate_register(self.root)))
+
+    def test_already_in_catalog_requires_matching_inventory_slug(self):
+        item = self.register["applications"][0]
+        item["name"] = "Existing App"
+        item["status"] = "already-in-catalog"
+        item["matchedInventorySlug"] = "wrong-slug"
+        self.write()
+        self.assertTrue(any("matchedInventorySlug" in error for error in validate_candidate_register(self.root)))
 
     def test_rejects_non_https_sources(self):
         self.register["applications"][0]["officialSource"] = "javascript:alert(1)"
