@@ -108,3 +108,5 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 - Mantener la relación de aspecto con `object-fit: contain`.
 - Si no existe un recurso fiable o no se puede comprobar su procedencia, conservar el fallback tipográfico de la tarjeta.
 - Los SVG se validan para rechazar scripts, elementos activos y referencias externas. PNG, ICO y GIF se validan por firma y tamaño.
+
+| `portmaster.svg` | [Safing Portmaster](https://github.com/safing/portmaster/blob/development/assets/data/icons/pm_light_contrast.svg) |
