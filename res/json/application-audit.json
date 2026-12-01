@@ -891,7 +891,9 @@
       ],
       "licenseType": "open-source",
       "pricingModel": "freemium",
-      "note": "La ficha distingue el núcleo de código abierto de los servicios y funciones adicionales de pago; el identificador SPDX queda pendiente de confirmar en el manifiesto/licencia oficial."
+      "note": "La ficha distingue el núcleo de código abierto de los servicios y funciones adicionales de pago; el identificador SPDX queda pendiente de confirmar en el manifiesto/licencia oficial.",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/safing/portmaster"
     },
     {
       "id": "powertoys",
