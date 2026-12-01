@@ -7,7 +7,8 @@
     var categories = Array.prototype.slice.call(document.querySelectorAll("[data-library-category]"));
     var categoryFilter = document.getElementById("application-filter-category");
     var platformFilter = document.getElementById("application-filter-platform");
-    var licenseFilter = document.getElementById("application-filter-license");
+    var licenseTypeFilter = document.getElementById("application-filter-license-type");
+    var pricingFilter = document.getElementById("application-filter-pricing");
     var profileFilter = document.getElementById("application-filter-profile");
     var portableFilter = document.getElementById("application-filter-portable");
     if (!input || !result) return;
@@ -38,7 +39,8 @@
         });
         var audienceText = audience ? audience.textContent.replace(/^[^:]+:\s*/, "") : "";
         var platformText = norm((platform ? platform.textContent.replace(/^[^:]+:\s*/, "") : "") + " " + sectionText(doc, /compatibilidad y estado/i));
-        var licenseModelMeta = doc.querySelector('meta[name="application-license-model"]');
+        var licenseTypeMeta = doc.querySelector('meta[name="application-license-type"]');
+        var pricingMeta = doc.querySelector('meta[name="application-pricing-model"]');
         var installText = norm(sectionText(doc, /instalacion|configuracion/i));
         var platforms = [];
         if (/windows|win32|win64/.test(platformText)) platforms.push("windows");
@@ -47,9 +49,12 @@
         if (/android/.test(platformText)) platforms.push("android");
         if (/ios|ipados|iphone|ipad/.test(platformText)) platforms.push("ios");
 
-        var allowedLicenseModels = ["libre", "proprietary", "freeware", "freemium", "unknown"];
-        var license = licenseModelMeta ? (licenseModelMeta.getAttribute("content") || "").trim() : "unknown";
-        if (allowedLicenseModels.indexOf(license) === -1) license = "unknown";
+        var allowedLicenseTypes = ["open-source", "proprietary", "source-available", "unknown"];
+        var allowedPricingModels = ["free", "freemium", "paid", "subscription", "trial", "unknown"];
+        var licenseType = licenseTypeMeta ? (licenseTypeMeta.getAttribute("content") || "").trim() : "unknown";
+        var pricingModel = pricingMeta ? (pricingMeta.getAttribute("content") || "").trim() : "unknown";
+        if (allowedLicenseTypes.indexOf(licenseType) === -1) licenseType = "unknown";
+        if (allowedPricingModels.indexOf(pricingModel) === -1) pricingModel = "unknown";
 
         var profileText = norm(audienceText);
         var profiles = [];
@@ -64,7 +69,7 @@
         var portable = "unknown";
         if (/no (?:dispone|existe|hay|incluye).{0,45}(?:portable|portatil)|(?:portable|portatil).{0,35}no disponible/.test(installText)) portable = "no";
         else if (/portable|portatil/.test(installText)) portable = "yes";
-        return { platforms: platforms, license: license, profiles: profiles, portable: portable };
+        return { platforms: platforms, licenseType: licenseType, pricingModel: pricingModel, profiles: profiles, portable: portable };
     }
 
     function cardSlug(card) {
@@ -154,7 +159,7 @@
                 if (item && item.card && item.value) {
                     metadata.set(item.card, item.value);
                 } else if (item && item.card) {
-                    metadata.set(item.card, { platforms: [], license: "unknown", profiles: [], portable: "unknown" });
+                    metadata.set(item.card, { platforms: [], licenseType: "unknown", pricingModel: "unknown", profiles: [], portable: "unknown" });
                     failures.push(cardSlug(item.card));
                 }
             });
@@ -192,10 +197,11 @@
         var query = norm(input.value.trim());
         var categoryValue = categoryFilter ? categoryFilter.value : "";
         var platformValue = platformFilter ? platformFilter.value : "";
-        var licenseValue = licenseFilter ? licenseFilter.value : "";
+        var licenseTypeValue = licenseTypeFilter ? licenseTypeFilter.value : "";
+        var pricingValue = pricingFilter ? pricingFilter.value : "";
         var profileValue = profileFilter ? profileFilter.value : "";
         var portableValue = portableFilter ? portableFilter.value : "";
-        var needsMetadata = Boolean(platformValue || licenseValue || profileValue || portableValue);
+        var needsMetadata = Boolean(platformValue || licenseTypeValue || pricingValue || profileValue || portableValue);
         if (needsMetadata && !metadataLoaded) {
             loadAllMetadata().then(filter);
             return;
@@ -212,7 +218,8 @@
                 var matches = (!query || norm(haystack).indexOf(query) !== -1) &&
                     (!categoryValue || categoryName === categoryValue) &&
                     (!platformValue || meta.platforms.indexOf(platformValue) !== -1) &&
-                    (!licenseValue || meta.license === licenseValue) &&
+                    (!licenseTypeValue || meta.licenseType === licenseTypeValue) &&
+                    (!pricingValue || meta.pricingModel === pricingValue) &&
                     (!profileValue || meta.profiles.indexOf(profileValue) !== -1) &&
                     (!portableValue || meta.portable === portableValue);
                 card.hidden = !matches;
@@ -222,7 +229,7 @@
             var details = category.querySelector("details");
             if (details) details.open = Boolean(query || categoryValue || needsMetadata);
         });
-        var hasFilters = Boolean(query || categoryValue || platformValue || licenseValue || profileValue || portableValue);
+        var hasFilters = Boolean(query || categoryValue || platformValue || licenseTypeValue || pricingValue || profileValue || portableValue);
         result.textContent = !hasFilters
             ? visible + " aplicaciones disponibles"
             : visible + (visible === 1 ? " resultado" : " resultados");
@@ -230,7 +237,7 @@
 
     input.addEventListener("input", filter);
     input.addEventListener("search", filter);
-    [categoryFilter, platformFilter, licenseFilter, profileFilter, portableFilter].forEach(function (control) {
+    [categoryFilter, platformFilter, licenseTypeFilter, pricingFilter, profileFilter, portableFilter].forEach(function (control) {
         if (control) control.addEventListener("change", filter);
     });
     filter();
