@@ -2,7 +2,7 @@
 
 ## Propósito
 
-Mantener una estructura reconocible y comparable en las 106 fichas de la Biblioteca sin convertirlas en formularios rígidos. La plantilla define el contenido que debe cubrirse; los títulos y apartados pueden adaptarse cuando mejoren la claridad. No se deben conservar secciones vacías.
+Mantener una estructura reconocible y comparable en las fichas de la Biblioteca sin convertirlas en formularios rígidos. La plantilla define el contenido que debe cubrirse; los títulos y apartados pueden adaptarse cuando mejoren la claridad. No se deben conservar secciones vacías.
 
 ## Estructura base
 
@@ -32,10 +32,10 @@ Registrar sistemas operativos, arquitecturas, versiones mínimas, dependencias y
 ### 6. Licencia y distribución
 
 Identificar por separado:
-- licencia del software (por ejemplo, SPDX cuando exista), mediante `licenseSpdx` en `application-audit.json` cuando esté confirmada;
-- modelo de distribución normalizado (`licenseModel`: `libre`, `proprietary`, `freeware`, `freemium` o `unknown`), repetido en la ficha como `<meta name="application-license-model" content="…">`;
-- mantener el mismo valor en el registro JSON y en la metaetiqueta de la ficha; si no está confirmado, omitir ambos y el filtro lo tratará como `unknown`;
-- modelo de distribución (libre, freeware, propietario o freemium);
+- naturaleza de la licencia (`licenseType`: `open-source`, `proprietary`, `source-available` o `unknown`), repetida como `<meta name="application-license-type" content="…">`;
+- identificador individual SPDX (`licenseSpdx`) y repositorio principal de referencia (`licenseRepository`), solo cuando estén confirmados; repetir el identificador como `<meta name="application-license-spdx" content="…">`;
+- modelo económico (`pricingModel`: `free`, `freemium`, `paid`, `subscription`, `trial` o `unknown`), repetido como `<meta name="application-pricing-model" content="…">`;
+- mantener la paridad entre el registro JSON y las metaetiquetas; si un dato no está confirmado, omitirlo y el filtro lo tratará como `unknown`;
 - condiciones o límites de la modalidad gratuita;
 - diferencias entre el programa, sus servicios y sus componentes de terceros.
 
