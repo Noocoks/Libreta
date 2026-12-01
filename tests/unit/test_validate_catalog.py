@@ -222,6 +222,11 @@ class DocumentationAuditTests(unittest.TestCase):
         self.assertIsNone(github_repository_url("https://github.com/topics/security"))
         self.assertIsNone(github_repository_url("https://example.org/project"))
 
+    def test_distinguishes_unverified_license_from_unknown_classification(self):
+        record = {**self.record, "licenseStatus": "unverified"}
+        findings = audit_documentation({"applications": [record]}, self.root, date(2026, 11, 30))
+        self.assertTrue(any(item["kind"] == "license-unverified" for item in findings))
+
     def test_flags_missing_license_baseline_for_human_verification(self):
         findings = audit_documentation({"applications": [dict(self.record)]}, self.root, date(2026, 11, 30))
         baseline = [item for item in findings if item["kind"] == "license-baseline-missing"]
