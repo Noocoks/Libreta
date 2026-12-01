@@ -120,6 +120,30 @@ class TreeValidationTests(unittest.TestCase):
 
         old_page.write_text("<p>Orphaned content</p>", encoding="utf-8")
         self.assertEqual(compatibility_redirect_paths(self.root), set())
+    def test_portmaster_legacy_path_is_allowed_when_it_links_to_the_new_app_sheet(self):
+        old_page = self.root / "subpags" / "ciberseguridad" / "portmaster" / "index.html"
+        old_page.parent.mkdir(parents=True, exist_ok=True)
+        old_page.write_text(
+            '<head><meta http-equiv="refresh" content="0; url=../../software/apps/portmaster.html">'
+            '<link rel="canonical" href="../../software/apps/portmaster.html"></head>'
+            '<body><a href="../../software/apps/portmaster.html">Portmaster</a></body>',
+            encoding="utf-8",
+        )
+        new_page = self.root / "subpags" / "software" / "apps" / "portmaster.html"
+        new_page.parent.mkdir(parents=True, exist_ok=True)
+        new_page.write_text("<h1>Portmaster</h1>", encoding="utf-8")
+
+        self.assertIn(
+            "subpags/ciberseguridad/portmaster/index.html",
+            compatibility_redirect_paths(self.root),
+        )
+
+        new_page.unlink()
+        self.assertNotIn(
+            "subpags/ciberseguridad/portmaster/index.html",
+            compatibility_redirect_paths(self.root),
+        )
+
     def test_strict_json_accepts_standard_json(self):
         self.assertEqual(
             strict_json_loads('{"title":"Libreta","sections":[]}'),
