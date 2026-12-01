@@ -199,12 +199,14 @@ test.describe("Bloques de código avanzados", () => {
 
         const selection = await page.locator(".page").evaluate(root => {
             const paragraph = root.querySelector("p");
+            const pre = root.querySelector(".code-block-shell pre");
             const code = root.querySelector(".code-block-shell code");
             const editable = document.createElement("textarea");
             editable.value = "texto editable";
             root.appendChild(editable);
             const result = {
                 paragraph: getComputedStyle(paragraph).userSelect,
+                pre: getComputedStyle(pre).userSelect,
                 code: getComputedStyle(code).userSelect,
                 editable: getComputedStyle(editable).userSelect
             };
@@ -213,6 +215,7 @@ test.describe("Bloques de código avanzados", () => {
         });
 
         expect(selection.paragraph).toBe("none");
+        expect(selection.pre).toBe("none");
         expect(selection.code).toBe("none");
         expect(selection.editable).toBe("text");
 
