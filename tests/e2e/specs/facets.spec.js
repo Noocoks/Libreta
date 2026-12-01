@@ -384,16 +384,16 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos que coincidan");
     });
 
-    test("el diccionario no desborda en los anchos y orientaciones de referencia", async ({ page }) => {
-        for (const viewport of [
-            { width: 320, height: 740 },
-            { width: 390, height: 844 },
-            { width: 768, height: 1024 },
-            { width: 1024, height: 768 },
-            { width: 1366, height: 900 },
-            { width: 844, height: 390 }
-        ]) {
-            await page.setViewportSize(viewport);
+    for (const viewport of [
+        { name: "320 × 740", width: 320, height: 740 },
+        { name: "390 × 844", width: 390, height: 844 },
+        { name: "768 × 1024", width: 768, height: 1024 },
+        { name: "1024 × 768", width: 1024, height: 768 },
+        { name: "1366 × 900", width: 1366, height: 900 },
+        { name: "horizontal 844 × 390", width: 844, height: 390 }
+    ]) {
+        test(`el diccionario no desborda a ${viewport.name}`, async ({ page }) => {
+            await page.setViewportSize({ width: viewport.width, height: viewport.height });
             await page.goto("wiki.html");
             await expectTreeReady(page);
             await openNavigation(page);
@@ -411,8 +411,8 @@ test.describe("Selector de facetas", () => {
             }));
             expect(metrics.document).toBeLessThanOrEqual(metrics.viewport);
             expect(metrics.cards.every(card => card.left >= 0 && card.right <= metrics.viewport)).toBe(true);
-        }
-    });
+        });
+    }
 
     test("el diccionario conserva el contenido al ampliar el tamaño de texto al 200 %", async ({ page }) => {
         await page.setViewportSize({ width: 768, height: 1024 });
