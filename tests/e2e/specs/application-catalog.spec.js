@@ -1,4 +1,10 @@
 const { test, expect } = require("@playwright/test");
+const { applicationAudit } = require("../helpers/application-catalog-data");
+
+const applicationRecords = applicationAudit.applications;
+const metadataCount = (field, value) => applicationRecords.filter(record => record[field] === value).length;
+const unknownLicenseCount = applicationRecords.filter(record => !record.licenseType || record.licenseType === "unknown").length;
+const resultLabel = count => count + (count === 1 ? " resultado" : " resultados");
 
 test.describe("Biblioteca de aplicaciones", () => {
     test("el catálogo refleja el total, no incluye apps solo de pago y carga logotipos SVG locales", async ({ page }) => {
@@ -37,7 +43,7 @@ test.describe("Biblioteca de aplicaciones", () => {
         const portmasterCard = page.locator("[data-app-card]").filter({ has: page.locator('a[href="./portmaster.html"]') });
 
         await licenseType.selectOption("open-source");
-        await expect(page.locator("#application-results")).toHaveText("4 resultados");
+        await expect(page.locator("#application-results")).toHaveText(resultLabel(metadataCount("licenseType", "open-source")));
         for (const slug of ["brave", "blender", "vlc", "portmaster"]) {
             const card = page.locator("[data-app-card]").filter({ has: page.locator('a[href="./' + slug + '.html"]') });
             await expect(card).toBeVisible();
@@ -45,17 +51,17 @@ test.describe("Biblioteca de aplicaciones", () => {
         await expect(deeplCard).toBeHidden();
 
         await licenseType.selectOption("unknown");
-        await expect(page.locator("#application-results")).toHaveText("103 resultados");
+        await expect(page.locator("#application-results")).toHaveText(resultLabel(unknownLicenseCount));
         await expect(deeplCard).toBeVisible();
         await expect(page.locator("#application-filter-status")).toContainText("metadatos estructurados confirmados");
 
         await licenseType.selectOption("");
         await pricing.selectOption("free");
-        await expect(page.locator("#application-results")).toHaveText("3 resultados");
+        await expect(page.locator("#application-results")).toHaveText(resultLabel(metadataCount("pricingModel", "free")));
         await expect(portmasterCard).toBeHidden();
 
         await pricing.selectOption("freemium");
-        await expect(page.locator("#application-results")).toHaveText("1 resultado");
+        await expect(page.locator("#application-results")).toHaveText(resultLabel(metadataCount("pricingModel", "freemium")));
         await expect(portmasterCard).toBeVisible();
     });
 
