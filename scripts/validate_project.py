@@ -258,6 +258,7 @@ def compatibility_redirect_paths(root: Path = ROOT) -> set[str]:
     redirects = {
         "subpags/windows/index.html": "../software/index.html",
         "subpags/windows/apps/index.html": "../../software/apps/index.html",
+        "subpags/ciberseguridad/portmaster/index.html": "../../software/apps/portmaster.html",
     }
     valid: set[str] = set()
     for source, expected_reference in redirects.items():
