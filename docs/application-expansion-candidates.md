@@ -153,4 +153,4 @@ La prioridad indica el orden sugerido de investigación y redacción, no una val
 
 ## Tamaño objetivo de la ampliación
 
-La primera ampliación razonable es de **30–40 aplicaciones nuevas**, priorizando las de utilidad diaria y las que cubren huecos claros. Las candidatas con posible solapamiento o requisitos de licencia/privacidad más delicados pasarán por revisión manual antes de incorporarse. El objetivo es aumentar la cobertura útil, no perseguir un número arbitrario.
+La cola preliminar reúne **48 candidatas únicas** tras cruzar los nombres con el inventario actual y eliminar las entradas ya existentes o repetidas entre documentos. La primera ampliación razonable es incorporar **30–40 aplicaciones nuevas** de esa cola, priorizando las de utilidad diaria y los huecos claros. La cifra es un objetivo editorial, no una cuota: las candidatas con solapamiento o requisitos de licencia/privacidad delicados pasarán por revisión manual y podrán descartarse.
