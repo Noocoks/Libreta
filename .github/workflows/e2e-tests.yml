@@ -65,7 +65,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Install Firefox
-        run: npx playwright install --with-deps firefox
+        # Ubuntu runners provide Firefox's runtime libraries; avoid apt-get's optional
+        # dependency installation because intermittent Ubuntu mirror failures block E2E.
+        run: npx playwright install firefox
       - name: Run Firefox desktop and responsive tests
         run: npx playwright test --project="Firefox Desktop" --project="Firefox Responsive"
       - name: Upload Firefox diagnostics
