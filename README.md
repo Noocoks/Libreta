@@ -25,6 +25,8 @@ Una base de conocimiento técnica, modular y en evolución continua. Libreta re�
   <img src="https://img.shields.io/badge/STACK-HTML%20·%20CSS%20·%20JS-0D1117?style=flat-square&labelColor=790018" alt="Stack tecnológico"/>
   <img src="https://img.shields.io/badge/APPLICATIONS-107-0D1117?style=flat-square&labelColor=790018" alt="107 aplicaciones"/>
   <img src="https://img.shields.io/badge/CATEGORIES-16-0D1117?style=flat-square&labelColor=790018" alt="16 categorías"/>
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_files&label=TRACKED%20FILES&style=flat-square&labelColor=790018&color=0D1117" alt="Archivos contabilizados"/>
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_lines&label=NONEMPTY%20LINES&style=flat-square&labelColor=790018&color=0D1117" alt="Líneas no vacías"/>
 </p>
 
 <p>
@@ -271,23 +273,12 @@ Hay comprobaciones automatizadas y una lista de revisión manual para teclado, f
 
 El proyecto genera estadísticas de forma automática mediante GitHub Actions. El script recorre los formatos incluidos, cuenta líneas no vacías y actualiza res/json/project-stats.json cuando detecta cambios.
 
-<sub>Instantánea generada el 1 de diciembre de 2026. Las cifras se actualizan con la automatización del repositorio.</sub>
-
-| Formato | Archivos | Líneas no vacías |
-|---|---:|---:|
-| HTML | 202 | 8.164 |
-| JavaScript | 28 | 5.852 |
-| JSON | 8 | 4.836 |
-| CSS | 18 | 4.445 |
-| Python | 21 | 2.700 |
-| TXT | 7 | 1.231 |
-| Markdown | 14 | 977 |
-| **Total** | **298** | **28.205** |
+El JSON es la fuente de verdad para el número de archivos, las líneas contabilizadas y el desglose por lenguaje. El README muestra esos dos totales mediante badges dinámicos para evitar mantener cifras duplicadas que se quedarían obsoletas al crecer el repositorio.
 
 El recuento incluye comentarios y excluye líneas vacías. Es una métrica de volumen del código y la documentación, no una medida de calidad.
 
 - [Workflow de estadísticas](https://github.com/Noocoks/Libreta/actions/workflows/project-stats.yml)
-- [Datos generados](https://github.com/Noocoks/Libreta/blob/master/res/json/project-stats.json)
+- [Datos generados y desglose por lenguaje](https://github.com/Noocoks/Libreta/blob/master/res/json/project-stats.json)
 
 ### Auditoría documental
 
