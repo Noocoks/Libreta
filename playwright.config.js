@@ -5,8 +5,8 @@ module.exports = defineConfig({
     fullyParallel: true,
     forbidOnly: Boolean(process.env.CI),
     retries: process.env.CI ? 1 : 0,
-    // El runner de GitHub dispone de cuatro vCPU; repartir los seis proyectos
-    // en un único job evita reinstalar tres veces Node y los navegadores.
+    // El runner de GitHub dispone de cuatro vCPU. La cobertura responsive
+    // se comprueba mediante breakpoints explícitos dentro de cada motor.
     workers: process.env.CI ? 4 : undefined,
     reporter: [
         ["list"],
@@ -22,33 +22,16 @@ module.exports = defineConfig({
     },
     projects: [
         {
-            name: "Firefox Desktop",
-            use: {
-                ...devices["Desktop Firefox"]
-            }
+            name: "Firefox",
+            use: { ...devices["Desktop Firefox"] }
         },
         {
-            name: "Firefox Responsive",
-            use: {
-                ...devices["Desktop Firefox"],
-                viewport: { width: 390, height: 844 }
-            }
-        },
-        {
-            name: "Chromium Desktop",
+            name: "Chromium",
             use: { ...devices["Desktop Chrome"] }
         },
         {
-            name: "Chromium Responsive",
-            use: { ...devices["Desktop Chrome"], viewport: { width: 390, height: 844 } }
-        },
-        {
-            name: "WebKit Desktop",
+            name: "WebKit",
             use: { ...devices["Desktop Safari"] }
-        },
-        {
-            name: "WebKit Responsive",
-            use: { ...devices["Desktop Safari"], viewport: { width: 390, height: 844 } }
         }
     ],
     webServer: {
