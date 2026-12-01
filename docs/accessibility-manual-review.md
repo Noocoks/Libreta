@@ -1,38 +1,61 @@
-# Lista de comprobación manual de accesibilidad
+# Revisión manual de interacción y presentación
 
-Esta revisión complementa las pruebas Playwright. Las pruebas automatizadas comprueban estructura, atributos ARIA, foco y comportamiento; no sustituyen a una sesión con tecnología de asistencia real.
+Esta lista complementa las comprobaciones automatizadas de Libreta. Se centra en recorridos reproducibles con navegador y teclado, comportamiento de la interfaz, legibilidad y adaptación a distintos tamaños de pantalla.
+
+No incluye una campaña de validación con lectores de pantalla. Las comprobaciones automatizadas de estructura, roles, nombres, estados y atributos siguen formando parte de Quality checks y E2E.
 
 ## Navegación por teclado
 
-- [ ] Recorrer la portada y la wiki usando únicamente Tab, Mayús+Tab, Intro, Espacio y Escape.
-- [ ] Confirmar que el foco visible no queda oculto por paneles, menús o diálogos.
-- [ ] Abrir y cerrar el selector de facetas y verificar que el foco vuelve al control que lo abrió.
-- [ ] Recorrer el árbol, expandir y contraer ramas y activar enlaces sin usar el ratón.
-- [ ] Usar el buscador y sus controles de limpieza; comprobar que el estado de resultados se anuncia.
-- [ ] Acceder a filtros, tarjetas y fichas de la Biblioteca; comprobar el orden de tabulación.
-- [ ] Activar controles de bloques de código y exportación sin perder el foco.
+- [ ] Recorrer portada, wiki, Biblioteca, Diccionario y Modding usando Tab y Mayús+Tab.
+- [ ] Confirmar que todos los controles interactivos pueden alcanzarse y activarse con teclado.
+- [ ] Comprobar que el foco visible no queda oculto por menús, paneles, diálogos o cabeceras fijas.
+- [ ] Abrir y cerrar menús, facetas y paneles; comprobar que el foco no se pierde ni salta a una zona inesperada.
+- [ ] Verificar que Escape cierra los elementos que anuncian ese comportamiento.
+- [ ] Confirmar que el orden de tabulación sigue el orden visual y lógico.
+- [ ] Comprobar que los enlaces y botones se distinguen claramente y no dependen solo del color.
 
-## Lectores de pantalla
+## Búsqueda y estados de interfaz
 
-Realizar al menos una pasada con NVDA en Windows usando Firefox o Chrome. Cuando sea posible, complementar con VoiceOver en Safari.
+- [ ] Probar búsquedas con acentos, mayúsculas, siglas, varios términos y consultas sin resultados.
+- [ ] Cambiar de faceta y comprobar que el estado se conserva o reinicia según el comportamiento previsto.
+- [ ] Probar filtros combinados, limpieza de filtros y resultados vacíos.
+- [ ] Comprobar estados de carga y recuperación cuando no se puede cargar un recurso.
+- [ ] Verificar que enlaces internos, migas de pan, historial y volver atrás mantienen un destino coherente.
 
-- [ ] Confirmar que se anuncian los encabezados y su jerarquía.
-- [ ] Identificar correctamente los landmarks principales y las regiones de navegación.
-- [ ] Comprobar el nombre, estado expandido/contraído y función de los controles del árbol.
-- [ ] Comprobar el nombre y estado del selector de facetas y de su diálogo.
-- [ ] Confirmar que el buscador anuncia su ámbito y que los cambios de resultados se comunican mediante regiones vivas.
-- [ ] Comprobar etiquetas de campos y filtros, además del resultado de filtros.
-- [ ] Verificar que las relaciones del Diccionario tienen nombres comprensibles y no dependen solo del color.
-- [ ] Comprobar que los bloques de código se leen como contenido preformateado y que sus botones comunican el resultado de copiar.
-- [ ] Confirmar que los mensajes de carga, error y confirmación de impresión se anuncian sin interrumpir innecesariamente.
+## Biblioteca y fichas
 
-## Ampliación y presentación
+- [ ] Abrir el índice general y varias categorías.
+- [ ] Comprobar que cada tarjeta conduce a la ficha correcta.
+- [ ] Verificar que filtros, recuentos y categorías coinciden con el contenido visible.
+- [ ] Revisar fuentes externas, enlaces de descarga y enlaces a repositorios.
+- [ ] Confirmar que las fichas no presentan como verificados datos que siguen pendientes en el registro.
 
-- [ ] Probar zoom del navegador al 200 % en una ventana de escritorio y confirmar ausencia de desplazamiento horizontal para el contenido normal.
-- [ ] Probar ampliación de texto al 200 % sin perder controles ni información.
-- [ ] Comprobar 320, 390, 768, 1024 y 1366 px, además de orientación horizontal.
-- [ ] Verificar contraste, foco visible, enlaces y estados sin depender únicamente del color.
+## Código, impresión y controles
 
-## Registro de revisión
+- [ ] Copiar bloques de código y comprobar el resultado del botón.
+- [ ] Mostrar y ocultar numeración sin desalinear el código.
+- [ ] Comprobar bloques largos, líneas extensas y desplazamiento horizontal local.
+- [ ] Abrir la vista de impresión/PDF y comprobar que aparece el documento completo.
+- [ ] Cancelar la impresión y verificar que el estado original de la página se restaura.
 
-Anotar fecha, navegador, lector de pantalla y versión, incidencias reproducibles y resultado. Una casilla solo se marca después de comprobarla manualmente; no inferir compatibilidad con lectores de pantalla a partir de atributos ARIA.
+## Presentación y responsive
+
+- [ ] Probar 320, 390, 768, 1024 y 1366 px, además de orientación horizontal.
+- [ ] Comprobar zoom del navegador al 200 % y ampliación de texto sin perder controles ni contenido.
+- [ ] Verificar ausencia de desbordamiento horizontal global; los bloques de código pueden conservar desplazamiento propio.
+- [ ] Revisar contraste, jerarquía tipográfica, espaciado, estados hover/focus/active y consistencia visual.
+- [ ] Comprobar que las animaciones no dificultan la interacción y respetan la preferencia de movimiento reducido.
+
+## Registro de incidencias
+
+Para cada problema, anotar:
+
+- Fecha y commit probado.
+- Página y ruta.
+- Navegador y versión.
+- Tamaño de ventana y zoom.
+- Pasos exactos para reproducirlo.
+- Resultado esperado y resultado observado.
+- Captura o traza cuando ayude a reproducirlo.
+
+No marcar una comprobación como correcta si no se ha realizado. Diferenciar claramente entre pruebas automatizadas superadas y revisión manual ejecutada.
