@@ -246,6 +246,7 @@
 (function(){
 "use strict";
 var icons={
+"portmaster":"portmaster",
 "wintoys":"wintoys",
 "neuralagent":"neuralagent",
 "wiztree":"wiztree",
