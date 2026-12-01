@@ -67,6 +67,23 @@ class CandidateRegisterTests(unittest.TestCase):
         self.write()
         self.assertTrue(any("matchedInventorySlug" in error for error in validate_candidate_register(self.root)))
 
+    def test_rejects_semantic_overlap_without_editorial_notes(self):
+        first = self.register["applications"][0]
+        second = dict(first, id="demo-app-two", name="Demo App Two")
+        first["overlapGroup"] = "same-purpose"
+        first["overlapNotes"] = ""
+        second["overlapGroup"] = "same-purpose"
+        second["overlapNotes"] = ""
+        self.register["applications"].append(second)
+        self.write()
+        self.assertTrue(any("overlapNotes" in error for error in validate_candidate_register(self.root)))
+
+    def test_rejects_related_catalog_slug_that_does_not_exist(self):
+        self.register["applications"][0]["relatedCatalogSlugs"] = ["missing-app"]
+        self.register["applications"][0]["overlapNotes"] = "Compare against the existing tool."
+        self.write()
+        self.assertTrue(any("relatedCatalogSlugs" in error for error in validate_candidate_register(self.root)))
+
     def test_rejects_non_https_sources(self):
         self.register["applications"][0]["officialSource"] = "javascript:alert(1)"
         self.write()
