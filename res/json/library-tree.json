@@ -410,6 +410,18 @@
                     "P2P",
                     "backup"
                   ]
+                },
+                {
+                  "name": "Portmaster",
+                  "cat": "portmaster",
+                  "path": "subpags/software/apps/portmaster.html",
+                  "tags": [
+                    "software",
+                    "firewall",
+                    "monitorizacion de red",
+                    "privacidad",
+                    "redes-transferencia-y-acceso-remoto"
+                  ]
                 }
               ]
             },
