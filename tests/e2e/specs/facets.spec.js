@@ -310,7 +310,7 @@ test.describe("Selector de facetas", () => {
 
     test("los filtros de la Biblioteca se adaptan a móvil, tablet y escritorio", async ({ page }) => {
         // Cargar el catálogo una sola vez: repetir toda la navegación para cada
-        // viewport vuelve a descargar sus 107 iconos y hace expirar el timeout
+        // viewport vuelve a descargar los iconos del catálogo y hace expirar el timeout
         // global de WebKit sin aportar cobertura responsive adicional.
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
