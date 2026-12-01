@@ -66,7 +66,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "screen-color-temperature",
+      "overlapNotes": "Alternativa directa a f.lux; justificar diferencias reales y no presentar ambas como necesarias."
     },
     {
       "id": "f-lux",
@@ -84,7 +86,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "screen-color-temperature",
+      "overlapNotes": "Alternativa directa a LightBulb; comparar soporte, licencia, configuración y mantenimiento."
     },
     {
       "id": "soundswitch",
@@ -102,7 +106,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "audio-device-management",
+      "overlapNotes": "Comparar con EarTrumpet ya catalogado; centrarse en cambio rápido de dispositivos de entrada/salida.",
+      "relatedCatalogSlugs": [
+        "eartrumpet"
+      ]
     },
     {
       "id": "x-mouse-button-control",
@@ -120,7 +129,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "mouse-customization",
+      "overlapNotes": "Comparar con PowerToys ya catalogado; centrarse en reasignación avanzada por aplicación.",
+      "relatedCatalogSlugs": [
+        "powertoys"
+      ]
     },
     {
       "id": "wizfile",
@@ -138,7 +152,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "file-search",
+      "overlapNotes": "Comparar con Everything ya catalogado; documentar diferencias de indexación, consumo y búsqueda.",
+      "relatedCatalogSlugs": [
+        "everything"
+      ]
     },
     {
       "id": "windirstat",
@@ -156,7 +175,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "disk-usage-analysis",
+      "overlapNotes": "Comparar con WizTree ya catalogado; explicar diferencias de velocidad, visualización y licencia.",
+      "relatedCatalogSlugs": [
+        "wiztree"
+      ]
     },
     {
       "id": "czkawka",
@@ -174,7 +198,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "duplicate-file-detection",
+      "overlapNotes": "Alternativa a dupeGuru; comparar detección por contenido, similitud y tipos de archivo."
     },
     {
       "id": "dupeguru",
@@ -192,7 +218,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "duplicate-file-detection",
+      "overlapNotes": "Alternativa a Czkawka; explicar si aporta un flujo o detección distinta."
     },
     {
       "id": "peazip",
@@ -210,7 +238,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "archive-management",
+      "overlapNotes": "Alternativa a 7-Zip y NanaZip; comparar formatos, cifrado e integración con Windows.",
+      "relatedCatalogSlugs": [
+        "7-zip"
+      ]
     },
     {
       "id": "nanazip",
@@ -228,7 +261,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "archive-management",
+      "overlapNotes": "Basado en 7-Zip; justificar su valor por integración moderna con Windows frente a 7-Zip y PeaZip.",
+      "relatedCatalogSlugs": [
+        "7-zip"
+      ]
     },
     {
       "id": "file-converter",
@@ -264,7 +302,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "web-browsers",
+      "overlapNotes": "Comparar con Vivaldi y los navegadores ya catalogados; diferenciar personalización y base tecnológica."
     },
     {
       "id": "vivaldi",
@@ -282,7 +322,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "web-browsers",
+      "overlapNotes": "Comparar con Floorp y navegadores existentes; justificar la inclusión por funciones diferenciales."
     },
     {
       "id": "musicbee",
@@ -300,7 +342,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "music-players",
+      "overlapNotes": "Comparar con foobar2000 y Winamp ya catalogado; destacar organización musical frente a extensibilidad.",
+      "relatedCatalogSlugs": [
+        "winamp"
+      ]
     },
     {
       "id": "foobar2000",
@@ -318,7 +365,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "music-players",
+      "overlapNotes": "Comparar con MusicBee y Winamp ya catalogado; destacar ligereza y extensibilidad.",
+      "relatedCatalogSlugs": [
+        "winamp"
+      ]
     },
     {
       "id": "mp3tag",
@@ -372,7 +424,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "screenshot-capture",
+      "overlapNotes": "Comparar con Greenshot y ShareX ya catalogado; centrarse en flujo de anotación y plataformas.",
+      "relatedCatalogSlugs": [
+        "sharex"
+      ]
     },
     {
       "id": "greenshot",
@@ -390,7 +447,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "screenshot-capture",
+      "overlapNotes": "Comparar con Flameshot y ShareX ya catalogado; justificar sencillez y flujo de captura.",
+      "relatedCatalogSlugs": [
+        "sharex"
+      ]
     },
     {
       "id": "imageglass",
@@ -408,7 +470,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "image-viewers",
+      "overlapNotes": "Comparar con IrfanView y XnView MP; documentar rendimiento, formatos y funciones de organización."
     },
     {
       "id": "irfanview",
@@ -426,7 +490,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "image-viewers",
+      "overlapNotes": "Comparar con ImageGlass y XnView MP; justificar funciones de conversión por lotes y extensiones."
     },
     {
       "id": "xnview-mp",
@@ -444,7 +510,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "image-viewers",
+      "overlapNotes": "Comparar con ImageGlass e IrfanView; justificar catalogación y gestión de colecciones."
     },
     {
       "id": "caesium-image-compressor",
@@ -534,7 +602,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "clipboard-managers",
+      "overlapNotes": "Comparar con Ditto ya catalogado; detallar automatización, scripting y organización para justificar otra ficha.",
+      "relatedCatalogSlugs": [
+        "ditto"
+      ]
     },
     {
       "id": "fluent-search",
@@ -552,7 +625,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "desktop-search-launchers",
+      "overlapNotes": "Comparar con Listary, Keypirinha y Flow Launcher ya catalogado; explicar el alcance de búsqueda.",
+      "relatedCatalogSlugs": [
+        "flow-launcher"
+      ]
     },
     {
       "id": "listary",
@@ -570,7 +648,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "desktop-search-launchers",
+      "overlapNotes": "Comparar con Fluent Search, Keypirinha y Flow Launcher ya catalogado; centrarse en integración con Explorador y diálogos.",
+      "relatedCatalogSlugs": [
+        "flow-launcher"
+      ]
     },
     {
       "id": "keypirinha",
@@ -588,7 +671,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "desktop-search-launchers",
+      "overlapNotes": "Comparar con Fluent Search y Flow Launcher ya catalogado; justificar su enfoque de teclado y extensibilidad.",
+      "relatedCatalogSlugs": [
+        "flow-launcher"
+      ]
     },
     {
       "id": "espanso",
@@ -606,7 +694,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "text-expansion",
+      "overlapNotes": "Comparar con Beeftext; explicar diferencias multiplataforma, configuración y privacidad."
     },
     {
       "id": "beeftext",
@@ -624,7 +714,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "text-expansion",
+      "overlapNotes": "Comparar con espanso; justificar si la sencillez en Windows compensa la menor portabilidad."
     },
     {
       "id": "activitywatch",
@@ -678,7 +770,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "pdf-workflows",
+      "overlapNotes": "Comparar con PDFsam Basic y PDFgear ya catalogado; separar suite de utilidades y operaciones locales.",
+      "relatedCatalogSlugs": [
+        "pdfgear"
+      ]
     },
     {
       "id": "naps2",
@@ -714,7 +811,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "pdf-reading",
+      "overlapNotes": "Comparar con PDFgear ya catalogado; destacar ligereza y lectura frente a edición.",
+      "relatedCatalogSlugs": [
+        "pdfgear"
+      ]
     },
     {
       "id": "calibre",
@@ -750,7 +852,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "backup-tools",
+      "overlapNotes": "Comparar con Kopia; documentar destinos, cifrado, deduplicación y facilidad de restauración."
     },
     {
       "id": "kopia",
@@ -768,7 +872,9 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "backup-tools",
+      "overlapNotes": "Comparar con Duplicati; documentar repositorios, snapshots, deduplicación y restauración."
     },
     {
       "id": "nvda",
@@ -822,7 +928,12 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "pdf-workflows",
+      "overlapNotes": "Comparar con PDF24 Creator y PDFgear ya catalogado; limitar la ficha a la edición Basic.",
+      "relatedCatalogSlugs": [
+        "pdfgear"
+      ]
     },
     {
       "id": "winmerge",
@@ -876,7 +987,13 @@
       },
       "reviewedAt": null,
       "reviewNotes": "",
-      "decisionReason": ""
+      "decisionReason": "",
+      "overlapGroup": "boot-media-writers",
+      "overlapNotes": "Comparar con Rufus y Ventoy ya catalogados; explicar qué casos cubre y qué limitaciones tiene.",
+      "relatedCatalogSlugs": [
+        "rufus",
+        "ventoy"
+      ]
     }
   ]
 }
