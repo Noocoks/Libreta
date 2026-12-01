@@ -144,7 +144,7 @@ La prioridad indica el orden sugerido de investigación y redacción, no una val
 
 1. Comprobar que la aplicación no aparece ya en el inventario maestro, el árbol ni el índice.
 2. Verificar la web oficial, repositorio, versión o actividad reciente, sistemas compatibles y descarga.
-3. Revisar licencia y modelo de distribución por separado; no inferirlos por ser gratuito.
+3. Revisar la naturaleza de la licencia y el modelo económico por separado. Registrar en `application-audit.json` los campos `licenseType`, `pricingModel`, `licenseSpdx` y `licenseRepository` solo cuando exista evidencia oficial; si no está confirmado, dejarlo sin clasificar y no presentarlo como open source.
 4. Revisar privacidad, telemetría, permisos, servicios en segundo plano y posibles riesgos de instaladores.
 5. Confirmar que la modalidad gratuita permite el uso descrito y documentar las limitaciones.
 6. Obtener un logotipo de fuente legítima, validar el SVG/PNG y añadirlo al inventario de activos.
