@@ -226,6 +226,7 @@ class DocumentationAuditTests(unittest.TestCase):
         record = {**self.record, "licenseStatus": "unverified"}
         findings = audit_documentation({"applications": [record]}, self.root, date(2026, 11, 30))
         self.assertTrue(any(item["kind"] == "license-unverified" for item in findings))
+        self.assertFalse(any(item["kind"] == "license-baseline-missing" for item in findings))
 
     def test_flags_missing_license_baseline_for_human_verification(self):
         findings = audit_documentation({"applications": [dict(self.record)]}, self.root, date(2026, 11, 30))
