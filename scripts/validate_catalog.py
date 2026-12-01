@@ -84,7 +84,7 @@ SUPPORTED_SPDX_LICENSE_IDS = {
     "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0", "CC0-1.0", "CC-BY-4.0",
     "CDDL-1.0", "EPL-2.0", "EUPL-1.2", "GFDL-1.3-only",
     "GFDL-1.3-or-later", "GPL-2.0-only", "GPL-2.0-or-later",
-    "GPL-3.0-only", "GPL-3.0-or-later", "ISC", "LGPL-2.1-only",
+    "GPL-3.0", "GPL-3.0-only", "GPL-3.0-or-later", "ISC", "LGPL-2.1-only",
     "LGPL-2.1-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later",
     "MIT", "MPL-2.0", "Unlicense", "Zlib",
 }
