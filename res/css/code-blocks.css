@@ -33,6 +33,10 @@
 }
 
 .code-block-actions button {
+    flex: 0 0 auto;
+    min-width: max-content;
+    white-space: nowrap;
+    box-sizing: border-box;
     min-height: 28px;
     padding: .25rem .55rem;
     border: 1px solid var(--border);
@@ -200,6 +204,8 @@
 }
 
 .code-copy-fallback {
+    -webkit-user-select: text;
+    user-select: text;
     position: fixed;
     left: -10000px;
     top: 0;
@@ -211,6 +217,19 @@
 @media (max-width: 1100px) {
     .code-block-shell {
         --code-block-font-size: 12px;
+    }
+}
+
+@media (min-width: 601px) {
+    /* En escritorio, los controles conservan su ancho completo como
+       los botones Abrir/Cerrar del índice: nunca se comprimen ni recortan. */
+    .code-block-actions {
+        flex: 0 0 auto;
+        flex-shrink: 0;
+    }
+
+    .code-block-actions button {
+        flex-shrink: 0;
     }
 }
 
