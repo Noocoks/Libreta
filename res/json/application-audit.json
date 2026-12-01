@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-11-30",
   "policy": "free-functional-tier",
   "applications": [
@@ -555,7 +555,8 @@
       "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
       "licenseSpdx": "MPL-2.0",
       "licenseRepository": "https://github.com/brave/brave-core",
-      "licenseModel": "libre"
+      "licenseType": "open-source",
+      "pricingModel": "free"
     },
     {
       "id": "firefox",
@@ -815,7 +816,8 @@
       "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
       "licenseSpdx": "GPL-3.0-or-later",
       "licenseRepository": "https://github.com/blender/blender",
-      "licenseModel": "libre"
+      "licenseType": "open-source",
+      "pricingModel": "free"
     },
     {
       "id": "gimp",
@@ -928,7 +930,8 @@
       "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
       "licenseSpdx": "GPL-2.0-or-later",
       "licenseRepository": "https://github.com/videolan/vlc",
-      "licenseModel": "libre"
+      "licenseType": "open-source",
+      "pricingModel": "free"
     },
     {
       "id": "kdenlive",
