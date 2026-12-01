@@ -73,6 +73,14 @@ def audit_documentation(data: object, root: Path = ROOT, as_of: date | None = No
         elif parsed <= cutoff:
             findings.append({"severity": "review", "kind": "review-overdue", "name": name, "message": f"Última revisión: {parsed.isoformat()}; superar el umbral de seis meses requiere revisión."})
 
+        if record.get("licenseStatus") == "unverified":
+            findings.append({
+                "severity": "manual",
+                "kind": "license-unverified",
+                "name": name,
+                "message": "La licencia todavía no se ha investigado; no inferir si es libre o propietaria.",
+            })
+
         if not isinstance(record.get("licenseSpdx"), str) or not record.get("licenseSpdx").strip():
             findings.append({
                 "severity": "manual",
