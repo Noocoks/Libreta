@@ -23,6 +23,10 @@ test.describe("Biblioteca de aplicaciones", () => {
             else await expect(app).toHaveCount(1);
         }
 
+        const networkCategory = body.locator("#library-category-4");
+        await networkCategory.locator("summary").click();
+        await expect(networkCategory.locator(".library-card-title").filter({ hasText: /^Portmaster$/ })).toHaveCount(1);
+
         await body.locator("#application-search").fill("steam");
         const steamTitle = body.locator(".library-card-title").filter({ hasText: /^Steam$/ });
         await expect(steamTitle).toHaveCount(1);
