@@ -125,7 +125,7 @@ class TreeValidationTests(unittest.TestCase):
         old_page.parent.mkdir(parents=True, exist_ok=True)
         old_page.write_text(
             '<head><meta http-equiv="refresh" content="0; url=../../software/apps/portmaster.html">'
-            '<link rel="canonical" href="../../software/apps/portmaster.html"></head>'
+            '<link rel="canonical" href="https://noocoks.github.io/Libreta/subpags/software/apps/portmaster.html"></head>'
             '<body><a href="../../software/apps/portmaster.html">Portmaster</a></body>',
             encoding="utf-8",
         )
@@ -134,6 +134,17 @@ class TreeValidationTests(unittest.TestCase):
         new_page.write_text("<h1>Portmaster</h1>", encoding="utf-8")
 
         self.assertIn(
+            "subpags/ciberseguridad/portmaster/index.html",
+            compatibility_redirect_paths(self.root),
+        )
+
+        old_page.write_text(
+            '<meta http-equiv="refresh" content="0; url=https://evil.invalid/">'
+            '<link rel="canonical" href="https://noocoks.github.io/Libreta/subpags/software/apps/portmaster.html">'
+            '<a href="../../software/apps/portmaster.html">Portmaster</a>',
+            encoding="utf-8",
+        )
+        self.assertNotIn(
             "subpags/ciberseguridad/portmaster/index.html",
             compatibility_redirect_paths(self.root),
         )
