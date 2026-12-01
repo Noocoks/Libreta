@@ -154,3 +154,5 @@ La prioridad indica el orden sugerido de investigación y redacción, no una val
 ## Tamaño objetivo de la ampliación
 
 La cola preliminar reúne **48 candidatas únicas** tras cruzar los nombres con el inventario actual y eliminar las entradas ya existentes o repetidas entre documentos. La primera ampliación razonable es incorporar **30–40 aplicaciones nuevas** de esa cola, priorizando las de utilidad diaria y los huecos claros. La cifra es un objetivo editorial, no una cuota: las candidatas con solapamiento o requisitos de licencia/privacidad delicados pasarán por revisión manual y podrán descartarse.
+
+> **Seguimiento editorial:** el registro estructurado y la fuente única de estados/puntuaciones está en [`application-candidate-register.json`](application-candidate-register.json). La rúbrica, pesos, umbrales y requisitos de evidencia están definidos en [`application-candidate-scoring.md`](application-candidate-scoring.md). Este documento conserva la descripción funcional y las fuentes iniciales; no dupliques aquí los estados ni las puntuaciones.
