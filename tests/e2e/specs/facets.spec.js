@@ -303,14 +303,14 @@ test.describe("Selector de facetas", () => {
         await expect(steam).toBeVisible();
         await expect(sevenZip).toBeHidden();
         await library.locator("#application-filter-platform").selectOption("");
-        await library.locator("#application-filter-license").selectOption("libre");
+        await library.locator("#application-filter-license-type").selectOption("open-source");
         await expect(blender).toBeVisible({ timeout: 20000 });
         await expect(steam).toBeHidden();
     });
 
     test("los filtros de la Biblioteca se adaptan a móvil, tablet y escritorio", async ({ page }) => {
         // Cargar el catálogo una sola vez: repetir toda la navegación para cada
-        // viewport vuelve a descargar sus 106 iconos y hace expirar el timeout
+        // viewport vuelve a descargar sus 107 iconos y hace expirar el timeout
         // global de WebKit sin aportar cobertura responsive adicional.
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
