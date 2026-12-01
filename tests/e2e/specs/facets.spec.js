@@ -1,5 +1,8 @@
 const { test, expect } = require("@playwright/test");
 const { expectTreeReady } = require("../helpers/tree");
+const { applicationAudit } = require("../helpers/application-catalog-data");
+const licenseStatusCount = value => applicationAudit.applications.filter(record => record.licenseStatus === value).length;
+const resultLabel = count => count + (count === 1 ? " resultado" : " resultados");
 
 async function openNavigation(page) {
     const toggle = page.locator("#tree_panel_toggle_btn");
@@ -306,6 +309,11 @@ test.describe("Selector de facetas", () => {
         await library.locator("#application-filter-license-type").selectOption("open-source");
         await expect(blender).toBeVisible({ timeout: 20000 });
         await expect(steam).toBeHidden();
+        await library.locator("#application-filter-license-type").selectOption("");
+        await library.locator("#application-filter-license-status").selectOption("unverified");
+        await expect(library.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("unverified")));
+        await library.locator("#application-filter-license-status").selectOption("verified");
+        await expect(library.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("verified")));
     });
 
     test("los filtros de la Biblioteca se adaptan a móvil, tablet y escritorio", async ({ page }) => {
