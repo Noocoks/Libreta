@@ -120,6 +120,7 @@ class SpdxIdentifierTests(unittest.TestCase):
     def test_accepts_common_official_spdx_identifier(self):
         self.assertTrue(is_supported_spdx_license_id('MIT'))
         self.assertTrue(is_supported_spdx_license_id('GPL-3.0-or-later'))
+        self.assertTrue(is_supported_spdx_license_id('GPL-3.0'))  # Identificador heredado devuelto por GitHub para Portmaster
 
     def test_rejects_unknown_identifier(self):
         self.assertFalse(is_supported_spdx_license_id('MadeUp-License-1.0'))
