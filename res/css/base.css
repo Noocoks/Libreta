@@ -1,6 +1,21 @@
 /*******************************************************************************
  * GENERAL
  ******************************************************************************/
+body,
+body * {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Los campos editables conservan la selección necesaria para modificarlos. */
+input,
+textarea,
+select,
+[contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 body {
     width: 100%;
     min-height: 100%;
