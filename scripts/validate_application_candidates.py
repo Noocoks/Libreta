@@ -44,6 +44,10 @@ def validate_candidate_register(root: Path = ROOT) -> list[str]:
     except (TypeError, ValueError):
         errors.append("updated debe ser una fecha ISO YYYY-MM-DD válida.")
 
+    score_scale = data.get("scoreScale")
+    if score_scale != {"minimum": 0, "maximum": 5}:
+        errors.append("scoreScale debe definir el rango admitido de 0 a 5.")
+
     weights = data.get("scoringWeights")
     if not isinstance(weights, dict) or set(weights) != SCORE_KEYS:
         errors.append("scoringWeights debe definir exactamente las cinco dimensiones.")
@@ -57,6 +61,7 @@ def validate_candidate_register(root: Path = ROOT) -> list[str]:
     rows = re.findall(r"^\|\s*(.*?)\s*\|\s*([a-z0-9-]+)\s*\|$", inventory_text, re.M)
     inventory_names = {normalize_name(name) for name, _ in rows}
     inventory_slugs = {slug for _, slug in rows}
+    inventory_by_slug = {slug: normalize_name(name) for name, slug in rows}
     applications = data.get("applications")
     if not isinstance(applications, list) or not applications:
         return errors + ["applications debe ser una lista no vacía."]
@@ -84,13 +89,21 @@ def validate_candidate_register(root: Path = ROOT) -> list[str]:
             if normalized in seen_names:
                 errors.append(f"Nombre de candidata duplicado: {name}.")
             seen_names.add(normalized)
+        if not isinstance(item.get("category"), str) or not item["category"].strip():
+            errors.append(f"{location}.category debe ser texto no vacío.")
+        if not isinstance(item.get("purpose"), str) or not item["purpose"].strip():
+            errors.append(f"{location}.purpose debe explicar una utilidad concreta.")
         status = item.get("status")
         if status not in STATUSES:
             errors.append(f"{location}.status no válido.")
         if normalized in inventory_names and status != "already-in-catalog":
             errors.append(f"La candidata {name!r} ya figura en INVENTORY.md; no debe añadirse como nueva.")
-        if status == "already-in-catalog" and item.get("matchedInventorySlug") not in inventory_slugs:
-            errors.append(f"{location} debe enlazar a un slug existente mediante matchedInventorySlug.")
+        if status == "already-in-catalog":
+            matched_slug = item.get("matchedInventorySlug")
+            if matched_slug not in inventory_slugs:
+                errors.append(f"{location} debe enlazar a un slug existente mediante matchedInventorySlug.")
+            elif normalized != inventory_by_slug[matched_slug]:
+                errors.append(f"{location}.matchedInventorySlug no corresponde al nombre de la aplicación.")
 
         source = item.get("officialSource")
         try:
@@ -126,6 +139,8 @@ def validate_candidate_register(root: Path = ROOT) -> list[str]:
                     raise ValueError("fecha no canónica")
             except (TypeError, ValueError):
                 errors.append(f"{location}.reviewedAt debe ser una fecha ISO para estados revisados.")
+        if status == "researched" and not str(item.get("reviewNotes") or "").strip():
+            errors.append(f"{location}: una candidata investigada necesita reviewNotes con evidencias y límites.")
         if status == "rejected" and not str(item.get("decisionReason") or "").strip():
             errors.append(f"{location}: una candidata descartada necesita decisionReason.")
         if status == "approved" and not str(item.get("reviewNotes") or "").strip():
