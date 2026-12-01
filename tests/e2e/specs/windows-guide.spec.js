@@ -13,7 +13,7 @@ test.describe("Biblioteca de aplicaciones", () => {
         await page.goto("subpags/software/apps/index.html");
         const body = page.locator("body");
         await expect(body.getByRole("heading", { name: "Biblioteca de aplicaciones" })).toBeVisible();
-        await expect(body.locator(".library-category")).toHaveCount(16);
+        await expect(body.locator(".library-category")).toHaveCount(applicationCategories.length);
         await expect(body.locator("[data-app-card]")).toHaveCount(expectedAppCount);
         await expect(body.locator(".library-card-link")).toHaveCount(expectedAppCount);
 
