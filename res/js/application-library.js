@@ -172,7 +172,7 @@
         }).catch(function (error) {
             metadataLoaded = true;
             cards.forEach(function (card) {
-                if (!metadata.has(card)) metadata.set(card, { platforms: [], license: "unknown", profiles: [], portable: "unknown" });
+                if (!metadata.has(card)) metadata.set(card, { platforms: [], licenseType: "unknown", pricingModel: "unknown", profiles: [], portable: "unknown" });
             });
             if (status) status.textContent = "No se pudieron consultar las fichas: " + (error && error.message ? error.message : "error desconocido") + ".";
         });
