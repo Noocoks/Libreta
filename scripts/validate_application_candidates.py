@@ -58,7 +58,7 @@ def validate_candidate_register(root: Path = ROOT) -> list[str]:
     if not isinstance(threshold, (int, float)) or isinstance(threshold, bool) or not 0 <= threshold <= 5:
         errors.append("approvalThreshold debe estar entre 0 y 5.")
 
-    rows = re.findall(r"^\|\s*(.*?)\s*\|\s*([a-z0-9-]+)\s*\|$", inventory_text, re.M)
+    rows = [(name, slug) for name, slug in re.findall(r"^\|\s*(.*?)\s*\|\s*([a-z0-9-]+)\s*\|$", inventory_text, re.M) if slug != "---"]
     inventory_names = {normalize_name(name) for name, _ in rows}
     inventory_slugs = {slug for _, slug in rows}
     inventory_by_slug = {slug: normalize_name(name) for name, slug in rows}
