@@ -21,6 +21,7 @@ async function expectTreeMatchesData(root, nodes, location = "tree") {
             await expect(actual, nodeLocation).not.toHaveAttribute("data-cat");
         }
 
+        await expect(actual, nodeLocation + " canonical path").toHaveAttribute("data-path", expected.path);
         await expect(actual.locator(":scope > a"), nodeLocation + " link")
             .toHaveText(expected.name);
 
