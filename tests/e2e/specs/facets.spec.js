@@ -19,8 +19,8 @@ function findApplicationGlossaryOccurrence() {
     for (const application of applicationAudit.applications) {
         const html = fs.readFileSync(path.join(projectRoot, application.path), "utf8");
         const visibleText = html
-            .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, " ")
-            .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, " ")
+            .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+            .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
             .replace(/<[^>]*>/g, " ")
             .toLocaleLowerCase("es");
         for (const concept of glossary.concepts) {
@@ -29,7 +29,7 @@ function findApplicationGlossaryOccurrence() {
             while (offset !== -1) {
                 const before = visibleText[offset - 1] || "";
                 const after = visibleText[offset + term.length] || "";
-                const isWord = character => /[\\p{L}\\p{N}_]/u.test(character);
+                const isWord = character => /[\p{L}\p{N}_]/u.test(character);
                 if (!isWord(before) && !isWord(after)) return { application, concept };
                 offset = visibleText.indexOf(term, offset + 1);
             }
@@ -76,7 +76,7 @@ async function chooseFacet(page, facetId) {
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText(destination.name);
     } else if (facetId === "dictionary") {
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
-        await expect(page.locator(".facet-dictionary-status")).toHaveText(/^\\d+ conceptos?$/);
+        await expect(page.locator(".facet-dictionary-status")).toHaveText(/^\d+ conceptos?$/);
     } else {
         await expect(page.locator("#tree_root")).toBeVisible();
     }
