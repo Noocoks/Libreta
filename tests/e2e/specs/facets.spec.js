@@ -204,10 +204,10 @@ test.describe("Selector de facetas", () => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
         await chooseFacet(page, "dictionary");
-        await expect(page.locator("#facet-heading")).toHaveText("DICCIONARIO");
+        await expectActiveFacet(page, "dictionary");
         await page.reload();
         await expectTreeReady(page);
-        await expect(page.locator("#facet-heading")).toHaveText("DICCIONARIO");
+        await expectActiveFacet(page, "dictionary");
         await expect(page.locator("#tree_root")).toBeHidden();
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
     });
