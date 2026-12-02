@@ -129,21 +129,33 @@ test.describe("Selector de facetas", () => {
         await expectActiveFacet(page, "dictionary");
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
         await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
-        await page.locator("#tree_search").fill("KERNEL");
-        const kernelTerm = page.locator(".facet-dictionary-term").filter({ hasText: /^Kernel$/ });
-        await expect(kernelTerm).toHaveCount(1);
-        await expect(kernelTerm).toHaveAttribute("aria-expanded", "false");
-        await kernelTerm.click();
-        await expect(kernelTerm).toHaveAttribute("aria-expanded", "true");
-        const kernelEntry = kernelTerm.locator("xpath=ancestor::article[1]");
-        await expect(kernelEntry.locator(".facet-dictionary-definition")).toContainText("Parte central del sistema operativo");
-        const relatedConcepts = kernelEntry.locator(".facet-dictionary-related");
+        const concept = glossary.concepts.find(item =>
+            item.level >= 2 && item.relationTypes &&
+            Array.isArray(item.relationTypes.complementary) &&
+            item.relationTypes.complementary.length > 0
+        );
+        expect(concept, "El glosario debe contener conceptos con relaciones tipadas").toBeDefined();
+        const related = glossary.concepts.find(item => item.id === concept.relationTypes.complementary[0]);
+        expect(related, "Las relaciones deben apuntar a conceptos existentes").toBeDefined();
+
+        const search = page.locator("#tree_search");
+        await search.fill(concept.term.toLocaleUpperCase("es"));
+        const term = page.locator(".facet-dictionary-term").filter({ hasText: concept.term });
+        await expect(term).toHaveCount(1);
+        await expect(term).toHaveAttribute("aria-expanded", "false");
+        await term.click();
+        await expect(term).toHaveAttribute("aria-expanded", "true");
+        const entry = term.locator("xpath=ancestor::article[1]");
+        await expect(entry.locator(".facet-dictionary-definition")).toHaveText(concept.definition);
+
+        const relatedConcepts = entry.locator(".facet-dictionary-related");
         await expect(relatedConcepts).toBeVisible();
-        await relatedConcepts.getByRole("button", { name: "Namespace" }).click();
-        const namespaceTerm = page.locator(".facet-dictionary-term").filter({ hasText: /^Namespace$/ });
-        await expect(namespaceTerm).toHaveCount(1);
-        await page.locator("#tree_search").fill("Sistemas");
-        await expect(page.locator(".facet-dictionary-status")).not.toHaveText("0 conceptos");
+        await relatedConcepts.getByRole("button", { name: related.term, exact: true }).click();
+        const relatedTerm = page.locator(".facet-dictionary-term").filter({ hasText: related.term });
+        await expect(relatedTerm).toHaveCount(1);
+
+        await search.fill(concept.category);
+        expect(await page.locator(".facet-dictionary-term").count()).toBeGreaterThan(0);
     });
 
     test("Biblioteca y Modding son facetas independientes y no aparecen en el índice", async ({ page }) => {
