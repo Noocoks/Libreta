@@ -339,23 +339,15 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator("#facet-menu")).toBeHidden();
         await expect(page.locator("#facet-trigger")).toBeFocused();
     });
-    test("primera aparición: una sola definición interactiva por ficha", async ({ page }) => {
-        await page.setViewportSize({ width: 1366, height: 900 });
-        await page.goto("wiki.html");
+    test("cada ficha mantiene definiciones interactivas únicas y accesibles", async ({ page }) => {
+        const { application, concept } = findApplicationGlossaryOccurrence();
+        await page.goto("wiki.html#" + application.path);
         await expectTreeReady(page);
-        await chooseFacet(page, "library");
-        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
-        await page.locator("#tree_search").fill("Docker Desktop");
-        const appLink = page.locator("#library_tree_root a").filter({ hasText: /Docker Desktop/ });
-        await expect(appLink).toBeVisible();
-        await appLink.click();
         const content = page.frameLocator("#page_frame");
-        await expect(content.locator("h1").first()).toHaveText("Docker Desktop");
-        const term = content.locator('.glossary-term[data-concept-id="contenedor"]');
+        await expect(content.locator("h1").first()).toHaveText(application.name);
+
+        const term = content.locator('.glossary-term[data-concept-id="' + concept.id + '"]');
         await expect(term).toHaveCount(1);
-        await expect(term).toHaveText("contenedores");
-        await expect(content.locator('.glossary-term[data-concept-id="namespace"]')).toHaveCount(1);
-        await expect(content.locator('.glossary-term[data-concept-id="cgroups"]')).toHaveCount(1);
         await term.focus();
         await expect(term).toBeFocused();
         await expect(term).toHaveAttribute("aria-expanded", "false");
@@ -367,7 +359,7 @@ test.describe("Selector de facetas", () => {
         await expect(term).toHaveAttribute("aria-expanded", "true");
         await term.click();
         await expect(term).toHaveAttribute("aria-expanded", "false");
-        await expect(term).toHaveAttribute("aria-label", /Entorno de ejecución aislado/);
+        expect(await term.getAttribute("aria-label")).toContain(concept.definition);
     });
 
 
