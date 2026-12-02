@@ -427,10 +427,15 @@
       "sources": [
         "https://store.epicgames.com/en-US/download",
         "https://www.epicgames.com/help/en-US/",
-        "https://store.epicgames.com/en-US/"
+        "https://store.epicgames.com/en-US/",
+        "https://legal.epicgames.com/store/eula?lang=es-ES",
+        "https://legal.epicgames.com/store/eula?lang=en-US"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Epic Games Store y Epic Games Launcher son software propietario. El EULA concede una licencia personal y no comercial para el launcher y la tienda; los juegos y otros contenidos pueden estar sujetos a términos adicionales o alternativos de sus desarrolladores. El cliente es gratuito y el catálogo incluye contenidos gratuitos y de pago.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseSource": "https://legal.epicgames.com/store/eula?lang=es-ES"
     },
     {
       "id": "everything",
@@ -442,10 +447,15 @@
         "https://www.voidtools.com/",
         "https://www.voidtools.com/en-us/support/everything/installing_everything/",
         "https://www.voidtools.com/en-us/support/everything/indexes/",
-        "https://www.voidtools.com/en-us/faq/"
+        "https://www.voidtools.com/en-us/faq/",
+        "https://www.voidtools.com/License.txt"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El desarrollador identifica MIT como licencia de Everything y publica el texto de licencia en su web oficial. Everything es freeware y admite donaciones; el servidor Everything para uso empresarial requiere licencia de sitio. La fuente oficial de licencia se registra directamente porque no se ha identificado un repositorio principal público de código.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSource": "https://www.voidtools.com/License.txt",
+      "licenseSpdx": "MIT"
     },
     {
       "id": "fan-control",
@@ -588,8 +598,11 @@
         "https://geekuninstaller.com/",
         "https://geekuninstaller.com/es/download"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Geek Uninstaller Free es gratuito únicamente para uso personal y sin soporte; Geek Uninstaller PRO es de pago. No se publica una licencia SPDX ni un repositorio de código fuente del producto.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseSource": "https://geekuninstaller.com/download"
     },
     {
       "id": "gimp",
@@ -967,10 +980,14 @@
       "sources": [
         "https://www.msi.com/Landing/afterburner/graphics-cards",
         "https://www.msi.com/Landing/afterburner/graphics-cards#download",
-        "https://www.guru3d.com/files-details/rtss-rivatuner-statistics-server-download.html"
+        "https://www.guru3d.com/files-details/rtss-rivatuner-statistics-server-download.html",
+        "https://account.msi.com/index.php/en/terms/services_terms_of_use"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "MSI Afterburner se distribuye gratuitamente como software propietario. Las condiciones generales de MSI conceden una licencia personal y no comercial para su software; los componentes de terceros u open source conservan sus licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseSource": "https://account.msi.com/index.php/en/terms/services_terms_of_use"
     },
     {
       "id": "neuralagent",
@@ -1088,10 +1105,15 @@
       "sources": [
         "https://obsidian.md/license",
         "https://obsidian.md/pricing.html",
-        "https://help.obsidian.md/"
+        "https://help.obsidian.md/",
+        "https://obsidian.md/terms",
+        "https://obsidian.md/pricing"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Obsidian es software propietario gratuito para uso personal, comercial, educativo y gubernamental; la licencia Commercial es opcional. Sync y Publish son servicios opcionales de pago, y Catalyst/Commercial permiten apoyar el desarrollo.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseSource": "https://obsidian.md/terms"
     },
     {
       "id": "openrgb",
@@ -1117,10 +1139,14 @@
         "https://www.pdfgear.com/",
         "https://www.pdfgear.com/pdfgear-for-windows/index.htm",
         "https://www.pdfgear.com/privacy-policy/",
-        "https://www.pdfgear.com/edit-pdf/"
+        "https://www.pdfgear.com/edit-pdf/",
+        "https://www.pdfgear.com/terms-conditions/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "PDFgear para Windows se ofrece gratuitamente y sin registro según la página oficial. Los términos del proveedor reservan los derechos de propiedad intelectual del software y servicios; no se publica una licencia open source ni un repositorio de código.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseSource": "https://www.pdfgear.com/terms-conditions/"
     },
     {
       "id": "peace",
@@ -1345,10 +1371,14 @@
       "sources": [
         "https://www.revouninstaller.com/es/products/revo-uninstaller-free/",
         "https://www.revouninstaller.com/es/revo-uninstaller-free-download/",
-        "https://www.revouninstaller.com/es/"
+        "https://www.revouninstaller.com/es/",
+        "https://www.revouninstaller.com/support/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Revo Uninstaller Free se ofrece como edición gratuita; las ediciones Pro son comerciales y utilizan suscripciones de actualización de uno o dos años, manteniendo el uso de la versión adquirida tras expirar. No se publica licencia SPDX del producto.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseSource": "https://www.revouninstaller.com/support/"
     },
     {
       "id": "rufus",
@@ -1841,10 +1871,14 @@
         "https://www.winstep.net/nexus.asp",
         "https://www.winstep.net/releases.asp",
         "https://www.winstep.net/help/Nx/nexus.htm",
-        "https://www.winstep.net/comparisonfaq.asp"
+        "https://www.winstep.net/comparisonfaq.asp",
+        "https://www.winstep.net/buynow/nexus.asp"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Winstep Nexus Dock es gratuito para uso personal; el uso empresarial requiere una licencia comercial. Nexus Ultimate es una edición de pago con funciones adicionales. No se publica una licencia SPDX del software.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseSource": "https://www.winstep.net/buynow/nexus.asp"
     },
     {
       "id": "wintoys",
