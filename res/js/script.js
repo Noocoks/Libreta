@@ -306,6 +306,11 @@ function sendActiveBreadcrumb(iframe, path) {
         if (breadcrumbData && path !== "subpags/software/apps/index.html") {
             breadcrumbData = breadcrumbData.filter(function (node) { return node.cat !== "apps"; });
         }
+        if (breadcrumbData) {
+            breadcrumbData = breadcrumbData.map(function (node) {
+                return node.cat === "software" ? Object.assign({}, node, { name: "Biblioteca" }) : node;
+            });
+        }
         iframe.contentWindow.postMessage({
             type: "breadcrumb",
             path: path,
