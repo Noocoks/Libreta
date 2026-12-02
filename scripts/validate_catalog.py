@@ -98,7 +98,7 @@ def is_supported_spdx_license_id(value: object) -> bool:
     if not isinstance(value, str) or not value.strip():
         return False
     tokens = SPDX_TOKEN.findall(value)
-    if "".join(tokens) != re.sub(r"\\s+", "", value):
+    if "".join(tokens) != re.sub(r"\s+", "", value):
         return False
     position = 0
 
