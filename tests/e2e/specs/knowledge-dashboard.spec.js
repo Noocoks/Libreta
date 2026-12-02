@@ -180,7 +180,6 @@ test.describe("Panel de conocimiento", () => {
             await expect(page.locator("#knowledge-dashboard-error")).toBeVisible();
             await expect(page.locator("#knowledge-dashboard-content")).toBeHidden();
             await expect(page.locator("#knowledge-dashboard-retry")).toBeEnabled();
-            if (index < invalidPaths.length - 1) await page.reload();
         }
     });
 
