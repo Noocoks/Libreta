@@ -1651,10 +1651,16 @@
       "sources": [
         "https://tailscale.com/pricing",
         "https://tailscale.com/docs/install",
-        "https://tailscale.com/docs/how-to/quickstart"
+        "https://tailscale.com/docs/how-to/quickstart",
+        "https://github.com/tailscale/tailscale/blob/main/LICENSE",
+        "https://github.com/tailscale/tailscale"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial declara BSD-3-Clause para el cliente y el código principal. El servicio de coordinación y la plataforma alojada son productos distintos, con planes Personal gratuito y planes comerciales de pago. Las dependencias incluidas mantienen licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "BSD-3-Clause",
+      "licenseRepository": "https://github.com/tailscale/tailscale"
     },
     {
       "id": "text-grab",
@@ -1780,10 +1786,15 @@
         "https://www.ventoy.net/",
         "https://www.ventoy.net/en/doc_start.html",
         "https://github.com/ventoy/Ventoy",
-        "https://www.ventoy.net/en/doc_secure.html"
+        "https://www.ventoy.net/en/doc_secure.html",
+        "https://github.com/ventoy/Ventoy/blob/master/License/license-ventoy.txt"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial identifica GPL-3.0 y el fichero License/license-ventoy.txt especifica GPLv3 o posterior para los módulos y herramientas desarrollados por Ventoy. Componentes externos pueden tener licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/ventoy/Ventoy"
     },
     {
       "id": "visual-studio-code",
@@ -1797,8 +1808,11 @@
         "https://code.visualstudio.com/license",
         "https://github.com/microsoft/vscode"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "La distribución oficial de Microsoft se rige por los Microsoft Software License Terms. El repositorio Code-OSS está bajo MIT, pero no representa la licencia de los binarios oficiales de Microsoft. Las extensiones y componentes de terceros mantienen condiciones independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseSource": "https://code.visualstudio.com/license"
     },
     {
       "id": "vlc",
@@ -1885,8 +1899,11 @@
         "https://support.winamp.com/winamp-desktop-player-for-windows",
         "https://support.winamp.com/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El centro de ayuda oficial indica que el reproductor de escritorio es freeware desde la versión 5.8 y que Winamp Pro dejó de comercializarse en 5.66. Se clasifica como freeware propietario; no se asigna un identificador SPDX.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseSource": "https://support.winamp.com/winamp-desktop-player-for-windows"
     },
     {
       "id": "windhawk",
@@ -1957,10 +1974,14 @@
       "sources": [
         "https://apps.microsoft.com/detail/9p8ltpgcbzxd",
         "https://bogdan-patraucean.github.io/about/wintoys/changelog.html",
-        "https://bogdan-patraucean.github.io/about/wintoys/"
+        "https://bogdan-patraucean.github.io/about/wintoys/",
+        "https://bogdan-patraucean.github.io/about/wintoys/faq.html"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El desarrollador confirma en su FAQ oficial que Wintoys es closed-source y explica su decisión de no publicar el código. La aplicación se ofrece gratuitamente; no se asigna SPDX porque no se declara una licencia abierta.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseSource": "https://bogdan-patraucean.github.io/about/wintoys/faq.html"
     },
     {
       "id": "winutil-chris-titus-tech",
@@ -1989,10 +2010,14 @@
       "sources": [
         "https://diskanalyzer.com/",
         "https://diskanalyzer.com/download",
-        "https://diskanalyzer.com/faq"
+        "https://diskanalyzer.com/faq",
+        "https://diskanalyzer.com/eula"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El EULA oficial limita la edición gratuita al uso personal. El uso comercial requiere Supporter Code por sede, con licencia Enterprise para sedes de más de 100 empleados; redistribuir el software requiere una licencia de distribución. No se asigna SPDX.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseSource": "https://diskanalyzer.com/eula"
     }
   ],
   "excluded": [
