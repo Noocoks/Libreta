@@ -1312,15 +1312,13 @@ document.addEventListener("DOMContentLoaded", function () {
         image.alt = "";
         image.setAttribute("aria-hidden", "true");
         image.loading = "lazy";
-        function probe(index) {
-            if (index >= extensions.length) { image.remove(); return; }
-            var url = "/Libreta/images/apps/" + asset + "." + extensions[index];
-            fetch(url, { method: "HEAD", credentials: "same-origin" }).then(function (response) {
-                if (response.ok) image.src = url;
-                else probe(index + 1);
-            }).catch(function () { probe(index + 1); });
-        }
+        var iconIndex = 0;
+        image.onerror = function () {
+            iconIndex += 1;
+            if (iconIndex >= extensions.length) { image.remove(); return; }
+            image.src = "/Libreta/images/apps/" + asset + "." + extensions[iconIndex];
+        };
         heading.insertBefore(image, heading.firstChild);
-        probe(0);
+        image.src = "/Libreta/images/apps/" + asset + "." + extensions[iconIndex];
     });
 });
