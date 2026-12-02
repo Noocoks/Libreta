@@ -14,6 +14,7 @@ function setActiveTreeRoot(id) {
 }
 window.libretaSetActiveTree = setActiveTreeRoot;
 var activeNavigationPath = null;
+var HOME_PATH = "subpags/inicio.html";
 var recentPages = [];
 var RECENT_PAGES_KEY = "libreta.recent-pages.v1";
 var RECENT_PAGES_LIMIT = 8;
@@ -305,9 +306,15 @@ function sendActiveBreadcrumb(iframe, path) {
         iframe.contentWindow.postMessage({
             type: "breadcrumb",
             path: path,
-            breadcrumb: breadcrumbData,
+            breadcrumb: breadcrumbData || [],
             allowedPaths: collectAllowedPaths(treeData.sections)
         }, "*");
+        if (path === HOME_PATH) {
+            iframe.contentWindow.postMessage({
+                type: "libreta:home-data",
+                recentPages: recentPages.slice(0, RECENT_PAGES_LIMIT)
+            }, "*");
+        }
     } catch (error) {
         console.warn("No se pudo enviar breadcrumb", error);
     }
@@ -789,7 +796,7 @@ function loadTree() {
         });
     }).concat([glossaryPromise])).then(function (results) {
         updateGlossaryArticlePaths(results[3]);
-        treeData = { title: "Libreta", sections: results[0].sections.concat(results[1].sections, results[2].sections) };
+        treeData = { title: "Libreta", sections: [{ name: "Libreta", path: HOME_PATH, children: results[0].sections.concat(results[1].sections, results[2].sections) }] };
         // Publicar el estado ready solo cuando los tres árboles estén montados.
         initTreeState(getActiveTreeRoot());
         loadRecentPages();
@@ -1110,7 +1117,10 @@ window.addEventListener("message", function (event) {
     if (!iframe || event.source !== iframe.contentWindow ||
         event.origin !== "null" || !data || typeof data !== "object") return;
 
-    if (data.type === "navigate" && Number.isSafeInteger(data.pathIndex)) {
+    if (data.type === "navigate-path" && typeof data.path === "string" && data.path.length <= 240) {
+        var requestedPath = getAllowedPath(data.path);
+        if (requestedPath) navigate(requestedPath, true);
+    } else if (data.type === "navigate" && Number.isSafeInteger(data.pathIndex)) {
         if (treeData && Array.isArray(treeData.sections)) {
             var allowedPaths = collectAllowedPaths(treeData.sections);
             if (data.pathIndex >= 0 && data.pathIndex < allowedPaths.length) {
@@ -1239,10 +1249,7 @@ function syncNavigationFromLocation() {
     path = (path || "").trim().replace(/^\/+/, "");
 
     if (!path) {
-        activeNavigationPath = null;
-        cancelPendingNavigation();
-        var iframe = getIframe();
-        if (iframe && iframe.hasAttribute("src")) iframe.removeAttribute("src");
+        if (activeNavigationPath !== HOME_PATH) navigate(HOME_PATH, false);
         return;
     }
 
