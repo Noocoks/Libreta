@@ -1289,8 +1289,9 @@ function syncNavigationFromLocation() {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
         activeNavigationPath = null;
         cancelPendingNavigation();
-        var blockedIframe = getIframe();
-        if (blockedIframe && blockedIframe.hasAttribute("src")) blockedIframe.removeAttribute("src");
+        // Un fragmento no autorizado nunca llega al iframe: se restaura la portada
+        // local permitida para evitar dejar el panel vacío tras rechazarlo.
+        navigate(HOME_PATH, false);
         return;
     }
 
