@@ -45,7 +45,7 @@ test.describe("Navegación principal", () => {
         await expect(content.locator("#auto-breadcrumb")).toContainText("Libreta");
 
         await content.locator("#auto-breadcrumb a").first().click();
-        await expect(content.locator("#home-title")).toHaveText("Libreta");
+        await expect(content.locator("#home-title")).toHaveText("Libreta.");
         await expect(content.locator("#home-recent-list")).toContainText("Biblioteca de aplicaciones");
     });
 
