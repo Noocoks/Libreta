@@ -23,7 +23,7 @@ test.describe("Controles del árbol", () => {
         await page.getByRole("button", { name: "Abrir", exact: true }).click();
 
         const branches = page.locator("#tree_root button[aria-expanded]");
-        await expect(branches).toHaveCountGreaterThan(0);
+        expect(await branches.count()).toBeGreaterThan(0);
         await expect(branches.first()).toHaveAttribute("aria-expanded", "true");
 
         await page.getByRole("button", { name: "Cerrar", exact: true }).click();
