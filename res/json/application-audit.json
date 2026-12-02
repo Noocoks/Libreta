@@ -668,7 +668,8 @@
         "https://krita.org/en/download/",
         "https://krita.org/en/about/license/",
         "https://docs.krita.org/",
-        "https://apps.kde.org/krita/"
+        "https://apps.kde.org/krita/",
+        "https://github.com/KDE/krita"
       ],
       "note": "La página oficial de licencia declara GPLv3 para Krita; partes y bibliotecas de terceros pueden utilizar licencias más permisivas. Las builds de tiendas pueden ser de pago como apoyo, sin cambiar la licencia del código.",
       "licenseStatus": "verified",
@@ -802,7 +803,8 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://mixxx.org/download/",
-        "https://manual.mixxx.org/"
+        "https://manual.mixxx.org/",
+        "https://github.com/mixxxdj/mixxx"
       ],
       "note": "El README y LICENSE oficiales identifican GNU GPL versión 2 o posterior; bibliotecas, skins y componentes distribuidos pueden tener avisos propios.",
       "licenseStatus": "verified",
