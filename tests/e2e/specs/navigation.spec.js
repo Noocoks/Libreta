@@ -49,6 +49,14 @@ test.describe("Navegación principal", () => {
         await expect(content.locator("#home-recent-list")).toContainText("Biblioteca de aplicaciones");
     });
 
+    test("el panel inicial también permite navegar cuando se abre como página independiente", async ({ page }) => {
+        await page.goto("subpags/inicio.html");
+        await expect(page.locator("#home-title")).toHaveText("Libreta.");
+        await page.getByRole("button", { name: /Ciberseguridad/ }).click();
+        await expect(page).toHaveURL(/\/subpags\/ciberseguridad\/index\.html$/);
+        await expect(page.locator("h1").first()).toHaveText("Pentesting");
+    });
+
     test("una URL directa de ficha resuelve una única ruta y sitúa el logo junto al título", async ({ page }) => {
         await page.goto("wiki.html#subpags/software/apps/blender.html");
         await expectTreeReady(page);
