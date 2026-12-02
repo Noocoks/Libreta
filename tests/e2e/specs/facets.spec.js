@@ -1,9 +1,30 @@
 const { test, expect } = require("@playwright/test");
+const fs = require("node:fs");
+const path = require("node:path");
 const { expectTreeReady } = require("../helpers/tree");
-const { applicationAudit } = require("../helpers/application-catalog-data");
+const { applicationAudit, applicationCategories } = require("../helpers/application-catalog-data");
 const { trees, glossary, flatten } = require("../helpers/navigation-data");
 const licenseStatusCount = value => applicationAudit.applications.filter(record => record.licenseStatus === value).length;
-const resultLabel = count => count + (count === 1 ? " resultado" : " resultados");
+const projectRoot = path.resolve(__dirname, "../../..");
+const detailHref = record => "./" + record.path.split("/").pop();
+
+async function expectDisplayedCount(locator, expected) {
+    await expect.poll(async () => {
+        const match = (await locator.textContent() || "").match(/\d+/);
+        return match ? Number(match[0]) : null;
+    }).toBe(expected);
+}
+
+function findApplicationGlossaryOccurrence() {
+    for (const application of applicationAudit.applications) {
+        const html = fs.readFileSync(path.join(projectRoot, application.path), "utf8");
+        for (const concept of glossary.concepts) {
+            const marker = "data-concept-id=\"" + concept.id + "\"";
+            if (html.split(marker).length - 1 === 1) return { application, concept };
+        }
+    }
+    throw new Error("No se encontró una ficha con una definición interactiva del glosario.");
+}
 
 async function expectActiveFacet(page, facetId) {
     await expect(page.locator('[data-facet="' + facetId + '"]')).toHaveAttribute("aria-pressed", "true");
@@ -230,14 +251,16 @@ test.describe("Selector de facetas", () => {
         await expectTreeReady(page);
         await chooseFacet(page, "dictionary");
         const search = page.locator("#tree_search");
-        await search.fill("API");
-        const entry = page.locator(".facet-dictionary-term").filter({ hasText: /^API$/ })
-            .locator("xpath=ancestor::article[1]");
+        const concept = glossary.concepts.find(item => item.level >= 2 && item.path);
+        expect(concept).toBeDefined();
+        await search.fill(concept.term);
+        const term = page.locator('.facet-dictionary-term[data-concept-id="' + concept.id + '"]');
+        const entry = term.locator("xpath=ancestor::article[1]");
         await expect(entry).toHaveCount(1);
-        const technicalLink = page.locator('.facet-dictionary-more[aria-label="Abrir desarrollo técnico de API"]');
+        const technicalLink = page.locator('.facet-dictionary-more[href="' + concept.path + '"]');
         await expect(technicalLink).toBeVisible();
         await technicalLink.click();
-        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("API");
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText(concept.term);
     });
 
     test("el buscador compartido consulta solo el contenido de la faceta activa", async ({ page }) => {
@@ -248,18 +271,21 @@ test.describe("Selector de facetas", () => {
 
         const search = page.locator("#tree_search");
         await expect(search).toHaveAttribute("aria-label", "Buscar en el diccionario técnico");
-        await search.fill("Hydra");
-        await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
-        await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos");
+        const indexNode = flatten(trees.index.sections).map(chain => chain[chain.length - 1])
+            .find(node => node.name && node.path);
+        expect(indexNode).toBeDefined();
+        await search.fill(indexNode.name);
+        await expectDisplayedCount(page.locator(".facet-dictionary-status"), 0);
+        await expect(page.locator(".facet-dictionary-empty")).toBeVisible();
 
         await chooseFacet(page, "index");
         await expect(search).toHaveValue("");
-        await search.fill("Hydra");
-        await expect(page.locator("#tree_root a").filter({ hasText: /^Hydra$/ })).toBeVisible();
+        await search.fill(indexNode.name);
+        await expect(page.locator('#tree_root li[data-path="' + indexNode.path + '"] > a')).toBeVisible();
 
         await chooseFacet(page, "dictionary");
-        await expect(search).toHaveValue("Hydra");
-        await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
+        await expect(search).toHaveValue(indexNode.name);
+        await expectDisplayedCount(page.locator(".facet-dictionary-status"), 0);
         await expect(page.locator("#tree_root")).toBeHidden();
     });
     test("resalta coincidencias y admite búsquedas por varios términos", async ({ page }) => {
