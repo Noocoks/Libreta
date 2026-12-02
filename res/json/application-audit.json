@@ -484,7 +484,8 @@
       "sources": [
         "https://www.freecad.org/downloads",
         "https://wiki.freecad.org/",
-        "https://github.com/FreeCAD/FreeCAD/blob/main/LICENSE"
+        "https://github.com/FreeCAD/FreeCAD/blob/main/LICENSE",
+        "https://github.com/FreeCAD/FreeCAD"
       ],
       "note": "El fichero LICENSE de la raíz del repositorio oficial contiene GNU LGPL versión 2.1. La documentación y los avisos del proyecto identifican LGPL-2.1-or-later para el código de FreeCAD; módulos, bibliotecas y recursos integrados pueden tener licencias propias.",
       "licenseStatus": "verified",
@@ -1345,7 +1346,8 @@
       "sources": [
         "https://syncthing.net/downloads/",
         "https://docs.syncthing.net/",
-        "https://github.com/syncthing/syncthing/blob/main/LICENSE"
+        "https://github.com/syncthing/syncthing/blob/main/LICENSE",
+        "https://github.com/syncthing/syncthing"
       ],
       "note": "El fichero LICENSE de la raíz del repositorio oficial contiene Mozilla Public License 2.0. El proyecto integra dependencias y componentes de terceros con licencias independientes.",
       "licenseStatus": "verified",
