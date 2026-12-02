@@ -677,7 +677,8 @@
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
-      "licenseRepository": "https://github.com/keepassxreboot/keepassxc"
+      "licenseRepository": "https://github.com/keepassxreboot/keepassxc",
+      "licenseSpdx": "GPL-2.0-only OR GPL-3.0-only"
     },
     {
       "id": "krita",
