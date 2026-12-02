@@ -1,0 +1,43 @@
+(function () {
+    "use strict";
+    var HOME_PATH = "subpags/inicio.html";
+
+    document.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-path]");
+        if (!button) return;
+        var path = button.getAttribute("data-path");
+        if (!path || path.length > 240) return;
+        window.parent.postMessage({ type: "navigate-path", path: path }, "*");
+    });
+
+    window.addEventListener("message", function (event) {
+        if (event.source !== window.parent || event.origin !== "null" ||
+            !event.data || typeof event.data !== "object" ||
+            event.data.type !== "libreta:home-data" ||
+            !Array.isArray(event.data.recentPages)) return;
+
+        var list = document.getElementById("home-recent-list");
+        var empty = document.getElementById("home-recent-empty");
+        if (!list || !empty) return;
+        list.replaceChildren();
+
+        var entries = event.data.recentPages.filter(function (entry) {
+            return entry && typeof entry.title === "string" &&
+                typeof entry.path === "string" && entry.path !== HOME_PATH;
+        }).slice(0, 8);
+
+        empty.hidden = entries.length > 0;
+        entries.forEach(function (entry) {
+            var item = document.createElement("li");
+            var button = document.createElement("button");
+            button.type = "button";
+            button.className = "home-panel-recent-link";
+            button.textContent = entry.title;
+            button.addEventListener("click", function () {
+                window.parent.postMessage({ type: "navigate-path", path: entry.path }, "*");
+            });
+            item.appendChild(button);
+            list.appendChild(item);
+        });
+    });
+})();
