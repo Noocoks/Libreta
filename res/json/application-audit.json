@@ -12,10 +12,15 @@
       "sources": [
         "https://www.7-zip.org/",
         "https://www.7-zip.org/license.txt",
-        "https://www.7-zip.org/faq.html"
+        "https://www.7-zip.org/faq.html",
+        "https://github.com/ip7z/7zip"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "La licencia oficial asigna GNU LGPL 2.1 o posterior a la mayor parte del código; algunos componentes usan BSD-2-Clause/BSD-3-Clause y el código de descompresión RAR incorpora la restricción unRAR. LGPL-2.1-or-later identifica la licencia mayoritaria, no sustituye los avisos específicos por componente.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "LGPL-2.1-or-later",
+      "licenseRepository": "https://github.com/ip7z/7zip"
     },
     {
       "id": "apache-netbeans",
@@ -82,10 +87,13 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns",
-        "https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite"
+        "https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite",
+        "https://learn.microsoft.com/en-us/sysinternals/license-terms"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Freeware propietario de Microsoft Sysinternals. Los términos oficiales permiten instalar y usar copias en los dispositivos del usuario, pero no conceden una licencia de redistribución ni convierten el programa en software open source.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free"
     },
     {
       "id": "bitwarden",
@@ -1162,10 +1170,13 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer",
-        "https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite"
+        "https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite",
+        "https://learn.microsoft.com/en-us/sysinternals/license-terms"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Freeware propietario de Microsoft Sysinternals. Los términos oficiales permiten instalar y usar copias en los dispositivos del usuario, pero no conceden una licencia de redistribución ni convierten el programa en software open source.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free"
     },
     {
       "id": "proton-vpn",
@@ -1246,10 +1257,13 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://learn.microsoft.com/en-us/sysinternals/downloads/rammap",
-        "https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite"
+        "https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite",
+        "https://learn.microsoft.com/en-us/sysinternals/license-terms"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Freeware propietario de Microsoft Sysinternals. Los términos oficiales permiten instalar y usar copias en los dispositivos del usuario, pero no conceden una licencia de redistribución ni convierten el programa en software open source.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free"
     },
     {
       "id": "recuva",
@@ -1427,10 +1441,15 @@
         "https://spicetify.app/",
         "https://github.com/spicetify/cli",
         "https://github.com/spicetify/docs/blob/main/docs/getting-started.md",
-        "https://github.com/spicetify/spicetify-themes"
+        "https://github.com/spicetify/spicetify-themes",
+        "https://github.com/spicetify/cli/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial del CLI identifica LGPL-2.1. Los temas, extensiones, módulos y aplicaciones de terceros o de otros repositorios pueden tener licencias propias; el SPDX registrado corresponde al repositorio principal spicetify/cli.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "LGPL-2.1-only",
+      "licenseRepository": "https://github.com/spicetify/cli"
     },
     {
       "id": "steam",
