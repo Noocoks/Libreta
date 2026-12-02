@@ -20,7 +20,7 @@ function findApplicationGlossaryOccurrence() {
         const html = fs.readFileSync(path.join(projectRoot, application.path), "utf8");
         const visibleText = html
             .replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, " ")
-            .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, " ")
+            .replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, " ")
             .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
             .replace(/<[^>]*>/g, " ")
             .toLocaleLowerCase("es");
