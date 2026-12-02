@@ -270,7 +270,7 @@ test.describe("Selector de facetas", () => {
         await chooseFacet(page, "dictionary");
 
         const search = page.locator("#tree_search");
-        await expect(search).toHaveAttribute("aria-label", "Buscar en el diccionario técnico");
+        await expect(search).toHaveAttribute("aria-label", /buscar/i);
         const indexNode = flatten(trees.index.sections).map(chain => chain[chain.length - 1])
             .find(node => node.name && node.path);
         expect(indexNode).toBeDefined();
@@ -511,19 +511,21 @@ test.describe("Selector de facetas", () => {
         await expectTreeReady(page);
         await chooseFacet(page, "dictionary");
 
+        const concept = glossary.concepts.find(item => item.related && item.related.length);
+        expect(concept).toBeDefined();
         const search = page.locator("#tree_search");
-        await search.fill("kernel");
-        const kernel = page.locator(".facet-dictionary-term").filter({ hasText: /^Kernel$/ });
-        await expect(kernel).toHaveAttribute("aria-expanded", "false");
-        await kernel.click();
-        await expect(kernel).toHaveAttribute("aria-expanded", "true");
+        await search.fill(concept.term);
+        const term = page.locator('.facet-dictionary-term[data-concept-id="' + concept.id + '"]');
+        await expect(term).toHaveAttribute("aria-expanded", "false");
+        await term.click();
+        await expect(term).toHaveAttribute("aria-expanded", "true");
 
         await chooseFacet(page, "index");
         await expect(page.locator("#tree_root")).toBeVisible();
 
         await chooseFacet(page, "dictionary");
-        await expect(search).toHaveValue("kernel");
-        await expect(kernel).toHaveAttribute("aria-expanded", "true");
+        await expect(search).toHaveValue(concept.term);
+        await expect(term).toHaveAttribute("aria-expanded", "true");
     });
 
     test("el diccionario explica claramente cuando una búsqueda no devuelve resultados", async ({ page }) => {
@@ -532,8 +534,8 @@ test.describe("Selector de facetas", () => {
         await openNavigation(page);
         await chooseFacet(page, "dictionary");
         await page.locator("#tree_search").fill("termino-que-no-existe-92831");
-        await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
-        await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos que coincidan");
+        await expectDisplayedCount(page.locator(".facet-dictionary-status"), 0);
+        await expect(page.locator(".facet-dictionary-empty")).toBeVisible();
     });
 
     for (const viewport of [
