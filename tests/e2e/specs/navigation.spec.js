@@ -1,5 +1,5 @@
 const { test, expect } = require("@playwright/test");
-const { expectTreeReady } = require("../helpers/tree");
+const { expectTreeReady, expectAllTreesMatchData } = require("../helpers/tree");
 const { trees, glossary, applicationAudit, flatten, breadcrumbNodes } = require("../helpers/navigation-data");
 
 async function openIndex(page) {
@@ -35,22 +35,6 @@ async function openDataPath(page, rootSelector, nodes) {
     }
 }
 
-function indexedPath(path) {
-    for (const [key, dataset] of Object.entries(trees)) {
-        const chain = flatten(dataset.sections).find(items => items.at(-1).path === path);
-        if (chain) {
-            const indexes = [];
-            let siblings = dataset.sections;
-            for (const item of chain) {
-                const index = siblings.findIndex(candidate => candidate.path === item.path);
-                indexes.push({ index });
-                siblings = item.children || [];
-            }
-            return { key, chain, indexes };
-        }
-    }
-    return null;
-}
 
 async function expectBreadcrumbPath(container, path) {
     const expected = breadcrumbNodes(path);
@@ -71,6 +55,11 @@ test.describe("Navegación principal", () => {
         await expect(page).toHaveURL(/\/Libreta\/wiki\.html$/);
         await expectTreeReady(page);
         await expect(page.locator("#page_frame")).toBeVisible();
+    });
+
+    test("los tres árboles representan íntegramente sus fuentes de datos", async ({ page }) => {
+        await page.goto("wiki.html");
+        await expectAllTreesMatchData(page);
     });
 
     test("el panel inicial expone los destinos principales definidos por los árboles", async ({ page }) => {
