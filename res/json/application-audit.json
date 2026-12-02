@@ -584,8 +584,12 @@
         "https://freefilesync.org/faq.php",
         "https://freefilesync.org/download.php"
       ],
-      "note": "Datos contrastados con la documentación oficial; las condiciones de uso y compatibilidad se revisan de nuevo si cambia la versión.",
-      "licenseStatus": "unverified"
+      "note": "El código fuente se distribuye con licencia GPL-3.0-or-later y avisos de componentes de terceros. Atención: la FAQ oficial limita la Standard y Donation Edition al uso privado; el uso comercial, gubernamental y de otras entidades requiere Business Edition. Se registra la licencia declarada del código junto con esta condición de distribución.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSource": "https://freefilesync.org/faq.php",
+      "licenseSpdx": "GPL-3.0-or-later"
     },
     {
       "id": "geek-uninstaller",
@@ -674,10 +678,15 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://inkscape.org/release/",
-        "https://inkscape-manuals.readthedocs.io/"
+        "https://inkscape-manuals.readthedocs.io/",
+        "https://gitlab.com/inkscape/inkscape/-/blob/master/COPYING"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Los binarios completos de Inkscape están cubiertos por GPL-3.0-or-later. Los archivos individuales y bibliotecas pueden declarar licencias adicionales o duales; el fichero COPYING del proyecto explica el conjunto.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSource": "https://gitlab.com/inkscape/inkscape/-/blob/master/COPYING",
+      "licenseSpdx": "GPL-3.0-or-later"
     },
     {
       "id": "java-jdk",
@@ -691,8 +700,11 @@
         "https://jdk.java.net/",
         "https://adoptium.net/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "No existe una licencia única para todos los JDK. Oracle JDK 25 y posteriores se ofrecen bajo Oracle No-Fee Terms and Conditions (NFTC), con uso gratuito para todos hasta septiembre de 2028 según la FAQ consultada; Oracle OpenJDK usa GPLv2 con Classpath Exception. Otras versiones y proveedores pueden tener condiciones distintas.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseSource": "https://www.oracle.com/java/technologies/javase/jdk-faqs.html"
     },
     {
       "id": "jdownloader",
@@ -704,10 +716,15 @@
         "https://jdownloader.org/jdownloader2",
         "https://support.jdownloader.org/en/knowledgebase/article/software-offers-during-installation",
         "https://support.jdownloader.org/",
-        "https://jdownloader.org/checksums"
+        "https://jdownloader.org/checksums",
+        "https://jdownloader.org/gpl"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El proyecto publica la GNU GPL versión 3. Los instaladores pueden incluir ofertas opcionales de terceros y los plugins o módulos de servicios externos pueden tener condiciones independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSource": "https://jdownloader.org/gpl",
+      "licenseSpdx": "GPL-3.0-only"
     },
     {
       "id": "joplin",
@@ -836,10 +853,15 @@
         "https://librewolf.net/",
         "https://librewolf.net/docs/faq/",
         "https://librewolf.net/installation/windows/",
-        "https://gitlab.com/librewolf-community/browser"
+        "https://gitlab.com/librewolf-community/browser",
+        "https://librewolf.net/license-disclaimers/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El propio proyecto declara MPL-2.0 para el código fuente de LibreWolf. El contenido de su sitio web tiene una licencia distinta (AGPL-3.0), y componentes heredados o dependencias pueden conservar licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSource": "https://librewolf.net/license-disclaimers/",
+      "licenseSpdx": "MPL-2.0"
     },
     {
       "id": "lightshot",
@@ -1135,10 +1157,15 @@
       "sources": [
         "https://openrgb.org/",
         "https://gitlab.com/CalcProgrammer1/OpenRGB",
-        "https://gitlab.com/CalcProgrammer1/OpenRGB/-/wikis/Supported-Devices"
+        "https://gitlab.com/CalcProgrammer1/OpenRGB/-/wikis/Supported-Devices",
+        "https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio principal de GitLab declara GNU GPL versión 2 o posterior. Componentes, plugins y bibliotecas de terceros pueden mantener licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSource": "https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/master/LICENSE",
+      "licenseSpdx": "GPL-2.0-or-later"
     },
     {
       "id": "pdfgear",
@@ -1261,10 +1288,16 @@
       "sources": [
         "https://protonvpn.com/free-vpn",
         "https://protonvpn.com/pricing",
-        "https://protonvpn.com/support/"
+        "https://protonvpn.com/support/",
+        "https://github.com/ProtonVPN/win-app",
+        "https://github.com/ProtonVPN/win-app/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "La aplicación oficial de Windows está publicada bajo GPL-3.0-only en el repositorio ProtonVPN/win-app. Esta licencia corresponde al cliente, no al servicio VPN: el servicio es propietario freemium y sus funciones dependen del plan.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/ProtonVPN/win-app"
     },
     {
       "id": "qbittorrent",
@@ -1560,10 +1593,15 @@
       "sources": [
         "https://github.com/LizardByte/Sunshine",
         "https://docs.lizardbyte.dev/projects/sunshine/en/latest/",
-        "https://github.com/moonlight-stream/moonlight-qt"
+        "https://github.com/moonlight-stream/moonlight-qt",
+        "https://github.com/LizardByte/Sunshine/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El proyecto declara GPL-3.0-only para Sunshine. Bibliotecas y componentes de terceros pueden tener licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/LizardByte/Sunshine"
     },
     {
       "id": "syncthing",
