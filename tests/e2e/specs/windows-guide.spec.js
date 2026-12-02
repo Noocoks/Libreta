@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const { applicationAudit, applicationCategories } = require("../helpers/application-catalog-data");
+const { breadcrumbNodes } = require("../helpers/navigation-data");
 
 const applicationCount = applicationAudit.applications.length;
 const catalogHref = path => "./apps/" + path.split("/").pop();
@@ -60,5 +61,22 @@ test.describe("Biblioteca de aplicaciones", () => {
         await expect(body.locator("#application-results")).toHaveText(applicationCount + " aplicaciones disponibles");
     });
 
+    test("una ficha se abre desde la categoría que la declara y conserva su ruta", async ({ page }) => {
+        const application = applicationAudit.applications[0];
+        const categoryIndex = applicationCategories.findIndex(category =>
+            (category.children || []).some(item => item.path === application.path)
+        );
+        expect(categoryIndex).toBeGreaterThanOrEqual(0);
 
+        await page.goto("subpags/software/index.html");
+        const section = page.locator(".library-category").nth(categoryIndex);
+        await section.locator("summary").click();
+        const link = section.locator('.library-card-link[href="' + catalogHref(application.path) + '"]');
+        await expect(link).toBeVisible();
+        await link.click();
+
+        await expect(page).toHaveURL(url => url.pathname.endsWith("/" + application.path));
+        await expect(page.locator("h1").first()).toHaveText(application.name);
+        await expectBreadcrumb(page, application.path);
+    });
 });
