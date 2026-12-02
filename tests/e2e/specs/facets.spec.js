@@ -120,7 +120,7 @@ test.describe("Selector de facetas", () => {
         const tree = page.locator("#tree_root");
         await expect(tree.locator(':scope > li[data-cat="software"]')).toHaveCount(0);
         await expect(tree.locator(':scope > li[data-cat="modding"]')).toHaveCount(0);
-        await expect(page.locator("#facet-heading")).toHaveText("ÍNDICE");
+        await expect(page.locator("#facet-heading")).toHaveText("CIBERSEGURIDAD");
 
         await chooseFacet(page, /Modding/);
         await expect(page.locator("#facet-heading")).toHaveText("MODDING");
@@ -131,7 +131,7 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator("#modding_tree_root")).toContainText("Android");
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Modding");
 
-        await chooseFacet(page, /^Índice/);
+        await chooseFacet(page, /^Ciberseguridad/);
         await expect(tree).toBeVisible();
         await expect(tree.locator(':scope > li[data-cat="software"], :scope > li[data-cat="modding"]')).toHaveCount(0);
     });
@@ -206,7 +206,7 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
         await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos");
 
-        await chooseFacet(page, /^Índice/);
+        await chooseFacet(page, /^Ciberseguridad/);
         await expect(search).toHaveValue("");
         await search.fill("Hydra");
         await expect(page.locator("#tree_root a").filter({ hasText: /^Hydra$/ })).toBeVisible();
@@ -409,7 +409,7 @@ test.describe("Selector de facetas", () => {
         await kernel.click();
         await expect(kernel).toHaveAttribute("aria-expanded", "true");
 
-        await chooseFacet(page, /^Índice/);
+        await chooseFacet(page, /^Ciberseguridad/);
         await expect(page.locator("#tree_root")).toBeVisible();
 
         await chooseFacet(page, /Diccionario técnico/);
