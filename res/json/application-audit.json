@@ -850,10 +850,14 @@
       "sources": [
         "https://lightshot.co/en/download.html",
         "https://app.prntscr.com/en/",
-        "https://app.prntscr.com/en/privacy.html"
+        "https://app.prntscr.com/en/privacy.html",
+        "https://app.prntscr.com/en/license.html"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Software propietario freeware. El desarrollador publica condiciones de licencia de uso, no una licencia de código abierto ni un identificador SPDX; el servicio de alojamiento y las funciones de compartir pueden estar sujetos a condiciones adicionales.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseSource": "https://app.prntscr.com/en/license.html"
     },
     {
       "id": "littlebigmouse",
@@ -999,10 +1003,14 @@
         "https://getneuralagent.com/pricing",
         "https://getneuralagent.com/security",
         "https://getneuralagent.com/privacy-policy",
-        "https://getneuralagent.com/terms-of-service"
+        "https://getneuralagent.com/terms-of-service",
+        "https://www.getneuralagent.com/terms-of-service"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Software y servicio propietarios freemium. Los términos conceden una licencia de uso limitada, no exclusiva, intransferible y revocable; el plan gratuito tiene límites y los planes Pro y Teams son de pago.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseSource": "https://www.getneuralagent.com/terms-of-service"
     },
     {
       "id": "nilesoft-shell",
@@ -1073,8 +1081,11 @@
         "https://manuals.oo-software.com/ooshutup10/es/",
         "https://manuals.oo-software.com/ooshutup10/es/docs/faq/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Software propietario. La Free Edition es gratuita para uso personal y comercial; la Premium Edition es de pago y añade funciones adicionales. El proveedor no publica una licencia SPDX.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseSource": "https://manuals.oo-software.com/ooshutup10/es/docs/faq/"
     },
     {
       "id": "obs-studio",
@@ -1337,10 +1348,14 @@
       "sources": [
         "https://www.ccleaner.com/recuva/download",
         "https://support.ccleaner.com/",
-        "https://www.ccleaner.com/recuva"
+        "https://www.ccleaner.com/recuva",
+        "https://www.ccleaner.com/es-es/legal/products-policy"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Software propietario freemium. Recuva Free y Professional se ofrecen para uso doméstico; Professional añade funciones y soporte, y existe una edición comercial separada. No se publica una licencia SPDX.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseSource": "https://www.ccleaner.com/es-es/legal/products-policy"
     },
     {
       "id": "responsively-app",
@@ -1527,10 +1542,14 @@
       "sources": [
         "https://store.steampowered.com/about/",
         "https://help.steampowered.com/",
-        "https://partner.steamgames.com/doc/home"
+        "https://partner.steamgames.com/doc/home",
+        "https://store.steampowered.com/subscriber_agreement/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Cliente y servicio propietarios gratuitos. El Acuerdo de Suscriptor concede una licencia personal y no comercial para el uso de Steam; juegos, contenidos y suscripciones pueden tener precios y condiciones propios.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseSource": "https://store.steampowered.com/subscriber_agreement/"
     },
     {
       "id": "sunshine",
@@ -1665,10 +1684,14 @@
       "sources": [
         "https://www.ubisoft.com/es-es/ubisoft-connect",
         "https://www.ubisoft.com/en-us/help/account",
-        "https://www.ubisoft.com/en-us/help"
+        "https://www.ubisoft.com/en-us/help",
+        "https://www.ubisoft.com/legal/export/documents/es-ES-eula-2.2.pdf"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Cliente y servicio propietarios gratuitos. El EULA concede un derecho de uso personal y no comercial; juegos, Ubisoft+ y contenidos adicionales pueden ser de pago y estar sujetos a condiciones específicas.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseSource": "https://www.ubisoft.com/legal/export/documents/es-ES-eula-2.2.pdf"
     },
     {
       "id": "unigetui",
@@ -1772,8 +1795,11 @@
         "https://vb-audio.com/Services/licensing.htm",
         "https://vb-audio.com/Voicemeeter/Voicemeeter_UserManual.pdf"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Donationware propietario. Voicemeeter puede utilizarse gratuitamente con sus funciones disponibles, pero VB-Audio espera una contribución/licencia si resulta útil y exige licencias para determinados usos profesionales, empresariales e institucionales.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseSource": "https://vb-audio.com/Services/licensing.htm"
     },
     {
       "id": "vscodium",
@@ -1801,10 +1827,14 @@
       "sources": [
         "https://www.vysor.app/",
         "https://www.vysor.app/faq.html",
-        "https://www.vysor.app/features.html"
+        "https://www.vysor.app/features.html",
+        "https://docs.vysor.io/pro.html"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Software propietario freemium. La versión gratuita ofrece funciones básicas de duplicación y control; Vysor Pro y las opciones Enterprise son de pago. No se publica una licencia SPDX.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseSource": "https://docs.vysor.io/pro.html"
     },
     {
       "id": "winamp",
