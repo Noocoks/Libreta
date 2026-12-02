@@ -1,8 +1,8 @@
 (function () {
     "use strict";
     var KEY = "libreta.active-facet.v1";
-    var labels = { index: "Índice", dictionary: "Diccionario", library: "Biblioteca", modding: "Modding" };
-    var headings = { index: "ÍNDICE", dictionary: "DICCIONARIO", library: "BIBLIOTECA", modding: "MODDING" };
+    var labels = { index: "Ciberseguridad", dictionary: "Diccionario", library: "Biblioteca", modding: "Modding" };
+    var headings = { index: "CIBERSEGURIDAD", dictionary: "DICCIONARIO", library: "BIBLIOTECA", modding: "MODDING" };
     var paths = { library: "subpags/software/index.html", modding: "subpags/modding/index.html" };
     var trigger = document.getElementById("facet-trigger");
     var switcher = document.getElementById("facet-switcher");
