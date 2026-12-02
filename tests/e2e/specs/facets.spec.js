@@ -140,7 +140,7 @@ test.describe("Selector de facetas", () => {
 
         const search = page.locator("#tree_search");
         await search.fill(concept.term.toLocaleUpperCase("es"));
-        const term = page.locator(".facet-dictionary-term").filter({ hasText: concept.term });
+        const term = page.locator('.facet-dictionary-term[data-concept-id="' + concept.id + '"]');
         await expect(term).toHaveCount(1);
         await expect(term).toHaveAttribute("aria-expanded", "false");
         await term.click();
@@ -150,8 +150,8 @@ test.describe("Selector de facetas", () => {
 
         const relatedConcepts = entry.locator(".facet-dictionary-related");
         await expect(relatedConcepts).toBeVisible();
-        await relatedConcepts.getByRole("button", { name: related.term, exact: true }).click();
-        const relatedTerm = page.locator(".facet-dictionary-term").filter({ hasText: related.term });
+        await relatedConcepts.locator('button[data-concept-id="' + related.id + '"]').click();
+        const relatedTerm = page.locator('.facet-dictionary-term[data-concept-id="' + related.id + '"]');
         await expect(relatedTerm).toHaveCount(1);
 
         await search.fill(concept.category);
