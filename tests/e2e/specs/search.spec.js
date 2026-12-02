@@ -1,5 +1,14 @@
 const { test, expect } = require("@playwright/test");
 const { expectTreeReady } = require("../helpers/tree");
+const { trees, flatten } = require("../helpers/navigation-data");
+
+const nodes = flatten(trees.index.sections).map(chain => chain[chain.length - 1]);
+const searchableNode = nodes.find(node => typeof node.name === "string" && node.name.length > 0);
+const accentedTagNode = nodes.find(node =>
+    Array.isArray(node.tags) && node.tags.some(tag => /[áéíóúüñ]/i.test(tag))
+);
+const removeAccents = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const escapeRegExp = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 test.describe("Buscador y etiquetas", () => {
     test.beforeEach(async ({ page }) => {
@@ -13,63 +22,53 @@ test.describe("Buscador y etiquetas", () => {
     });
 
     test("encuentra nodos por nombre sin distinguir mayúsculas", async ({ page }) => {
-        const search = page.locator("#tree_search");
-
-        await search.fill("hYdRa");
-
-        await expect(page.getByRole("link", {
-            name: /Hydra/
-        })).toBeVisible();
+        expect(searchableNode).toBeDefined();
+        await page.locator("#tree_search").fill(searchableNode.name.toLocaleUpperCase("es"));
+        await expect(page.locator('#tree_root li[data-path="' + searchableNode.path + '"] > a')).toBeVisible();
     });
 
     test("normaliza acentos al buscar etiquetas", async ({ page }) => {
-        await page.locator("#tree_search").fill("investigacion");
-
-        await expect(page.getByRole("link", {
-            name: /OSINT/
-        })).toBeVisible();
+        expect(accentedTagNode).toBeDefined();
+        const accentedTag = accentedTagNode.tags.find(tag => /[áéíóúüñ]/i.test(tag));
+        await page.locator("#tree_search").fill(removeAccents(accentedTag));
+        await expect(page.locator('#tree_root li[data-path="' + accentedTagNode.path + '"] > a')).toBeVisible();
     });
 
-    test("limpia la búsqueda y restaura el árbol", async ({ page }) => {
+    test("limpia la búsqueda y restaura el árbol completo", async ({ page }) => {
+        expect(searchableNode).toBeDefined();
         const search = page.locator("#tree_search");
-
-        await search.fill("Hydra");
-        await expect(page.getByRole("link", {
-            name: /Hydra/
-        })).toBeVisible();
+        await search.fill(searchableNode.name);
+        await expect(page.locator('#tree_root li[data-path="' + searchableNode.path + '"] > a')).toBeVisible();
 
         await page.getByRole("button", { name: "Limpiar búsqueda" }).click();
-
         await expect(search).toHaveValue("");
         await expectTreeReady(page);
-        await expect(page.getByRole("link", { name: /Pentesting/ })).toBeVisible();
+        await expect(page.locator('#tree_root > li[data-path="' + trees.index.sections[0].path + '"] > a'))
+            .toHaveText(trees.index.sections[0].name);
     });
 
-    test("una etiqueta de la página sincroniza el buscador del índice", async ({ page }) => {
-        await page.locator("#tree_search").fill("Hydra");
-        await page.getByRole("link", { name: /Hydra/ }).click();
+    test("una etiqueta de una página sincroniza la búsqueda con su nodo de origen", async ({ page }) => {
+        expect(accentedTagNode).toBeDefined();
+        const tag = accentedTagNode.tags.find(value => /[áéíóúüñ]/i.test(value));
+        await page.locator("#tree_search").fill(accentedTagNode.name);
+        await page.locator('#tree_root li[data-path="' + accentedTagNode.path + '"] > a').click();
 
         const content = page.frameLocator("#page_frame");
-        await expect(content.locator("h1").first()).toHaveText("Hydra");
+        await expect(content.locator("h1").first()).toHaveText(accentedTagNode.name);
 
-        // En viewport móvil el índice se superpone al contenido; ciérralo
-        // para que las etiquetas de la página reciban la interacción del usuario.
         const indexToggle = page.locator("#tree_panel_toggle_btn");
-        if (
-            await indexToggle.isVisible() &&
-            await indexToggle.getAttribute("aria-expanded") === "true"
-        ) {
+        if (await indexToggle.isVisible() && await indexToggle.getAttribute("aria-expanded") === "true") {
             await indexToggle.click();
             await expect(indexToggle).toHaveAttribute("aria-expanded", "false");
         }
 
-        await content.locator(".node-tags .tag").filter({
-            hasText: /^pentesting$/
-        }).click();
+        const tagLocator = content.locator(".node-tags .tag").filter({
+            hasText: new RegExp("^" + escapeRegExp(tag) + "$", "i")
+        });
+        await expect(tagLocator).toBeVisible();
+        await tagLocator.click();
 
-        await expect(page.locator("#tree_search")).toHaveValue("pentesting");
-        await expect(page.getByRole("link", {
-            name: /Hydra/
-        })).toBeVisible();
+        await expect(page.locator("#tree_search")).toHaveValue(tag);
+        await expect(page.locator('#tree_root li[data-path="' + accentedTagNode.path + '"] > a')).toBeVisible();
     });
 });

@@ -14,6 +14,7 @@ function setActiveTreeRoot(id) {
 }
 window.libretaSetActiveTree = setActiveTreeRoot;
 var activeNavigationPath = null;
+var HOME_PATH = "subpags/inicio.html";
 var recentPages = [];
 var RECENT_PAGES_KEY = "libreta.recent-pages.v1";
 var RECENT_PAGES_LIMIT = 8;
@@ -87,7 +88,7 @@ function loadRecentPages() {
             if (parsed && parsed.version === 1 && Array.isArray(parsed.items)) {
                 var allowed = collectAllowedPaths(treeData.sections);
                 parsed.items.forEach(function (entry) {
-                    if (!entry || typeof entry.path !== "string" ||
+                    if (!entry || typeof entry.path !== "string" || entry.path === HOME_PATH ||
                         allowed.indexOf(entry.path) === -1 ||
                         recentPages.some(function (item) { return item.path === entry.path; })) return;
                     var node = findTreeNode(treeData.sections, entry.path);
@@ -116,7 +117,7 @@ function saveRecentPages() {
 
 function rememberRecentPage(path) {
     var node = findTreeNode(treeData.sections, path);
-    if (!node) return;
+    if (!node || path === HOME_PATH) return;
 
     recentPages = recentPages.filter(function (entry) {
         return entry.path !== path;
@@ -302,12 +303,21 @@ function cancelPendingNavigation() {
 function sendActiveBreadcrumb(iframe, path) {
     try {
         var breadcrumbData = findNodePath(treeData.sections, path);
+        if (breadcrumbData && path !== "subpags/software/apps/index.html") {
+            breadcrumbData = breadcrumbData.filter(function (node) { return node.cat !== "apps"; });
+        }
         iframe.contentWindow.postMessage({
             type: "breadcrumb",
             path: path,
-            breadcrumb: breadcrumbData,
+            breadcrumb: breadcrumbData || [],
             allowedPaths: collectAllowedPaths(treeData.sections)
         }, "*");
+        if (path === HOME_PATH) {
+            iframe.contentWindow.postMessage({
+                type: "libreta:home-data",
+                recentPages: recentPages.slice(0, RECENT_PAGES_LIMIT)
+            }, "*");
+        }
     } catch (error) {
         console.warn("No se pudo enviar breadcrumb", error);
     }
@@ -586,6 +596,8 @@ function createTreeNode(item) {
     if (item.cat) {
         li.dataset.cat = item.cat;
     }
+    // Expone la identidad de ruta para pruebas y automatizaciones sin depender del texto visible.
+    li.dataset.path = item.path;
 
     if (item.children && item.children.length) {
 
@@ -789,7 +801,27 @@ function loadTree() {
         });
     }).concat([glossaryPromise])).then(function (results) {
         updateGlossaryArticlePaths(results[3]);
-        treeData = { title: "Libreta", sections: results[0].sections.concat(results[1].sections, results[2].sections) };
+        if (typeof results[0].startPage === "string") HOME_PATH = results[0].startPage;
+        var dictionaryNode = {
+            name: "Diccionario",
+            cat: "dictionary",
+            path: "subpags/diccionario/index.html",
+            children: results[3] && Array.isArray(results[3].concepts) ? results[3].concepts.filter(function (item) {
+                return item && item.level >= 2 && typeof item.term === "string" &&
+                    typeof item.path === "string" && glossaryArticlePaths.indexOf(item.path) !== -1 &&
+                    item.path !== "subpags/diccionario/index.html";
+            }).map(function (item) {
+                return { name: item.term, path: item.path };
+            }) : []
+        };
+        treeData = {
+            title: "Libreta",
+            sections: [{
+                name: "Libreta",
+                path: HOME_PATH,
+                children: results[0].sections.concat(results[1].sections, results[2].sections, [dictionaryNode])
+            }]
+        };
         // Publicar el estado ready solo cuando los tres árboles estén montados.
         initTreeState(getActiveTreeRoot());
         loadRecentPages();
@@ -1044,6 +1076,7 @@ function filterTreeNode(li, search) {
 ============================== */
 
 function collectAllowedPaths(nodes, result) {
+    var isRootCall = !result;
     result = result || [];
     if (!Array.isArray(nodes)) return result;
     nodes.forEach(function (node) {
@@ -1054,8 +1087,8 @@ function collectAllowedPaths(nodes, result) {
         }
         if (node && Array.isArray(node.children)) collectAllowedPaths(node.children, result);
     });
-    glossaryArticlePaths.forEach(function (path) { result.push(path); });
-    return result;
+    if (isRootCall) glossaryArticlePaths.forEach(function (path) { result.push(path); });
+    return isRootCall ? Array.from(new Set(result)) : result;
 }
 
 function findNodePath(
@@ -1110,7 +1143,10 @@ window.addEventListener("message", function (event) {
     if (!iframe || event.source !== iframe.contentWindow ||
         event.origin !== "null" || !data || typeof data !== "object") return;
 
-    if (data.type === "navigate" && Number.isSafeInteger(data.pathIndex)) {
+    if (data.type === "navigate-path" && typeof data.path === "string" && data.path.length <= 240) {
+        var requestedPath = getAllowedPath(data.path);
+        if (requestedPath) navigate(requestedPath, true);
+    } else if (data.type === "navigate" && Number.isSafeInteger(data.pathIndex)) {
         if (treeData && Array.isArray(treeData.sections)) {
             var allowedPaths = collectAllowedPaths(treeData.sections);
             if (data.pathIndex >= 0 && data.pathIndex < allowedPaths.length) {
@@ -1239,10 +1275,7 @@ function syncNavigationFromLocation() {
     path = (path || "").trim().replace(/^\/+/, "");
 
     if (!path) {
-        activeNavigationPath = null;
-        cancelPendingNavigation();
-        var iframe = getIframe();
-        if (iframe && iframe.hasAttribute("src")) iframe.removeAttribute("src");
+        if (activeNavigationPath !== HOME_PATH) navigate(HOME_PATH, false);
         return;
     }
 
@@ -1256,8 +1289,9 @@ function syncNavigationFromLocation() {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
         activeNavigationPath = null;
         cancelPendingNavigation();
-        var blockedIframe = getIframe();
-        if (blockedIframe && blockedIframe.hasAttribute("src")) blockedIframe.removeAttribute("src");
+        // Un fragmento no autorizado nunca llega al iframe: se restaura la portada
+        // local permitida para evitar dejar el panel vacío tras rechazarlo.
+        navigate(HOME_PATH, false);
         return;
     }
 

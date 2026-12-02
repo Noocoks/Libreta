@@ -153,28 +153,33 @@ test.describe("Panel de conocimiento", () => {
     });
 
     test("rechaza rutas que salen de subpags o no son páginas HTML", async ({ page }) => {
-        for (const invalidPath of [
+        const invalidPaths = [
             "../externo/index.html",
             "https://example.invalid/index.html",
             "subpags/software/apps/example.js",
             "subpags/software/apps/%2e%2e/index.html",
             "subpags/software\\\\apps/example.html"
-        ]) {
-            await page.route("**/res/json/tree.json", route => route.fulfill({
-                status: 200,
-                contentType: "application/json",
-                body: JSON.stringify({
-                    title: "Prueba",
-                    sections: [{ name: "Ruta manipulada", path: invalidPath }]
-                })
-            }));
+        ];
+        let invalidPath = invalidPaths[0];
 
+        // Un único interceptor durante todo el caso evita desmontajes repetidos
+        // de Network interception, que son inestables en Firefox.
+        await page.route("**/res/json/tree.json", route => route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+                title: "Prueba",
+                sections: [{ name: "Ruta manipulada", path: invalidPath }]
+            })
+        }));
+
+        for (const candidate of invalidPaths) {
+            invalidPath = candidate;
             const panel = await openKnowledgePanel(page);
             await panel.locator("summary").click();
             await expect(page.locator("#knowledge-dashboard-error")).toBeVisible();
             await expect(page.locator("#knowledge-dashboard-content")).toBeHidden();
-            await page.unroute("**/res/json/tree.json");
-            await page.reload();
+            if (candidate !== invalidPaths[invalidPaths.length - 1]) await page.reload();
         }
     });
 

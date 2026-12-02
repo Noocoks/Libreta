@@ -1,62 +1,82 @@
 const { test, expect } = require("@playwright/test");
 const { applicationAudit, applicationCategories } = require("../helpers/application-catalog-data");
+const { breadcrumbNodes } = require("../helpers/navigation-data");
 
-const expectedAppCount = applicationAudit.applications.length;
-const categoryCount = id => {
-    const category = applicationCategories[id - 1];
-    if (!category || !Array.isArray(category.children)) throw new Error("Categoría no encontrada en library-tree.json: " + id);
-    return category.children.length;
-};
+const applicationCount = applicationAudit.applications.length;
+const catalogHref = path => "./apps/" + path.split("/").pop();
+
+async function expectBreadcrumb(page, path) {
+    const expected = breadcrumbNodes(path);
+    expect(expected).not.toBeNull();
+    const breadcrumb = page.locator("#auto-breadcrumb");
+    await expect(breadcrumb).toHaveCount(1);
+    const actual = await breadcrumb.locator("a, .current").allTextContents();
+    expect(actual.map(value => value.trim())).toEqual(expected.map(node => node.name));
+}
 
 test.describe("Biblioteca de aplicaciones", () => {
-    test("el catálogo refleja los recuentos del inventario y permite buscar", async ({ page }) => {
-        await page.goto("subpags/software/apps/index.html");
+    test("el catálogo conserva la correspondencia completa entre categorías, fichas e inventario", async ({ page }) => {
+        await page.goto("subpags/software/index.html");
         const body = page.locator("body");
-        await expect(body.getByRole("heading", { name: "Biblioteca de aplicaciones" })).toBeVisible();
-        await expect(body.locator(".library-category")).toHaveCount(applicationCategories.length);
-        await expect(body.locator("[data-app-card]")).toHaveCount(expectedAppCount);
-        await expect(body.locator(".library-card-link")).toHaveCount(expectedAppCount);
+        const sections = body.locator(".library-category");
 
-        const expectedCategoryApps = [
-            { id: 4, name: "DroidCam", count: categoryCount(4), absent: true },
-            { id: 7, name: "DroidCam", count: categoryCount(7) },
-            { id: 11, name: "LittleBigMouse", count: categoryCount(11) }
-        ];
-        for (const category of expectedCategoryApps) {
-            const section = body.locator("#library-category-" + category.id);
+        await expect(sections).toHaveCount(applicationCategories.length);
+        await expect(body.locator("[data-app-card]")).toHaveCount(applicationCount);
+        await expect(body.locator(".library-card-link")).toHaveCount(applicationCount);
+
+        const catalogPaths = [];
+        for (let index = 0; index < applicationCategories.length; index += 1) {
+            const category = applicationCategories[index];
+            const section = sections.nth(index);
+            await expect(section.locator(".library-category-title")).toHaveText(category.name);
             await section.locator("summary").click();
-            await expect(section.locator("[data-app-card]")).toHaveCount(category.count);
-            const app = section.locator(".library-card-title").filter({ hasText: new RegExp("^" + category.name + "$") });
-            if (category.absent) await expect(app).toHaveCount(0);
-            else await expect(app).toHaveCount(1);
+
+            const expected = (category.children || []).map(item => catalogHref(item.path)).sort();
+            const actual = await section.locator(".library-card-link").evaluateAll(links =>
+                links.map(link => link.getAttribute("href")).sort()
+            );
+            expect(actual, "Las fichas de cada categoría deben corresponder a sus nodos del árbol")
+                .toEqual(expected);
+
+            const renderedNames = await section.locator(".library-card-title").allTextContents();
+            expect(renderedNames.map(value => value.trim()))
+                .toEqual((category.children || []).map(item => item.name));
+
+            catalogPaths.push(...actual);
         }
 
-        const networkCategory = body.locator("#library-category-4");
-        await networkCategory.locator("summary").click();
-        await expect(networkCategory.locator(".library-card-title").filter({ hasText: /^Portmaster$/ })).toHaveCount(1);
+        expect(catalogPaths.sort()).toEqual(
+            applicationAudit.applications.map(record => catalogHref(record.path)).sort()
+        );
 
-        await body.locator("#application-search").fill("steam");
-        const steamTitle = body.locator(".library-card-title").filter({ hasText: /^Steam$/ });
-        await expect(steamTitle).toHaveCount(1);
-        const steam = steamTitle.locator("xpath=ancestor::article[1]");
-        await expect(steam.locator(".library-card-category")).toHaveText("Videojuegos y experiencia gaming");
+        const sample = applicationAudit.applications[0];
+        const sampleCard = body.locator('.library-card-link[href="' + catalogHref(sample.path) + '"]')
+            .locator("xpath=ancestor::article[1]");
+        await body.locator("#application-search").fill(sample.name);
+        await expect(sampleCard).toBeVisible();
+        await expect(body.locator("[data-app-card]:visible")).toHaveCount(1);
         await expect(body.locator("#application-results")).toHaveText("1 resultado");
 
         await body.locator("#application-search").fill("");
-        await expect(body.locator("#application-results")).toHaveText(expectedAppCount + " aplicaciones disponibles");
+        await expect(body.locator("#application-results")).toHaveText(applicationCount + " aplicaciones disponibles");
     });
 
-    test("la ficha de Steam abre desde su categoría", async ({ page }) => {
-        await page.goto("subpags/software/apps/index.html");
-        await page.locator("#library-category-12 > details > summary").click();
-        const steamTitle = page.locator("#library-category-12 .library-card-title")
-            .filter({ hasText: /^Steam$/ });
-        await expect(steamTitle).toBeVisible();
-        const steamCard = steamTitle.locator("xpath=ancestor::article[1]");
-        await expect(steamCard.locator(".library-card-link")).toHaveAttribute("href", "./steam.html");
-        await steamCard.locator(".library-card-link").click();
-        await expect(page.getByRole("heading", { name: "Steam" })).toBeVisible();
-        await expect(page.getByRole("heading", { name: "Compatibilidad y estado" })).toBeVisible();
-        await expect(page.getByRole("link", { name: "Biblioteca de aplicaciones" })).toBeVisible();
+    test("una ficha se abre desde la categoría que la declara y conserva su ruta", async ({ page }) => {
+        const application = applicationAudit.applications[0];
+        const categoryIndex = applicationCategories.findIndex(category =>
+            (category.children || []).some(item => item.path === application.path)
+        );
+        expect(categoryIndex).toBeGreaterThanOrEqual(0);
+
+        await page.goto("subpags/software/index.html");
+        const section = page.locator(".library-category").nth(categoryIndex);
+        await section.locator("summary").click();
+        const link = section.locator('.library-card-link[href="' + catalogHref(application.path) + '"]');
+        await expect(link).toBeVisible();
+        await link.click();
+
+        await expect(page).toHaveURL(url => url.pathname.endsWith("/" + application.path));
+        await expect(page.locator("h1").first()).toHaveText(application.name);
+        await expectBreadcrumb(page, application.path);
     });
 });

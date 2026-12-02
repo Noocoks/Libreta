@@ -410,5 +410,6 @@
         "automatizacion"
       ]
     }
-  ]
+  ],
+  "startPage": "subpags/inicio.html"
 }

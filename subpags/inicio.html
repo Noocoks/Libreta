@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Nooko">
+  <meta name="description" content="Panel inicial de Libreta: accesos rápidos, páginas recientes y navegación por la base de conocimiento.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://noocoks.github.io/Libreta/; script-src-attr 'none'; style-src 'self' https://noocoks.github.io/Libreta/; style-src-attr 'none'; style-src-elem 'self' https://noocoks.github.io/Libreta/; img-src 'self' https://noocoks.github.io/Libreta/ data:; font-src 'self' https://noocoks.github.io/Libreta/; connect-src 'self' https://noocoks.github.io/Libreta/; frame-src 'self'; form-action 'self';">
+  <title>Libreta · Panel de inicio</title>
+  <link rel="stylesheet" href="/Libreta/res/css/styles.css">
+  <link rel="stylesheet" href="/Libreta/res/css/home-panel.css">
+  <script src="/Libreta/res/js/page.js"></script>
+  <script src="/Libreta/res/js/home-panel.js" defer></script>
+</head>
+<body>
+  <main class="page libreta-home">
+    <section class="home-panel-hero" aria-labelledby="home-title">
+      <p class="home-panel-kicker">BASE DE CONOCIMIENTO · NOOCOKS</p>
+      <h1 id="home-title">Libreta<span aria-hidden="true">.</span></h1>
+      <p>Un espacio para consultar, conectar y ampliar conocimientos sobre tecnología, ciberseguridad, desarrollo y herramientas.</p>
+    </section>
+
+    <section class="home-panel-section" aria-labelledby="home-areas-title">
+      <div class="home-panel-section-heading">
+        <p class="home-panel-overline">EXPLORAR</p>
+        <h2 id="home-areas-title">Accesos rápidos</h2>
+      </div>
+      <div class="home-panel-grid">
+        <button class="home-panel-card" type="button" data-path="subpags/ciberseguridad/index.html">
+          <span class="home-panel-card-index">01</span><span class="home-panel-card-icon" aria-hidden="true">⌘</span>
+          <strong>Ciberseguridad</strong><span>Laboratorios, técnicas, herramientas y apuntes de seguridad.</span>
+          <span class="home-panel-card-action">Explorar <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="home-panel-card" type="button" data-path="subpags/software/index.html">
+          <span class="home-panel-card-index">02</span><span class="home-panel-card-icon" aria-hidden="true">▤</span>
+          <strong>Biblioteca</strong><span>Aplicaciones organizadas por finalidad, plataforma y uso.</span>
+          <span class="home-panel-card-action">Explorar <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="home-panel-card" type="button" data-path="subpags/android/index.html">
+          <span class="home-panel-card-index">03</span><span class="home-panel-card-icon" aria-hidden="true">◇</span>
+          <strong>Android</strong><span>Herramientas ADB, administración del sistema y personalización.</span>
+          <span class="home-panel-card-action">Explorar <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="home-panel-card" type="button" data-path="subpags/diccionario/index.html">
+          <span class="home-panel-card-index">04</span><span class="home-panel-card-icon" aria-hidden="true">Aa</span>
+          <strong>Diccionario</strong><span>Conceptos técnicos, definiciones y relaciones entre tecnologías.</span>
+          <span class="home-panel-card-action">Consultar <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="home-panel-card" type="button" data-path="subpags/ia/index.html">
+          <span class="home-panel-card-index">05</span><span class="home-panel-card-icon" aria-hidden="true">⌁</span>
+          <strong>Inteligencia artificial</strong><span>Modelos locales, integraciones y herramientas de IA.</span>
+          <span class="home-panel-card-action">Explorar <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="home-panel-card" type="button" data-path="subpags/modding/index.html">
+          <span class="home-panel-card-index">06</span><span class="home-panel-card-icon" aria-hidden="true">⌬</span>
+          <strong>Modding</strong><span>Sistemas operativos, personalización y modificaciones.</span>
+          <span class="home-panel-card-action">Explorar <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="home-panel-lower">
+      <div class="home-panel-section home-panel-recent" aria-labelledby="home-recent-title">
+        <div class="home-panel-section-heading">
+          <p class="home-panel-overline">SEGUIR DONDE LO DEJASTE</p>
+          <h2 id="home-recent-title">Páginas recientes</h2>
+        </div>
+        <p class="home-panel-muted" id="home-recent-empty">Todavía no hay páginas recientes. Explora una sección para empezar.</p>
+        <ul id="home-recent-list" aria-label="Páginas recientes"></ul>
+      </div>
+      <aside class="home-panel-section home-panel-guide" aria-labelledby="home-guide-title">
+        <p class="home-panel-overline">NAVEGACIÓN</p>
+        <h2 id="home-guide-title">Muévete por Libreta</h2>
+        <ul>
+          <li>Usa el árbol lateral para recorrer la jerarquía completa.</li>
+          <li>El buscador permite localizar páginas y contenidos.</li>
+          <li>Los breadcrumbs muestran dónde estás y permiten volver a cualquier sección superior.</li>
+        </ul>
+      </aside>
+    </section>
+    <p class="home-panel-footer">FÁCIL · RÁPIDO · PRÁCTICO <span aria-hidden="true">/</span> CONOCIMIENTO EN CONSTRUCCIÓN</p>
+  </main>
+</body>
+</html>

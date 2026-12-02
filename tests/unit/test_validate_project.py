@@ -31,6 +31,21 @@ class TreeValidationTests(unittest.TestCase):
         self.assertEqual(paths, {"subpags/example/index.html"})
         self.assertEqual(errors, [])
 
+    def test_accepts_valid_start_page_as_a_declared_route(self):
+        page = self.root / "subpags" / "start.html"
+        page.write_text("<h1>Start</h1>", encoding="utf-8")
+        data = {**self.valid, "startPage": "subpags/start.html"}
+        paths, errors = validate_tree_data(data, self.root)
+        self.assertIn("subpags/start.html", paths)
+        self.assertEqual(errors, [])
+
+    def test_rejects_invalid_or_missing_start_page(self):
+        for start_page in ("../outside.html", "/subpags/start.html", "subpags/missing.html"):
+            with self.subTest(start_page=start_page):
+                data = {**self.valid, "startPage": start_page}
+                _, errors = validate_tree_data(data, self.root)
+                self.assertTrue(any("startPage" in error for error in errors))
+
     def test_rejects_traversal_and_absolute_paths(self):
         for path in ("../outside.html", "/etc/passwd", "subpags/../outside.html",
                      "subpags/%2e%2e/outside.html", "subpags\\outside.html"):

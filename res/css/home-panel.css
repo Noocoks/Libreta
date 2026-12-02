@@ -1,0 +1,34 @@
+.libreta-home{max-width:1120px;margin-inline:auto;padding-top:clamp(1.2rem,3vw,2.4rem)}
+.home-panel-hero{position:relative;overflow:hidden;margin:0 0 2rem;padding:clamp(1.5rem,5vw,3.2rem);border:1px solid rgba(195,74,98,.3);border-left:3px solid #8e1834;border-radius:16px;background:radial-gradient(ellipse at 88% 8%,rgba(150,25,55,.2),transparent 42%),linear-gradient(125deg,#1b2027,#101419 68%);box-shadow:0 16px 42px rgba(0,0,0,.2)}
+.home-panel-hero::after{position:absolute;right:1.5rem;bottom:-3.7rem;color:rgba(255,255,255,.025);font-size:clamp(8rem,22vw,17rem);font-weight:900;line-height:1;content:"L";pointer-events:none}
+.home-panel-kicker,.home-panel-overline{margin:0 0 .65rem;color:#c45a70;font-family:"DM Mono",monospace;font-size:.68rem;font-weight:700;letter-spacing:.16em}
+.home-panel-hero h1{position:relative;margin:.1rem 0 .65rem;color:#f4f2f3;font-size:clamp(2.5rem,7vw,4.7rem);font-weight:850;letter-spacing:-.065em;line-height:1}
+.home-panel-hero h1 span{color:#a52a45}
+.home-panel-hero>p:last-child{position:relative;max-width:64ch;margin:0;color:#b9c0c7;font-size:clamp(.95rem,1.7vw,1.08rem);line-height:1.75}
+.home-panel-section{min-width:0}
+.home-panel-section-heading{margin-bottom:1rem}
+.home-panel-section-heading h2,.home-panel-guide h2{margin:.1rem 0;color:#f0f1f3;font-size:clamp(1.25rem,2.4vw,1.65rem);letter-spacing:-.025em}
+.home-panel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.home-panel-card{position:relative;display:flex;min-width:0;min-height:220px;flex-direction:column;align-items:flex-start;padding:1.1rem;border:1px solid rgba(139,151,164,.2);border-radius:12px;background:linear-gradient(150deg,rgba(32,40,49,.92),rgba(15,20,26,.96));color:inherit;text-align:left;cursor:pointer;transition:border-color .18s ease,transform .18s ease,background .18s ease}
+.home-panel-card:hover,.home-panel-card:focus-visible{border-color:rgba(183,54,81,.72);background:linear-gradient(150deg,rgba(55,30,39,.94),rgba(15,20,26,.98));transform:translateY(-2px)}
+.home-panel-card:focus-visible{outline:2px solid #bd536b;outline-offset:3px}
+.home-panel-card-index{position:absolute;top:1rem;right:1rem;color:#66717d;font-family:"DM Mono",monospace;font-size:.7rem}
+.home-panel-card-icon{display:grid;width:42px;height:42px;place-items:center;margin-bottom:1.2rem;border:1px solid rgba(178,52,79,.38);border-radius:10px;background:rgba(121,0,24,.17);color:#df8295;font-size:1.25rem;font-weight:700}
+.home-panel-card strong{margin-bottom:.4rem;color:#f2f3f4;font-size:1rem}
+.home-panel-card>span:nth-of-type(3){color:#9da8b2;font-size:.83rem;line-height:1.55}
+.home-panel-card-action{display:flex;gap:.45rem;align-items:center;margin-top:auto;padding-top:1rem;color:#d36a80;font-size:.78rem;font-weight:750}
+.home-panel-lower{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.8fr);gap:1rem;margin-top:1.8rem}
+.home-panel-recent,.home-panel-guide{padding:1.2rem;border:1px solid rgba(139,151,164,.18);border-radius:12px;background:rgba(20,26,33,.68)}
+.home-panel-muted{color:#929da8;font-size:.88rem}
+#home-recent-list{display:grid;gap:.35rem;margin:0;padding:0;list-style:none}
+.home-panel-recent-link{width:100%;padding:.65rem .75rem;border:1px solid transparent;border-radius:7px;background:rgba(255,255,255,.025);color:#d8dce0;text-align:left;cursor:pointer}
+.home-panel-recent-link:hover,.home-panel-recent-link:focus-visible{border-color:rgba(183,54,81,.45);background:rgba(121,0,24,.13);color:#fff}
+.home-panel-guide ul{display:grid;gap:.7rem;margin:1rem 0 0;padding-left:1.1rem;color:#aab3bc;font-size:.86rem;line-height:1.6}
+.home-panel-guide li::marker{color:#b84b65}
+.home-panel-footer{margin:1.8rem 0 .2rem;padding-top:.85rem;border-top:1px solid rgba(139,151,164,.15);color:#65717c;font-family:"DM Mono",monospace;font-size:.62rem;letter-spacing:.12em}
+.home-panel-footer span{padding:0 .45rem;color:#a52a45}
+#home-recent-empty[hidden]{display:none}
+@media(max-width:900px){.home-panel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-panel-card{min-height:190px}}
+@media(max-width:600px){.libreta-home{padding-top:1rem}.home-panel-hero{margin-bottom:1.5rem;padding:1.35rem}.home-panel-grid{gap:.55rem}.home-panel-card{min-height:190px;padding:.85rem}.home-panel-card-icon{width:36px;height:36px;margin-bottom:1rem}.home-panel-lower{grid-template-columns:minmax(0,1fr);gap:.7rem}.home-panel-footer{font-size:.55rem;letter-spacing:.07em}}
+@media(max-width:350px){.home-panel-grid{grid-template-columns:minmax(0,1fr)}.home-panel-card{min-height:150px}}
+@media(prefers-reduced-motion:reduce){.home-panel-card{transition:none}.home-panel-card:hover{transform:none}}

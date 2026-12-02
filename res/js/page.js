@@ -1,130 +1,169 @@
-/* ==============================
-   BREADCRUMBS CONSTANTES
-============================== */
+/* Breadcrumbs universales: árbol central en el iframe y el mismo árbol para URL directa. */
 var parentOrigin = null;
+var embeddedInWiki = window.parent !== window;
+var HOME_PATH = "subpags/inicio.html";
 try {
     parentOrigin = new URL(document.referrer).origin;
 } catch (error) {
     parentOrigin = null;
 }
 
-window.addEventListener("message", function (e) {
+function removeLocalBreadcrumbs() {
+    document.querySelectorAll(".application-breadcrumb").forEach(function (item) { item.remove(); });
+}
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", removeLocalBreadcrumbs, { once: true });
+} else {
+    removeLocalBreadcrumbs();
+}
 
-    if (
-        e.source !== window.parent ||
-        e.origin !== parentOrigin ||
-        !e.data ||
-        typeof e.data !== "object" ||
-        e.data.type !== "breadcrumb" ||
-        !Array.isArray(e.data.breadcrumb)
-    ) {
+function findBreadcrumbPath(nodes, targetPath, parents) {
+    parents = parents || [];
+    targetPath = targetPath.replace(/^\/+/, "");
+    for (var i = 0; i < nodes.length; i++) {
+        var node = nodes[i];
+        var next = parents.concat(node);
+        if ((node.path || "").replace(/^\/+/, "") === targetPath) return next;
+        if (Array.isArray(node.children)) {
+            var found = findBreadcrumbPath(node.children, targetPath, next);
+            if (found) return found;
+        }
+    }
+    return null;
+}
+
+function collectBreadcrumbPaths(nodes, paths) {
+    paths = paths || [];
+    nodes.forEach(function (node) {
+        if (typeof node.path === "string") paths.push(node.path.replace(/^\/+/, ""));
+        if (Array.isArray(node.children)) collectBreadcrumbPaths(node.children, paths);
+    });
+    return paths;
+}
+
+function renderGlobalBreadcrumb(nodes, allowedPaths, basePath) {
+    window.allowedTreePaths = Array.isArray(allowedPaths) ? allowedPaths : [];
+    var breadcrumb = document.getElementById("auto-breadcrumb");
+    if (!Array.isArray(nodes) || nodes.length <= 1) {
+        if (breadcrumb) breadcrumb.remove();
         return;
     }
-
-    var breadcrumb =
-        document.getElementById(
-            "auto-breadcrumb"
-        );
-
     if (!breadcrumb) {
-
-        breadcrumb =
-            document.createElement("div");
-
-        breadcrumb.id =
-            "auto-breadcrumb";
-
-        var h1 =
-            document.querySelector("h1");
-
-        if (h1) {
-
-            h1.parentNode.insertBefore(
-                breadcrumb,
-                h1
-            );
+        breadcrumb = document.createElement("nav");
+        breadcrumb.id = "auto-breadcrumb";
+        breadcrumb.setAttribute("aria-label", "Ruta de navegación");
+        var main = document.querySelector("main.page") || document.querySelector("main");
+        if (main) main.insertBefore(breadcrumb, main.firstChild);
+        else {
+            var heading = document.querySelector("h1");
+            if (heading && heading.parentNode) heading.parentNode.insertBefore(breadcrumb, heading);
         }
     }
 
     breadcrumb.replaceChildren();
-
-    window.allowedTreePaths = Array.isArray(e.data.allowedPaths) ? e.data.allowedPaths : [];
-    var nodes = e.data.breadcrumb;
-
-    if (!nodes) {
-        return;
-    }
-
-    for (var i = 0; i < nodes.length; i++) {
-
-        var node = nodes[i];
-
-        if (i < nodes.length - 1) {
-
-            var link =
-                document.createElement("a");
-
-            link.href = "#";
-
-            link.textContent =
-                node.name;
-
-            link.onclick = function (path) {
-
-                return function (ev) {
-
-                    ev.preventDefault();
-
-                    var normalizedPath = typeof path === "string"
-                        ? path.replace(/^\/+/, "")
-                        : "";
+    nodes.forEach(function (node, index) {
+        if (index > 0) {
+            var separator = document.createElement("span");
+            separator.className = "separator";
+            separator.setAttribute("aria-hidden", "true");
+            separator.textContent = "›";
+            breadcrumb.appendChild(separator);
+        }
+        if (index < nodes.length - 1 && typeof node.path === "string") {
+            var link = document.createElement("a");
+            var normalizedPath = node.path.replace(/^\/+/, "");
+            link.textContent = node.name;
+            if (embeddedInWiki) {
+                link.href = "#";
+                link.addEventListener("click", function (event) {
+                    event.preventDefault();
                     var pathIndex = window.allowedTreePaths.indexOf(normalizedPath);
-
-                    if (pathIndex !== -1) {
-                        window.parent.postMessage({
-                            type: "navigate",
-                            pathIndex: pathIndex
-                        }, "*");
-                    }
-
-                };
-
-            }(node.path);
-
+                    if (pathIndex !== -1) window.parent.postMessage({ type: "navigate", pathIndex: pathIndex }, "*");
+                });
+            } else {
+                link.href = new URL(normalizedPath, new URL(basePath, window.location.origin)).href;
+            }
             breadcrumb.appendChild(link);
-
-            var sep =
-                document.createElement("span");
-
-            sep.className =
-                "separator";
-
-            sep.textContent = "›";
-
-            breadcrumb.appendChild(sep);
-
         } else {
-
-            var current =
-                document.createElement("span");
-
-            current.className =
-                "current";
-
-            current.textContent =
-                node.name;
-
+            var current = document.createElement("span");
+            current.className = "current";
+            current.setAttribute("aria-current", "page");
+            current.textContent = node.name;
             breadcrumb.appendChild(current);
         }
-    }
+    });
+}
+
+window.addEventListener("message", function (event) {
+    if (!embeddedInWiki || event.source !== window.parent || event.origin !== parentOrigin ||
+        !event.data || typeof event.data !== "object" ||
+        event.data.type !== "breadcrumb" || !Array.isArray(event.data.breadcrumb)) return;
+    renderGlobalBreadcrumb(event.data.breadcrumb, event.data.allowedPaths, null);
 });
+
+function loadStandaloneBreadcrumb() {
+    if (embeddedInWiki) return;
+    var stylesheet = document.querySelector('link[href*="res/css/styles.css"]');
+    if (!stylesheet) return;
+    var stylesheetPath = new URL(stylesheet.href).pathname;
+    var marker = "res/css/styles.css";
+    var markerIndex = stylesheetPath.lastIndexOf(marker);
+    if (markerIndex < 0) return;
+    var basePath = stylesheetPath.slice(0, markerIndex);
+    var currentPath = window.location.pathname.slice(basePath.length).replace(/^\/+/, "");
+    if (!currentPath) return;
+
+    var baseUrl = new URL(basePath, window.location.origin);
+    var files = ["tree.json", "library-tree.json", "modding-tree.json", "glossary.json"];
+    Promise.all(files.map(function (file) {
+        return fetch(new URL("res/json/" + file, baseUrl), { credentials: "same-origin" })
+            .then(function (response) {
+                if (!response.ok) throw new Error("No se pudo cargar " + file);
+                return response.json();
+            });
+    })).then(function (data) {
+        var glossaryPaths = ["subpags/diccionario/index.html"];
+        if (data[3] && Array.isArray(data[3].concepts)) {
+            data[3].concepts.forEach(function (item) {
+                if (item && item.level >= 2 && typeof item.path === "string" &&
+                    /^subpags\/diccionario\/[a-z0-9-]+\/index\.html$/.test(item.path)) {
+                    glossaryPaths.push(item.path);
+                }
+            });
+        }
+        var dictionary = {
+            name: "Diccionario",
+            cat: "dictionary",
+            path: "subpags/diccionario/index.html",
+            children: data[3] && Array.isArray(data[3].concepts) ? data[3].concepts.filter(function (item) {
+                return item && item.level >= 2 && typeof item.term === "string" &&
+                    typeof item.path === "string" && glossaryPaths.indexOf(item.path) !== -1 &&
+                    item.path !== "subpags/diccionario/index.html";
+            }).map(function (item) { return { name: item.term, path: item.path }; }) : []
+        };
+        var root = {
+            name: "Libreta",
+            path: data[0].startPage || HOME_PATH,
+            children: data[0].sections.concat(data[1].sections, data[2].sections, [dictionary])
+        };
+        var nodes = findBreadcrumbPath([root], currentPath);
+        if (nodes && currentPath !== "subpags/software/apps/index.html") {
+            nodes = nodes.filter(function (node) { return node.cat !== "apps"; });
+        }
+        var paths = collectBreadcrumbPaths([root]).concat(glossaryPaths);
+        renderGlobalBreadcrumb(nodes || [], Array.from(new Set(paths)), basePath);
+    }).catch(function (error) {
+        console.warn("No se pudo resolver la ruta de navegación directa:", error);
+    });
+}
+loadStandaloneBreadcrumb();
 
 /* ==============================
    INTERCEPTAR ENLACES INTERNOS (BREADCRUMBS)
 ============================== */
 document.addEventListener("click", function (e) {
 
-    if (e.defaultPrevented) return;
+    if (!embeddedInWiki || e.defaultPrevented) return;
 
     var link = e.target.closest
         ? e.target.closest("a")
@@ -1279,7 +1318,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var source = "/Libreta/images/apps/" + asset;
     var image = document.createElement("img");
     image.className = "application-detail-logo";
-    image.alt = "Logotipo de " + heading.textContent.trim();
+    image.alt = "";
+    image.setAttribute("aria-hidden", "true");
     image.width = 88;
     image.height = 88;
     image.decoding = "async";
@@ -1289,7 +1329,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (iconIndex >= extensions.length) { image.remove(); return; }
         image.src = source + "." + extensions[iconIndex];
     };
-    heading.parentNode.insertBefore(image, heading);
+    heading.insertBefore(image, heading.firstChild);
     image.src = source + "." + extensions[iconIndex];
 });
 

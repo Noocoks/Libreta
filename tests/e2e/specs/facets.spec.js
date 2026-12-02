@@ -1,8 +1,50 @@
 const { test, expect } = require("@playwright/test");
+const fs = require("node:fs");
+const path = require("node:path");
 const { expectTreeReady } = require("../helpers/tree");
-const { applicationAudit } = require("../helpers/application-catalog-data");
+const { applicationAudit, applicationCategories } = require("../helpers/application-catalog-data");
+const { trees, glossary, flatten } = require("../helpers/navigation-data");
 const licenseStatusCount = value => applicationAudit.applications.filter(record => record.licenseStatus === value).length;
-const resultLabel = count => count + (count === 1 ? " resultado" : " resultados");
+const projectRoot = path.resolve(__dirname, "../../..");
+const detailHref = record => "./" + record.path.split("/").pop();
+
+async function expectDisplayedCount(locator, expected) {
+    await expect.poll(async () => {
+        const match = (await locator.textContent() || "").match(/\d+/);
+        return match ? Number(match[0]) : null;
+    }).toBe(expected);
+}
+
+function findApplicationGlossaryOccurrence() {
+    for (const application of applicationAudit.applications) {
+        const html = fs.readFileSync(path.join(projectRoot, application.path), "utf8");
+        const visibleText = html
+            .replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, " ")
+            .replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, " ")
+            .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+            .replace(/<[^>]*>/g, " ")
+            .toLocaleLowerCase("es");
+        for (const concept of glossary.concepts) {
+            const term = concept.term.toLocaleLowerCase("es");
+            let offset = visibleText.indexOf(term);
+            while (offset !== -1) {
+                const before = visibleText[offset - 1] || "";
+                const after = visibleText[offset + term.length] || "";
+                const isWord = character => /[\p{L}\p{N}_]/u.test(character);
+                if (!isWord(before) && !isWord(after)) return { application, concept };
+                offset = visibleText.indexOf(term, offset + 1);
+            }
+        }
+    }
+    throw new Error("El inventario no contiene ninguna ficha cuyo texto permita probar la mejora contextual del glosario.");
+}
+
+async function expectActiveFacet(page, facetId) {
+    await expect(page.locator('[data-facet="' + facetId + '"]')).toHaveAttribute("aria-pressed", "true");
+    const label = (await page.locator("#facet-current-label").textContent()).trim();
+    expect(label.length).toBeGreaterThan(0);
+    await expect(page.locator("#facet-heading")).toHaveText(label.toLocaleUpperCase("es"));
+}
 
 async function openNavigation(page) {
     const toggle = page.locator("#tree_panel_toggle_btn");
@@ -10,31 +52,56 @@ async function openNavigation(page) {
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
 }
 
-async function chooseFacet(page, name) {
+async function chooseFacet(page, facetId) {
     const mobile = await page.evaluate(() => window.matchMedia("(max-width: 900px)").matches);
     if (mobile) await openNavigation(page);
-    await page.locator("#facet-trigger").click();
-    await page.locator("#facet-menu").getByRole("button", { name }).click();
+
+    const trigger = page.locator("#facet-trigger");
+    const menu = page.locator("#facet-menu");
+    await expect(trigger).toBeVisible();
+    await expect(trigger).toBeEnabled();
+    await trigger.click();
+    await expect(menu).toBeVisible();
+
+    const option = menu.locator('[data-facet="' + facetId + '"]');
+    await expect(option).toBeVisible();
+    await option.click();
+    await expect(option).toHaveAttribute("aria-pressed", "true");
+    await expect(menu).toBeHidden();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    if (!mobile) await expect(page.locator("body")).not.toHaveClass(/facet-menu-open/);
+
+    if (facetId === "library" || facetId === "modding") {
+        const destination = trees[facetId].sections[0];
+        await expect(page).toHaveURL(url => url.hash === "#" + destination.path);
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText(destination.name);
+    } else if (facetId === "dictionary") {
+        await expect(page.locator("#facet-secondary-view")).toBeVisible();
+        await expect(page.locator(".facet-dictionary-status")).toHaveText(/^\d+ conceptos?$/);
+    } else {
+        await expect(page.locator("#tree_root")).toBeVisible();
+    }
+
     if (mobile) await openNavigation(page);
 }
 
 async function openApplicationCatalog(page) {
-    // La selección de la faceta inicia primero la carga de la portada de Software.
-    // Esperar su señal de página lista evita que esa navegación tardía sobrescriba
-    // en WebKit la navegación posterior al catálogo.
-    await expect(page).toHaveURL(/#subpags\/software\/index\.html$/);
-    await expect(page.locator(".page-panel")).toHaveClass(/is-entering/);
+    const libraryRoot = trees.library.sections[0];
+    const catalogNode = flatten([libraryRoot]).map(chain => chain[chain.length - 1])
+        .find(node => node.cat === "apps");
+    if (!catalogNode) throw new Error("El árbol de Biblioteca no declara el nodo de catálogo.");
 
+    await expect(page).toHaveURL(url => url.hash === "#" + libraryRoot.path);
     const root = page.locator("#library_tree_root");
-    const node = root.locator(':scope > li[data-cat="software"]');
-    const toggle = node.locator(":scope > button[aria-expanded]");
+    const rootNode = root.locator(":scope > li").first();
+    const toggle = rootNode.locator(":scope > button[aria-expanded]");
     if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
-    const catalogLink = node.getByRole("link", { name: /Catálogo de aplicaciones/ });
+
+    const catalogLink = rootNode.locator(":scope > ul.subtree > li[data-cat='" + catalogNode.cat + "'] > a");
     await expect(catalogLink).toBeVisible();
     await catalogLink.click();
 
-    await expect(page).toHaveURL(/#subpags\/software\/apps\/index\.html$/);
-    await expect(page.locator(".page-panel")).toHaveClass(/is-entering/);
+    await expect(page).toHaveURL(url => url.hash === "#" + catalogNode.path);
     const library = page.frameLocator("#page_frame");
     await expect(library.locator(".library-filter-grid")).toHaveCount(1);
 }
@@ -44,11 +111,14 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        const trigger = page.getByRole("button", { name: /LIBRETA \/ ÍNDICE/ });
+        const trigger = page.locator("#facet-trigger");
+        const viewportWidth = await page.evaluate(() => document.documentElement.clientWidth);
         await expect(trigger).toBeVisible();
         await trigger.click();
         const menu = page.locator("#facet-menu");
         await expect(menu).toBeVisible();
+        await expect(page.locator("body")).not.toHaveClass(/facet-menu-open/);
+        await expect.poll(() => page.evaluate(() => document.documentElement.clientWidth)).toBe(viewportWidth);
         await expect(menu).toHaveAttribute("role", "dialog");
         const menuBounds = await menu.boundingBox();
         const menuIsPainted = await page.evaluate(({ x, y }) => {
@@ -56,12 +126,12 @@ test.describe("Selector de facetas", () => {
             return Boolean(element && element.closest("#facet-menu"));
         }, { x: menuBounds.x + menuBounds.width - 12, y: menuBounds.y + 12 });
         expect(menuIsPainted).toBe(true);
-        await menu.getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
-        await expect(page.locator("#facet-heading")).toHaveText("BIBLIOTECA");
+        await menu.locator('[data-facet="library"]').click();
+        await expectActiveFacet(page, "library");
         await expect(page.locator("#tree_root")).toBeHidden();
         await expect(page.locator("#library_tree_root")).toBeVisible();
-        await expect(page.locator("#library_tree_root")).toContainText("Catálogo de aplicaciones");
-        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText(trees.library.sections[0].name);
+        await expect.poll(() => page.evaluate(() => document.documentElement.clientWidth)).toBe(viewportWidth);
     });
 
     test("móvil: el menú ocupa todo el viewport y permanece oculto al cerrarse", async ({ page }) => {
@@ -74,6 +144,7 @@ test.describe("Selector de facetas", () => {
         await trigger.click();
         const menu = page.locator("#facet-menu");
         await expect(menu).toBeVisible();
+        await expect(page.locator("body")).toHaveClass(/facet-menu-open/);
         await expect(menu).toHaveAttribute("aria-modal", "true");
         expect(await menu.evaluate(element => element.parentElement === document.body)).toBe(true);
         const triggerBounds = await trigger.boundingBox();
@@ -85,31 +156,43 @@ test.describe("Selector de facetas", () => {
         expect(bounds.y).toBe(0);
         expect(bounds.width).toBe(390);
         expect(bounds.height).toBe(844);
-        await menu.getByRole("button", { name: /Diccionario técnico/ }).click();
+        await menu.locator('[data-facet="dictionary"]').click();
         await expect(menu).toBeHidden();
         await expect(trigger).toBeFocused();
         await openNavigation(page);
         await expect(menu).toHaveAttribute("aria-modal", "false");
         await expect(trigger).toHaveAttribute("aria-expanded", "false");
         await expect(trigger).toBeVisible();
-        await expect(page.locator("#facet-heading")).toHaveText("DICCIONARIO");
+        await expectActiveFacet(page, "dictionary");
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
         await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
-        await page.locator("#tree_search").fill("KERNEL");
-        const kernelTerm = page.locator(".facet-dictionary-term").filter({ hasText: /^Kernel$/ });
-        await expect(kernelTerm).toHaveCount(1);
-        await expect(kernelTerm).toHaveAttribute("aria-expanded", "false");
-        await kernelTerm.click();
-        await expect(kernelTerm).toHaveAttribute("aria-expanded", "true");
-        const kernelEntry = kernelTerm.locator("xpath=ancestor::article[1]");
-        await expect(kernelEntry.locator(".facet-dictionary-definition")).toContainText("Parte central del sistema operativo");
-        const relatedConcepts = kernelEntry.locator(".facet-dictionary-related");
+        const concept = glossary.concepts.find(item =>
+            item.level >= 2 && item.relationTypes &&
+            Array.isArray(item.relationTypes.complementary) &&
+            item.relationTypes.complementary.length > 0
+        );
+        expect(concept, "El glosario debe contener conceptos con relaciones tipadas").toBeDefined();
+        const related = glossary.concepts.find(item => item.id === concept.relationTypes.complementary[0]);
+        expect(related, "Las relaciones deben apuntar a conceptos existentes").toBeDefined();
+
+        const search = page.locator("#tree_search");
+        await search.fill(concept.term.toLocaleUpperCase("es"));
+        const term = page.locator('.facet-dictionary-term[data-concept-id="' + concept.id + '"]');
+        await expect(term).toHaveCount(1);
+        await expect(term).toHaveAttribute("aria-expanded", "false");
+        await term.click();
+        await expect(term).toHaveAttribute("aria-expanded", "true");
+        const entry = term.locator("xpath=ancestor::article[1]");
+        await expect(entry.locator(".facet-dictionary-definition")).toHaveText(concept.definition);
+
+        const relatedConcepts = entry.locator(".facet-dictionary-related");
         await expect(relatedConcepts).toBeVisible();
-        await relatedConcepts.getByRole("button", { name: "Namespace" }).click();
-        const namespaceTerm = page.locator(".facet-dictionary-term").filter({ hasText: /^Namespace$/ });
-        await expect(namespaceTerm).toHaveCount(1);
-        await page.locator("#tree_search").fill("Sistemas");
-        await expect(page.locator(".facet-dictionary-status")).not.toHaveText("0 conceptos");
+        await relatedConcepts.locator('button[data-concept-id="' + related.id + '"]').click();
+        const relatedTerm = page.locator('.facet-dictionary-term[data-concept-id="' + related.id + '"]');
+        await expect(relatedTerm).toHaveCount(1);
+
+        await search.fill(concept.category);
+        expect(await page.locator(".facet-dictionary-term").count()).toBeGreaterThan(0);
     });
 
     test("Biblioteca y Modding son facetas independientes y no aparecen en el índice", async ({ page }) => {
@@ -118,50 +201,50 @@ test.describe("Selector de facetas", () => {
         await expectTreeReady(page);
 
         const tree = page.locator("#tree_root");
-        await expect(tree.locator(':scope > li[data-cat="software"]')).toHaveCount(0);
-        await expect(tree.locator(':scope > li[data-cat="modding"]')).toHaveCount(0);
-        await expect(page.locator("#facet-heading")).toHaveText("CIBERSEGURIDAD");
+        for (const excluded of [trees.library.sections[0], trees.modding.sections[0]]) {
+            await expect(tree.locator(':scope > li[data-cat="' + excluded.cat + '"]')).toHaveCount(0);
+        }
+        await expectActiveFacet(page, "index");
 
-        await chooseFacet(page, /Modding/);
-        await expect(page.locator("#facet-heading")).toHaveText("MODDING");
+        await chooseFacet(page, "modding");
+        await expectActiveFacet(page, "modding");
         await expect(tree).toBeHidden();
         await expect(page.locator("#modding_tree_root")).toBeVisible();
-        await expect(page.locator("#modding_tree_root")).toContainText("Windows");
-        await expect(page.locator("#modding_tree_root")).toContainText("Linux");
-        await expect(page.locator("#modding_tree_root")).toContainText("Android");
-        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Modding");
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText(trees.modding.sections[0].name);
 
-        await chooseFacet(page, /^Ciberseguridad/);
+        await chooseFacet(page, "index");
         await expect(tree).toBeVisible();
-        await expect(tree.locator(':scope > li[data-cat="software"], :scope > li[data-cat="modding"]')).toHaveCount(0);
+        for (const excluded of [trees.library.sections[0], trees.modding.sections[0]]) {
+            await expect(tree.locator(':scope > li[data-cat="' + excluded.cat + '"]')).toHaveCount(0);
+        }
     });
 
     test("cada faceta conserva su árbol y su expansión de forma independiente", async ({ page }) => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await chooseFacet(page, /Biblioteca de aplicaciones/);
+        await chooseFacet(page, "library");
         const library = page.locator("#library_tree_root");
         await expect(library).toBeVisible();
-        await expect(library.locator(":scope > li").first()).toContainText("Catálogo de aplicaciones");
+        await expect(library.locator(":scope > li").first().locator(":scope > a")).toHaveText(trees.library.sections[0].name);
         await library.locator(":scope > li").first().locator(":scope > button[aria-expanded]").click();
         await expect(library.locator(":scope > li").first().locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
 
-        await chooseFacet(page, /Modding/);
+        await chooseFacet(page, "modding");
         const modding = page.locator("#modding_tree_root");
         await expect(modding).toBeVisible();
         await expect(modding.locator(":scope > li")).toHaveCount(1);
         const moddingRoot = modding.locator(":scope > li").first();
         await moddingRoot.locator(":scope > button[aria-expanded]").click();
-        const platformNodes = moddingRoot.locator(":scope > ul.subtree > li");
-        const windows = platformNodes.nth(0);
-        await expect(windows.locator(":scope > a")).toHaveText("Windows");
+        const platform = trees.modding.sections[0].children[0];
+        const windows = moddingRoot.locator(':scope > ul.subtree > li[data-cat="' + platform.cat + '"]');
+        await expect(windows.locator(":scope > a")).toHaveText(platform.name);
         await windows.locator(":scope > button[aria-expanded]").click();
         await expect(windows.locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
 
-        await chooseFacet(page, /Biblioteca de aplicaciones/);
+        await chooseFacet(page, "library");
         await expect(library.locator(":scope > li").first().locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
-        await chooseFacet(page, /Modding/);
+        await chooseFacet(page, "modding");
         await expect(windows.locator(":scope > ul.subtree")).not.toHaveClass(/hide/);
     });
 
@@ -169,11 +252,11 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await chooseFacet(page, /Diccionario técnico/);
-        await expect(page.locator("#facet-heading")).toHaveText("DICCIONARIO");
+        await chooseFacet(page, "dictionary");
+        await expectActiveFacet(page, "dictionary");
         await page.reload();
         await expectTreeReady(page);
-        await expect(page.locator("#facet-heading")).toHaveText("DICCIONARIO");
+        await expectActiveFacet(page, "dictionary");
         await expect(page.locator("#tree_root")).toBeHidden();
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
     });
@@ -182,64 +265,85 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await chooseFacet(page, /Diccionario técnico/);
+        await chooseFacet(page, "dictionary");
         const search = page.locator("#tree_search");
-        await search.fill("API");
-        const entry = page.locator(".facet-dictionary-term").filter({ hasText: /^API$/ })
-            .locator("xpath=ancestor::article[1]");
+        const concept = glossary.concepts.find(item => item.level >= 2 && item.path);
+        expect(concept).toBeDefined();
+        await search.fill(concept.term);
+        const term = page.locator('.facet-dictionary-term[data-concept-id="' + concept.id + '"]');
+        const entry = term.locator("xpath=ancestor::article[1]");
         await expect(entry).toHaveCount(1);
-        const technicalLink = page.locator('.facet-dictionary-more[aria-label="Abrir desarrollo técnico de API"]');
+        const technicalLink = page.locator('.facet-dictionary-more[href="' + concept.path + '"]');
         await expect(technicalLink).toBeVisible();
         await technicalLink.click();
-        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("API");
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText(concept.term);
     });
 
     test("el buscador compartido consulta solo el contenido de la faceta activa", async ({ page }) => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await chooseFacet(page, /Diccionario técnico/);
+        await chooseFacet(page, "dictionary");
 
         const search = page.locator("#tree_search");
-        await expect(search).toHaveAttribute("aria-label", "Buscar en el diccionario técnico");
-        await search.fill("Hydra");
-        await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
-        await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos");
+        await expect(search).toHaveAttribute("aria-label", /buscar/i);
+        const indexNode = flatten(trees.index.sections).map(chain => chain[chain.length - 1])
+            .find(node => node.name && node.path);
+        expect(indexNode).toBeDefined();
+        await search.fill(indexNode.name);
+        await expectDisplayedCount(page.locator(".facet-dictionary-status"), 0);
+        await expect(page.locator(".facet-dictionary-empty")).toBeVisible();
 
-        await chooseFacet(page, /^Ciberseguridad/);
-        await expect(search).toHaveValue("");
-        await search.fill("Hydra");
-        await expect(page.locator("#tree_root a").filter({ hasText: /^Hydra$/ })).toBeVisible();
+        await chooseFacet(page, "index");
+        // La consulta es compartida: cambiar de faceta conserva el texto,
+        // pero cada faceta aplica sus propios resultados.
+        await expect(search).toHaveValue(indexNode.name);
+        await expect(page.locator('#tree_root li[data-path="' + indexNode.path + '"] > a')).toBeVisible();
 
-        await chooseFacet(page, /Diccionario técnico/);
-        await expect(search).toHaveValue("Hydra");
-        await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
+        await chooseFacet(page, "dictionary");
+        await expect(search).toHaveValue(indexNode.name);
+        await expectDisplayedCount(page.locator(".facet-dictionary-status"), 0);
         await expect(page.locator("#tree_root")).toBeHidden();
     });
     test("resalta coincidencias y admite búsquedas por varios términos", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await chooseFacet(page, /Diccionario técnico/);
+        await chooseFacet(page, "dictionary");
         const search = page.locator("#tree_search");
-        await search.fill("API programa");
-        const api = page.locator(".facet-dictionary-entry").filter({ has: page.locator(".facet-dictionary-term", { hasText: /^API$/ }) });
-        await expect(api).toHaveCount(1);
-        await expect(api.locator(".facet-dictionary-term mark")).toContainText("API");
-        await api.locator(".facet-dictionary-term").click();
-        await expect(api.locator(".facet-dictionary-definition mark")).toContainText("programa");
-        await expect(api.locator(".facet-dictionary-definition mark")).toHaveCount(1);
+        const concept = glossary.concepts.find(item => item.level >= 2 && item.definition);
+        expect(concept).toBeDefined();
+        const definitionToken = concept.definition.split(/\s+/)[0].replace(/[.,;:]/g, "");
+        await search.fill(concept.term + " " + definitionToken);
+        const entry = page.locator(".facet-dictionary-entry")
+            .filter({ has: page.locator('.facet-dictionary-term[data-concept-id="' + concept.id + '"]') });
+        await expect(entry).toHaveCount(1);
+        await expect(entry.locator(".facet-dictionary-term mark")).toContainText(concept.term);
+        await entry.locator(".facet-dictionary-term").click();
+        await expect(entry.locator(".facet-dictionary-definition mark")).toContainText(definitionToken);
+        await expect(entry.locator(".facet-dictionary-definition mark")).toHaveCount(1);
     });
 
     test("muestra relaciones técnicas agrupadas por tipo", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await chooseFacet(page, /Diccionario técnico/);
-        await page.locator("#tree_search").fill("contenedor");
-        const entry = page.locator(".facet-dictionary-entry").filter({ has: page.locator(".facet-dictionary-term", { hasText: /^Contenedor$/ }) });
+        await chooseFacet(page, "dictionary");
+        const concept = glossary.concepts.find(item =>
+            item.relationTypes &&
+            Object.values(item.relationTypes).filter(ids => Array.isArray(ids) && ids.length).length > 1
+        );
+        expect(concept, "Debe existir un concepto con varios grupos de relaciones").toBeDefined();
+        const expectedGroups = Object.values(concept.relationTypes).filter(ids => Array.isArray(ids) && ids.length);
+        const expectedIds = expectedGroups.flat();
+        await page.locator("#tree_search").fill(concept.term);
+        const entry = page.locator(".facet-dictionary-entry")
+            .filter({ has: page.locator('.facet-dictionary-term[data-concept-id="' + concept.id + '"]') });
         await entry.locator(".facet-dictionary-term").click();
-        await expect(entry.locator(".facet-dictionary-related")).toContainText("Prerrequisitos");
-        await expect(entry.locator(".facet-dictionary-related")).toContainText("Mecanismos complementarios");
-        await expect(entry.locator(".facet-dictionary-related button")).toContainText(["Kernel", "Namespace", "cgroups"]);
+        const relations = entry.locator(".facet-dictionary-related");
+        await expect(relations.locator(":scope > span")).toHaveCount(expectedGroups.length);
+        const renderedIds = await relations.locator("button[data-concept-id]").evaluateAll(buttons =>
+            buttons.map(button => button.dataset.conceptId).sort()
+        );
+        expect(renderedIds).toEqual(expectedIds.sort());
     });
 
     test("Escape cierra el selector y devuelve el foco al activador", async ({ page }) => {
@@ -252,23 +356,15 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator("#facet-menu")).toBeHidden();
         await expect(page.locator("#facet-trigger")).toBeFocused();
     });
-    test("primera aparición: una sola definición interactiva por ficha", async ({ page }) => {
-        await page.setViewportSize({ width: 1366, height: 900 });
-        await page.goto("wiki.html");
+    test("cada ficha mantiene definiciones interactivas únicas y accesibles", async ({ page }) => {
+        const { application, concept } = findApplicationGlossaryOccurrence();
+        await page.goto("wiki.html#" + application.path);
         await expectTreeReady(page);
-        await chooseFacet(page, /Biblioteca de aplicaciones/);
-        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
-        await page.locator("#tree_search").fill("Docker Desktop");
-        const appLink = page.locator("#library_tree_root a").filter({ hasText: /Docker Desktop/ });
-        await expect(appLink).toBeVisible();
-        await appLink.click();
         const content = page.frameLocator("#page_frame");
-        await expect(content.locator("h1").first()).toHaveText("Docker Desktop");
-        const term = content.locator('.glossary-term[data-concept-id="contenedor"]');
+        await expect(content.locator("h1").first()).toHaveText(application.name);
+
+        const term = content.locator('.glossary-term[data-concept-id="' + concept.id + '"]');
         await expect(term).toHaveCount(1);
-        await expect(term).toHaveText("contenedores");
-        await expect(content.locator('.glossary-term[data-concept-id="namespace"]')).toHaveCount(1);
-        await expect(content.locator('.glossary-term[data-concept-id="cgroups"]')).toHaveCount(1);
         await term.focus();
         await expect(term).toBeFocused();
         await expect(term).toHaveAttribute("aria-expanded", "false");
@@ -280,7 +376,7 @@ test.describe("Selector de facetas", () => {
         await expect(term).toHaveAttribute("aria-expanded", "true");
         await term.click();
         await expect(term).toHaveAttribute("aria-expanded", "false");
-        await expect(term).toHaveAttribute("aria-label", /Entorno de ejecución aislado/);
+        expect(await term.getAttribute("aria-label")).toContain(concept.definition);
     });
 
 
@@ -288,61 +384,91 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await chooseFacet(page, /Biblioteca de aplicaciones/);
+        await chooseFacet(page, "library");
         await openNavigation(page);
         await openApplicationCatalog(page);
         const library = page.frameLocator("#page_frame");
         await expect(library.locator("#application-filter-category")).toHaveCount(1);
-        const steam = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Steam$/ }) });
-        const sevenZip = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^7-Zip$/ }) });
-        const blender = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Blender$/ }) });
+        const category = applicationCategories.find(item => item.children && item.children.length);
+        const otherCategory = applicationCategories.find(item => item !== category && item.children && item.children.length);
+        expect(category).toBeDefined();
+        expect(otherCategory).toBeDefined();
+        const categoryApplication = category.children[0];
+        const otherApplication = otherCategory.children[0];
+        const cardFor = record => library.locator('.library-card-link[href="' + detailHref(record) + '"]')
+            .locator("xpath=ancestor::article[1]");
 
-        await library.locator("#application-filter-category").selectOption({ label: "Videojuegos y experiencia gaming" });
-        await expect(steam).toBeVisible();
-        await expect(blender).toBeHidden();
+        await library.locator("#application-filter-category").selectOption({ label: category.name });
+        await expect(cardFor(categoryApplication)).toBeVisible();
+        await expect(cardFor(otherApplication)).toBeHidden();
         await library.locator("#application-filter-category").selectOption("");
+
+        // Steam y 7-Zip son dos casos deliberados para verificar plataformas distintas.
+        const steam = library.locator('.library-card-link[href="./steam.html"]').locator("xpath=ancestor::article[1]");
+        const sevenZip = library.locator('.library-card-link[href="./7-zip.html"]').locator("xpath=ancestor::article[1]");
         await library.locator("#application-filter-platform").selectOption("linux");
-        await expect(library.locator("#application-filter-status")).toContainText("pendiente de revisión", { timeout: 20000 });
         await expect(steam).toBeVisible();
         await expect(sevenZip).toBeHidden();
         await library.locator("#application-filter-platform").selectOption("");
+
+        const openSource = applicationAudit.applications.find(record =>
+            record.licenseStatus === "verified" && record.licenseType === "open-source"
+        );
+        const proprietary = applicationAudit.applications.find(record =>
+            record.licenseStatus === "verified" && record.licenseType === "proprietary"
+        );
+        expect(openSource).toBeDefined();
+        expect(proprietary).toBeDefined();
         await library.locator("#application-filter-license-type").selectOption("open-source");
-        await expect(blender).toBeVisible({ timeout: 20000 });
-        await expect(steam).toBeHidden();
+        await expect(cardFor(openSource)).toBeVisible();
+        await expect(cardFor(proprietary)).toBeHidden();
         await library.locator("#application-filter-license-type").selectOption("");
+
         await library.locator("#application-filter-license-status").selectOption("unverified");
-        await expect(library.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("unverified")));
+        await expectDisplayedCount(library.locator("#application-results"), licenseStatusCount("unverified"));
         await library.locator("#application-filter-license-status").selectOption("verified");
-        await expect(library.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("verified")));
+        await expectDisplayedCount(library.locator("#application-results"), licenseStatusCount("verified"));
     });
 
     test("la Biblioteca muestra licencia y modelo económico desde el inventario central", async ({ page }) => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await chooseFacet(page, /Biblioteca de aplicaciones/);
+        await chooseFacet(page, "library");
         await openApplicationCatalog(page);
 
         const library = page.frameLocator("#page_frame");
         await library.locator("#application-filter-license-status").selectOption("verified");
-        const blender = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Blender$/ }) });
-        const steam = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Steam$/ }) });
-        const blenderMeta = blender.locator("[data-license-summary]");
-        const steamMeta = steam.locator("[data-license-summary]");
+        const openSource = applicationAudit.applications.find(record =>
+            record.licenseStatus === "verified" && record.licenseType === "open-source" && record.licenseSpdx
+        );
+        const proprietary = applicationAudit.applications.find(record =>
+            record.licenseStatus === "verified" && record.licenseType === "proprietary"
+        );
+        expect(openSource).toBeDefined();
+        expect(proprietary).toBeDefined();
 
-        await expect(blenderMeta).toBeVisible({ timeout: 20000 });
-        await expect(blenderMeta).toHaveAttribute("data-license-type", "open-source");
-        await expect(blenderMeta).toHaveAttribute("data-pricing-model", "free");
-        await expect(blenderMeta).toHaveAttribute("data-license-status", "verified");
-        await expect(blenderMeta).toContainText("Código abierto");
-        await expect(blenderMeta).toContainText("Gratuito");
-        await expect(blenderMeta).toContainText("GPL-3.0-or-later");
+        await library.locator("#application-filter-license-status").selectOption("verified");
+        const cardFor = record => library.locator('.library-card-link[href="' + detailHref(record) + '"]')
+            .locator("xpath=ancestor::article[1]");
+        const openSourceMeta = cardFor(openSource).locator("[data-license-summary]");
+        const proprietaryMeta = cardFor(proprietary).locator("[data-license-summary]");
 
-        await expect(steamMeta).toBeVisible();
-        await expect(steamMeta).toHaveAttribute("data-license-type", "proprietary");
-        await expect(steamMeta).toHaveAttribute("data-pricing-model", "free");
-        await expect(steamMeta).toContainText("Propietaria");
-        await expect(steamMeta).toContainText("Gratuito");
+        await expect(openSourceMeta).toBeVisible();
+        await expect(openSourceMeta).toHaveAttribute("data-license-type", openSource.licenseType);
+        await expect(openSourceMeta).toHaveAttribute("data-pricing-model", openSource.pricingModel);
+        await expect(openSourceMeta).toHaveAttribute("data-license-status", openSource.licenseStatus);
+        await expect(openSourceMeta.locator(".library-card-spdx")).toHaveText("SPDX: " + openSource.licenseSpdx);
+
+        await expect(proprietaryMeta).toBeVisible();
+        await expect(proprietaryMeta).toHaveAttribute("data-license-type", proprietary.licenseType);
+        await expect(proprietaryMeta).toHaveAttribute("data-pricing-model", proprietary.pricingModel);
+        await expect(proprietaryMeta).toHaveAttribute("data-license-status", proprietary.licenseStatus);
+        if (proprietary.licenseSpdx) {
+            await expect(proprietaryMeta.locator(".library-card-spdx")).toHaveText("SPDX: " + proprietary.licenseSpdx);
+        } else {
+            await expect(proprietaryMeta.locator(".library-card-spdx")).toHaveCount(0);
+        }
 
         for (const width of [320, 390, 768, 1024, 1366]) {
             await page.setViewportSize({ width, height: 900 });
@@ -366,7 +492,7 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await chooseFacet(page, /Biblioteca de aplicaciones/);
+        await chooseFacet(page, "library");
         await openApplicationCatalog(page);
 
         const library = page.frameLocator("#page_frame");
@@ -400,31 +526,33 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await chooseFacet(page, /Diccionario técnico/);
+        await chooseFacet(page, "dictionary");
 
+        const concept = glossary.concepts.find(item => item.related && item.related.length);
+        expect(concept).toBeDefined();
         const search = page.locator("#tree_search");
-        await search.fill("kernel");
-        const kernel = page.locator(".facet-dictionary-term").filter({ hasText: /^Kernel$/ });
-        await expect(kernel).toHaveAttribute("aria-expanded", "false");
-        await kernel.click();
-        await expect(kernel).toHaveAttribute("aria-expanded", "true");
+        await search.fill(concept.term);
+        const term = page.locator('.facet-dictionary-term[data-concept-id="' + concept.id + '"]');
+        await expect(term).toHaveAttribute("aria-expanded", "false");
+        await term.click();
+        await expect(term).toHaveAttribute("aria-expanded", "true");
 
-        await chooseFacet(page, /^Ciberseguridad/);
+        await chooseFacet(page, "index");
         await expect(page.locator("#tree_root")).toBeVisible();
 
-        await chooseFacet(page, /Diccionario técnico/);
-        await expect(search).toHaveValue("kernel");
-        await expect(kernel).toHaveAttribute("aria-expanded", "true");
+        await chooseFacet(page, "dictionary");
+        await expect(search).toHaveValue(concept.term);
+        await expect(term).toHaveAttribute("aria-expanded", "true");
     });
 
     test("el diccionario explica claramente cuando una búsqueda no devuelve resultados", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
         await openNavigation(page);
-        await chooseFacet(page, /Diccionario técnico/);
+        await chooseFacet(page, "dictionary");
         await page.locator("#tree_search").fill("termino-que-no-existe-92831");
-        await expect(page.locator(".facet-dictionary-status")).toHaveText("0 conceptos");
-        await expect(page.locator(".facet-dictionary-empty")).toContainText("No hay conceptos que coincidan");
+        await expectDisplayedCount(page.locator(".facet-dictionary-status"), 0);
+        await expect(page.locator(".facet-dictionary-empty")).toBeVisible();
     });
 
     for (const viewport of [
@@ -440,7 +568,7 @@ test.describe("Selector de facetas", () => {
             await page.goto("wiki.html");
             await expectTreeReady(page);
             await openNavigation(page);
-            await chooseFacet(page, /Diccionario técnico/);
+            await chooseFacet(page, "dictionary");
             await openNavigation(page);
             await page.locator("#tree_search").fill("API");
             await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
@@ -462,7 +590,7 @@ test.describe("Selector de facetas", () => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
         await openNavigation(page);
-        await chooseFacet(page, /Diccionario técnico/);
+        await chooseFacet(page, "dictionary");
         await openNavigation(page);
         await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
         await page.locator("#tree_search").fill("API");

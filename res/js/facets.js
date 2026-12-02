@@ -21,7 +21,6 @@
     var glossary = null;
     var glossaryPromise = null;
     var dictionaryUpdate = null;
-    var facetSearchValues = { index: "", dictionary: "", library: "", modding: "" };
     var sharedSearch = document.getElementById("tree_search");
     var treeControls = document.querySelector(".index-controls");
     var searchPanel = document.querySelector(".index-search");
@@ -52,7 +51,10 @@
         placeMenu(open, mobile);
         menu.hidden = !open;
         trigger.setAttribute("aria-expanded", String(open));
-        document.body.classList.toggle("facet-menu-open", open);
+        // El bloqueo del scroll solo es necesario para el diálogo móvil a pantalla completa.
+        // En escritorio ocultar la barra desplaza el viewport y anima el ancho del panel lateral,
+        // haciendo que los siguientes clics no sean estables en WebKit.
+        document.body.classList.toggle("facet-menu-open", open && mobile);
         syncMenuLayout();
         if (open) {
             var first = menu.querySelector("[data-facet]");
@@ -176,6 +178,7 @@
                     var button = document.createElement("button");
                     button.type = "button";
                     button.className = "facet-dictionary-term";
+                    button.dataset.conceptId = item.id;
                     appendHighlightedText(button, item.term, tokens);
                     var isExpanded = expandedIds.has(item.id);
                     button.setAttribute("aria-expanded", String(isExpanded));
@@ -218,6 +221,7 @@
                                 if (!relatedItem) return;
                                 var relatedButton = document.createElement("button");
                                 relatedButton.type = "button";
+                                relatedButton.dataset.conceptId = relatedItem.id;
                                 relatedButton.textContent = relatedItem.term;
                                 relatedButton.addEventListener("click", function () {
                                     if (sharedSearch) sharedSearch.value = relatedItem.term;
@@ -277,11 +281,6 @@
 
     function setFacet(name, remember) {
         if (!Object.prototype.hasOwnProperty.call(labels, name)) return;
-        var changed = active !== name;
-        if (sharedSearch && changed) {
-            facetSearchValues[active] = sharedSearch.value;
-            sharedSearch.value = facetSearchValues[name] || "";
-        }
         active = name;
         if (treeControls) treeControls.hidden = name === "dictionary";
         if (sharedSearch) {

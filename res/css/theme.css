@@ -901,3 +901,30 @@ pre code {
     object-fit: contain;
     vertical-align: -4px;
 }
+
+
+/* Iconos de Biblioteca y Modding consistentes en las tres variantes del árbol. */
+#tree_root li.tree-section-software>a::before,
+#library_tree_root li.tree-section-software>a::before,
+#modding_tree_root li.tree-section-software>a::before,
+#tree_root li.tree-section-apps>a::before,
+#library_tree_root li.tree-section-apps>a::before,
+#modding_tree_root li.tree-section-apps>a::before,
+#tree_root li.tree-section-modding>a::before,
+#library_tree_root li.tree-section-modding>a::before,
+#modding_tree_root li.tree-section-modding>a::before,
+#tree_root li.tree-section-modding-windows>a::before,
+#library_tree_root li.tree-section-modding-windows>a::before,
+#modding_tree_root li.tree-section-modding-windows>a::before,
+#tree_root li.tree-section-modding-linux>a::before,
+#library_tree_root li.tree-section-modding-linux>a::before,
+#modding_tree_root li.tree-section-modding-linux>a::before,
+#tree_root li.tree-section-modding-android>a::before,
+#library_tree_root li.tree-section-modding-android>a::before,
+#modding_tree_root li.tree-section-modding-android>a::before{display:inline-block;margin-right:.48rem;vertical-align:-.16em}
+#tree_root li.tree-section-software>a::before,#library_tree_root li.tree-section-software>a::before,#modding_tree_root li.tree-section-software>a::before,
+#tree_root li.tree-section-apps>a::before,#library_tree_root li.tree-section-apps>a::before,#modding_tree_root li.tree-section-apps>a::before{content:var(--icon-software)}
+#tree_root li.tree-section-modding>a::before,#library_tree_root li.tree-section-modding>a::before,#modding_tree_root li.tree-section-modding>a::before{content:var(--icon-modding)}
+#tree_root li.tree-section-modding-windows>a::before,#library_tree_root li.tree-section-modding-windows>a::before,#modding_tree_root li.tree-section-modding-windows>a::before{content:"";width:1.05rem;height:1.05rem;background:url("/Libreta/images/os/win.svg") center/contain no-repeat}
+#tree_root li.tree-section-modding-linux>a::before,#library_tree_root li.tree-section-modding-linux>a::before,#modding_tree_root li.tree-section-modding-linux>a::before{content:"";width:1.05rem;height:1.05rem;background:url("/Libreta/images/os/lnx.svg") center/contain no-repeat}
+#tree_root li.tree-section-modding-android>a::before,#library_tree_root li.tree-section-modding-android>a::before,#modding_tree_root li.tree-section-modding-android>a::before{content:"";width:1.05rem;height:1.05rem;background:url("/Libreta/images/os/andr.svg") center/contain no-repeat}

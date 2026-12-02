@@ -43,6 +43,9 @@ test.describe("Carga y transiciones de documentos", () => {
         const overlay = page.locator("#page-load-overlay");
         await expect(panel).toHaveClass(/is-loading|is-entering/);
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toBeVisible();
+        await expect.poll(() => page.frames().some((frame) =>
+            frame.url().includes("/subpags/ciberseguridad/index.html")
+        )).toBe(true);
         const documentFrame = page.frames().find((frame) =>
             frame.url().includes("/subpags/ciberseguridad/index.html")
         );
