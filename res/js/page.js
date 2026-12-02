@@ -1277,22 +1277,21 @@ document.addEventListener("DOMContentLoaded", function () {
     var asset = aliases[slug] || slug;
     var extensions = ["svg", "png", "ico", "webp", "gif"];
     var source = "/Libreta/images/apps/" + asset;
-    function probe(index) {
-        if (index >= extensions.length) return;
-        var url = source + "." + extensions[index];
-        fetch(url, { method: "HEAD", credentials: "same-origin" }).then(function (response) {
-            if (!response.ok) return probe(index + 1);
-            var image = document.createElement("img");
-            image.className = "application-detail-logo";
-            image.src = url;
-            image.alt = "Logotipo de " + heading.textContent.trim();
-            image.width = 88;
-            image.height = 88;
-            image.decoding = "async";
-            heading.parentNode.insertBefore(image, heading);
-        }).catch(function () { probe(index + 1); });
-    }
-    probe(0);
+    var image = document.createElement("img");
+    image.className = "application-detail-logo";
+    image.alt = "Logotipo de " + heading.textContent.trim();
+    image.width = 88;
+    image.height = 88;
+    image.decoding = "async";
+    var iconIndex = 0;
+    image.onerror = function () {
+        iconIndex += 1;
+        if (iconIndex >= extensions.length) { image.remove(); return; }
+        image.src = source + "." + extensions[iconIndex];
+    };
+    heading.parentNode.insertBefore(image, heading);
+    image.src = source + "." + extensions[iconIndex];
+});
 });
 
 
