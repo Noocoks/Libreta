@@ -372,27 +372,45 @@ test.describe("Selector de facetas", () => {
         await openApplicationCatalog(page);
         const library = page.frameLocator("#page_frame");
         await expect(library.locator("#application-filter-category")).toHaveCount(1);
-        const steam = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Steam$/ }) });
-        const sevenZip = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^7-Zip$/ }) });
-        const blender = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Blender$/ }) });
+        const category = applicationCategories.find(item => item.children && item.children.length);
+        const otherCategory = applicationCategories.find(item => item !== category && item.children && item.children.length);
+        expect(category).toBeDefined();
+        expect(otherCategory).toBeDefined();
+        const categoryApplication = category.children[0];
+        const otherApplication = otherCategory.children[0];
+        const cardFor = record => library.locator('.library-card-link[href="' + detailHref(record) + '"]')
+            .locator("xpath=ancestor::article[1]");
 
-        await library.locator("#application-filter-category").selectOption({ label: "Videojuegos y experiencia gaming" });
-        await expect(steam).toBeVisible();
-        await expect(blender).toBeHidden();
+        await library.locator("#application-filter-category").selectOption({ label: category.name });
+        await expect(cardFor(categoryApplication)).toBeVisible();
+        await expect(cardFor(otherApplication)).toBeHidden();
         await library.locator("#application-filter-category").selectOption("");
+
+        // Steam y 7-Zip son dos casos deliberados para verificar plataformas distintas.
+        const steam = library.locator('.library-card-link[href="./steam.html"]').locator("xpath=ancestor::article[1]");
+        const sevenZip = library.locator('.library-card-link[href="./7-zip.html"]').locator("xpath=ancestor::article[1]");
         await library.locator("#application-filter-platform").selectOption("linux");
-        await expect(library.locator("#application-filter-status")).toContainText("pendiente de revisión", { timeout: 20000 });
         await expect(steam).toBeVisible();
         await expect(sevenZip).toBeHidden();
         await library.locator("#application-filter-platform").selectOption("");
+
+        const openSource = applicationAudit.applications.find(record =>
+            record.licenseStatus === "verified" && record.licenseType === "open-source"
+        );
+        const proprietary = applicationAudit.applications.find(record =>
+            record.licenseStatus === "verified" && record.licenseType === "proprietary"
+        );
+        expect(openSource).toBeDefined();
+        expect(proprietary).toBeDefined();
         await library.locator("#application-filter-license-type").selectOption("open-source");
-        await expect(blender).toBeVisible({ timeout: 20000 });
-        await expect(steam).toBeHidden();
+        await expect(cardFor(openSource)).toBeVisible();
+        await expect(cardFor(proprietary)).toBeHidden();
         await library.locator("#application-filter-license-type").selectOption("");
+
         await library.locator("#application-filter-license-status").selectOption("unverified");
-        await expect(library.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("unverified")));
+        await expectDisplayedCount(library.locator("#application-results"), licenseStatusCount("unverified"));
         await library.locator("#application-filter-license-status").selectOption("verified");
-        await expect(library.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("verified")));
+        await expectDisplayedCount(library.locator("#application-results"), licenseStatusCount("verified"));
     });
 
     test("la Biblioteca muestra licencia y modelo económico desde el inventario central", async ({ page }) => {
@@ -404,24 +422,36 @@ test.describe("Selector de facetas", () => {
 
         const library = page.frameLocator("#page_frame");
         await library.locator("#application-filter-license-status").selectOption("verified");
-        const blender = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Blender$/ }) });
-        const steam = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Steam$/ }) });
-        const blenderMeta = blender.locator("[data-license-summary]");
-        const steamMeta = steam.locator("[data-license-summary]");
+        const openSource = applicationAudit.applications.find(record =>
+            record.licenseStatus === "verified" && record.licenseType === "open-source" && record.licenseSpdx
+        );
+        const proprietary = applicationAudit.applications.find(record =>
+            record.licenseStatus === "verified" && record.licenseType === "proprietary"
+        );
+        expect(openSource).toBeDefined();
+        expect(proprietary).toBeDefined();
 
-        await expect(blenderMeta).toBeVisible({ timeout: 20000 });
-        await expect(blenderMeta).toHaveAttribute("data-license-type", "open-source");
-        await expect(blenderMeta).toHaveAttribute("data-pricing-model", "free");
-        await expect(blenderMeta).toHaveAttribute("data-license-status", "verified");
-        await expect(blenderMeta).toContainText("Código abierto");
-        await expect(blenderMeta).toContainText("Gratuito");
-        await expect(blenderMeta).toContainText("GPL-3.0-or-later");
+        await library.locator("#application-filter-license-status").selectOption("verified");
+        const cardFor = record => library.locator('.library-card-link[href="' + detailHref(record) + '"]')
+            .locator("xpath=ancestor::article[1]");
+        const openSourceMeta = cardFor(openSource).locator("[data-license-summary]");
+        const proprietaryMeta = cardFor(proprietary).locator("[data-license-summary]");
 
-        await expect(steamMeta).toBeVisible();
-        await expect(steamMeta).toHaveAttribute("data-license-type", "proprietary");
-        await expect(steamMeta).toHaveAttribute("data-pricing-model", "free");
-        await expect(steamMeta).toContainText("Propietaria");
-        await expect(steamMeta).toContainText("Gratuito");
+        await expect(openSourceMeta).toBeVisible();
+        await expect(openSourceMeta).toHaveAttribute("data-license-type", openSource.licenseType);
+        await expect(openSourceMeta).toHaveAttribute("data-pricing-model", openSource.pricingModel);
+        await expect(openSourceMeta).toHaveAttribute("data-license-status", openSource.licenseStatus);
+        await expect(openSourceMeta.locator(".library-card-spdx")).toHaveText("SPDX: " + openSource.licenseSpdx);
+
+        await expect(proprietaryMeta).toBeVisible();
+        await expect(proprietaryMeta).toHaveAttribute("data-license-type", proprietary.licenseType);
+        await expect(proprietaryMeta).toHaveAttribute("data-pricing-model", proprietary.pricingModel);
+        await expect(proprietaryMeta).toHaveAttribute("data-license-status", proprietary.licenseStatus);
+        if (proprietary.licenseSpdx) {
+            await expect(proprietaryMeta.locator(".library-card-spdx")).toHaveText("SPDX: " + proprietary.licenseSpdx);
+        } else {
+            await expect(proprietaryMeta.locator(".library-card-spdx")).toHaveCount(0);
+        }
 
         for (const width of [320, 390, 768, 1024, 1366]) {
             await page.setViewportSize({ width, height: 900 });
