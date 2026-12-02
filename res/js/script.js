@@ -615,17 +615,43 @@ function createTreeNode(item) {
         "tailscale":"tailscale","rustdesk":"rustdesk","localsend":"localsend",
         "obsidian":"obsidian","libreoffice":"libreoffice","autohotkey":"autohotkey",
         "epic-games-store":"epicgames","ubisoft-connect":"ubisoft","bitwarden":"bitwarden",
-        "keepassxc":"keepassxc","proton-vpn":"protonvpn","winamp":"winamp","inkscape":"inkscape","kdenlive":"kdenlive","dbeaver-community":"dbeaver","joplin":"joplin","vscodium":"vscodium","syncthing":"syncthing","freecad":"freecad","mixxx":"mixxx","kde-connect":"kdeconnect","windhawk":"windhawk","seelen-ui":"seelen-ui","quicklook":"quicklook","curseforge":"curseforge","msi-afterburner":"msi","heroic-games-launcher":"heroic"
+        "keepassxc":"keepassxc","proton-vpn":"protonvpn","winamp":"winamp","inkscape":"inkscape",
+        "kdenlive":"kdenlive","dbeaver-community":"dbeaver","joplin":"joplin","vscodium":"vscodium",
+        "syncthing":"syncthing","freecad":"freecad","mixxx":"mixxx","kde-connect":"kdeconnect",
+        "windhawk":"windhawk","seelen-ui":"seelen-ui","quicklook":"quicklook","curseforge":"curseforge",
+        "msi-afterburner":"msi","heroic-games-launcher":"heroic","capframex":"capframex",
+        "cpu-z":"cpu-z","crystaldiskinfo":"crystaldiskinfo","davinci-resolve":"davinciresolve",
+        "jdownloader":"jdownloader","losslesscut":"losslesscut","magpie":"magpie",
+        "nilesoft-shell":"nilesoft-shell","notepadplusplus":"notepadplusplus","openrgb":"openrgb",
+        "playnite":"playnite","portmaster":"portmaster","powertoys":"powertoys","protonvpn":"protonvpn",
+        "rufus":"rufus","scrcpy":"scrcpy","sharex":"sharex","sunshine":"sunshine",
+        "translucenttb":"translucenttb","twinkle-tray":"twinkle-tray","unigetui":"unigetui",
+        "upscayl":"upscayl","ventoy":"ventoy","vlc":"vlcmediaplayer","vysor":"vysor",
+        "winutil":"winutil","wintoys":"wintoys","wiztree":"wiztree"
     };
-    if (item.cat && appIconFiles[item.cat]) {
+    if (item.path && /^subpags\\/software\\/apps\\/[a-z0-9-]+\\.html$/.test(item.path)) {
+        var slug = item.path.split("/").pop().replace(/\\.html$/, "");
+        var asset = appIconFiles[item.cat] || slug;
+        var extensions = ["svg", "png", "ico", "webp", "gif"];
         var appIcon = document.createElement("img");
         appIcon.className = "tree-app-logo";
-        appIcon.src = "/Libreta/images/apps/" + appIconFiles[item.cat] + ".svg";
         appIcon.alt = "";
         appIcon.setAttribute("aria-hidden", "true");
         appIcon.loading = "lazy";
-        appIcon.addEventListener("error", function () { appIcon.remove(); }, { once: true });
         li.appendChild(appIcon);
+        function loadTreeIcon(index) {
+            if (index >= extensions.length) { appIcon.remove(); return; }
+            var url = "/Libreta/images/apps/" + asset + "." + extensions[index];
+            fetch(url, { method: "HEAD", credentials: "same-origin" }).then(function (response) {
+                if (response.ok) appIcon.src = url;
+                else loadTreeIcon(index + 1);
+            }).catch(function () { loadTreeIcon(index + 1); });
+        }
+        loadTreeIcon(0);
+    }
+    if (item.cat === "software" || item.cat === "apps" || item.cat === "modding" ||
+        item.cat === "modding-windows" || item.cat === "modding-linux" || item.cat === "modding-android") {
+        li.classList.add("tree-section-" + item.cat);
     }
 
     link.onclick = function (e) {
