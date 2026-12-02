@@ -18,6 +18,7 @@
     var metadataPromise = null;
     var metadataLoaded = false;
     var metadataRequestSequence = 0;
+    var normalizedSearch = new Map();
     function norm(value) {
         return String(value || "").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
@@ -76,6 +77,48 @@
     function cardSlug(card) {
         var link = card.querySelector(".library-card-link");
         return link ? (link.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "") : "";
+    }
+
+    function renderLicenseSummary(card, meta) {
+        var summary = card.querySelector("[data-license-summary]");
+        if (!summary) {
+            summary = document.createElement("div");
+            summary.className = "library-card-meta";
+            summary.setAttribute("data-license-summary", "");
+            var anchor = card.querySelector(".library-card-summary, .library-card-audience, .library-card-link");
+            if (anchor) anchor.parentNode.insertBefore(summary, anchor.nextSibling);
+            else card.appendChild(summary);
+        }
+        summary.textContent = "";
+        summary.setAttribute("data-license-type", meta.licenseType || "unknown");
+        summary.setAttribute("data-pricing-model", meta.pricingModel || "unknown");
+        summary.setAttribute("data-license-status", meta.licenseStatus || "unverified");
+        var labels = {
+            "open-source": "Código abierto",
+            proprietary: "Propietaria",
+            "source-available": "Código fuente disponible",
+            unknown: "Tipo de licencia no documentado"
+        };
+        var pricing = {
+            free: "Gratuito",
+            freemium: "Freemium",
+            paid: "De pago",
+            subscription: "Suscripción",
+            trial: "Prueba temporal",
+            unknown: "Precio no documentado"
+        };
+        [labels[meta.licenseType] || labels.unknown, pricing[meta.pricingModel] || pricing.unknown,
+            meta.licenseStatus === "verified" ? "Licencia revisada" : "Licencia pendiente"].forEach(function (label) {
+            var badge = document.createElement("span");
+            badge.textContent = label;
+            summary.appendChild(badge);
+        });
+        if (meta.licenseSpdx) {
+            var spdx = document.createElement("span");
+            spdx.className = "library-card-spdx";
+            spdx.textContent = "SPDX: " + meta.licenseSpdx;
+            summary.appendChild(spdx);
+        }
     }
 
     function requestParentMetadata() {
@@ -144,7 +187,14 @@
                         return { card: card, error: item && item.error ? item.error : "La ficha no llegó desde el documento principal." };
                     }
                     try {
-                        return { card: card, value: extractMetadata(item.html), licenseStatus: item.licenseStatus };
+                        return {
+                            card: card,
+                            value: extractMetadata(item.html),
+                            licenseStatus: item.licenseStatus,
+                            licenseType: item.licenseType,
+                            pricingModel: item.pricingModel,
+                            licenseSpdx: item.licenseSpdx
+                        };
                     } catch (error) {
                         return { card: card, error: "No se pudieron interpretar sus metadatos." };
                     }
@@ -163,8 +213,13 @@
                 .then(function (audit) {
                     var bySlug = new Map();
                     (Array.isArray(audit.applications) ? audit.applications : []).forEach(function (record) {
-                        if (record && typeof record.id === "string" && (record.licenseStatus === "verified" || record.licenseStatus === "unverified")) {
-                            bySlug.set(record.id, record.licenseStatus);
+                        if (record && typeof record.id === "string") {
+                            bySlug.set(record.id, {
+                                licenseStatus: record.licenseStatus === "verified" ? "verified" : "unverified",
+                                licenseType: typeof record.licenseType === "string" ? record.licenseType : null,
+                                pricingModel: typeof record.pricingModel === "string" ? record.pricingModel : "unknown",
+                                licenseSpdx: typeof record.licenseSpdx === "string" ? record.licenseSpdx : null
+                            });
                         }
                     });
                     return bySlug;
@@ -176,10 +231,26 @@
             var failures = [];
             results.forEach(function (item) {
                 if (item && item.card && item.value) {
-                    item.value.licenseStatus = item.licenseStatus || (licenseStatuses && licenseStatuses.get(cardSlug(item.card))) || "unverified";
+                    var licenseRecord = licenseStatuses && licenseStatuses.get(cardSlug(item.card));
+                    item.value.licenseStatus = item.licenseStatus || (licenseRecord && licenseRecord.licenseStatus) || "unverified";
+                    item.value.licenseType = (licenseRecord && licenseRecord.licenseType) || item.licenseType || item.value.licenseType;
+                    item.value.pricingModel = (licenseRecord && licenseRecord.pricingModel) || item.pricingModel || item.value.pricingModel;
+                    item.value.licenseSpdx = (licenseRecord && licenseRecord.licenseSpdx) || item.licenseSpdx || null;
                     metadata.set(item.card, item.value);
+                    renderLicenseSummary(item.card, item.value);
                 } else if (item && item.card) {
-                    metadata.set(item.card, { platforms: [], licenseType: null, licenseStatus: (item && item.licenseStatus) || (licenseStatuses && licenseStatuses.get(cardSlug(item.card))) || "unverified", pricingModel: "unknown", profiles: [], portable: "unknown" });
+                    var fallbackLicense = licenseStatuses && licenseStatuses.get(cardSlug(item.card));
+                    var fallback = {
+                        platforms: [],
+                        licenseType: (fallbackLicense && fallbackLicense.licenseType) || item.licenseType || null,
+                        licenseStatus: item.licenseStatus || (fallbackLicense && fallbackLicense.licenseStatus) || "unverified",
+                        pricingModel: (fallbackLicense && fallbackLicense.pricingModel) || item.pricingModel || "unknown",
+                        licenseSpdx: (fallbackLicense && fallbackLicense.licenseSpdx) || item.licenseSpdx || null,
+                        profiles: [],
+                        portable: "unknown"
+                    };
+                    metadata.set(item.card, fallback);
+                    renderLicenseSummary(item.card, fallback);
                     failures.push(cardSlug(item.card));
                 }
             });
@@ -192,7 +263,11 @@
         }).catch(function (error) {
             metadataLoaded = true;
             cards.forEach(function (card) {
-                if (!metadata.has(card)) metadata.set(card, { platforms: [], licenseType: null, licenseStatus: "unverified", pricingModel: "unknown", profiles: [], portable: "unknown" });
+                if (!metadata.has(card)) {
+                    var fallback = { platforms: [], licenseType: null, licenseStatus: "unverified", pricingModel: "unknown", licenseSpdx: null, profiles: [], portable: "unknown" };
+                    metadata.set(card, fallback);
+                    renderLicenseSummary(card, fallback);
+                }
             });
             if (status) status.textContent = "No se pudieron consultar los metadatos de licencia: " + (error && error.message ? error.message : "error desconocido") + ".";
         });
@@ -231,11 +306,15 @@
         var visible = 0;
         categories.forEach(function (category) {
             var count = 0;
+            var categoryTitle = category.querySelector(".library-category-title");
+            var categoryName = categoryTitle ? categoryTitle.textContent.trim() : "";
             category.querySelectorAll("[data-app-card]").forEach(function (card) {
-                var haystack = card.getAttribute("data-search") || card.textContent;
+                var haystack = normalizedSearch.get(card);
+                if (haystack === undefined) {
+                    haystack = norm(card.getAttribute("data-search") || card.textContent);
+                    normalizedSearch.set(card, haystack);
+                }
                 var meta = metadata.get(card) || { platforms: [], licenseType: null, licenseStatus: "unverified", pricingModel: "unknown", profiles: [], portable: "unknown" };
-                var categoryTitle = category.querySelector(".library-category-title");
-                var categoryName = categoryTitle ? categoryTitle.textContent.trim() : "";
                 var matches = (!query || norm(haystack).indexOf(query) !== -1) &&
                     (!categoryValue || categoryName === categoryValue) &&
                     (!platformValue || meta.platforms.indexOf(platformValue) !== -1) &&
