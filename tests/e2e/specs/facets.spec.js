@@ -21,11 +21,18 @@ function findApplicationGlossaryOccurrence() {
         const visibleText = html
             .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, " ")
             .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, " ")
-            .replace(/<[^>]*>/g, " ");
+            .replace(/<[^>]*>/g, " ")
+            .toLocaleLowerCase("es");
         for (const concept of glossary.concepts) {
-            const escaped = concept.term.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
-            const occurrence = new RegExp("(^|[^\\\\p{L}\\\\p{N}_])" + escaped + "(?=$|[^\\\\p{L}\\\\p{N}_])", "iu");
-            if (occurrence.test(visibleText)) return { application, concept };
+            const term = concept.term.toLocaleLowerCase("es");
+            let offset = visibleText.indexOf(term);
+            while (offset !== -1) {
+                const before = visibleText[offset - 1] || "";
+                const after = visibleText[offset + term.length] || "";
+                const isWord = character => /[\\p{L}\\p{N}_]/u.test(character);
+                if (!isWord(before) && !isWord(after)) return { application, concept };
+                offset = visibleText.indexOf(term, offset + 1);
+            }
         }
     }
     throw new Error("El inventario no contiene ninguna ficha cuyo texto permita probar la mejora contextual del glosario.");
