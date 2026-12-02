@@ -11,7 +11,6 @@ async function selectFacet(page, id) {
     await expect(menu.locator('[data-facet="' + id + '"]')).toHaveAttribute("aria-pressed", "true");
 }
 
-
 test.describe("Controles del árbol", () => {
     test.beforeEach(async ({ page }) => {
         await page.goto("wiki.html");
@@ -73,5 +72,41 @@ test.describe("Controles del árbol", () => {
         );
     });
 
+    test("Modding conserva las plataformas y ramas declaradas en su árbol", async ({ page }) => {
+        const moddingData = trees.modding.sections[0];
+        await selectFacet(page, "modding");
+        const panelToggle = page.locator("#tree_panel_toggle_btn");
+        if (await panelToggle.getAttribute("aria-expanded") !== "true") await panelToggle.click();
 
+        const root = page.locator("#modding_tree_root");
+        await expect(root).toBeVisible();
+        const moddingNode = root.locator(':scope > li[data-path="' + moddingData.path + '"]');
+        await expect(moddingNode).toHaveCount(1);
+        await expect(moddingNode.locator(":scope > a")).toHaveText(moddingData.name);
+
+        const rootToggle = moddingNode.locator(":scope > button[aria-expanded]");
+        if (await rootToggle.getAttribute("aria-expanded") !== "true") await rootToggle.click();
+        const platforms = moddingData.children || [];
+        const renderedPlatforms = moddingNode.locator(":scope > ul.subtree > li");
+        await expect(renderedPlatforms).toHaveCount(platforms.length);
+
+        for (let index = 0; index < platforms.length; index += 1) {
+            const platform = platforms[index];
+            const rendered = renderedPlatforms.nth(index);
+            await expect(rendered).toHaveAttribute("data-path", platform.path);
+            await expect(rendered.locator(":scope > a")).toHaveText(platform.name);
+
+            const children = platform.children || [];
+            if (children.length) {
+                const toggle = rendered.locator(":scope > button[aria-expanded]");
+                await toggle.click();
+                const descendants = rendered.locator(":scope > ul.subtree > li");
+                await expect(descendants).toHaveCount(children.length);
+                for (let childIndex = 0; childIndex < children.length; childIndex += 1) {
+                    await expect(descendants.nth(childIndex)).toHaveAttribute("data-path", children[childIndex].path);
+                    await expect(descendants.nth(childIndex).locator(":scope > a")).toHaveText(children[childIndex].name);
+                }
+            }
+        }
+    });
 });
