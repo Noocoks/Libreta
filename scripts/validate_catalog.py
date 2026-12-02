@@ -179,12 +179,13 @@ def validate_license_metadata(record: dict) -> list[str]:
     license_type = record.get("licenseType")
     spdx = record.get("licenseSpdx")
     repository = record.get("licenseRepository")
+    license_source = record.get("licenseSource")
 
     if status not in SUPPORTED_LICENSE_STATUSES:
         errors.append(f"licenseStatus no válido para {app_id!r}; usa verified o unverified.")
     elif status == "unverified":
-        if license_type is not None or spdx is not None or repository is not None:
-            errors.append(f"Metadatos de licencia contradictorios para {app_id!r}: una licencia sin verificar no puede declarar tipo, SPDX ni repositorio.")
+        if license_type is not None or spdx is not None or repository is not None or license_source is not None:
+            errors.append(f"Metadatos de licencia contradictorios para {app_id!r}: una licencia sin verificar no puede declarar tipo, SPDX ni fuentes de licencia.")
     elif not is_supported_license_type(license_type):
         errors.append(f"licenseType obligatorio y válido para {app_id!r} cuando licenseStatus es verified.")
 
@@ -195,8 +196,10 @@ def validate_license_metadata(record: dict) -> list[str]:
     if repository is not None:
         if not isinstance(repository, str) or not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?", repository):
             errors.append(f"licenseRepository no válido para {app_id!r}: debe ser la URL canónica del repositorio principal.")
-    if spdx is not None and not repository:
-        errors.append(f"La ficha {app_id!r} necesita licenseRepository para contrastar la licencia SPDX.")
+    if license_source is not None and (not isinstance(license_source, str) or not re.fullmatch(r"https://[^/\\s]+(?:/[^\\s]*)?", license_source)):
+        errors.append(f"licenseSource no válido para {app_id!r}: debe ser una URL HTTPS oficial.")
+    if spdx is not None and not repository and not license_source:
+        errors.append(f"La ficha {app_id!r} necesita licenseRepository o licenseSource para contrastar la licencia SPDX.")
     return errors
 
 
@@ -434,6 +437,7 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
                 errors.append(f"application-license-spdx no válido en {detail_path}.")
         sources = record.get("sources")
         license_repository = record.get("licenseRepository")
+        license_source = record.get("licenseSource")
         valid_sources = sources if isinstance(sources, list) else []
         if license_repository is not None and (
             not isinstance(license_repository, str)
@@ -444,10 +448,19 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
                 f"licenseRepository no válido para {record.get('id')!r}: "
                 "debe ser un repositorio GitHub principal incluido en sources."
             )
-        if license_spdx is not None and not license_repository:
+        if license_source is not None and (
+            not isinstance(license_source, str)
+            or not re.fullmatch(r"https://[^/\\s]+(?:/[^\\s]*)?", license_source)
+            or license_source not in valid_sources
+        ):
             errors.append(
-                f"La ficha {record.get('id')!r} necesita licenseRepository "
-                "para comparar la licencia con el repositorio principal."
+                f"licenseSource no válido para {record.get('id')!r}: "
+                "debe ser una fuente HTTPS oficial incluida en sources."
+            )
+        if license_spdx is not None and not license_repository and not license_source:
+            errors.append(
+                f"La ficha {record.get('id')!r} necesita licenseRepository o licenseSource "
+                "para comparar la licencia con una fuente oficial."
             )
         if not isinstance(sources, list) or not all(
             isinstance(url, str) and url.startswith("https://") for url in sources
