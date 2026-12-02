@@ -184,7 +184,14 @@
                     var slug = cardSlug(card);
                     var item = bySlug.get(slug);
                     if (!item || typeof item.html !== "string") {
-                        return { card: card, error: item && item.error ? item.error : "La ficha no llegó desde el documento principal." };
+                        return {
+                            card: card,
+                            error: item && item.error ? item.error : "La ficha no llegó desde el documento principal.",
+                            licenseStatus: item && item.licenseStatus,
+                            licenseType: item && item.licenseType,
+                            pricingModel: item && item.pricingModel,
+                            licenseSpdx: item && item.licenseSpdx
+                        };
                     }
                     try {
                         return {
