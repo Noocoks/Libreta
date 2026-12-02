@@ -1,44 +1,44 @@
 {
-    "generated_at": "2026-12-02T15:25:51+00:00",
-    "total_files": 301,
-    "total_lines": 29703,
+    "generated_at": "2026-12-02T20:03:27+00:00",
+    "total_files": 305,
+    "total_lines": 30401,
     "counting": "non-empty lines",
     "languages": [
         {
             "key": "html",
             "label": "HTML",
-            "files": 202,
-            "lines": 8198
+            "files": 203,
+            "lines": 8280
         },
         {
             "key": "javascript",
             "label": "JavaScript",
-            "files": 29,
-            "lines": 6316
+            "files": 31,
+            "lines": 6826
         },
         {
             "key": "json",
             "label": "JSON",
             "files": 8,
-            "lines": 5304
+            "lines": 5305
         },
         {
             "key": "css",
             "label": "CSS",
-            "files": 18,
-            "lines": 4602
+            "files": 19,
+            "lines": 4669
         },
         {
             "key": "python",
             "label": "Python",
             "files": 21,
-            "lines": 2796
+            "lines": 2826
         },
         {
             "key": "markdown",
             "label": "Markdown",
             "files": 16,
-            "lines": 1256
+            "lines": 1264
         },
         {
             "key": "txt",
