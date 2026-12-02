@@ -61,7 +61,8 @@ El esquema de auditoría v3 separa:
 - `licenseStatus`: `verified` o `unverified`.
 - `licenseType`: `open-source`, `proprietary`, `source-available` o `unknown`.
 - `licenseSpdx`: identificador SPDX individual confirmado, cuando proceda.
-- `licenseRepository`: repositorio principal utilizado como evidencia.
+- `licenseRepository`: repositorio principal utilizado como evidencia, cuando el proyecto dispone de uno.
+- `licenseSource`: URL HTTPS oficial del texto o las condiciones de licencia cuando no existe un repositorio principal accesible.
 - `pricingModel`: `free`, `freemium`, `paid`, `subscription`, `trial` o `unknown`.
 
 `unverified` significa que la investigación de licencia está pendiente; no significa que el producto sea propietario ni que su licencia sea desconocida. `unknown` se reserva para una revisión completada que no permite una clasificación concluyente.
