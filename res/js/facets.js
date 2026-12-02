@@ -179,6 +179,7 @@
                     var button = document.createElement("button");
                     button.type = "button";
                     button.className = "facet-dictionary-term";
+                    button.dataset.conceptId = item.id;
                     appendHighlightedText(button, item.term, tokens);
                     var isExpanded = expandedIds.has(item.id);
                     button.setAttribute("aria-expanded", String(isExpanded));
@@ -221,6 +222,7 @@
                                 if (!relatedItem) return;
                                 var relatedButton = document.createElement("button");
                                 relatedButton.type = "button";
+                                relatedButton.dataset.conceptId = relatedItem.id;
                                 relatedButton.textContent = relatedItem.term;
                                 relatedButton.addEventListener("click", function () {
                                     if (sharedSearch) sharedSearch.value = relatedItem.term;
