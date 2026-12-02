@@ -56,7 +56,7 @@ window.addEventListener("message", function (e) {
             link.textContent = node.name;
             link.addEventListener("click", function (event) {
                 event.preventDefault();
-                var normalizedPath = node.path.replace(/^\\/+/, "");
+                var normalizedPath = node.path.replace(/^\/+/, "");
                 var pathIndex = window.allowedTreePaths.indexOf(normalizedPath);
                 if (pathIndex !== -1) window.parent.postMessage({ type: "navigate", pathIndex: pathIndex }, "*");
             });
