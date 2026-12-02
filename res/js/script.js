@@ -629,8 +629,8 @@ function createTreeNode(item) {
         "upscayl":"upscayl","ventoy":"ventoy","vlc":"vlcmediaplayer","vysor":"vysor",
         "winutil":"winutil","wintoys":"wintoys","wiztree":"wiztree"
     };
-    if (item.path && /^subpags\\/software\\/apps\\/[a-z0-9-]+\\.html$/.test(item.path)) {
-        var slug = item.path.split("/").pop().replace(/\\.html$/, "");
+    if (item.path && /^subpags\/software\/apps\/[a-z0-9-]+\.html$/.test(item.path)) {
+        var slug = item.path.split("/").pop().replace(/\.html$/, "");
         var asset = appIconFiles[item.cat] || slug;
         var extensions = ["svg", "png", "ico", "webp", "gif"];
         var appIcon = document.createElement("img");
