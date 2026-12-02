@@ -324,6 +324,7 @@ test.describe("Selector de facetas", () => {
         await openApplicationCatalog(page);
 
         const library = page.frameLocator("#page_frame");
+        await library.locator("#application-filter-license-status").selectOption("verified");
         const blender = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Blender$/ }) });
         const steam = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Steam$/ }) });
         const blenderMeta = blender.locator("[data-license-summary]");
