@@ -1,5 +1,15 @@
 const { test, expect } = require("@playwright/test");
 const { expectTreeReady } = require("../helpers/tree");
+const { trees, flatten } = require("../helpers/navigation-data");
+
+async function selectFacet(page, id) {
+    await page.locator("#facet-trigger").click();
+    const menu = page.locator("#facet-menu");
+    await expect(menu).toBeVisible();
+    await menu.locator('[data-facet="' + id + '"]').click();
+    await expect(menu).toBeHidden();
+    await expect(menu.locator('[data-facet="' + id + '"]')).toHaveAttribute("aria-pressed", "true");
+}
 
 
 test.describe("Controles del árbol", () => {
