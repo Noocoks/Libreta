@@ -1082,10 +1082,15 @@
       "sources": [
         "https://sourceforge.net/projects/peace-equalizer-apo-extension/",
         "https://github.com/peace-equalizer/peace-equalizer-apo",
-        "https://sourceforge.net/projects/equalizerapo/"
+        "https://sourceforge.net/projects/equalizerapo/",
+        "https://github.com/peace-equalizer/peace-equalizer-apo/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Licencia principal confirmada en el archivo oficial https://github.com/peace-equalizer/peace-equalizer-apo/blob/master/LICENSE; la clasificación SPDX describe el proyecto principal y no sustituye las licencias independientes de dependencias, plugins o recursos de terceros.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/peace-equalizer/peace-equalizer-apo"
     },
     {
       "id": "playnite",
@@ -1095,10 +1100,15 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://playnite.link/",
-        "https://api.playnite.link/docs/manual/"
+        "https://api.playnite.link/docs/manual/",
+        "https://github.com/JosefNemec/Playnite/blob/master/LICENSE.md"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Licencia principal confirmada en el archivo oficial https://github.com/JosefNemec/Playnite/blob/master/LICENSE.md; la clasificación SPDX describe el proyecto principal y no sustituye las licencias independientes de dependencias, plugins o recursos de terceros.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/JosefNemec/Playnite"
     },
     {
       "id": "portmaster",
@@ -1194,10 +1204,15 @@
       "sources": [
         "https://github.com/QL-Win/QuickLook",
         "https://github.com/QL-Win/QuickLook/blob/master/SUPPORTED_FORMATS.md",
-        "https://github.com/QL-Win/QuickLook/blob/master/PRIVACY.md"
+        "https://github.com/QL-Win/QuickLook/blob/master/PRIVACY.md",
+        "https://github.com/QL-Win/QuickLook/blob/master/LICENSE-GPL.txt"
       ],
-      "note": "Datos contrastados con la documentación oficial; las condiciones de uso y compatibilidad se revisan de nuevo si cambia la versión.",
-      "licenseStatus": "unverified"
+      "note": "Licencia principal confirmada en el archivo oficial https://github.com/QL-Win/QuickLook/blob/master/LICENSE-GPL.txt; la clasificación SPDX describe el proyecto principal y no sustituye las licencias independientes de dependencias, plugins o recursos de terceros.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/QL-Win/QuickLook"
     },
     {
       "id": "rainmeter",
@@ -1208,10 +1223,15 @@
       "sources": [
         "https://www.rainmeter.net/",
         "https://docs.rainmeter.net/manual/getting-started/setting-up/",
-        "https://github.com/rainmeter/rainmeter"
+        "https://github.com/rainmeter/rainmeter",
+        "https://github.com/rainmeter/rainmeter/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con la documentación oficial; las condiciones de uso y compatibilidad se revisan de nuevo si cambia la versión.",
-      "licenseStatus": "unverified"
+      "note": "Licencia principal confirmada en el archivo oficial https://github.com/rainmeter/rainmeter/blob/master/LICENSE; la clasificación SPDX describe el proyecto principal y no sustituye las licencias independientes de dependencias, plugins o recursos de terceros.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-only",
+      "licenseRepository": "https://github.com/rainmeter/rainmeter"
     },
     {
       "id": "rammap",
@@ -1299,10 +1319,15 @@
         "https://rustdesk.com/docs/",
         "https://rustdesk.com/docs/en/self-host/",
         "https://rustdesk.com/docs/en/self-host/rustdesk-server-oss/",
-        "https://github.com/rustdesk/rustdesk"
+        "https://github.com/rustdesk/rustdesk",
+        "https://github.com/rustdesk/rustdesk/blob/master/LICENCE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Licencia principal confirmada en el archivo oficial https://github.com/rustdesk/rustdesk/blob/master/LICENCE; la clasificación SPDX describe el proyecto principal y no sustituye las licencias independientes de dependencias, plugins o recursos de terceros.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0-only",
+      "licenseRepository": "https://github.com/rustdesk/rustdesk"
     },
     {
       "id": "scrcpy",
