@@ -143,17 +143,12 @@ function loadStandaloneBreadcrumb() {
         };
         var root = {
             name: "Libreta",
-            path: HOME_PATH,
+            path: data[0].startPage || HOME_PATH,
             children: data[0].sections.concat(data[1].sections, data[2].sections, [dictionary])
         };
         var nodes = findBreadcrumbPath([root], currentPath);
         if (nodes && currentPath !== "subpags/software/apps/index.html") {
             nodes = nodes.filter(function (node) { return node.cat !== "apps"; });
-        }
-        if (nodes) {
-            nodes = nodes.map(function (node) {
-                return node.cat === "software" ? Object.assign({}, node, { name: "Biblioteca" }) : node;
-            });
         }
         var paths = collectBreadcrumbPaths([root]).concat(glossaryPaths);
         renderGlobalBreadcrumb(nodes || [], Array.from(new Set(paths)), basePath);
