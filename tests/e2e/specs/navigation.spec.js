@@ -102,9 +102,7 @@ test.describe("Navegación principal", () => {
     test("el panel inicial funciona también fuera del iframe", async ({ page }) => {
         await page.goto("subpags/inicio.html");
         const destination = trees.index.sections[0];
-        await page.getByRole("button").filter({ has: page.locator('[data-path="' + destination.path + '"]') }).click().catch(async () => {
-            await page.locator('[data-path="' + destination.path + '"]').click();
-        });
+        await page.locator('[data-path="' + destination.path + '"]').click();
         await expect(page).toHaveURL(url => url.pathname.endsWith("/" + destination.path));
         await expect(page.locator("h1").first()).toHaveText(destination.name);
     });
@@ -168,31 +166,24 @@ test.describe("Navegación principal", () => {
             expect(response.ok(), "El recurso de icono debe responder correctamente").toBe(true);
         }
     });
-    test("el árbol navega a una página y genera sus migas de pan", async ({ page }) => {
+    test("una ruta profunda se navega desde el árbol y conserva sus ancestros", async ({ page }) => {
         await page.goto("wiki.html");
+        await expectTreeReady(page);
         await openIndex(page);
-        await openIndex(page);
 
-        // La primera sección del JSON es Pentesting; el enlace lleva un emoji decorativo.
-        const cyberSecurity = page.locator('#tree_root > li[data-cat="ciberseguridad"]');
-        await expect(cyberSecurity.locator(":scope > a")).toContainText("Pentesting");
-        await cyberSecurity.locator(":scope > button").click();
-
-        await page.getByRole("link", {
-            name: /Ataques de fuerza bruta/
-        }).click();
-
-        const bruteForce = page.getByRole("link", {
-            name: /Ataques de fuerza bruta/
-        }).locator("xpath=..");
-
-        await bruteForce.locator(":scope > button").click();
-        await page.getByRole("link", { name: /Hydra/ }).click();
+        const selected = flatten(trees.index.sections).find(chain => chain.length >= 3);
+        expect(selected, "Debe existir al menos una ruta con varios niveles").toBeDefined();
+        const indexes = [];
+        let siblings = trees.index.sections;
+        for (const item of selected) {
+            indexes.push({ index: siblings.findIndex(candidate => candidate.path === item.path) });
+            siblings = item.children || [];
+        }
+        await openDataPath(page, "#tree_root", indexes);
 
         const content = page.frameLocator("#page_frame");
-        await expect(content.locator("h1").first()).toHaveText("Hydra");
-        await expect(content.locator("#auto-breadcrumb")).toContainText("Pentesting");
-        await expect(content.locator("#auto-breadcrumb")).toContainText("Hydra");
+        await expect(content.locator("h1").first()).toHaveText(selected.at(-1).name);
+        await expectBreadcrumbPath(content, selected.at(-1).path);
     });
 });
 
@@ -208,12 +199,11 @@ test("iframe sandbox isolates documentation without allow-same-origin", async ({
  ]);
  expect(sandboxPermissions).not.toContain("allow-same-origin");
  await expect(frame).toHaveAttribute("referrerpolicy","same-origin");
- const cyberSecurity=page.locator('#tree_root > li[data-cat="ciberseguridad"]');
- await cyberSecurity.locator(":scope > button").click();
- await page.getByRole("link",{name:/Ataques de fuerza bruta/}).click();
+ const firstSection = page.locator("#tree_root > li").first();
+ await firstSection.locator(":scope > a").click();
  const content=page.frameLocator("#page_frame");
- await expect(content.locator("h1").first()).toHaveText("Ataques de fuerza bruta");
- await expect(content.locator("#auto-breadcrumb")).toContainText("Pentesting");
+ await expect(content.locator("h1").first()).toHaveText(trees.index.sections[0].name);
+ await expectBreadcrumbPath(content, trees.index.sections[0].path);
  const isolation=await content.locator("body").evaluate(() => {
   let parentAccess;
   try { void window.parent.document; parentAccess="accessible"; }
@@ -229,7 +219,7 @@ test.describe("Validación de mensajes del iframe", () => {
         await page.goto("wiki.html");
         await openIndex(page);
         await openIndex(page);
-        const firstSection = page.locator('#tree_root > li[data-cat="ciberseguridad"]');
+        const firstSection = page.locator("#tree_root > li").first();
         await expect(firstSection).toBeVisible();
         await firstSection.locator(":scope > a").click();
         await closeIndex(page);
@@ -262,7 +252,7 @@ test.describe("Validación de mensajes del iframe", () => {
         await page.goto("wiki.html");
         await openIndex(page);
         await openIndex(page);
-        const firstSection = page.locator('#tree_root > li[data-cat="ciberseguridad"]');
+        const firstSection = page.locator("#tree_root > li").first();
         await expect(firstSection).toBeVisible();
         await firstSection.locator(":scope > a").click();
         const iframe = page.locator("#page_frame");
