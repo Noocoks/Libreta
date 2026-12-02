@@ -49,7 +49,7 @@ test.describe("Buscador y etiquetas", () => {
 
     test("una etiqueta de una página sincroniza la búsqueda con su nodo de origen", async ({ page }) => {
         expect(accentedTagNode).toBeDefined();
-        const tag = accentedTagNode.tags[0];
+        const tag = accentedTagNode.tags.find(value => /[áéíóúüñ]/i.test(value));
         await page.locator("#tree_search").fill(accentedTagNode.name);
         await page.locator('#tree_root li[data-path="' + accentedTagNode.path + '"] > a').click();
 
