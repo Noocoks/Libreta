@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - master
-      - "ui/**"
-      - "fix/**"
   pull_request:
     branches:
       - master
