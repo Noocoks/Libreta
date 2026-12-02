@@ -273,7 +273,7 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
     hrefs: set[str] = set()
     for card in parser.cards:
         href = card["href"]
-        if not href.startswith("./") or not href.endswith(".html"):
+        if not href.startswith("./apps/") or not href.endswith(".html"):
             errors.append(f"Enlace de ficha no canónico: {href!r}.")
             continue
         if href in hrefs:
