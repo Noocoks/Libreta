@@ -293,25 +293,40 @@ test.describe("Selector de facetas", () => {
         await expectTreeReady(page);
         await chooseFacet(page, "dictionary");
         const search = page.locator("#tree_search");
-        await search.fill("API programa");
-        const api = page.locator(".facet-dictionary-entry").filter({ has: page.locator(".facet-dictionary-term", { hasText: /^API$/ }) });
-        await expect(api).toHaveCount(1);
-        await expect(api.locator(".facet-dictionary-term mark")).toContainText("API");
-        await api.locator(".facet-dictionary-term").click();
-        await expect(api.locator(".facet-dictionary-definition mark")).toContainText("programa");
-        await expect(api.locator(".facet-dictionary-definition mark")).toHaveCount(1);
+        const concept = glossary.concepts.find(item => item.level >= 2 && item.definition);
+        expect(concept).toBeDefined();
+        const definitionToken = concept.definition.split(/\\s+/)[0].replace(/[.,;:]/g, "");
+        await search.fill(concept.term + " " + definitionToken);
+        const entry = page.locator(".facet-dictionary-entry")
+            .filter({ has: page.locator('.facet-dictionary-term[data-concept-id="' + concept.id + '"]') });
+        await expect(entry).toHaveCount(1);
+        await expect(entry.locator(".facet-dictionary-term mark")).toContainText(concept.term);
+        await entry.locator(".facet-dictionary-term").click();
+        await expect(entry.locator(".facet-dictionary-definition mark")).toContainText(definitionToken);
+        await expect(entry.locator(".facet-dictionary-definition mark")).toHaveCount(1);
     });
 
     test("muestra relaciones técnicas agrupadas por tipo", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
         await chooseFacet(page, "dictionary");
-        await page.locator("#tree_search").fill("contenedor");
-        const entry = page.locator(".facet-dictionary-entry").filter({ has: page.locator(".facet-dictionary-term", { hasText: /^Contenedor$/ }) });
+        const concept = glossary.concepts.find(item =>
+            item.relationTypes &&
+            Object.values(item.relationTypes).filter(ids => Array.isArray(ids) && ids.length).length > 1
+        );
+        expect(concept, "Debe existir un concepto con varios grupos de relaciones").toBeDefined();
+        const expectedGroups = Object.values(concept.relationTypes).filter(ids => Array.isArray(ids) && ids.length);
+        const expectedIds = expectedGroups.flat();
+        await page.locator("#tree_search").fill(concept.term);
+        const entry = page.locator(".facet-dictionary-entry")
+            .filter({ has: page.locator('.facet-dictionary-term[data-concept-id="' + concept.id + '"]') });
         await entry.locator(".facet-dictionary-term").click();
-        await expect(entry.locator(".facet-dictionary-related")).toContainText("Prerrequisitos");
-        await expect(entry.locator(".facet-dictionary-related")).toContainText("Mecanismos complementarios");
-        await expect(entry.locator(".facet-dictionary-related button")).toContainText(["Kernel", "Namespace", "cgroups"]);
+        const relations = entry.locator(".facet-dictionary-related");
+        await expect(relations.locator(":scope > span")).toHaveCount(expectedGroups.length);
+        const renderedIds = await relations.locator("button[data-concept-id]").evaluateAll(buttons =>
+            buttons.map(button => button.dataset.conceptId).sort()
+        );
+        expect(renderedIds).toEqual(expectedIds.sort());
     });
 
     test("Escape cierra el selector y devuelve el foco al activador", async ({ page }) => {
