@@ -288,8 +288,10 @@
         "https://www.blackmagicdesign.com/products/davinciresolve/techspecs",
         "https://www.blackmagicdesign.com/products/davinciresolve/training"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Software propietario de Blackmagic Design. DaVinci Resolve se distribuye gratuitamente con funciones amplias; DaVinci Resolve Studio es una edición comercial con funciones adicionales.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium"
     },
     {
       "id": "dbeaver-community",
@@ -320,10 +322,13 @@
         "https://www.deepl.com/",
         "https://www.deepl.com/en/terms-of-use",
         "https://www.deepl.com/es/privacy",
-        "https://www.deepl.com/pro"
+        "https://www.deepl.com/pro",
+        "https://www.deepl.com/es/pro-license?tab=free-account"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Servicio propietario freemium de DeepL SE. Los servicios gratuitos y Pro están sujetos a condiciones de uso distintas; el software y los servicios no se distribuyen bajo una licencia open source.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium"
     },
     {
       "id": "display-driver-uninstaller-ddu",
@@ -336,8 +341,10 @@
         "https://www.wagnardsoft.com/content/How-use-Display-Driver-Uninstaller-DDU-Guide-Tutorial",
         "https://www.wagnardsoft.com/forums/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Freeware propietario de Wagnardsoft. La distribución por terceros no autorizados está restringida por el desarrollador; no es open source ni tiene identificador SPDX publicado.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free"
     },
     {
       "id": "ditto",
@@ -366,10 +373,13 @@
       "sources": [
         "https://docs.docker.com/desktop/setup/install/windows-install/",
         "https://docs.docker.com/desktop/features/wsl/",
-        "https://docs.docker.com/subscription-billing/desktop-license/"
+        "https://docs.docker.com/subscription-billing/desktop-license/",
+        "https://www.docker.com/legal/docker-subscription-service-agreement/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Docker Desktop se licencia mediante Docker Subscription Service Agreement. El uso gratuito está limitado a uso personal, educación, proyectos open source no comerciales y pequeñas empresas que cumplan ambos umbrales; organizaciones grandes y entidades gubernamentales requieren suscripción. Docker Engine/Moby y los componentes incluidos mantienen licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium"
     },
     {
       "id": "droidcam",
@@ -380,10 +390,14 @@
       "sources": [
         "https://droidcam.app/",
         "https://droidcam.app/help/",
-        "https://droidcam.app/download/"
+        "https://droidcam.app/download/",
+        "https://droidcam.app/pro-info.html",
+        "https://droidcam.app/terms-privacy.html"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Software propietario freemium de Dev47Apps. Las funciones básicas son gratuitas; las opciones avanzadas y mejoras de calidad requieren la compra Pro. No se publica una licencia SPDX.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium"
     },
     {
       "id": "eartrumpet",
