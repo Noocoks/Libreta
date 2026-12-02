@@ -202,6 +202,18 @@ class LicenseStatusTests(unittest.TestCase):
                 errors = validate_license_metadata({"id": "demo", "licenseStatus": "verified", "licenseType": "proprietary", "licenseRepository": url})
                 self.assertTrue(any("URL canónica" in error for error in errors))
 
+    def test_accepts_spdx_with_official_license_source_without_github_repository(self):
+        record = {"id": "demo", "licenseStatus": "verified", "licenseType": "open-source", "licenseSpdx": "MIT", "licenseSource": "https://example.org/LICENSE.txt"}
+        self.assertEqual(validate_license_metadata(record), [])
+
+    def test_rejects_non_https_license_source(self):
+        errors = validate_license_metadata({"id": "demo", "licenseStatus": "verified", "licenseType": "open-source", "licenseSpdx": "MIT", "licenseSource": "http://example.org/LICENSE.txt"})
+        self.assertTrue(any("licenseSource no válido" in error for error in errors))
+
+    def test_rejects_spdx_without_repository_or_official_license_source(self):
+        errors = validate_license_metadata({"id": "demo", "licenseStatus": "verified", "licenseType": "open-source", "licenseSpdx": "MIT"})
+        self.assertTrue(any("licenseRepository o licenseSource" in error for error in errors))
+
 
 class DocumentationAuditTests(unittest.TestCase):
     def setUp(self):
