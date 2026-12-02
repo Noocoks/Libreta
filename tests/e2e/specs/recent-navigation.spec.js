@@ -149,6 +149,9 @@ test.describe("Historial y navegación inteligente", () => {
     test("rechaza destinos manipulados antes de tocar el iframe", async ({ page }) => {
         await openWiki(page);
 
+        const initialFrameSrc = await page.locator("#page_frame").getAttribute("src");
+        expect(initialFrameSrc).toContain("/Libreta/subpags/inicio.html");
+
         const rejected = await page.evaluate(() => {
             const payloads = [
                 "https://attacker.invalid/",
@@ -167,7 +170,7 @@ test.describe("Historial y navegación inteligente", () => {
         });
 
         expect(rejected.every(result => result.accepted === false)).toBe(true);
-        expect(await page.locator("#page_frame").getAttribute("src")).toBeNull();
+        expect(await page.locator("#page_frame").getAttribute("src")).toBe(initialFrameSrc);
 
         const canonical = await page.evaluate(() =>
             window.getAllowedPath("subpags/android/index.html")
