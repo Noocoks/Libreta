@@ -99,11 +99,13 @@ test.describe("Selector de facetas", () => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
         const trigger = page.locator("#facet-trigger");
+        const viewportWidth = await page.evaluate(() => document.documentElement.clientWidth);
         await expect(trigger).toBeVisible();
         await trigger.click();
         const menu = page.locator("#facet-menu");
         await expect(menu).toBeVisible();
         await expect(page.locator("body")).not.toHaveClass(/facet-menu-open/);
+        await expect.poll(() => page.evaluate(() => document.documentElement.clientWidth)).toBe(viewportWidth);
         await expect(menu).toHaveAttribute("role", "dialog");
         const menuBounds = await menu.boundingBox();
         const menuIsPainted = await page.evaluate(({ x, y }) => {
@@ -116,6 +118,7 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator("#tree_root")).toBeHidden();
         await expect(page.locator("#library_tree_root")).toBeVisible();
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText(trees.library.sections[0].name);
+        await expect.poll(() => page.evaluate(() => document.documentElement.clientWidth)).toBe(viewportWidth);
     });
 
     test("móvil: el menú ocupa todo el viewport y permanece oculto al cerrarse", async ({ page }) => {
