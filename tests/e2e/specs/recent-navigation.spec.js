@@ -171,7 +171,7 @@ test.describe("Historial y navegación inteligente", () => {
         await expectTreeReady(page);
         const iframe = page.locator("#page_frame");
         const initialFrameSrc = await iframe.getAttribute("src");
-        expect(initialFrameSrc).toContain("/Libreta/subpags/inicio.html");
+        expect(new URL(initialFrameSrc, page.url()).pathname.endsWith("/" + trees.index.startPage)).toBe(true);
         await expect(iframe).toHaveAttribute("src", initialFrameSrc);
         await expect(page).toHaveURL(url => url.pathname.endsWith("/wiki.html"));
     });
