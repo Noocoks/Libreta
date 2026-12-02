@@ -13,8 +13,21 @@ async function openNavigation(page) {
 async function chooseFacet(page, name) {
     const mobile = await page.evaluate(() => window.matchMedia("(max-width: 900px)").matches);
     if (mobile) await openNavigation(page);
-    await page.locator("#facet-trigger").click();
-    await page.locator("#facet-menu").getByRole("button", { name }).click();
+
+    const trigger = page.locator("#facet-trigger");
+    const menu = page.locator("#facet-menu");
+    await expect(trigger).toBeVisible();
+    // Al cambiar de árbol, WebKit puede seguir recalculando el ancho del panel
+    // por el scrollbar. El control sigue visible; forzar solo el hit-test evita
+    // que Playwright espere indefinidamente a que termine ese recálculo.
+    await trigger.click({ force: true });
+    await expect(menu).toBeVisible();
+
+    const option = menu.getByRole("button", { name });
+    await expect(option).toBeVisible();
+    await option.click({ force: true });
+    await expect(menu).toBeHidden();
+
     if (mobile) await openNavigation(page);
 }
 
