@@ -526,10 +526,15 @@
         "https://www.gimp.org/",
         "https://www.gimp.org/downloads/",
         "https://www.gimp.org/docs/userfaq.html",
-        "https://www.gimp.org/about/"
+        "https://www.gimp.org/about/",
+        "https://github.com/GNOME/gimp/blob/master/COPYING"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "La documentación y los avisos del proyecto identifican GPL-3.0-or-later para GIMP. El fichero COPYING contiene el texto de GPLv3; componentes y plugins de terceros pueden mantener licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/GNOME/gimp"
     },
     {
       "id": "handbrake",
@@ -541,10 +546,15 @@
         "https://handbrake.fr/",
         "https://handbrake.fr/docs/en/latest/",
         "https://github.com/HandBrake/HandBrake",
-        "https://handbrake.fr/docs/en/latest/technical/system-requirements.html"
+        "https://handbrake.fr/docs/en/latest/technical/system-requirements.html",
+        "https://github.com/HandBrake/HandBrake/blob/master/COPYING"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El fichero COPYING del repositorio oficial contiene GNU GPL versión 2. La distribución incorpora bibliotecas y componentes que pueden estar sujetos a licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-only",
+      "licenseRepository": "https://github.com/HandBrake/HandBrake"
     },
     {
       "id": "heroic-games-launcher",
@@ -612,10 +622,15 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://joplinapp.org/help/",
-        "https://joplinapp.org/help/install/"
+        "https://joplinapp.org/help/install/",
+        "https://github.com/laurent22/joplin/blob/dev/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El LICENSE del repositorio establece AGPL-3.0-or-later como licencia predeterminada, salvo directorios con su propio LICENSE. Los logos e iconos tienen derechos reservados y no quedan cubiertos por esa licencia.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0-or-later",
+      "licenseRepository": "https://github.com/laurent22/joplin"
     },
     {
       "id": "kde-connect",
@@ -653,10 +668,15 @@
         "https://keepassxc.org/",
         "https://keepassxc.org/docs/",
         "https://keepassxc.org/docs/KeePassXC_GettingStarted",
-        "https://github.com/keepassxreboot/keepassxc"
+        "https://github.com/keepassxreboot/keepassxc",
+        "https://github.com/keepassxreboot/keepassxc/blob/develop/COPYING"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El fichero COPYING permite elegir GPL versión 2 o versión 3 para el programa. El propio registro de copyright documenta componentes concretos con otras licencias, por lo que el SPDX representa la licencia principal y no cada fichero de terceros.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-only OR GPL-3.0-only",
+      "licenseRepository": "https://github.com/keepassxreboot/keepassxc"
     },
     {
       "id": "krita",
@@ -690,8 +710,12 @@
         "https://www.libreoffice.org/system-requirements/",
         "https://documentation.libreoffice.org/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "The Document Foundation declara MPL-2.0 como licencia de LibreOffice y advierte que el producto incluye código de terceros bajo diversas licencias. La contribución al proyecto se licencia conjuntamente bajo MPL-2.0 y LGPL-3.0-or-later.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MPL-2.0",
+      "licenseRepository": "https://github.com/LibreOffice/core"
     },
     {
       "id": "librewolf",
@@ -761,10 +785,15 @@
         "https://localsend.org/",
         "https://github.com/localsend/localsend",
         "https://github.com/localsend/protocol/blob/main/README.md",
-        "https://github.com/localsend/protocol/blob/main/v1.md"
+        "https://github.com/localsend/protocol/blob/main/v1.md",
+        "https://github.com/localsend/localsend/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El fichero LICENSE del repositorio oficial contiene Apache License 2.0. La verificación se refiere al proyecto LocalSend; las dependencias pueden conservar licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/localsend/localsend"
     },
     {
       "id": "losslesscut",
@@ -908,10 +937,15 @@
       "sources": [
         "https://obsproject.com/es/download/",
         "https://obsproject.com/kb/obs-studio-overview",
-        "https://obsproject.com/help/"
+        "https://obsproject.com/help/",
+        "https://github.com/obsproject/obs-studio/blob/master/COPYING"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El fichero COPYING del repositorio oficial contiene GNU GPL versión 2. OBS integra bibliotecas y plugins que pueden tener licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-only",
+      "licenseRepository": "https://github.com/obsproject/obs-studio"
     },
     {
       "id": "obsidian",
@@ -1053,10 +1087,15 @@
       "sources": [
         "https://www.qbittorrent.org/",
         "https://www.qbittorrent.org/download",
-        "https://github.com/qbittorrent/qBittorrent"
+        "https://github.com/qbittorrent/qBittorrent",
+        "https://github.com/qbittorrent/qBittorrent/blob/master/COPYING"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "COPYING distingue el código fuente, GPL-2.0-or-later, de los binarios distribuidos, GPL-3.0-or-later por incluir recursos bajo GPLv3+. También incorpora una excepción de enlace para OpenSSL. El SPDX registrado describe los binarios distribuidos.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/qbittorrent/qBittorrent"
     },
     {
       "id": "quicklook",
