@@ -51,3 +51,23 @@
 .library-controls>label{display:block;margin-bottom:.4rem;color:#e5e9ed;font-size:.78rem;font-weight:750}
 @media(max-width:600px){.library-filter-grid{grid-template-columns:1fr 1fr;gap:.65rem}.library-filter-grid>div:last-child{grid-column:1/-1}}
 @media(max-width:360px){.library-filter-grid{grid-template-columns:1fr}}
+
+/* Metadatos de licencia: visibles, compactos y con salto seguro en pantallas estrechas. */
+.library-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:0 0 .85rem;min-width:0}
+.library-card-meta span{display:inline-flex;align-items:center;max-width:100%;padding:.25rem .45rem;border:1px solid rgba(133,148,163,.24);border-radius:5px;background:rgba(255,255,255,.025);color:#c6cbd1;font-size:.67rem;line-height:1.35;overflow-wrap:anywhere}
+.library-card-meta [data-license-status="verified"]{border-color:rgba(195,74,98,.3);color:#e0b5bf}
+.library-card-meta .library-card-spdx{font-family:ui-monospace,monospace;font-size:.64rem}
+.library-filter-grid>div{min-width:0}
+.library-filter-grid select{max-width:100%;min-width:0}
+.library-card,.library-card-meta,.library-card-summary,.library-card-audience{overflow-wrap:anywhere}
+@media(max-width:600px){
+ .library-filter-grid>div{min-width:0}
+ .library-filter-grid label{overflow-wrap:anywhere}
+ .library-card-meta{gap:.3rem}
+ .library-card-meta span{font-size:.64rem}
+}
+@media(max-width:360px){
+ .library-category-body{padding-inline:.7rem}
+ .library-grid{grid-template-columns:minmax(0,1fr)}
+ .library-card{padding:.85rem}
+}

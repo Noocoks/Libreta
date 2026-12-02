@@ -175,7 +175,7 @@ El esquema de auditoría de licencias está en su **versión 3**. Separa concept
 - **licenseRepository:** repositorio principal utilizado como referencia.
 - **pricingModel:** modelo económico (gratuito, freemium, de pago, suscripción, prueba o desconocido).
 
-**Estado registrado a 1 de diciembre de 2026:** 4 aplicaciones tienen metadatos de licencia verificados y 103 continúan pendientes de esa comprobación. Que una ficha tenga sus datos editoriales revisados no significa que su licencia esté verificada. Tampoco se presupone que una aplicación sea propietaria por no haber terminado la investigación.
+**Estado registrado a 2 de diciembre de 2026:** las 107 aplicaciones del inventario tienen sus metadatos de licencia verificados; no quedan registros pendientes. La clasificación distingue software de código abierto y propietario, así como modalidades gratuitas y freemium. La verificación de licencia es independiente de la revisión editorial de cada ficha: el registro identifica qué se ha comprobado y enlaza las fuentes que respaldan la clasificación.
 
 ### Plantilla y validación
 

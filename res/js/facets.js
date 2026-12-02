@@ -411,23 +411,33 @@
                     return response.json();
                 })
                 .then(function (audit) {
-                    var statuses = new Map();
+                    var records = new Map();
                     (Array.isArray(audit.applications) ? audit.applications : []).forEach(function (record) {
-                        if (record && typeof record.id === "string" &&
-                            (record.licenseStatus === "verified" || record.licenseStatus === "unverified")) {
-                            statuses.set(record.id, record.licenseStatus);
-                        }
+                        if (!record || typeof record.id !== "string") return;
+                        records.set(record.id, {
+                            licenseStatus: record.licenseStatus === "verified" ? "verified" : "unverified",
+                            licenseType: typeof record.licenseType === "string" ? record.licenseType : null,
+                            pricingModel: typeof record.pricingModel === "string" ? record.pricingModel : "unknown",
+                            licenseSpdx: typeof record.licenseSpdx === "string" ? record.licenseSpdx : null
+                        });
                     });
-                    return statuses;
+                    return records;
                 })
                 .catch(function () { return new Map(); });
 
             Promise.all([fetchBatches(0, []), auditPromise]).then(function (loaded) {
                 if (frame.contentWindow !== event.source) return;
                 var items = loaded[0];
-                var statuses = loaded[1];
-                items.forEach(function (item) {
-                    item.licenseStatus = statuses.get(item.slug) || "unverified";
+                var records = loaded[1];
+                var bySlug = new Map(items.map(function (item) { return [item.slug, item]; }));
+                slugs.forEach(function (slug) {
+                    var record = records.get(slug) || { licenseStatus: "unverified", licenseType: null, pricingModel: "unknown", licenseSpdx: null };
+                    var item = bySlug.get(slug) || { slug: slug };
+                    item.licenseStatus = record.licenseStatus;
+                    item.licenseType = record.licenseType;
+                    item.pricingModel = record.pricingModel;
+                    item.licenseSpdx = record.licenseSpdx;
+                    if (!bySlug.has(slug)) items.push(item);
                 });
                 frame.contentWindow.postMessage({
                     type: "application-metadata-response",
