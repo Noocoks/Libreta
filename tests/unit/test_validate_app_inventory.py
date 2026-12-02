@@ -9,15 +9,15 @@ class ApplicationInventoryTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        (self.root / "subpags/software/apps").mkdir(parents=True)
+        (self.root / "subpags/software").mkdir(parents=True)
         (self.root / "images/apps").mkdir(parents=True)
         (self.root / "res/js").mkdir(parents=True)
-        (self.root / "subpags/software/apps/index.html").write_text(
+        (self.root / "subpags/software/index.html").write_text(
             '<section class="library-category" id="library-category-1">'
             '<article data-app-card><h3 class="library-card-title">Alpha</h3>'
-            '<a class="library-card-link" href="./alpha.html">Open</a></article>'
+            '<a class="library-card-link" href="./apps/alpha.html">Open</a></article>'
             '<article data-app-card><h3 class="library-card-title">Beta Tool</h3>'
-            '<a class="library-card-link" href="./beta-tool.html">Open</a></article>'
+            '<a class="library-card-link" href="./apps/beta-tool.html">Open</a></article>'
             '</section>', encoding="utf-8"
         )
         (self.root / "res/js/application-library.js").write_text(
