@@ -196,7 +196,7 @@ def validate_license_metadata(record: dict) -> list[str]:
     if repository is not None:
         if not isinstance(repository, str) or not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?", repository):
             errors.append(f"licenseRepository no válido para {app_id!r}: debe ser la URL canónica del repositorio principal.")
-    if license_source is not None and (not isinstance(license_source, str) or not re.fullmatch(r"https://[^/\\s]+(?:/[^\\s]*)?", license_source)):
+    if license_source is not None and (not isinstance(license_source, str) or not re.fullmatch(r"https://[^/\s]+(?:/[^\s]*)?", license_source)):
         errors.append(f"licenseSource no válido para {app_id!r}: debe ser una URL HTTPS oficial.")
     if spdx is not None and not repository and not license_source:
         errors.append(f"La ficha {app_id!r} necesita licenseRepository o licenseSource para contrastar la licencia SPDX.")
@@ -450,7 +450,7 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
             )
         if license_source is not None and (
             not isinstance(license_source, str)
-            or not re.fullmatch(r"https://[^/\\s]+(?:/[^\\s]*)?", license_source)
+            or not re.fullmatch(r"https://[^/\s]+(?:/[^\s]*)?", license_source)
             or license_source not in valid_sources
         ):
             errors.append(
