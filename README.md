@@ -265,6 +265,17 @@ Los tres motores se ejecutan en jobs paralelos, con entornos ajustados a cada na
 
 Las pruebas de navegador se complementan con una fase previa de regresión: sintaxis JavaScript y pruebas unitarias.
 
+#### Principios de diseño de las pruebas
+
+- **Fuentes de verdad:** árboles JSON, inventario y auditoría documental son la referencia. Las pruebas comparan la interfaz con esos datos, en lugar de copiar nombres, cantidades o etiquetas que puedan cambiar.
+- **Invariantes y relaciones:** se comprueban jerarquías, rutas, identificadores únicos, correspondencia entre catálogo e inventario, metadatos completos, coherencia entre fuentes y recursos cargados.
+- **Selectores estables:** se priorizan identificadores semánticos y atributos como `data-path`, `data-facet` y `data-concept-id`. El texto visible se obtiene de la fuente de datos cuando forma parte de la comprobación.
+- **Esperas observables:** se espera a que se cumplan estados reales de la interfaz. No se usan pausas fijas ni clics forzados para ocultar carreras, elementos bloqueados o problemas de interacción.
+- **Pruebas exactas con criterio:** se reservan para contratos que no deben variar, seguridad, accesibilidad, rutas críticas y algunos recorridos representativos. Un cambio editorial no debe romper pruebas que verifican estructura o comportamiento.
+- **Cobertura completa donde corresponde:** los validadores inspeccionan todas las fichas y sus metadatos; E2E comprueba los recorridos y comportamientos del usuario sin abrir innecesariamente cada página en un navegador.
+
+Una prueba debe fallar ante una relación rota, un dato obligatorio ausente, una ruta inválida o una interacción defectuosa; no por cambiar una etiqueta que procede correctamente de su fuente.
+
 ### Seguridad automatizada
 
 - **CodeQL:** análisis estático del código.
