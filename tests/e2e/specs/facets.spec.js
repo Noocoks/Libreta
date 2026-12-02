@@ -343,6 +343,20 @@ test.describe("Selector de facetas", () => {
         await expect(steamMeta).toHaveAttribute("data-pricing-model", "free");
         await expect(steamMeta).toContainText("Propietaria");
         await expect(steamMeta).toContainText("Gratuito");
+
+        for (const width of [320, 390, 768, 1024, 1366]) {
+            await page.setViewportSize({ width, height: 900 });
+            const metrics = await library.locator(".library-card-meta").evaluateAll(elements => ({
+                viewport: document.documentElement.clientWidth,
+                document: document.documentElement.scrollWidth,
+                boxes: elements.map(element => {
+                    const rect = element.getBoundingClientRect();
+                    return { left: rect.left, right: rect.right };
+                })
+            }));
+            expect(metrics.document).toBeLessThanOrEqual(metrics.viewport);
+            expect(metrics.boxes.every(box => box.left >= 0 && box.right <= metrics.viewport)).toBe(true);
+        }
     });
 
     test("los filtros de la Biblioteca se adaptan a móvil, tablet y escritorio", async ({ page }) => {
