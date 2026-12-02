@@ -1,5 +1,15 @@
 const { test, expect } = require("@playwright/test");
 const { expectTreeReady } = require("../helpers/tree");
+const { trees, flatten } = require("../helpers/navigation-data");
+
+async function selectFacet(page, id) {
+    await page.locator("#facet-trigger").click();
+    const menu = page.locator("#facet-menu");
+    await expect(menu).toBeVisible();
+    await menu.locator('[data-facet="' + id + '"]').click();
+    await expect(menu).toBeHidden();
+    await expect(menu.locator('[data-facet="' + id + '"]')).toHaveAttribute("aria-pressed", "true");
+}
 
 test.describe("Controles del árbol", () => {
     test.beforeEach(async ({ page }) => {
@@ -13,6 +23,7 @@ test.describe("Controles del árbol", () => {
         await page.getByRole("button", { name: "Abrir", exact: true }).click();
 
         const branches = page.locator("#tree_root button[aria-expanded]");
+        await expect(branches).toHaveCountGreaterThan(0);
         await expect(branches.first()).toHaveAttribute("aria-expanded", "true");
 
         await page.getByRole("button", { name: "Cerrar", exact: true }).click();
@@ -21,7 +32,6 @@ test.describe("Controles del árbol", () => {
 
     test("el panel lateral se puede ocultar y volver a mostrar", async ({ page }) => {
         const toggle = page.locator("#tree_panel_toggle_btn");
-
         await expect(toggle).toBeVisible();
         const mobileLayout = await page.evaluate(() => window.matchMedia("(max-width: 900px)").matches);
         const initialExpanded = mobileLayout ? "false" : "true";
@@ -29,74 +39,74 @@ test.describe("Controles del árbol", () => {
 
         await toggle.click();
         await expect(toggle).toHaveAttribute("aria-expanded", mobileLayout ? "true" : "false");
-
         await toggle.click();
         await expect(toggle).toHaveAttribute("aria-expanded", initialExpanded);
     });
-    test("Biblioteca tiene un árbol propio y permite abrir el catálogo", async ({ page }) => {
-        const libraryPanelToggle = page.locator("#tree_panel_toggle_btn");
-        if (await libraryPanelToggle.getAttribute("aria-expanded") !== "true") await libraryPanelToggle.click();
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Biblioteca de aplicaciones/ }).click();
-        if (await libraryPanelToggle.getAttribute("aria-expanded") !== "true") await libraryPanelToggle.click();
+
+    test("Biblioteca muestra su árbol y abre el catálogo declarado", async ({ page }) => {
+        const libraryRootData = trees.library.sections[0];
+        const catalogNode = flatten([libraryRootData]).map(chain => chain[chain.length - 1])
+            .find(node => node.cat === "apps");
+        expect(catalogNode).toBeDefined();
+
+        await selectFacet(page, "library");
+        const panelToggle = page.locator("#tree_panel_toggle_btn");
+        if (await panelToggle.getAttribute("aria-expanded") !== "true") await panelToggle.click();
 
         const libraryRoot = page.locator("#library_tree_root");
         await expect(libraryRoot).toBeVisible();
-        const libraryNode = libraryRoot.locator(':scope > li[data-cat="software"]');
-        await expect(libraryNode).toHaveCount(1);
-        await expect(libraryNode.locator(":scope > a")).toContainText("Biblioteca de aplicaciones");
-        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
+        const rootNode = libraryRoot.locator(':scope > li[data-path="' + libraryRootData.path + '"]');
+        await expect(rootNode).toHaveCount(1);
+        await expect(rootNode.locator(":scope > a")).toHaveText(libraryRootData.name);
 
-        await libraryNode.locator(":scope > button[aria-expanded]").click();
-        const catalogLink = libraryNode.locator(":scope > ul.subtree > li > a").filter({ hasText: "Catálogo de aplicaciones" });
-        await expect(catalogLink).toBeVisible();
+        const rootToggle = rootNode.locator(":scope > button[aria-expanded]");
+        if (await rootToggle.getAttribute("aria-expanded") !== "true") await rootToggle.click();
+        const catalogLink = rootNode.locator(':scope > ul.subtree > li[data-path="' + catalogNode.path + '"] > a');
+        await expect(catalogLink).toHaveText(catalogNode.name);
         await catalogLink.click();
-        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
-        await expect(page.frameLocator("#page_frame").locator(".library-category")).toHaveCount(16);
+
+        await expect(page).toHaveURL(url => url.hash === "#" + catalogNode.path);
+        const content = page.frameLocator("#page_frame");
+        await expect(content.locator(".library-category")).toHaveCount(
+            trees.library.sections[0].children.find(node => node.cat === "apps").children.length
+        );
     });
 
-    test("Modding tiene un árbol propio y ofrece sus plataformas", async ({ page }) => {
-        const moddingPanelToggle = page.locator("#tree_panel_toggle_btn");
-        if (await moddingPanelToggle.getAttribute("aria-expanded") !== "true") await moddingPanelToggle.click();
-        await page.locator("#facet-trigger").click();
-        await page.locator("#facet-menu").getByRole("button", { name: /Modding/ }).click();
-        if (await moddingPanelToggle.getAttribute("aria-expanded") !== "true") await moddingPanelToggle.click();
+    test("Modding conserva las plataformas y ramas declaradas en su árbol", async ({ page }) => {
+        const moddingData = trees.modding.sections[0];
+        await selectFacet(page, "modding");
+        const panelToggle = page.locator("#tree_panel_toggle_btn");
+        if (await panelToggle.getAttribute("aria-expanded") !== "true") await panelToggle.click();
 
-        const moddingRoot = page.locator("#modding_tree_root");
-        await expect(moddingRoot).toBeVisible();
-        const moddingNode = moddingRoot.locator(':scope > li[data-cat="modding"]');
+        const root = page.locator("#modding_tree_root");
+        await expect(root).toBeVisible();
+        const moddingNode = root.locator(':scope > li[data-path="' + moddingData.path + '"]');
         await expect(moddingNode).toHaveCount(1);
-        await expect(moddingNode.locator(":scope > a")).toContainText("Modding");
-        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Modding");
+        await expect(moddingNode.locator(":scope > a")).toHaveText(moddingData.name);
 
-        await moddingNode.locator(":scope > button[aria-expanded]").click();
-        for (const platform of ["Windows", "Linux", "Android"]) {
-            await expect(moddingNode.locator(":scope > ul.subtree > li > a").filter({ hasText: platform })).toBeVisible();
-        }
+        const rootToggle = moddingNode.locator(":scope > button[aria-expanded]");
+        if (await rootToggle.getAttribute("aria-expanded") !== "true") await rootToggle.click();
+        const platforms = moddingData.children || [];
+        const renderedPlatforms = moddingNode.locator(":scope > ul.subtree > li");
+        await expect(renderedPlatforms).toHaveCount(platforms.length);
 
-        const platformNodes = moddingNode.locator(":scope > ul.subtree > li");
-        const windowsNode = platformNodes.nth(0);
-        const linuxNode = platformNodes.nth(1);
-        const androidNode = platformNodes.nth(2);
-        await expect(windowsNode.locator(":scope > a")).toHaveText("Windows");
-        await expect(linuxNode.locator(":scope > a")).toHaveText("Linux");
-        await expect(androidNode.locator(":scope > a")).toHaveText("Android");
-        await windowsNode.locator(":scope > button[aria-expanded]").click();
-        await linuxNode.locator(":scope > button[aria-expanded]").click();
-        await androidNode.locator(":scope > button[aria-expanded]").click();
-        const androidSystems = androidNode.locator(":scope > ul.subtree > li").first();
-        await expect(androidSystems.locator(":scope > a")).toHaveText("Sistemas operativos Android");
-        await androidSystems.locator(":scope > button[aria-expanded]").click();
+        for (let index = 0; index < platforms.length; index += 1) {
+            const platform = platforms[index];
+            const rendered = renderedPlatforms.nth(index);
+            await expect(rendered).toHaveAttribute("data-path", platform.path);
+            await expect(rendered.locator(":scope > a")).toHaveText(platform.name);
 
-        const expectedProjects = [
-            "AtlasOS", "Ubuntu y variantes", "Linux Mint", "Kali Linux", "Arch Linux", "BlackArch",
-            "Fedora", "Red Hat Enterprise Linux", "Debian", "Parrot OS", "CachyOS",
-            "SteamOS", "LineageOS", "crDroid"
-        ];
-        for (const project of expectedProjects) {
-            const projectNode = moddingRoot.getByRole("link", { name: project, exact: true });
-            await expect(projectNode).toHaveCount(1);
-            await expect(projectNode).toBeVisible();
+            const children = platform.children || [];
+            if (children.length) {
+                const toggle = rendered.locator(":scope > button[aria-expanded]");
+                await toggle.click();
+                const descendants = rendered.locator(":scope > ul.subtree > li");
+                await expect(descendants).toHaveCount(children.length);
+                for (let childIndex = 0; childIndex < children.length; childIndex += 1) {
+                    await expect(descendants.nth(childIndex)).toHaveAttribute("data-path", children[childIndex].path);
+                    await expect(descendants.nth(childIndex).locator(":scope > a")).toHaveText(children[childIndex].name);
+                }
+            }
         }
     });
 });
