@@ -19,6 +19,7 @@ function findApplicationGlossaryOccurrence() {
     for (const application of applicationAudit.applications) {
         const html = fs.readFileSync(path.join(projectRoot, application.path), "utf8");
         const visibleText = html
+            .replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, " ")
             .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
             .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
             .replace(/<[^>]*>/g, " ")
