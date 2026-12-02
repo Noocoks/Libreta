@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "policy": "free-functional-tier",
   "applications": [
     {
@@ -29,8 +29,12 @@
         "https://netbeans.apache.org/front/main/download/",
         "https://github.com/apache/netbeans/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Licencia principal Apache-2.0 confirmada en LICENSE del repositorio oficial; el propio archivo remite a licenseinfo.xml para ficheros con licencias distintas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/apache/netbeans"
     },
     {
       "id": "audacity",
@@ -44,8 +48,12 @@
         "https://manual.audacityteam.org/",
         "https://github.com/audacity/audacity/blob/master/LICENSE.txt"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El proyecto declara GPLv3 como licencia de Audacity; el repositorio documenta excepciones y componentes de terceros, incluidos ficheros GPLv2-or-later y bibliotecas en au3/lib-src. SPDX describe la licencia principal, no cada dependencia.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/audacity/audacity"
     },
     {
       "id": "autohotkey",
@@ -59,8 +67,12 @@
         "https://www.autohotkey.com/docs/v2/",
         "https://github.com/AutoHotkey/AutoHotkey/releases"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "GitHub y el repositorio oficial identifican GPL-2.0 para AutoHotkey; verificación limitada al proyecto principal.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-only",
+      "licenseRepository": "https://github.com/AutoHotkey/AutoHotkey"
     },
     {
       "id": "autoruns",
@@ -140,8 +152,12 @@
         "https://github.com/BCUninstaller/Bulk-Crap-Uninstaller",
         "https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/blob/master/README.md"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "La web oficial y el README del proyecto declaran Apache License 2.0 y uso gratuito también en entornos comerciales.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/BCUninstaller/Bulk-Crap-Uninstaller"
     },
     {
       "id": "bulk-rename-utility",
@@ -169,8 +185,12 @@
         "https://github.com/chidiwilliams/buzz/blob/main/README.md",
         "https://github.com/chidiwilliams/buzz/blob/main/docs/docs/faq.md"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial identifica MIT; pyproject.toml también declara MIT. Modelos y dependencias de Whisper/Hugging Face pueden tener condiciones independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/chidiwilliams/buzz"
     },
     {
       "id": "capframex",
@@ -183,8 +203,12 @@
         "https://github.com/CXWorld/CapFrameX/releases",
         "https://github.com/CXWorld/CapFrameX/blob/master/README.md"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial declara MIT para CapFrameX; su LICENSE incluye avisos y licencias adicionales de componentes distribuidos, que no quedan cubiertos por el SPDX principal.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/CXWorld/CapFrameX"
     },
     {
       "id": "cpu-z",
@@ -296,8 +320,12 @@
         "https://github.com/sabrogden/Ditto",
         "https://github.com/sabrogden/Ditto/blob/master/ReadMe.md"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "GitHub identifica GPL-3.0 para el repositorio oficial de Ditto; el README describe distribución gratuita y uso local.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/sabrogden/Ditto"
     },
     {
       "id": "docker-desktop",
@@ -380,10 +408,13 @@
       "sources": [
         "https://github.com/Rem0o/FanControl.Releases",
         "https://github.com/Rem0o/FanControl.Releases/releases",
-        "https://github.com/Rem0o/FanControl.Releases/blob/master/README.md"
+        "https://github.com/Rem0o/FanControl.Releases/blob/master/README.md",
+        "https://github.com/Rem0o/FanControl.Releases/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El acuerdo de licencia del repositorio oficial confirma software propietario y uso gratuito limitado a fines personales y no comerciales; no permite redistribuirlo ni modificarlo. No se asigna SPDX porque la licencia es propia.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free"
     },
     {
       "id": "files",
@@ -639,8 +670,12 @@
         "https://docs.krita.org/",
         "https://apps.kde.org/krita/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "La página oficial de licencia declara GPLv3 para Krita; partes y bibliotecas de terceros pueden utilizar licencias más permisivas. Las builds de tiendas pueden ser de pago como apoyo, sin cambiar la licencia del código.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/KDE/krita"
     },
     {
       "id": "libreoffice",
@@ -769,8 +804,12 @@
         "https://mixxx.org/download/",
         "https://manual.mixxx.org/"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El README y LICENSE oficiales identifican GNU GPL versión 2 o posterior; bibliotecas, skins y componentes distribuidos pueden tener avisos propios.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": "https://github.com/mixxxdj/mixxx"
     },
     {
       "id": "msi-afterburner",
