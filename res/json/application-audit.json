@@ -708,7 +708,8 @@
         "https://www.libreoffice.org/",
         "https://www.libreoffice.org/licenses/",
         "https://www.libreoffice.org/system-requirements/",
-        "https://documentation.libreoffice.org/"
+        "https://documentation.libreoffice.org/",
+        "https://github.com/LibreOffice/core"
       ],
       "note": "The Document Foundation declara MPL-2.0 como licencia de LibreOffice y advierte que el producto incluye código de terceros bajo diversas licencias. La contribución al proyecto se licencia conjuntamente bajo MPL-2.0 y LGPL-3.0-or-later.",
       "licenseStatus": "verified",
