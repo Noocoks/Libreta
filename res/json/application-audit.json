@@ -438,8 +438,12 @@
         "https://files.community/docs/",
         "https://github.com/files-community/Files/blob/main/LICENSE-MIT"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "La metadata y LICENSE-MIT del repositorio oficial identifican MIT como licencia principal; algunos componentes distribuidos mantienen licencias propias, incluida MPL.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/files-community/Files"
     },
     {
       "id": "firefox",
@@ -1271,10 +1275,15 @@
         "https://responsively.app/",
         "https://github.com/responsively-org/responsively-app",
         "https://github.com/responsively-org/responsively-app-releases",
-        "https://github.com/responsively-org/responsively-app/blob/master/LICENSE"
+        "https://github.com/responsively-org/responsively-app/blob/master/LICENSE",
+        "https://github.com/responsively-org/responsively-app/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El archivo LICENSE del repositorio oficial contiene GNU AGPL versión 3; la referencia SPDX se limita al código principal del proyecto.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0-only",
+      "licenseRepository": "https://github.com/responsively-org/responsively-app"
     },
     {
       "id": "revo-uninstaller",
@@ -1359,10 +1368,15 @@
       "sources": [
         "https://www.screentogif.com/",
         "https://github.com/NickeManarin/ScreenToGif",
-        "https://github.com/NickeManarin/ScreenToGif/releases"
+        "https://github.com/NickeManarin/ScreenToGif/releases",
+        "https://github.com/NickeManarin/ScreenToGif/blob/master/LICENSE.txt"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El archivo LICENSE.txt del repositorio oficial declara Microsoft Public License (MS-PL); no es GPL-3.0, como indicaba anteriormente la ficha.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MS-PL",
+      "licenseRepository": "https://github.com/NickeManarin/ScreenToGif"
     },
     {
       "id": "seelen-ui",
@@ -1373,10 +1387,15 @@
       "sources": [
         "https://github.com/eythaann/Seelen-UI",
         "https://github.com/eythaann/Seelen-UI/releases",
-        "https://github.com/eythaann/Seelen-UI/blob/master/README.md"
+        "https://github.com/eythaann/Seelen-UI/blob/master/README.md",
+        "https://github.com/eythaann/Seelen-UI/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con la documentación oficial; las condiciones de uso y compatibilidad se revisan de nuevo si cambia la versión.",
-      "licenseStatus": "unverified"
+      "note": "El archivo LICENSE del repositorio oficial contiene GNU AGPL versión 3; la referencia SPDX se limita al proyecto principal.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0-only",
+      "licenseRepository": "https://github.com/eythaann/Seelen-UI"
     },
     {
       "id": "sharex",
@@ -1498,10 +1517,15 @@
       "sources": [
         "https://github.com/TheJoeFin/Text-Grab",
         "https://github.com/TheJoeFin/Text-Grab/releases",
-        "https://github.com/TheJoeFin/Text-Grab/blob/main/README.md"
+        "https://github.com/TheJoeFin/Text-Grab/blob/main/README.md",
+        "https://github.com/TheJoeFin/Text-Grab/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El archivo LICENSE del repositorio oficial declara MIT para Text Grab.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/TheJoeFin/Text-Grab"
     },
     {
       "id": "translucenttb",
@@ -1512,10 +1536,15 @@
       "sources": [
         "https://github.com/TranslucentTB/TranslucentTB",
         "https://github.com/TranslucentTB/TranslucentTB/releases",
-        "https://translucenttb.io/"
+        "https://translucenttb.io/",
+        "https://github.com/TranslucentTB/TranslucentTB/blob/release/LICENSE.md"
       ],
-      "note": "Datos contrastados con la documentación oficial; las condiciones de uso y compatibilidad se revisan de nuevo si cambia la versión.",
-      "licenseStatus": "unverified"
+      "note": "El archivo LICENSE.md de la rama oficial release contiene GNU GPL versión 3, sin cláusula de versiones posteriores.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/TranslucentTB/TranslucentTB"
     },
     {
       "id": "twinkle-tray",
