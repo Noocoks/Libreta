@@ -12,6 +12,7 @@ Versión consultada: SPDX License List 3.28.0 (20-02-2026).
 | Nombre | Identificador SPDX | Uso orientativo |
 | --- | --- | --- |
 | MIT License | `MIT` | Permisiva, con aviso de copyright y licencia. |
+| Microsoft Public License | `MS-PL` | Permisiva, con condiciones de distribución y uso de contribuciones. |
 | Apache License 2.0 | `Apache-2.0` | Permisiva; incluye condiciones expresas sobre patentes. |
 | BSD 2-Clause | `BSD-2-Clause` | Permisiva, con dos cláusulas. |
 | BSD 3-Clause | `BSD-3-Clause` | Permisiva, con cláusula adicional de no promoción. |
