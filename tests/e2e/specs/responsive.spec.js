@@ -86,3 +86,44 @@ test("los controles principales tienen nombres accesibles y se alcanzan con tecl
     await expect(page.locator("#facet-trigger")).toHaveAttribute("aria-haspopup", "dialog");
     await expect(page.locator("#facet-menu")).toHaveAttribute("role", "dialog");
 });
+
+
+test("la portada mantiene las tarjetas del hero dentro de la órbita en móviles pequeños", async ({ page }) => {
+    for (const width of [320, 360, 375, 380, 390, 600]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto("index.html");
+        await expect(page.locator(".home-visual")).toBeVisible();
+
+        const layout = await page.evaluate(() => {
+            const visual = document.querySelector(".home-visual").getBoundingClientRect();
+            const cards = Array.from(document.querySelectorAll(".home-visual-card")).map(element => {
+                const rect = element.getBoundingClientRect();
+                return {
+                    left: rect.left,
+                    right: rect.right,
+                    top: rect.top,
+                    bottom: rect.bottom
+                };
+            });
+            return {
+                viewport: document.documentElement.clientWidth,
+                document: document.documentElement.scrollWidth,
+                visual: { left: visual.left, right: visual.right },
+                cards
+            };
+        });
+
+        expect(layout.document).toBeLessThanOrEqual(layout.viewport);
+        for (const card of layout.cards) {
+            expect(card.left).toBeGreaterThanOrEqual(0);
+            expect(card.right).toBeLessThanOrEqual(layout.viewport);
+        }
+
+        for (const [leftIndex, rightIndex] of [[0, 1], [2, 3]]) {
+            const left = layout.cards[leftIndex];
+            const right = layout.cards[rightIndex];
+            expect(left.right).toBeLessThanOrEqual(right.left + 1);
+        }
+    }
+});
+
