@@ -669,14 +669,15 @@
       "sources": [
         "https://apps.kde.org/kdeconnect/",
         "https://userbase.kde.org/KDEConnect",
-        "https://invent.kde.org/network/kdeconnect-kde"
+        "https://invent.kde.org/network/kdeconnect-kde",
+        "https://github.com/KDE/kdeconnect-kde"
       ],
       "note": "La ficha oficial de KDE identifica GPL-2.0+ (GPL-2.0-or-later) para KDE Connect. Los componentes y dependencias de terceros pueden mantener avisos de licencia propios.",
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
       "licenseSpdx": "GPL-2.0-or-later",
-      "licenseRepository": "https://invent.kde.org/network/kdeconnect-kde"
+      "licenseRepository": "https://github.com/KDE/kdeconnect-kde"
     },
     {
       "id": "kdenlive",
@@ -1643,14 +1644,15 @@
         "https://winscp.net/eng/docs/protocols",
         "https://winscp.net/eng/docs/security",
         "https://sourceforge.net/p/winscp/code/HEAD/tree/",
-        "https://winscp.net/eng/docs/license"
+        "https://winscp.net/eng/docs/license",
+        "https://github.com/winscp/winscp"
       ],
       "note": "WinSCP se distribuye bajo GPL versión 3 o posterior. El sitio oficial aclara que el paquete de instalación, el conjunto de iconos y el ensamblado .NET tienen licencias separadas; no deben atribuirse automáticamente a la GPL principal.",
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
       "licenseSpdx": "GPL-3.0-or-later",
-      "licenseRepository": "https://sourceforge.net/p/winscp/code/HEAD/tree/"
+      "licenseRepository": "https://github.com/winscp/winscp"
     },
     {
       "id": "winstep-nexus-dock",
