@@ -316,6 +316,34 @@ test.describe("Selector de facetas", () => {
         await expect(library.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("verified")));
     });
 
+    test("la Biblioteca muestra licencia y modelo económico desde el inventario central", async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        await chooseFacet(page, /Biblioteca de aplicaciones/);
+        await openApplicationCatalog(page);
+
+        const library = page.frameLocator("#page_frame");
+        const blender = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Blender$/ }) });
+        const steam = library.locator("[data-app-card]").filter({ has: library.locator(".library-card-title", { hasText: /^Steam$/ }) });
+        const blenderMeta = blender.locator("[data-license-summary]");
+        const steamMeta = steam.locator("[data-license-summary]");
+
+        await expect(blenderMeta).toBeVisible({ timeout: 20000 });
+        await expect(blenderMeta).toHaveAttribute("data-license-type", "open-source");
+        await expect(blenderMeta).toHaveAttribute("data-pricing-model", "free");
+        await expect(blenderMeta).toHaveAttribute("data-license-status", "verified");
+        await expect(blenderMeta).toContainText("Código abierto");
+        await expect(blenderMeta).toContainText("Gratuito");
+        await expect(blenderMeta).toContainText("GPL-3.0-or-later");
+
+        await expect(steamMeta).toBeVisible();
+        await expect(steamMeta).toHaveAttribute("data-license-type", "proprietary");
+        await expect(steamMeta).toHaveAttribute("data-pricing-model", "free");
+        await expect(steamMeta).toContainText("Propietaria");
+        await expect(steamMeta).toContainText("Gratuito");
+    });
+
     test("los filtros de la Biblioteca se adaptan a móvil, tablet y escritorio", async ({ page }) => {
         // Cargar el catálogo una sola vez: repetir toda la navegación para cada
         // viewport vuelve a descargar los iconos del catálogo y hace expirar el timeout
