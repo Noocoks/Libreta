@@ -108,8 +108,8 @@ test.describe("Navegación principal", () => {
             });
             return values;
         });
-        expect(icons.library).not.toBe("none");
-        expect(icons.modding).not.toBe("none");
+        expect(icons.library).toContain("📚");
+        expect(icons.modding).toContain("🥷");
         expect(icons.windows).toContain("win.svg");
         expect(icons.linux).toContain("lnx.svg");
         expect(icons.android).toContain("andr.svg");
