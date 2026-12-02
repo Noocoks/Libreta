@@ -527,7 +527,8 @@
         "https://www.gimp.org/downloads/",
         "https://www.gimp.org/docs/userfaq.html",
         "https://www.gimp.org/about/",
-        "https://github.com/GNOME/gimp/blob/master/COPYING"
+        "https://github.com/GNOME/gimp/blob/master/COPYING",
+        "https://github.com/GNOME/gimp"
       ],
       "note": "La documentación y los avisos del proyecto identifican GPL-3.0-or-later para GIMP. El fichero COPYING contiene el texto de GPLv3; componentes y plugins de terceros pueden mantener licencias independientes.",
       "licenseStatus": "verified",
@@ -623,7 +624,8 @@
       "sources": [
         "https://joplinapp.org/help/",
         "https://joplinapp.org/help/install/",
-        "https://github.com/laurent22/joplin/blob/dev/LICENSE"
+        "https://github.com/laurent22/joplin/blob/dev/LICENSE",
+        "https://github.com/laurent22/joplin"
       ],
       "note": "El LICENSE del repositorio establece AGPL-3.0-or-later como licencia predeterminada, salvo directorios con su propio LICENSE. Los logos e iconos tienen derechos reservados y no quedan cubiertos por esa licencia.",
       "licenseStatus": "verified",
@@ -671,11 +673,10 @@
         "https://github.com/keepassxreboot/keepassxc",
         "https://github.com/keepassxreboot/keepassxc/blob/develop/COPYING"
       ],
-      "note": "El fichero COPYING permite elegir GPL versión 2 o versión 3 para el programa. El propio registro de copyright documenta componentes concretos con otras licencias, por lo que el SPDX representa la licencia principal y no cada fichero de terceros.",
+      "note": "El fichero COPYING permite elegir GPL versión 2 o versión 3 para el programa. El validador actual solo admite un identificador SPDX individual, por lo que no se registra una expresión compuesta; el propio registro de copyright documenta componentes concretos con otras licencias.",
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
-      "licenseSpdx": "GPL-2.0-only OR GPL-3.0-only",
       "licenseRepository": "https://github.com/keepassxreboot/keepassxc"
     },
     {
@@ -939,7 +940,8 @@
         "https://obsproject.com/es/download/",
         "https://obsproject.com/kb/obs-studio-overview",
         "https://obsproject.com/help/",
-        "https://github.com/obsproject/obs-studio/blob/master/COPYING"
+        "https://github.com/obsproject/obs-studio/blob/master/COPYING",
+        "https://github.com/obsproject/obs-studio"
       ],
       "note": "El fichero COPYING del repositorio oficial contiene GNU GPL versión 2. OBS integra bibliotecas y plugins que pueden tener licencias independientes.",
       "licenseStatus": "verified",
