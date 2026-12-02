@@ -796,7 +796,26 @@ function loadTree() {
         });
     }).concat([glossaryPromise])).then(function (results) {
         updateGlossaryArticlePaths(results[3]);
-        treeData = { title: "Libreta", sections: [{ name: "Libreta", path: HOME_PATH, children: results[0].sections.concat(results[1].sections, results[2].sections) }] };
+        var dictionaryNode = {
+            name: "Diccionario",
+            cat: "dictionary",
+            path: "subpags/diccionario/index.html",
+            children: results[3] && Array.isArray(results[3].concepts) ? results[3].concepts.filter(function (item) {
+                return item && item.level >= 2 && typeof item.term === "string" &&
+                    typeof item.path === "string" && glossaryArticlePaths.indexOf(item.path) !== -1 &&
+                    item.path !== "subpags/diccionario/index.html";
+            }).map(function (item) {
+                return { name: item.term, path: item.path };
+            }) : []
+        };
+        treeData = {
+            title: "Libreta",
+            sections: [{
+                name: "Libreta",
+                path: HOME_PATH,
+                children: results[0].sections.concat(results[1].sections, results[2].sections, [dictionaryNode])
+            }]
+        };
         // Publicar el estado ready solo cuando los tres árboles estén montados.
         initTreeState(getActiveTreeRoot());
         loadRecentPages();
@@ -1051,6 +1070,7 @@ function filterTreeNode(li, search) {
 ============================== */
 
 function collectAllowedPaths(nodes, result) {
+    var isRootCall = !result;
     result = result || [];
     if (!Array.isArray(nodes)) return result;
     nodes.forEach(function (node) {
@@ -1061,8 +1081,8 @@ function collectAllowedPaths(nodes, result) {
         }
         if (node && Array.isArray(node.children)) collectAllowedPaths(node.children, result);
     });
-    glossaryArticlePaths.forEach(function (path) { result.push(path); });
-    return result;
+    if (isRootCall) glossaryArticlePaths.forEach(function (path) { result.push(path); });
+    return isRootCall ? Array.from(new Set(result)) : result;
 }
 
 function findNodePath(
