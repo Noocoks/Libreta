@@ -78,6 +78,18 @@ No es un manual cerrado ni un catálogo comercial. El contenido evoluciona con e
 - **Responsive:** interfaz adaptable a escritorio, tablet y móvil.
 - **Sin dependencias innecesarias:** no se introduce una plataforma compleja cuando una solución estática resuelve el problema.
 
+### Regla de oro: FRP
+
+**Fácil, Rápido y Práctico.** La regla que guía las decisiones de diseño y desarrollo de Libreta.
+
+FRP no significa hacer las cosas deprisa, de cualquier manera o con calidad mediocre. Significa conseguir resultados excelentes sin añadir complejidad innecesaria:
+
+- **Fácil:** soluciones claras para quien desarrolla y sencillas de entender para quien utiliza Libreta, aunque no tenga conocimientos técnicos.
+- **Rápido:** procesos directos, herramientas adecuadas y automatización útil; evitar pasos y trabajo que no aportan valor.
+- **Práctico:** centrarse en necesidades reales, elegir la solución más simple que cumpla bien el objetivo y mantenerla fácil de evolucionar.
+
+La meta es que Libreta sea espectacular por lo que ofrece y por cómo funciona, no por lo complicada que sea su implementación. **Si dos soluciones consiguen el mismo resultado, preferimos la más sencilla de desarrollar, mantener y utilizar.**
+
 ## 02 / EXPLORAR EL CONTENIDO
 
 La información se organiza en árboles y espacios especializados para que cada área pueda crecer sin mezclar contenidos que cumplen funciones distintas.
