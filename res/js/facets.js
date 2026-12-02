@@ -21,7 +21,6 @@
     var glossary = null;
     var glossaryPromise = null;
     var dictionaryUpdate = null;
-    var facetSearchValues = { index: "", dictionary: "", library: "", modding: "" };
     var sharedSearch = document.getElementById("tree_search");
     var treeControls = document.querySelector(".index-controls");
     var searchPanel = document.querySelector(".index-search");
@@ -282,11 +281,6 @@
 
     function setFacet(name, remember) {
         if (!Object.prototype.hasOwnProperty.call(labels, name)) return;
-        var changed = active !== name;
-        if (sharedSearch && changed) {
-            facetSearchValues[active] = sharedSearch.value;
-            sharedSearch.value = facetSearchValues[name] || "";
-        }
         active = name;
         if (treeControls) treeControls.hidden = name === "dictionary";
         if (sharedSearch) {
