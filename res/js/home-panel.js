@@ -9,7 +9,7 @@
         if (!button) return;
         var path = button.getAttribute("data-path");
         if (!path || path.length > 240) return;
-        window.parent.postMessage({ type: "navigate-path", path: path }, "*");
+        if (window.parent === window) { window.location.href = new URL("/Libreta/" + path, window.location.origin).href; } else { window.parent.postMessage({ type: "navigate-path", path: path }, "*"); }
     });
 
     window.addEventListener("message", function (event) {
@@ -36,7 +36,7 @@
             button.className = "home-panel-recent-link";
             button.textContent = entry.title;
             button.addEventListener("click", function () {
-                window.parent.postMessage({ type: "navigate-path", path: entry.path }, "*");
+                if (window.parent === window) { window.location.href = new URL("/Libreta/" + entry.path, window.location.origin).href; } else { window.parent.postMessage({ type: "navigate-path", path: entry.path }, "*"); }
             });
             item.appendChild(button);
             list.appendChild(item);
