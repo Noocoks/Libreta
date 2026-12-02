@@ -88,7 +88,7 @@ function loadRecentPages() {
             if (parsed && parsed.version === 1 && Array.isArray(parsed.items)) {
                 var allowed = collectAllowedPaths(treeData.sections);
                 parsed.items.forEach(function (entry) {
-                    if (!entry || typeof entry.path !== "string" ||
+                    if (!entry || typeof entry.path !== "string" || entry.path === HOME_PATH ||
                         allowed.indexOf(entry.path) === -1 ||
                         recentPages.some(function (item) { return item.path === entry.path; })) return;
                     var node = findTreeNode(treeData.sections, entry.path);
