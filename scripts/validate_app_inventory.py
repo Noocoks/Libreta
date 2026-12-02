@@ -14,7 +14,7 @@ else:
     from validate_catalog import CatalogParser
 
 ROOT = Path(__file__).resolve().parent.parent
-CATALOG = "subpags/software/apps/index.html"
+CATALOG = "subpags/software/index.html"
 INVENTORY = "images/apps/INVENTORY.md"
 ICON_MAP = re.compile(r'var icons\s*=\s*\{([^}]+)\}', re.S)
 ICON_ENTRY = re.compile(r'"([a-z0-9-]+)"\s*:\s*"([a-z0-9-]+)"')
@@ -38,7 +38,7 @@ def validate_inventory(root: Path = ROOT) -> tuple[list[str], list[str]]:
     actual = {}
     for card in parser.cards:
         href = card.get("href", "")
-        match = re.fullmatch(r"\./([a-z0-9-]+)\.html", href)
+        match = re.fullmatch(r"\./apps/([a-z0-9-]+)\.html", href)
         if not match:
             errors.append(f"Enlace no válido para inventario: {href!r}")
             continue
