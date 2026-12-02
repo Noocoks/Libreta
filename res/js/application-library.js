@@ -433,7 +433,7 @@ top.prepend(image);
         var title = card.querySelector(".library-card-title");
         var link = card.querySelector(".library-card-link");
         if (!title || !link || card.querySelector(".library-card-logo")) return;
-        var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\\.html?$/i, "");
+        var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\.html?$/i, "");
         var aliases = { "7-zip":"7zip", "apache-netbeans":"apachenetbeanside", "davinci-resolve":"davinciresolve", "dbeaver-community":"dbeaver", "docker-desktop":"docker", "epic-games-store":"epicgames", "heroic-games-launcher":"heroic", "kde-connect":"kdeconnect", "obs-studio":"obsstudio" };
         var asset = aliases[slug] || slug;
         var extensions = ["svg", "png", "ico", "webp", "gif"];
