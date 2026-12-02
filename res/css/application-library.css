@@ -71,3 +71,70 @@
  .library-grid{grid-template-columns:minmax(0,1fr)}
  .library-card{padding:.85rem}
 }
+
+
+/* Renovación visual de fichas y categorías. */
+.application-detail-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .55rem;
+    padding: clamp(1.35rem, 3vw, 2.4rem);
+    margin: 1.2rem 0 1.6rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-bright);
+    border-radius: 14px;
+    background: linear-gradient(125deg, rgba(125, 18, 42, .16), rgba(15, 19, 24, .96) 58%);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .18);
+}
+.application-detail-hero h1 { margin: .15rem 0 .35rem; letter-spacing: -.035em; }
+.application-detail-logo {
+    display: block;
+    width: clamp(64px, 9vw, 88px);
+    height: clamp(64px, 9vw, 88px);
+    object-fit: contain;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: rgba(255,255,255,.045);
+    margin-bottom: .35rem;
+}
+.application-detail-section {
+    margin: 1rem 0;
+    padding: clamp(1rem, 2.4vw, 1.45rem);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(255,255,255,.025), rgba(10,13,17,.42));
+}
+.application-detail-section h2 {
+    margin-top: 0;
+    padding-bottom: .55rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+.application-detail-section p,
+.application-detail-section li { line-height: 1.75; }
+.application-detail-section a { color: var(--accent-bright); text-decoration: underline; text-underline-offset: 3px; }
+.application-detail-section ul { padding-left: 1.35rem; }
+.application-review-note {
+    padding: .9rem 1rem;
+    border-left: 3px solid var(--muted);
+    border-radius: 0 8px 8px 0;
+    background: rgba(255,255,255,.035);
+    color: var(--muted);
+    font-size: .9rem;
+}
+.category-hero h1::before {
+    content: var(--icon);
+    display: inline-block;
+    margin-right: .55em;
+    font-size: .82em;
+    vertical-align: .04em;
+}
+.library-card-category { display: none !important; }
+.library-index a { display: inline-flex; align-items: center; gap: .5rem; }
+@media (max-width: 600px) {
+    .application-detail-hero { padding: 1.1rem; }
+    .application-detail-section { padding: .95rem; }
+    .application-detail-logo { width: 62px; height: 62px; }
+}
