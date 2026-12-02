@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CATALOG = "subpags/software/apps/index.html"
+CATALOG = "subpags/software/index.html"
 ICON_MAP = re.compile(r'var icons\s*=\s*\{([^}]+)\}', re.S)
 ICON_ENTRY = re.compile(r'"([a-z0-9-]+)"\s*:\s*"([a-z0-9-]+)"')
 ICON_EXTENSIONS = re.compile(r'var iconExtensions\s*=\s*\{([^}]+)\}', re.S)
@@ -279,7 +279,7 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
         if href in hrefs:
             errors.append(f"Enlace de ficha duplicado: {href}.")
         hrefs.add(href)
-        target = (root / "subpags/software/apps" / href[2:]).resolve()
+        target = (root / "subpags/software/apps" / href[len("./apps/"):]).resolve()
         try:
             target.relative_to(root.resolve())
         except ValueError:
@@ -299,7 +299,7 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
         return found
 
     tree_apps = set(walk(tree.get("sections", [])))
-    catalog_apps = {"subpags/software/apps/" + href[2:] for href in hrefs}
+    catalog_apps = {"subpags/software/apps/" + href[len("./apps/"):] for href in hrefs}
     if catalog_apps != tree_apps:
         missing_tree = sorted(catalog_apps - tree_apps)
         missing_catalog = sorted(tree_apps - catalog_apps)
@@ -312,8 +312,8 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
         errors.append("El catálogo no puede quedarse sin aplicaciones.")
 
     software_section = next((item for item in tree.get("sections", []) if item.get("cat") == "software"), {})
-    apps_section = next((item for item in software_section.get("children", []) if item.get("cat") == "apps"), {})
-    for category in apps_section.get("children", []):
+    categories = [item for item in software_section.get("children", []) if item.get("cat") != "apps"]
+    for category in categories:
         category_path = category.get("path")
         if not isinstance(category_path, str):
             errors.append(f"Categoría sin ruta: {category.get('name')!r}.")
