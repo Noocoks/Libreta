@@ -31,6 +31,56 @@ test.describe("Navegación principal", () => {
         await expect(page.locator("#page_frame")).toBeVisible();
     });
 
+    test("el iframe abre un panel inicial útil y permite retomar páginas", async ({ page }) => {
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        const content = page.frameLocator("#page_frame");
+        await expect(content.locator("#home-title")).toHaveText("Libreta");
+        await expect(content.locator(".home-panel-card")).toHaveCount(4);
+        await expect(content.locator("#auto-breadcrumb")).toHaveCount(0);
+
+        await content.getByRole("button", { name: /Biblioteca/ }).click();
+        await expect(page).toHaveURL(/#subpags\/software\/index\.html$/);
+        await expect(content.locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
+        await expect(content.locator("#auto-breadcrumb")).toContainText("Libreta");
+
+        await content.locator("#auto-breadcrumb a").first().click();
+        await expect(content.locator("#home-title")).toHaveText("Libreta");
+        await expect(content.locator("#home-recent-list")).toContainText("Biblioteca de aplicaciones");
+    });
+
+    test("una URL directa de ficha resuelve una única ruta y sitúa el logo junto al título", async ({ page }) => {
+        await page.goto("wiki.html#subpags/software/apps/blender.html");
+        await expectTreeReady(page);
+        const content = page.frameLocator("#page_frame");
+        await expect(content.locator(".application-detail-hero h1")).toHaveText("Blender");
+        await expect(content.locator("main.application-detail > #auto-breadcrumb")).toHaveCount(1);
+        await expect(content.locator(".application-breadcrumb")).toHaveCount(0);
+        await expect(content.locator(".application-detail-hero h1 .application-detail-logo")).toBeVisible();
+        await expect(content.locator("#auto-breadcrumb")).toContainText("Libreta");
+        await expect(content.locator("#auto-breadcrumb")).toContainText("Biblioteca de aplicaciones");
+        await expect(content.locator("#auto-breadcrumb")).toContainText("Diseño, ilustración y creación visual");
+    });
+
+    test("las variantes de árbol muestran iconos propios para los tres sistemas de Modding", async ({ page }) => {
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        const trigger = page.locator("#facet-trigger");
+        await trigger.click();
+        await page.getByRole("button", { name: /Modding/ }).click();
+        const icons = await page.locator("#modding_tree_root").evaluate((root) => {
+            const values = {};
+            ["windows", "linux", "android"].forEach((name) => {
+                const item = root.querySelector('[data-cat="modding-' + name + '"]');
+                values[name] = item ? getComputedStyle(item.querySelector(":scope > a"), "::before").backgroundImage : "";
+            });
+            return values;
+        });
+        expect(icons.windows).toContain("win.svg");
+        expect(icons.linux).toContain("lnx.svg");
+        expect(icons.android).toContain("andr.svg");
+    });
+
     test("el árbol navega a una página y genera sus migas de pan", async ({ page }) => {
         await page.goto("wiki.html");
         await openIndex(page);
