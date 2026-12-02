@@ -596,6 +596,8 @@ function createTreeNode(item) {
     if (item.cat) {
         li.dataset.cat = item.cat;
     }
+    // Expone la identidad de ruta para pruebas y automatizaciones sin depender del texto visible.
+    li.dataset.path = item.path;
 
     if (item.children && item.children.length) {
 
