@@ -525,8 +525,9 @@
         width: calc(100% - 28px);
     }
 
+    /* Dos tarjetas deben caber en la órbita sin solaparse en móviles estrechos. */
     .home-visual-card {
-        width: 135px;
+        width: clamp(104px, calc((100% - 24px) / 2), 135px);
     }
 
     .home-visual-card--top,
