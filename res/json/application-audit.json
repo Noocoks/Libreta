@@ -106,7 +106,8 @@
         "https://bitwarden.com/help/password-manager-plans/",
         "https://github.com/bitwarden/clients/blob/main/LICENSE.txt",
         "https://github.com/bitwarden/clients/blob/main/LICENSE_GPL.txt",
-        "https://github.com/bitwarden/clients/blob/main/LICENSE_BITWARDEN.txt"
+        "https://github.com/bitwarden/clients/blob/main/LICENSE_BITWARDEN.txt",
+        "https://github.com/bitwarden/clients"
       ],
       "note": "Los clientes principales (Desktop, web, extensiones, móvil y CLI) declaran GPL-3.0. El repositorio separa el directorio bitwarden_license y módulos comerciales bajo Bitwarden License; el SPDX identifica la licencia GPL del código principal, no los módulos comerciales ni el servidor, cuyo repositorio/licencia son distintos.",
       "licenseStatus": "verified",
