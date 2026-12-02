@@ -57,9 +57,10 @@ test.describe("Biblioteca de aplicaciones", () => {
         await licenseType.selectOption("");
         await licenseStatus.selectOption("unverified");
         await expect(page.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("unverified")));
-        await expect(deeplCard).toBeVisible();
+        await expect(deeplCard).toBeHidden();
         await licenseStatus.selectOption("verified");
         await expect(page.locator("#application-results")).toHaveText(resultLabel(licenseStatusCount("verified")));
+        await expect(deeplCard).toBeVisible();
         await licenseStatus.selectOption("");
         await expect(page.locator("#application-filter-status")).toContainText("pendiente de revisión");
 
