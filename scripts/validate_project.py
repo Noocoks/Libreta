@@ -62,8 +62,21 @@ def validate_tree_data(data: object, root: Path | None = None) -> tuple[set[str]
 
     if not isinstance(data, dict):
         return paths, ["tree.json debe contener un objeto JSON."]
-    if set(data) != {"title", "sections"}:
-        errors.append("tree.json solo puede contener las claves 'title' y 'sections'.")
+    if set(data) not in ({"title", "sections"}, {"title", "sections", "startPage"}):
+        errors.append("tree.json solo puede contener las claves 'title', 'sections' y, opcionalmente, 'startPage'.")
+    start_page = data.get("startPage")
+    if start_page is not None:
+        if (not isinstance(start_page, str) or not start_page or
+                start_page.startswith("/") or "\\" in start_page or "%" in start_page or
+                "?" in start_page or "#" in start_page or "//" in start_page or
+                any(part in {"", ".", ".."} for part in start_page.split("/")) or
+                any(not PATH_SEGMENT.fullmatch(part) for part in start_page.split("/")) or
+                not start_page.startswith("subpags/") or not start_page.endswith(".html")):
+            errors.append("startPage no es una ruta canónica permitida.")
+        elif not (root_path / start_page).is_file():
+            errors.append(f"startPage no existe: {start_page}.")
+        else:
+            paths.add(start_page)
     title = data.get("title")
     if not isinstance(title, str) or not title.strip() or len(title) > 100:
         errors.append("title debe ser texto no vacío de hasta 100 caracteres.")
