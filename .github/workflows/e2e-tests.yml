@@ -1,13 +1,14 @@
 name: End-to-end tests
 
 on:
-  # Las PR se validan en cada push de su rama; evita duplicar el evento pull_request.
   push:
     branches:
       - master
       - "security/**"
-      - "ui/**"
-      - "fix/**"
+  pull_request:
+    branches:
+      - master
+      - "security/hardening-2026"
   workflow_dispatch:
 
 permissions: {}
