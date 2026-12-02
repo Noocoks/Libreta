@@ -7,33 +7,43 @@ const { trees } = require("./navigation-data");
  * nunca con cadenas copiadas en los tests.
  */
 async function expectTreeMatchesData(root, nodes, location = "tree") {
-    const rendered = root.locator(":scope > li");
-    await expect(rendered, location).toHaveCount(nodes.length);
-
-    for (let index = 0; index < nodes.length; index += 1) {
-        const expected = nodes[index];
-        const actual = rendered.nth(index);
-        const nodeLocation = location + "[" + index + "]";
-
-        if (typeof expected.cat === "string") {
-            await expect(actual, nodeLocation).toHaveAttribute("data-cat", expected.cat);
-        } else {
-            await expect(actual, nodeLocation).not.toHaveAttribute("data-cat");
+    const actual = await root.evaluate(element => {
+        function read(container) {
+            return Array.from(container.children)
+                .filter(node => node.tagName === "LI")
+                .map(node => {
+                    const link = node.querySelector(":scope > a");
+                    const subtree = node.querySelector(":scope > ul.subtree");
+                    return {
+                        cat: node.hasAttribute("data-cat") ? node.getAttribute("data-cat") : null,
+                        path: node.getAttribute("data-path"),
+                        name: link ? link.textContent.trim() : null,
+                        children: subtree ? read(subtree) : []
+                    };
+                });
         }
-
-        await expect(actual, nodeLocation + " canonical path").toHaveAttribute("data-path", expected.path);
-        await expect(actual.locator(":scope > a"), nodeLocation + " link")
-            .toHaveText(expected.name);
-
-        const children = Array.isArray(expected.children) ? expected.children : [];
-        const subtree = actual.locator(":scope > ul.subtree");
-        if (children.length) {
-            await expect(subtree, nodeLocation + " subtree").toHaveCount(1);
-            await expectTreeMatchesData(subtree, children, nodeLocation + ".children");
-        } else {
-            await expect(subtree, nodeLocation + " unexpected subtree").toHaveCount(0);
-        }
+        return read(element);
+    });
+    const expected = nodes.map(node => ({
+        cat: typeof node.cat === "string" ? node.cat : null,
+        path: node.path,
+        name: node.name,
+        children: Array.isArray(node.children) ? node.children.map(child => ({
+            cat: typeof child.cat === "string" ? child.cat : null,
+            path: child.path,
+            name: child.name,
+            children: child.children || []
+        })) : []
+    }));
+    function normalize(nodes) {
+        return nodes.map(node => ({
+            cat: typeof node.cat === "string" ? node.cat : null,
+            path: node.path,
+            name: node.name,
+            children: normalize(node.children || [])
+        }));
     }
+    expect(actual, location + " debe conservar categorías, rutas, nombres y relaciones").toEqual(normalize(expected));
 }
 
 /** Espera solo a la señal de disponibilidad, sin repetir validaciones costosas. */
