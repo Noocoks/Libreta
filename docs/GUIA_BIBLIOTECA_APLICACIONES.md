@@ -76,6 +76,18 @@ Reglas:
 - Separar licencia, coste, suscripción, telemetría y condiciones del servicio.
 - Si la ficha contiene una afirmación provisional mientras el registro sigue sin verificar, expresarlo claramente y no presentarlo como verificación estructurada completada.
 
+### Uso de los datos en el catálogo
+
+`res/json/application-audit.json` es la fuente estructurada de verdad para licencia, modelo económico, estado de revisión e identificador SPDX. El catálogo no debe mantener una segunda clasificación manual de estos datos.
+
+- Los filtros de tipo de licencia, revisión y modelo económico consumen los campos del registro central.
+- Las tarjetas muestran una síntesis de esos mismos campos y el SPDX cuando existe.
+- La ficha individual conserva su explicación editorial y sus fuentes oficiales; el resumen de la tarjeta no sustituye ese contenido.
+- En la wiki, `facets.js` obtiene los metadatos desde el documento principal y los entrega al catálogo embebido mediante el protocolo `postMessage`. Se mantiene el origen opaco del iframe y no se añade `allow-same-origin`.
+- Si no se puede recuperar el registro o una ficha, la interfaz no debe presentar el dato como verificado. La ausencia de información nunca se interpreta como una licencia propietaria.
+
+Los estilos de la Biblioteca deben conservar el sistema visual existente y probarse en los breakpoints E2E de 320, 390, 768, 1024 y 1366 píxeles. En grids y controles se priorizan `min-width: 0`, columnas `minmax(0, 1fr)` y ajuste de texto para evitar desbordamientos. Una optimización CSS no puede eliminar contenido, estados ni reglas responsive existentes.
+
 ## 6. Contenido mínimo de una ficha
 
 Una ficha debe ayudar a decidir si instalar y utilizar la aplicación. Como mínimo, cubrir cuando sea aplicable:
