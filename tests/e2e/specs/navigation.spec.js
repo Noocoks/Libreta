@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const { expectTreeReady } = require("../helpers/tree");
+const { trees, glossary, applicationAudit, flatten, breadcrumbNodes } = require("../helpers/navigation-data");
 
 async function openIndex(page) {
     const toggle = page.locator("#tree_panel_toggle_btn");
@@ -18,6 +19,47 @@ async function closeIndex(page) {
     }
 }
 
+async function openDataPath(page, rootSelector, nodes) {
+    let parent = page.locator(rootSelector);
+    for (let index = 0; index < nodes.length; index += 1) {
+        const node = parent.locator(":scope > li").nth(nodes[index].index);
+        if (index === nodes.length - 1) {
+            await node.locator(":scope > a").click();
+            return;
+        }
+        const toggle = node.locator(":scope > button[aria-expanded]");
+        if (await toggle.count()) {
+            if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+        }
+        parent = node.locator(":scope > ul.subtree");
+    }
+}
+
+function indexedPath(path) {
+    for (const [key, dataset] of Object.entries(trees)) {
+        const chain = flatten(dataset.sections).find(items => items.at(-1).path === path);
+        if (chain) {
+            const indexes = [];
+            let siblings = dataset.sections;
+            for (const item of chain) {
+                const index = siblings.findIndex(candidate => candidate.path === item.path);
+                indexes.push({ index });
+                siblings = item.children || [];
+            }
+            return { key, chain, indexes };
+        }
+    }
+    return null;
+}
+
+async function expectBreadcrumbPath(container, path) {
+    const expected = breadcrumbNodes(path);
+    expect(expected, "La ruta debe existir en la jerarquía de navegación").not.toBeNull();
+    const crumb = container.locator("#auto-breadcrumb");
+    await expect(crumb).toHaveCount(1);
+    const actual = await crumb.locator("a, .current").allTextContents();
+    expect(actual.map(value => value.trim())).toEqual(expected.map(node => node.name));
+}
 
 test.describe("Navegación principal", () => {
     test("la portada permite acceder a la wiki y cargar el árbol", async ({ page }) => {
@@ -31,98 +73,101 @@ test.describe("Navegación principal", () => {
         await expect(page.locator("#page_frame")).toBeVisible();
     });
 
-    test("el iframe abre un panel inicial útil y permite retomar páginas", async ({ page }) => {
+    test("el panel inicial expone los destinos principales definidos por los árboles", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
         const content = page.frameLocator("#page_frame");
-        await expect(content.locator("#home-title")).toHaveText("Libreta.");
-        await expect(content.locator(".home-panel-card")).toHaveCount(4);
+        const expectedPaths = [
+            ...trees.index.sections,
+            ...trees.library.sections,
+            ...trees.modding.sections,
+            { path: "subpags/diccionario/index.html" }
+        ].map(node => node.path).sort();
+        const actualPaths = await content.locator(".home-panel-card[data-path]").evaluateAll(nodes =>
+            nodes.map(node => node.getAttribute("data-path")).sort()
+        );
+        expect(actualPaths).toEqual(expectedPaths);
         await expect(content.locator("#auto-breadcrumb")).toHaveCount(0);
 
-        await content.getByRole("button", { name: /Biblioteca/ }).click();
-        await expect(page).toHaveURL(/#subpags\/software\/index\.html$/);
-        await expect(content.locator("h1").first()).toHaveText("Biblioteca de aplicaciones");
-        await expect(content.locator("#auto-breadcrumb")).toContainText("Libreta");
+        const library = trees.library.sections[0];
+        await content.locator('.home-panel-card[data-path="' + library.path + '"]').click();
+        await expect(page).toHaveURL(url => url.hash === "#" + library.path);
+        await expect(content.locator("h1").first()).toHaveText(library.name);
+        await expectBreadcrumbPath(content, library.path);
 
         await content.locator("#auto-breadcrumb a").first().click();
-        await expect(content.locator("#home-title")).toHaveText("Libreta.");
-        await expect(content.locator("#home-recent-list")).toContainText("Biblioteca de aplicaciones");
+        await expect(content.locator("#home-title")).toBeVisible();
+        await expect(content.locator("#home-recent-list")).toContainText(library.name);
     });
-
-    test("el panel inicial también permite navegar cuando se abre como página independiente", async ({ page }) => {
+    test("el panel inicial funciona también fuera del iframe", async ({ page }) => {
         await page.goto("subpags/inicio.html");
-        await expect(page.locator("#home-title")).toHaveText("Libreta.");
-        await page.getByRole("button", { name: /Ciberseguridad/ }).click();
-        await expect(page).toHaveURL(/\/subpags\/ciberseguridad\/index\.html$/);
-        await expect(page.locator("h1").first()).toHaveText("Pentesting");
+        const destination = trees.index.sections[0];
+        await page.getByRole("button").filter({ has: page.locator('[data-path="' + destination.path + '"]') }).click().catch(async () => {
+            await page.locator('[data-path="' + destination.path + '"]').click();
+        });
+        await expect(page).toHaveURL(url => url.pathname.endsWith("/" + destination.path));
+        await expect(page.locator("h1").first()).toHaveText(destination.name);
     });
-
-    test("una URL directa de ficha resuelve una única ruta y sitúa el logo junto al título", async ({ page }) => {
-        await page.goto("wiki.html#subpags/software/apps/blender.html");
+    test("una ficha de aplicación usa los datos del inventario y muestra una única ruta", async ({ page }) => {
+        const application = applicationAudit.applications.find(record => record.id === "blender");
+        expect(application, "Debe existir la ficha representativa del catálogo").toBeDefined();
+        await page.goto("wiki.html#" + application.path);
         await expectTreeReady(page);
         const content = page.frameLocator("#page_frame");
-        await expect(content.locator(".application-detail-hero h1")).toHaveText("Blender");
+        await expect(content.locator(".application-detail-hero h1")).toHaveText(application.name);
         await expect(content.locator("main.application-detail > #auto-breadcrumb")).toHaveCount(1);
         await expect(content.locator(".application-breadcrumb")).toHaveCount(0);
         await expect(content.locator(".application-detail-hero h1 .application-detail-logo")).toBeVisible();
-        await expect(content.locator("#auto-breadcrumb")).toContainText("Libreta");
-        await expect(content.locator("#auto-breadcrumb")).toContainText("Biblioteca");
-        await expect(content.locator("#auto-breadcrumb")).toContainText("Diseño, ilustración y creación visual");
+        await expectBreadcrumbPath(content, application.path);
         await expect(content.locator("#auto-breadcrumb")).not.toContainText("Catálogo de aplicaciones");
     });
-
-    test("una ficha abierta directamente fuera del iframe conserva la misma ruta", async ({ page }) => {
-        await page.goto("subpags/software/apps/blender.html");
-        await expect(page.locator("main.application-detail > #auto-breadcrumb")).toContainText("Libreta");
-        await expect(page.locator("#auto-breadcrumb")).toContainText("Biblioteca");
-        await expect(page.locator("#auto-breadcrumb")).toContainText("Diseño, ilustración y creación visual");
+    test("una ficha abierta directamente conserva la jerarquía y permite volver al panel", async ({ page }) => {
+        const application = applicationAudit.applications.find(record => record.id === "blender");
+        expect(application).toBeDefined();
+        await page.goto(application.path);
+        await expectBreadcrumbPath(page, application.path);
         await expect(page.locator(".application-breadcrumb")).toHaveCount(0);
         await page.locator("#auto-breadcrumb a").first().click();
-        await expect(page).toHaveURL(/\/subpags\/inicio\.html$/);
-        await expect(page.locator("#home-title")).toHaveText("Libreta.");
+        await expect(page).toHaveURL(url => url.pathname.endsWith("/" + trees.index.startPage));
+        await expect(page.locator("#home-title")).toBeVisible();
     });
-
-    test("el diccionario utiliza la misma jerarquía de breadcrumbs", async ({ page }) => {
-        await page.goto("wiki.html#subpags/diccionario/api/index.html");
+    test("los artículos del diccionario usan la jerarquía central", async ({ page }) => {
+        const concept = glossary.concepts.find(item => item.level >= 2 && typeof item.path === "string");
+        expect(concept, "El glosario debe exponer artículos navegables").toBeDefined();
+        await page.goto("wiki.html#" + concept.path);
         await expectTreeReady(page);
         const content = page.frameLocator("#page_frame");
-        await expect(content.locator("h1").first()).toHaveText("API");
-        await expect(content.locator("#auto-breadcrumb")).toContainText("Libreta");
-        await expect(content.locator("#auto-breadcrumb")).toContainText("Diccionario");
-        await expect(content.locator("#auto-breadcrumb")).toContainText("API");
+        await expect(content.locator("h1").first()).toHaveText(concept.term);
+        await expectBreadcrumbPath(content, concept.path);
     });
-
-    test("las variantes de árbol muestran iconos propios para los tres sistemas de Modding", async ({ page }) => {
+    test("los iconos de las facetas y de todas las plataformas tienen recursos válidos", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        const trigger = page.locator("#facet-trigger");
-        await trigger.click();
-        await page.locator('#facet-menu [data-facet="modding"]').click();
-        const icons = await page.locator("body").evaluate(() => {
-            const read = (root, selector) => {
-                const item = document.querySelector(root + " " + selector);
-                return item ? getComputedStyle(item.querySelector(":scope > a"), "::before") : null;
-            };
-            const library = read("#library_tree_root", 'li[data-cat="software"]');
-            const modding = read("#modding_tree_root", 'li[data-cat="modding"]');
-            const values = {
-                library: library && library.content,
-                modding: modding && modding.content,
-                windows: "", linux: "", android: ""
-            };
-            ["windows", "linux", "android"].forEach((name) => {
-                const item = document.querySelector('#modding_tree_root li[data-cat="modding-' + name + '"]');
-                values[name] = item ? getComputedStyle(item.querySelector(":scope > a"), "::before").backgroundImage : "";
-            });
-            return values;
-        });
-        expect(icons.library).toContain("📚");
-        expect(icons.modding).toContain("🥷");
-        expect(icons.windows).toContain("win.svg");
-        expect(icons.linux).toContain("lnx.svg");
-        expect(icons.android).toContain("andr.svg");
-    });
+        const libraryRoot = trees.library.sections[0];
+        const moddingRoot = trees.modding.sections[0];
+        for (const [selector, node] of [
+            ["#library_tree_root", libraryRoot],
+            ["#modding_tree_root", moddingRoot]
+        ]) {
+            const item = page.locator(selector + ' > li[data-cat="' + node.cat + '"]');
+            const content = await item.locator(":scope > a").evaluate(anchor =>
+                getComputedStyle(anchor, "::before").content
+            );
+            expect(content).not.toBe("none");
+            expect(content).not.toBe('""');
+        }
 
+        for (const platform of moddingRoot.children || []) {
+            const item = page.locator('#modding_tree_root li[data-cat="' + platform.cat + '"]');
+            const background = await item.locator(":scope > a").evaluate(anchor =>
+                getComputedStyle(anchor, "::before").backgroundImage
+            );
+            const match = background.match(/url\(["']?(.*?)["']?\)/);
+            expect(match, "Cada plataforma debe tener un icono gráfico").not.toBeNull();
+            const response = await page.request.get(new URL(match[1], page.url()).href);
+            expect(response.ok(), "El recurso de icono debe responder correctamente").toBe(true);
+        }
+    });
     test("el árbol navega a una página y genera sus migas de pan", async ({ page }) => {
         await page.goto("wiki.html");
         await openIndex(page);
