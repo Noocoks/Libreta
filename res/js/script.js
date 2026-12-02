@@ -306,11 +306,6 @@ function sendActiveBreadcrumb(iframe, path) {
         if (breadcrumbData && path !== "subpags/software/apps/index.html") {
             breadcrumbData = breadcrumbData.filter(function (node) { return node.cat !== "apps"; });
         }
-        if (breadcrumbData) {
-            breadcrumbData = breadcrumbData.map(function (node) {
-                return node.cat === "software" ? Object.assign({}, node, { name: "Biblioteca" }) : node;
-            });
-        }
         iframe.contentWindow.postMessage({
             type: "breadcrumb",
             path: path,
@@ -804,6 +799,7 @@ function loadTree() {
         });
     }).concat([glossaryPromise])).then(function (results) {
         updateGlossaryArticlePaths(results[3]);
+        if (typeof results[0].startPage === "string") HOME_PATH = results[0].startPage;
         var dictionaryNode = {
             name: "Diccionario",
             cat: "dictionary",
@@ -1291,7 +1287,8 @@ function syncNavigationFromLocation() {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
         activeNavigationPath = null;
         cancelPendingNavigation();
-        navigate(HOME_PATH, false);
+        var blockedIframe = getIframe();
+        if (blockedIframe && blockedIframe.hasAttribute("src")) blockedIframe.removeAttribute("src");
         return;
     }
 
