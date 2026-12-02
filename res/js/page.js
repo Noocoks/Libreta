@@ -1,6 +1,4 @@
-/* ==============================
-   BREADCRUMBS CONSTANTES
-============================== */
+/* Sistema único de breadcrumbs: la jerarquía llega desde el árbol central del padre. */
 var parentOrigin = null;
 try {
     parentOrigin = new URL(document.referrer).origin;
@@ -8,115 +6,69 @@ try {
     parentOrigin = null;
 }
 
-window.addEventListener("message", function (e) {
+function removeLocalBreadcrumbs() {
+    document.querySelectorAll(".application-breadcrumb").forEach(function (item) { item.remove(); });
+}
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", removeLocalBreadcrumbs, { once: true });
+} else {
+    removeLocalBreadcrumbs();
+}
 
-    if (
-        e.source !== window.parent ||
-        e.origin !== parentOrigin ||
-        !e.data ||
-        typeof e.data !== "object" ||
-        e.data.type !== "breadcrumb" ||
-        !Array.isArray(e.data.breadcrumb)
-    ) {
+window.addEventListener("message", function (e) {
+    if (e.source !== window.parent || e.origin !== parentOrigin ||
+        !e.data || typeof e.data !== "object" ||
+        e.data.type !== "breadcrumb" || !Array.isArray(e.data.breadcrumb)) return;
+
+    window.allowedTreePaths = Array.isArray(e.data.allowedPaths) ? e.data.allowedPaths : [];
+    var nodes = e.data.breadcrumb;
+    var breadcrumb = document.getElementById("auto-breadcrumb");
+
+    if (nodes.length <= 1) {
+        if (breadcrumb) breadcrumb.remove();
         return;
     }
 
-    var breadcrumb =
-        document.getElementById(
-            "auto-breadcrumb"
-        );
-
     if (!breadcrumb) {
-
-        breadcrumb =
-            document.createElement("div");
-
-        breadcrumb.id =
-            "auto-breadcrumb";
-
-        var h1 =
-            document.querySelector("h1");
-
-        if (h1) {
-
-            h1.parentNode.insertBefore(
-                breadcrumb,
-                h1
-            );
+        breadcrumb = document.createElement("nav");
+        breadcrumb.id = "auto-breadcrumb";
+        breadcrumb.setAttribute("aria-label", "Ruta de navegación");
+        var main = document.querySelector("main.page") || document.querySelector("main");
+        if (main) main.insertBefore(breadcrumb, main.firstChild);
+        else {
+            var heading = document.querySelector("h1");
+            if (heading && heading.parentNode) heading.parentNode.insertBefore(breadcrumb, heading);
         }
     }
 
     breadcrumb.replaceChildren();
-
-    window.allowedTreePaths = Array.isArray(e.data.allowedPaths) ? e.data.allowedPaths : [];
-    var nodes = e.data.breadcrumb;
-
-    if (!nodes) {
-        return;
-    }
-
-    for (var i = 0; i < nodes.length; i++) {
-
-        var node = nodes[i];
-
-        if (i < nodes.length - 1) {
-
-            var link =
-                document.createElement("a");
-
+    nodes.forEach(function (node, index) {
+        if (index > 0) {
+            var separator = document.createElement("span");
+            separator.className = "separator";
+            separator.setAttribute("aria-hidden", "true");
+            separator.textContent = "›";
+            breadcrumb.appendChild(separator);
+        }
+        if (index < nodes.length - 1 && typeof node.path === "string") {
+            var link = document.createElement("a");
             link.href = "#";
-
-            link.textContent =
-                node.name;
-
-            link.onclick = function (path) {
-
-                return function (ev) {
-
-                    ev.preventDefault();
-
-                    var normalizedPath = typeof path === "string"
-                        ? path.replace(/^\/+/, "")
-                        : "";
-                    var pathIndex = window.allowedTreePaths.indexOf(normalizedPath);
-
-                    if (pathIndex !== -1) {
-                        window.parent.postMessage({
-                            type: "navigate",
-                            pathIndex: pathIndex
-                        }, "*");
-                    }
-
-                };
-
-            }(node.path);
-
+            link.textContent = node.name;
+            link.addEventListener("click", function (event) {
+                event.preventDefault();
+                var normalizedPath = node.path.replace(/^\\/+/, "");
+                var pathIndex = window.allowedTreePaths.indexOf(normalizedPath);
+                if (pathIndex !== -1) window.parent.postMessage({ type: "navigate", pathIndex: pathIndex }, "*");
+            });
             breadcrumb.appendChild(link);
-
-            var sep =
-                document.createElement("span");
-
-            sep.className =
-                "separator";
-
-            sep.textContent = "›";
-
-            breadcrumb.appendChild(sep);
-
         } else {
-
-            var current =
-                document.createElement("span");
-
-            current.className =
-                "current";
-
-            current.textContent =
-                node.name;
-
+            var current = document.createElement("span");
+            current.className = "current";
+            current.setAttribute("aria-current", "page");
+            current.textContent = node.name;
             breadcrumb.appendChild(current);
         }
-    }
+    });
 });
 
 /* ==============================
@@ -1279,7 +1231,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var source = "/Libreta/images/apps/" + asset;
     var image = document.createElement("img");
     image.className = "application-detail-logo";
-    image.alt = "Logotipo de " + heading.textContent.trim();
+    image.alt = "";\n    image.setAttribute("aria-hidden", "true");
     image.width = 88;
     image.height = 88;
     image.decoding = "async";
@@ -1289,7 +1241,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (iconIndex >= extensions.length) { image.remove(); return; }
         image.src = source + "." + extensions[iconIndex];
     };
-    heading.parentNode.insertBefore(image, heading);
+    heading.insertBefore(image, heading.firstChild);
     image.src = source + "." + extensions[iconIndex];
 });
 
