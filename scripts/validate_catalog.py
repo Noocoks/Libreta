@@ -87,7 +87,7 @@ SUPPORTED_SPDX_LICENSE_IDS = {
     "GFDL-1.3-or-later", "GPL-2.0-only", "GPL-2.0-or-later",
     "GPL-3.0", "GPL-3.0-only", "GPL-3.0-or-later", "ISC", "LGPL-2.1-only",
     "LGPL-2.1-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later",
-    "MIT", "MPL-2.0", "Unlicense", "Zlib",
+    "MIT", "MS-PL", "MPL-2.0", "Unlicense", "Zlib",
 }
 SUPPORTED_SPDX_EXCEPTION_IDS = {"Classpath-exception-2.0", "LLVM-exception", "OpenSSL-exception"}
 SPDX_TOKEN = re.compile(r"[A-Za-z0-9.+-]+|[()]")
