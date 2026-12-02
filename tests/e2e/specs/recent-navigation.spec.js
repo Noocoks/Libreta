@@ -144,7 +144,7 @@ test.describe("Historial y navegación inteligente", () => {
     test("rechaza destinos manipulados antes de tocar el iframe", async ({ page }) => {
         await openWiki(page);
         const initialFrameSrc = await page.locator("#page_frame").getAttribute("src");
-        expect(initialFrameSrc).toContain("/Libreta/subpags/inicio.html");
+        expect(new URL(initialFrameSrc, page.url()).pathname.endsWith("/" + trees.index.startPage)).toBe(true);
 
         const rejected = await page.evaluate(() => {
             const payloads = [
