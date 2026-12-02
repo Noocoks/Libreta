@@ -19,11 +19,11 @@ if (document.readyState === "loading") {
 
 function findBreadcrumbPath(nodes, targetPath, parents) {
     parents = parents || [];
-    targetPath = targetPath.replace(/^\\/+/, "");
+    targetPath = targetPath.replace(/^\/+/, "");
     for (var i = 0; i < nodes.length; i++) {
         var node = nodes[i];
         var next = parents.concat(node);
-        if ((node.path || "").replace(/^\\/+/, "") === targetPath) return next;
+        if ((node.path || "").replace(/^\/+/, "") === targetPath) return next;
         if (Array.isArray(node.children)) {
             var found = findBreadcrumbPath(node.children, targetPath, next);
             if (found) return found;
@@ -35,7 +35,7 @@ function findBreadcrumbPath(nodes, targetPath, parents) {
 function collectBreadcrumbPaths(nodes, paths) {
     paths = paths || [];
     nodes.forEach(function (node) {
-        if (typeof node.path === "string") paths.push(node.path.replace(/^\\/+/, ""));
+        if (typeof node.path === "string") paths.push(node.path.replace(/^\/+/, ""));
         if (Array.isArray(node.children)) collectBreadcrumbPaths(node.children, paths);
     });
     return paths;
@@ -71,7 +71,7 @@ function renderGlobalBreadcrumb(nodes, allowedPaths, basePath) {
         }
         if (index < nodes.length - 1 && typeof node.path === "string") {
             var link = document.createElement("a");
-            var normalizedPath = node.path.replace(/^\\/+/, "");
+            var normalizedPath = node.path.replace(/^\/+/, "");
             link.textContent = node.name;
             if (embeddedInWiki) {
                 link.href = "#";
@@ -110,7 +110,7 @@ function loadStandaloneBreadcrumb() {
     var markerIndex = stylesheetPath.lastIndexOf(marker);
     if (markerIndex < 0) return;
     var basePath = stylesheetPath.slice(0, markerIndex);
-    var currentPath = window.location.pathname.slice(basePath.length).replace(/^\\/+/, "");
+    var currentPath = window.location.pathname.slice(basePath.length).replace(/^\/+/, "");
     if (!currentPath) return;
 
     var baseUrl = new URL(basePath, window.location.origin);
@@ -126,7 +126,7 @@ function loadStandaloneBreadcrumb() {
         if (data[3] && Array.isArray(data[3].concepts)) {
             data[3].concepts.forEach(function (item) {
                 if (item && item.level >= 2 && typeof item.path === "string" &&
-                    /^subpags\\/diccionario\\/[a-z0-9-]+\\/index\\.html$/.test(item.path)) {
+                    /^subpags\/diccionario\/[a-z0-9-]+\/index\.html$/.test(item.path)) {
                     glossaryPaths.push(item.path);
                 }
             });
