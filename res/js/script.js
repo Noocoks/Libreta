@@ -1283,8 +1283,7 @@ function syncNavigationFromLocation() {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
         activeNavigationPath = null;
         cancelPendingNavigation();
-        var blockedIframe = getIframe();
-        if (blockedIframe && blockedIframe.hasAttribute("src")) blockedIframe.removeAttribute("src");
+        navigate(HOME_PATH, false);
         return;
     }
 
