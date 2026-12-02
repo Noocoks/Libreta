@@ -36,9 +36,9 @@ test.describe("Navegación principal", () => {
         await openIndex(page);
         await openIndex(page);
 
-        // La primera sección del JSON es Ciberseguridad; el enlace lleva un emoji decorativo.
+        // La primera sección del JSON es Pentesting; el enlace lleva un emoji decorativo.
         const cyberSecurity = page.locator('#tree_root > li[data-cat="ciberseguridad"]');
-        await expect(cyberSecurity.locator(":scope > a")).toContainText("Ciberseguridad");
+        await expect(cyberSecurity.locator(":scope > a")).toContainText("Pentesting");
         await cyberSecurity.locator(":scope > button").click();
 
         await page.getByRole("link", {
@@ -54,7 +54,7 @@ test.describe("Navegación principal", () => {
 
         const content = page.frameLocator("#page_frame");
         await expect(content.locator("h1").first()).toHaveText("Hydra");
-        await expect(content.locator("#auto-breadcrumb")).toContainText("Ciberseguridad");
+        await expect(content.locator("#auto-breadcrumb")).toContainText("Pentesting");
         await expect(content.locator("#auto-breadcrumb")).toContainText("Hydra");
     });
 });
@@ -76,7 +76,7 @@ test("iframe sandbox isolates documentation without allow-same-origin", async ({
  await page.getByRole("link",{name:/Ataques de fuerza bruta/}).click();
  const content=page.frameLocator("#page_frame");
  await expect(content.locator("h1").first()).toHaveText("Ataques de fuerza bruta");
- await expect(content.locator("#auto-breadcrumb")).toContainText("Ciberseguridad");
+ await expect(content.locator("#auto-breadcrumb")).toContainText("Pentesting");
  const isolation=await content.locator("body").evaluate(() => {
   let parentAccess;
   try { void window.parent.document; parentAccess="accessible"; }
