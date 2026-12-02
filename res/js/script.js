@@ -303,6 +303,9 @@ function cancelPendingNavigation() {
 function sendActiveBreadcrumb(iframe, path) {
     try {
         var breadcrumbData = findNodePath(treeData.sections, path);
+        if (breadcrumbData && path !== "subpags/software/apps/index.html") {
+            breadcrumbData = breadcrumbData.filter(function (node) { return node.cat !== "apps"; });
+        }
         iframe.contentWindow.postMessage({
             type: "breadcrumb",
             path: path,
