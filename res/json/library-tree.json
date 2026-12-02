@@ -1173,6 +1173,17 @@
               ]
             }
           ]
+        },
+        {
+          "name": "Acceso directo al catálogo",
+          "cat": "apps",
+          "path": "subpags/software/apps/index.html",
+          "tags": [
+            "software",
+            "aplicaciones",
+            "catálogo",
+            "acceso directo"
+          ]
         }
       ]
     }
