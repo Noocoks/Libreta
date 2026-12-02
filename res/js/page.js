@@ -1231,7 +1231,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var source = "/Libreta/images/apps/" + asset;
     var image = document.createElement("img");
     image.className = "application-detail-logo";
-    image.alt = "";\n    image.setAttribute("aria-hidden", "true");
+    image.alt = "";
+    image.setAttribute("aria-hidden", "true");
     image.width = 88;
     image.height = 88;
     image.decoding = "async";
