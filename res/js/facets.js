@@ -52,7 +52,10 @@
         placeMenu(open, mobile);
         menu.hidden = !open;
         trigger.setAttribute("aria-expanded", String(open));
-        document.body.classList.toggle("facet-menu-open", open);
+        // El bloqueo del scroll solo es necesario para el diálogo móvil a pantalla completa.
+        // En escritorio ocultar la barra desplaza el viewport y anima el ancho del panel lateral,
+        // haciendo que los siguientes clics no sean estables en WebKit.
+        document.body.classList.toggle("facet-menu-open", open && mobile);
         syncMenuLayout();
         if (open) {
             var first = menu.querySelector("[data-facet]");
