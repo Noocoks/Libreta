@@ -217,6 +217,17 @@ test.describe("Validación de mensajes del iframe", () => {
         await expect(content.locator("h1").first()).toBeVisible();
 
         const before = await iframe.getAttribute("src");
+        const drained = page.evaluate(() => new Promise(resolve => {
+            const frameWindow = document.getElementById("page_frame").contentWindow;
+            const listener = event => {
+                if (event.source === frameWindow && event.data &&
+                    event.data.type === "__test:message-queue-drained") {
+                    window.removeEventListener("message", listener);
+                    resolve(true);
+                }
+            };
+            window.addEventListener("message", listener);
+        }));
         const frame = page.frameLocator("#page_frame");
         await frame.locator("body").evaluate(() => {
             const invalidMessages = [
@@ -231,9 +242,10 @@ test.describe("Validación de mensajes del iframe", () => {
                 { type: "navigate-path", path: "subpags/not-registered/index.html" },
                 { type: "unknown-command", pathIndex: 0 }
             ];
-            invalidMessages.forEach((message) => window.parent.postMessage(message, "*"));
+            invalidMessages.forEach(message => window.parent.postMessage(message, "*"));
+            window.parent.postMessage({ type: "__test:message-queue-drained" }, "*");
         });
-        await page.waitForTimeout(150);
+        await drained;
         await expect(iframe).toHaveAttribute("src", before);
     });
 
@@ -255,7 +267,6 @@ test.describe("Validación de mensajes del iframe", () => {
                 origin: "null"
             }));
         });
-        await page.waitForTimeout(100);
         await expect(iframe).toHaveAttribute("src", before);
     });
 });
