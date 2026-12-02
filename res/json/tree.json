@@ -2,7 +2,7 @@
   "title": "Notas",
   "sections": [
     {
-      "name": "Ciberseguridad",
+      "name": "Pentesting",
       "cat": "ciberseguridad",
       "path": "subpags/ciberseguridad/index.html",
       "children": [
