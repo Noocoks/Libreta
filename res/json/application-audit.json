@@ -593,10 +593,16 @@
         "https://heroicgameslauncher.com/",
         "https://heroicgameslauncher.com/faq",
         "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki",
-        "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases"
+        "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases",
+        "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher",
+        "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/blob/main/COPYING"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El archivo COPYING del repositorio oficial contiene GNU GPL versión 3. La ficha y el lanzador se distribuyen gratuitamente; los juegos, tiendas, runtimes y herramientas auxiliares mantienen sus propias condiciones y licencias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher"
     },
     {
       "id": "inkscape",
@@ -797,10 +803,15 @@
         "https://littlebigmouse.mgth.fr/",
         "https://github.com/mgth/LittleBigMouse",
         "https://github.com/mgth/LittleBigMouse/releases",
-        "https://github.com/mgth/LittleBigMouse/blob/master/PRIVACY.md"
+        "https://github.com/mgth/LittleBigMouse/blob/master/PRIVACY.md",
+        "https://github.com/mgth/LittleBigMouse/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El código del proyecto declara GNU GPL versión 3 o posterior. El repositorio incluye submódulos y dependencias (como HLab) que pueden conservar avisos y licencias propios; no se atribuye automáticamente la GPL a cada dependencia.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/mgth/LittleBigMouse"
     },
     {
       "id": "lively-wallpaper",
@@ -811,10 +822,15 @@
       "sources": [
         "https://github.com/lively-community/lively",
         "https://github.com/lively-community/lively/wiki/Getting-Started",
-        "https://github.com/lively-community/lively/releases"
+        "https://github.com/lively-community/lively/releases",
+        "https://github.com/lively-community/lively/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con la documentación oficial; las condiciones de uso y compatibilidad se revisan de nuevo si cambia la versión.",
-      "licenseStatus": "unverified"
+      "note": "El proyecto declara GNU GPL versión 3. Los fondos, páginas web, plugins y componentes multimedia de terceros pueden tener derechos y licencias independientes; la GPL del programa no los relicencia.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/lively-community/lively"
     },
     {
       "id": "localsend",
@@ -846,10 +862,15 @@
         "https://losslesscut.app/",
         "https://losslesscut.app/docs/faq",
         "https://github.com/mifi/lossless-cut",
-        "https://github.com/mifi/lossless-cut/releases"
+        "https://github.com/mifi/lossless-cut/releases",
+        "https://github.com/mifi/lossless-cut/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El archivo LICENSE permite elegir GNU GPL versión 2 o cualquier versión posterior. La descarga desde GitHub es gratuita; las versiones distribuidas en Microsoft Store y Mac App Store pueden ser de pago. FFmpeg y otros componentes mantienen sus licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": "https://github.com/mifi/lossless-cut"
     },
     {
       "id": "magpie",
@@ -860,10 +881,15 @@
       "sources": [
         "https://github.com/Blinue/Magpie",
         "https://github.com/Blinue/Magpie/releases",
-        "https://github.com/Blinue/Magpie/blob/main/README.md"
+        "https://github.com/Blinue/Magpie/blob/main/README.md",
+        "https://github.com/Blinue/Magpie/blob/dev/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El archivo LICENSE permite elegir GNU GPL versión 3 o cualquier versión posterior. El programa se distribuye gratuitamente; filtros, shaders y bibliotecas de terceros pueden tener licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/Blinue/Magpie"
     },
     {
       "id": "mixxx",
@@ -921,10 +947,15 @@
       "sources": [
         "https://www.nilesoft.org/",
         "https://github.com/moudey/shell",
-        "https://www.nilesoft.org/docs"
+        "https://www.nilesoft.org/docs",
+        "https://github.com/moudey/shell/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial identifica MIT como licencia del proyecto. Se distribuye gratuitamente; las configuraciones, iconos o recursos de terceros añadidos por el usuario pueden tener condiciones independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/moudey/shell"
     },
     {
       "id": "notepad",
@@ -955,10 +986,15 @@
       "sources": [
         "https://github.com/Orbmu2k/nvidiaProfileInspector",
         "https://github.com/Orbmu2k/nvidiaProfileInspector/releases",
-        "https://github.com/Orbmu2k/nvidiaProfileInspector/blob/master/README.md"
+        "https://github.com/Orbmu2k/nvidiaProfileInspector/blob/master/README.md",
+        "https://github.com/Orbmu2k/nvidiaProfileInspector/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial identifica MIT para NVIDIA Profile Inspector. Es una herramienta comunitaria independiente, no un producto oficial de NVIDIA; la licencia no cubre el controlador, sus APIs propietarias ni marcas de terceros.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/Orbmu2k/nvidiaProfileInspector"
     },
     {
       "id": "o-o-shutup10",
