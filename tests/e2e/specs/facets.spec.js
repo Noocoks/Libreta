@@ -18,12 +18,17 @@ async function expectDisplayedCount(locator, expected) {
 function findApplicationGlossaryOccurrence() {
     for (const application of applicationAudit.applications) {
         const html = fs.readFileSync(path.join(projectRoot, application.path), "utf8");
+        const visibleText = html
+            .replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, " ")
+            .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, " ")
+            .replace(/<[^>]*>/g, " ");
         for (const concept of glossary.concepts) {
-            const marker = "data-concept-id=\"" + concept.id + "\"";
-            if (html.split(marker).length - 1 === 1) return { application, concept };
+            const escaped = concept.term.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
+            const occurrence = new RegExp("(^|[^\\\\p{L}\\\\p{N}_])" + escaped + "(?=$|[^\\\\p{L}\\\\p{N}_])", "iu");
+            if (occurrence.test(visibleText)) return { application, concept };
         }
     }
-    throw new Error("No se encontró una ficha con una definición interactiva del glosario.");
+    throw new Error("El inventario no contiene ninguna ficha cuyo texto permita probar la mejora contextual del glosario.");
 }
 
 async function expectActiveFacet(page, facetId) {
@@ -64,7 +69,7 @@ async function chooseFacet(page, facetId) {
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText(destination.name);
     } else if (facetId === "dictionary") {
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
-        await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
+        await expect(page.locator(".facet-dictionary-status")).toHaveText(/^\\d+ conceptos?$/);
     } else {
         await expect(page.locator("#tree_root")).toBeVisible();
     }
