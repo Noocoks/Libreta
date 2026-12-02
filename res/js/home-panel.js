@@ -1,6 +1,8 @@
 (function () {
     "use strict";
     var HOME_PATH = "subpags/inicio.html";
+    var parentOrigin = null;
+    try { parentOrigin = new URL(document.referrer).origin; } catch (error) { parentOrigin = null; }
 
     document.addEventListener("click", function (event) {
         var button = event.target.closest("[data-path]");
@@ -11,7 +13,7 @@
     });
 
     window.addEventListener("message", function (event) {
-        if (event.source !== window.parent || event.origin !== "null" ||
+        if (event.source !== window.parent || event.origin !== parentOrigin ||
             !event.data || typeof event.data !== "object" ||
             event.data.type !== "libreta:home-data" ||
             !Array.isArray(event.data.recentPages)) return;
