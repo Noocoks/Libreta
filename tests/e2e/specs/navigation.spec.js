@@ -58,7 +58,7 @@ test.describe("Navegación principal", () => {
         await expect(content.locator(".application-breadcrumb")).toHaveCount(0);
         await expect(content.locator(".application-detail-hero h1 .application-detail-logo")).toBeVisible();
         await expect(content.locator("#auto-breadcrumb")).toContainText("Libreta");
-        await expect(content.locator("#auto-breadcrumb")).toContainText("Biblioteca de aplicaciones");
+        await expect(content.locator("#auto-breadcrumb")).toContainText("Biblioteca");
         await expect(content.locator("#auto-breadcrumb")).toContainText("Diseño, ilustración y creación visual");
         await expect(content.locator("#auto-breadcrumb")).not.toContainText("Catálogo de aplicaciones");
     });
