@@ -1261,7 +1261,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!detail) return;
     var heading = detail.querySelector(".application-detail-hero h1");
     if (!heading || detail.querySelector(".application-detail-logo")) return;
-    var slug = location.pathname.split("/").pop().replace(/\\.html?$/i, "");
+    var slug = location.pathname.split("/").pop().replace(/\.html?$/i, "");
     var aliases = {
         "7-zip": "7zip",
         "apache-netbeans": "apachenetbeanside",
@@ -1292,7 +1292,6 @@ document.addEventListener("DOMContentLoaded", function () {
     heading.parentNode.insertBefore(image, heading);
     image.src = source + "." + extensions[iconIndex];
 });
-});
 
 
 /* Logos de las aplicaciones en las páginas independientes de categoría. */
@@ -1302,7 +1301,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var link = card.querySelector("h3 a");
         var heading = card.querySelector("h3");
         if (!link || !heading || card.querySelector(".category-app-logo")) return;
-        var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\\.html?$/i, "");
+        var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\.html?$/i, "");
         var aliases = { "7-zip":"7zip", "apache-netbeans":"apachenetbeanside", "davinci-resolve":"davinciresolve", "dbeaver-community":"dbeaver", "docker-desktop":"docker", "epic-games-store":"epicgames", "heroic-games-launcher":"heroic", "kde-connect":"kdeconnect", "obs-studio":"obsstudio" };
         var asset = aliases[slug] || slug;
         var extensions = ["svg", "png", "ico", "webp", "gif"];
