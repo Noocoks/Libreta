@@ -1,7 +1,7 @@
 (function () {
     "use strict";
     var page = document.querySelector(".page[data-cat~='software']");
-    if (!page || !/\\/subpags\\/software\\/index\\.html$/.test(location.pathname)) return;
+    if (!page || !/\/subpags\/software\/index\.html$/.test(location.pathname)) return;
     fetch("/Libreta/subpags/software/apps/index.html", { credentials: "same-origin" })
         .then(function (response) {
             if (!response.ok) throw new Error("No se pudo cargar el catálogo");
