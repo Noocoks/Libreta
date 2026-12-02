@@ -130,9 +130,28 @@ class SpdxIdentifierTests(unittest.TestCase):
         self.assertFalse(repository_license_mismatch('GPL-2.0-or-later', 'GPL-2.0'))
         self.assertFalse(repository_license_mismatch('GPL-3.0-or-later', 'NOASSERTION'))
         self.assertTrue(repository_license_mismatch('MIT', 'Apache-2.0'))
-    def test_rejects_composite_expression_until_supported(self):
-        self.assertFalse(is_supported_spdx_license_id('MIT OR Apache-2.0'))
-        self.assertFalse(is_supported_spdx_license_id('GPL-2.0-only WITH Classpath-exception-2.0'))
+    def test_accepts_valid_compound_spdx_expressions(self):
+        for expression in (
+            'GPL-2.0-only OR GPL-3.0-only',
+            'MIT AND Apache-2.0',
+            '(MIT OR Apache-2.0) AND BSD-3-Clause',
+            'GPL-2.0-only WITH Classpath-exception-2.0',
+        ):
+            with self.subTest(expression=expression):
+                self.assertTrue(is_supported_spdx_license_id(expression))
+
+    def test_rejects_malformed_or_unsupported_spdx_expressions(self):
+        for expression in (
+            'MadeUp-License-1.0',
+            'MIT OR',
+            'AND MIT',
+            '(MIT OR Apache-2.0',
+            'MIT WITH Unknown-exception',
+            'MIT AND (Apache-2.0 OR)',
+            'MIT OR OR Apache-2.0',
+        ):
+            with self.subTest(expression=expression):
+                self.assertFalse(is_supported_spdx_license_id(expression))
 
 class LicenseMetadataTests(unittest.TestCase):
     def test_accepts_supported_license_types(self):
