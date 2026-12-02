@@ -442,17 +442,15 @@ top.prepend(image);
         image.alt = "";
         image.setAttribute("aria-hidden", "true");
         image.loading = "lazy";
-        function probe(index) {
-            if (index >= extensions.length) { image.remove(); return; }
-            var url = "/Libreta/images/apps/" + asset + "." + extensions[index];
-            fetch(url, { method: "HEAD", credentials: "same-origin" }).then(function (response) {
-                if (response.ok) image.src = url;
-                else probe(index + 1);
-            }).catch(function () { probe(index + 1); });
-        }
+        var iconIndex = 0;
+        image.onerror = function () {
+            iconIndex += 1;
+            if (iconIndex >= extensions.length) { image.remove(); return; }
+            image.src = "/Libreta/images/apps/" + asset + "." + extensions[iconIndex];
+        };
         var heading = card.querySelector(".library-card-top");
         if (heading) heading.insertBefore(image, heading.firstChild);
         else title.parentNode.insertBefore(image, title);
-        probe(0);
+        image.src = "/Libreta/images/apps/" + asset + "." + extensions[iconIndex];
     });
 })();
