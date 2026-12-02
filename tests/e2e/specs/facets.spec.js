@@ -295,8 +295,9 @@ test.describe("Selector de facetas", () => {
         await expect(page.locator(".facet-dictionary-empty")).toBeVisible();
 
         await chooseFacet(page, "index");
-        await expect(search).toHaveValue("");
-        await search.fill(indexNode.name);
+        // La consulta es compartida: cambiar de faceta conserva el texto,
+        // pero cada faceta aplica sus propios resultados.
+        await expect(search).toHaveValue(indexNode.name);
         await expect(page.locator('#tree_root li[data-path="' + indexNode.path + '"] > a')).toBeVisible();
 
         await chooseFacet(page, "dictionary");
