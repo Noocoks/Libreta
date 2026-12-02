@@ -295,7 +295,7 @@ test.describe("Selector de facetas", () => {
         const search = page.locator("#tree_search");
         const concept = glossary.concepts.find(item => item.level >= 2 && item.definition);
         expect(concept).toBeDefined();
-        const definitionToken = concept.definition.split(/\\s+/)[0].replace(/[.,;:]/g, "");
+        const definitionToken = concept.definition.split(/\s+/)[0].replace(/[.,;:]/g, "");
         await search.fill(concept.term + " " + definitionToken);
         const entry = page.locator(".facet-dictionary-entry")
             .filter({ has: page.locator('.facet-dictionary-term[data-concept-id="' + concept.id + '"]') });
