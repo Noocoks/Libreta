@@ -35,21 +35,25 @@ async function expectTreeMatchesData(root, nodes, location = "tree") {
     }
 }
 
+/** Espera solo a la señal de disponibilidad, sin repetir validaciones costosas. */
 async function expectTreeReady(page) {
     await page.waitForFunction(() => window.__libretaTreeReady === true);
     await expect(page.locator(".tree.ready")).toBeVisible();
+    for (const selector of ["#tree_root", "#library_tree_root", "#modding_tree_root"]) {
+        await expect(page.locator(selector)).toBeAttached();
+    }
+}
 
+async function expectAllTreesMatchData(page) {
+    await expectTreeReady(page);
     const roots = [
         ["#tree_root", trees.index.sections],
         ["#library_tree_root", trees.library.sections],
         ["#modding_tree_root", trees.modding.sections]
     ];
-
     for (const [selector, sections] of roots) {
-        const root = page.locator(selector);
-        await expect(root).toBeAttached();
-        await expectTreeMatchesData(root, sections, selector);
+        await expectTreeMatchesData(page.locator(selector), sections, selector);
     }
 }
 
-module.exports = { expectTreeReady, expectTreeMatchesData };
+module.exports = { expectTreeReady, expectTreeMatchesData, expectAllTreesMatchData };
