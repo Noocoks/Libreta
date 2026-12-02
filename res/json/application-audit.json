@@ -1101,7 +1101,8 @@
       "sources": [
         "https://playnite.link/",
         "https://api.playnite.link/docs/manual/",
-        "https://github.com/JosefNemec/Playnite/blob/master/LICENSE.md"
+        "https://github.com/JosefNemec/Playnite/blob/master/LICENSE.md",
+        "https://github.com/JosefNemec/Playnite"
       ],
       "note": "Licencia principal confirmada en el archivo oficial https://github.com/JosefNemec/Playnite/blob/master/LICENSE.md; la clasificación SPDX describe el proyecto principal y no sustituye las licencias independientes de dependencias, plugins o recursos de terceros.",
       "licenseStatus": "verified",
