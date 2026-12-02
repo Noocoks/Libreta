@@ -203,7 +203,14 @@
                             licenseSpdx: item.licenseSpdx
                         };
                     } catch (error) {
-                        return { card: card, error: "No se pudieron interpretar sus metadatos." };
+                        return {
+                            card: card,
+                            error: "No se pudieron interpretar sus metadatos.",
+                            licenseStatus: item.licenseStatus,
+                            licenseType: item.licenseType,
+                            pricingModel: item.pricingModel,
+                            licenseSpdx: item.licenseSpdx
+                        };
                     }
                 });
             });
