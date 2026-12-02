@@ -42,7 +42,7 @@ test.describe("Buscador y etiquetas", () => {
 
         await expect(search).toHaveValue("");
         await expectTreeReady(page);
-        await expect(page.getByRole("link", { name: /Ciberseguridad/ })).toBeVisible();
+        await expect(page.getByRole("link", { name: /Pentesting/ })).toBeVisible();
     });
 
     test("una etiqueta de la página sincroniza el buscador del índice", async ({ page }) => {

@@ -1253,3 +1253,70 @@ document.addEventListener("click", function (ev) {
         }
     });
 })();
+
+
+/* Identidad visual de las fichas de aplicaciones. */
+document.addEventListener("DOMContentLoaded", function () {
+    var detail = document.querySelector("main.application-detail:not(.category-landing)");
+    if (!detail) return;
+    var heading = detail.querySelector(".application-detail-hero h1");
+    if (!heading || detail.querySelector(".application-detail-logo")) return;
+    var slug = location.pathname.split("/").pop().replace(/\.html?$/i, "");
+    var aliases = {
+        "7-zip": "7zip",
+        "apache-netbeans": "apachenetbeanside",
+        "davinci-resolve": "davinciresolve",
+        "dbeaver-community": "dbeaver",
+        "docker-desktop": "docker",
+        "epic-games-store": "epicgames",
+        "heroic-games-launcher": "heroic",
+        "kde-connect": "kdeconnect",
+        "obs-studio": "obsstudio",
+        "visual-studio-code": "visual-studio-code"
+    };
+    var asset = aliases[slug] || slug;
+    var extensions = ["svg", "png", "ico", "webp", "gif"];
+    var source = "/Libreta/images/apps/" + asset;
+    var image = document.createElement("img");
+    image.className = "application-detail-logo";
+    image.alt = "Logotipo de " + heading.textContent.trim();
+    image.width = 88;
+    image.height = 88;
+    image.decoding = "async";
+    var iconIndex = 0;
+    image.onerror = function () {
+        iconIndex += 1;
+        if (iconIndex >= extensions.length) { image.remove(); return; }
+        image.src = source + "." + extensions[iconIndex];
+    };
+    heading.parentNode.insertBefore(image, heading);
+    image.src = source + "." + extensions[iconIndex];
+});
+
+
+/* Logos de las aplicaciones en las páginas independientes de categoría. */
+document.addEventListener("DOMContentLoaded", function () {
+    var cards = document.querySelectorAll(".category-app-card");
+    cards.forEach(function (card) {
+        var link = card.querySelector("h3 a");
+        var heading = card.querySelector("h3");
+        if (!link || !heading || card.querySelector(".category-app-logo")) return;
+        var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\.html?$/i, "");
+        var aliases = { "7-zip":"7zip", "apache-netbeans":"apachenetbeanside", "davinci-resolve":"davinciresolve", "dbeaver-community":"dbeaver", "docker-desktop":"docker", "epic-games-store":"epicgames", "heroic-games-launcher":"heroic", "kde-connect":"kdeconnect", "obs-studio":"obsstudio" };
+        var asset = aliases[slug] || slug;
+        var extensions = ["svg", "png", "ico", "webp", "gif"];
+        var image = document.createElement("img");
+        image.className = "category-app-logo";
+        image.alt = "";
+        image.setAttribute("aria-hidden", "true");
+        image.loading = "lazy";
+        var iconIndex = 0;
+        image.onerror = function () {
+            iconIndex += 1;
+            if (iconIndex >= extensions.length) { image.remove(); return; }
+            image.src = "/Libreta/images/apps/" + asset + "." + extensions[iconIndex];
+        };
+        heading.insertBefore(image, heading.firstChild);
+        image.src = "/Libreta/images/apps/" + asset + "." + extensions[iconIndex];
+    });
+});

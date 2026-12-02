@@ -873,3 +873,31 @@ pre code {
 .project-stats-error[hidden] {
     display: none !important;
 }
+
+
+/* Iconografía consistente para las tres variantes del árbol. */
+.tree li.tree-section-software > a::before,
+.tree li.tree-section-apps > a::before,
+.tree li.tree-section-modding > a::before,
+.tree li.tree-section-modding-windows > a::before,
+.tree li.tree-section-modding-linux > a::before,
+.tree li.tree-section-modding-android > a::before {
+    display: inline-block;
+    margin-right: .48rem;
+    font-size: .95em;
+    vertical-align: -.04em;
+}
+.tree li.tree-section-software > a::before,
+.tree li.tree-section-apps > a::before { content: var(--icon-software); }
+.tree li.tree-section-modding > a::before { content: var(--icon-modding); }
+.tree li.tree-section-modding-windows > a::before { content: var(--icon-windows); }
+.tree li.tree-section-modding-linux > a::before { content: "🐧"; }
+.tree li.tree-section-modding-android > a::before { content: var(--icon-android); }
+.tree-app-logo {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin: 0 5px 0 1px;
+    object-fit: contain;
+    vertical-align: -4px;
+}

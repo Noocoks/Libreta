@@ -16,11 +16,8 @@
           "cat": "apps",
           "path": "subpags/software/apps/index.html",
           "tags": [
-            "software",
             "aplicaciones",
-            "categorías",
-            "fichas",
-            "recomendaciones"
+            "catalogo"
           ],
           "children": [
             {

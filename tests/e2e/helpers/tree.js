@@ -9,7 +9,7 @@ async function expectTreeReady(page) {
     await expect(page.locator(".tree.ready")).toBeVisible();
 
     const requiredSections = [
-        ["ciberseguridad", "Ciberseguridad"],
+        ["ciberseguridad", "Pentesting"],
         ["android", "Android"],
         ["ia", "IA"]
     ];
