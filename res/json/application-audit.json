@@ -1289,7 +1289,8 @@
         "https://protonvpn.com/free-vpn",
         "https://protonvpn.com/pricing",
         "https://protonvpn.com/support/",
-        null
+        "https://github.com/ProtonVPN/win-app",
+        "https://github.com/ProtonVPN/win-app/blob/master/LICENSE"
       ],
       "note": "La aplicación oficial de Windows está publicada bajo GPL-3.0-only en el repositorio ProtonVPN/win-app. Esta licencia corresponde al cliente, no al servicio VPN: el servicio es propietario freemium y sus funciones dependen del plan.",
       "licenseStatus": "verified",
@@ -1593,7 +1594,7 @@
         "https://github.com/LizardByte/Sunshine",
         "https://docs.lizardbyte.dev/projects/sunshine/en/latest/",
         "https://github.com/moonlight-stream/moonlight-qt",
-        null
+        "https://github.com/LizardByte/Sunshine/blob/master/LICENSE"
       ],
       "note": "El proyecto declara GPL-3.0-only para Sunshine. Bibliotecas y componentes de terceros pueden tener licencias propias.",
       "licenseStatus": "verified",
