@@ -44,7 +44,7 @@ test.describe("Selector de facetas", () => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        const trigger = page.getByRole("button", { name: /LIBRETA \/ VISTAS/ });
+        const trigger = page.getByRole("button", { name: /LIBRETA \/ ÍNDICE/ });
         await expect(trigger).toBeVisible();
         await trigger.click();
         const menu = page.locator("#facet-menu");
