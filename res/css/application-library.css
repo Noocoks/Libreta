@@ -138,3 +138,20 @@
     .application-detail-section { padding: .95rem; }
     .application-detail-logo { width: 62px; height: 62px; }
 }
+
+
+.library-card-logo,
+.category-app-logo {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    margin-right: .65rem;
+    object-fit: contain;
+    vertical-align: middle;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(255,255,255,.045);
+}
+.library-card-top { display: flex; align-items: center; gap: .5rem; }
+.category-app-card h3 { display: flex; align-items: center; gap: .35rem; }
