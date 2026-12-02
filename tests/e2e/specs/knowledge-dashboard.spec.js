@@ -179,6 +179,7 @@ test.describe("Panel de conocimiento", () => {
             await panel.locator("summary").click();
             await expect(page.locator("#knowledge-dashboard-error")).toBeVisible();
             await expect(page.locator("#knowledge-dashboard-content")).toBeHidden();
+            await expect(page.locator("#knowledge-dashboard-retry")).toBeEnabled();
             if (index < invalidPaths.length - 1) await page.reload();
         }
     });
@@ -207,23 +208,5 @@ test.describe("Panel de conocimiento", () => {
             .toHaveCount(0);
     });
 
-    test("muestra un error controlado si el índice contiene rutas no permitidas", async ({ page }) => {
-        await page.route("**/res/json/tree.json", route => route.fulfill({
-            status: 200,
-            contentType: "application/json",
-            body: JSON.stringify({
-                title: "Prueba",
-                sections: [{
-                    name: "Área manipulada",
-                    path: "../externo/index.html"
-                }]
-            })
-        }));
 
-        const panel = await openKnowledgePanel(page);
-        await panel.locator("summary").click();
-        await expect(page.locator("#knowledge-dashboard-error")).toBeVisible();
-        await expect(page.locator("#knowledge-dashboard-content")).toBeHidden();
-        await expect(page.locator("#knowledge-dashboard-retry")).toBeEnabled();
-    });
 });
