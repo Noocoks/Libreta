@@ -60,6 +60,17 @@ test.describe("Navegación principal", () => {
         await expect(content.locator("#auto-breadcrumb")).toContainText("Libreta");
         await expect(content.locator("#auto-breadcrumb")).toContainText("Biblioteca de aplicaciones");
         await expect(content.locator("#auto-breadcrumb")).toContainText("Diseño, ilustración y creación visual");
+        await expect(content.locator("#auto-breadcrumb")).not.toContainText("Catálogo de aplicaciones");
+    });
+
+    test("el diccionario utiliza la misma jerarquía de breadcrumbs", async ({ page }) => {
+        await page.goto("wiki.html#subpags/diccionario/api/index.html");
+        await expectTreeReady(page);
+        const content = page.frameLocator("#page_frame");
+        await expect(content.locator("h1").first()).toHaveText("API");
+        await expect(content.locator("#auto-breadcrumb")).toContainText("Libreta");
+        await expect(content.locator("#auto-breadcrumb")).toContainText("Diccionario");
+        await expect(content.locator("#auto-breadcrumb")).toContainText("API");
     });
 
     test("las variantes de árbol muestran iconos propios para los tres sistemas de Modding", async ({ page }) => {
