@@ -78,7 +78,8 @@ SVG_ACTIVE_ELEMENTS = {"script", "foreignobject", "iframe", "object", "embed", "
 SVG_URL_FUNCTION = re.compile(r"url\(\s*(.*?)\s*\)", re.IGNORECASE)
 
 # Subconjunto habitual de identificadores SPDX admitidos en licenseSpdx.
-# Las expresiones compuestas (AND/OR/WITH) se reservan para una futura ampliación.
+# Se admiten expresiones compuestas con la precedencia definida por SPDX:
+# WITH > AND > OR, además de paréntesis para agrupar.
 SUPPORTED_SPDX_LICENSE_IDS = {
     "0BSD", "AGPL-3.0-only", "AGPL-3.0-or-later", "Apache-2.0",
     "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0", "CC0-1.0", "CC-BY-4.0",
@@ -88,11 +89,73 @@ SUPPORTED_SPDX_LICENSE_IDS = {
     "LGPL-2.1-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later",
     "MIT", "MPL-2.0", "Unlicense", "Zlib",
 }
+SUPPORTED_SPDX_EXCEPTION_IDS = {"Classpath-exception-2.0", "LLVM-exception", "OpenSSL-exception"}
+SPDX_TOKEN = re.compile(r"[A-Za-z0-9.+-]+|[()]")
+SPDX_OPERATORS = {"AND", "OR", "WITH"}
 
 
 def is_supported_spdx_license_id(value: object) -> bool:
-    """True solo para identificadores individuales incluidos en la lista habitual admitida."""
-    return isinstance(value, str) and value in SUPPORTED_SPDX_LICENSE_IDS
+    """Valida un identificador o expresión SPDX usando solo IDs y excepciones permitidos."""
+    if not isinstance(value, str) or not value.strip():
+        return False
+    tokens = SPDX_TOKEN.findall(value)
+    if "".join(tokens) != re.sub(r"\\s+", "", value):
+        return False
+    position = 0
+
+    def current() -> str | None:
+        return tokens[position] if position < len(tokens) else None
+
+    def consume(expected: str | None = None) -> str | None:
+        nonlocal position
+        token = current()
+        if token is None or (expected is not None and token != expected):
+            return None
+        position += 1
+        return token
+
+    def parse_primary() -> bool:
+        token = current()
+        if token == "(":
+            consume("(")
+            if not parse_or() or consume(")") is None:
+                return False
+            return True
+        if token in SPDX_LICENSE_IDS:
+            consume()
+            return True
+        return False
+
+    def parse_with() -> bool:
+        if not parse_primary():
+            return False
+        if current() == "WITH":
+            consume("WITH")
+            exception = current()
+            if exception not in SUPPORTED_SPDX_EXCEPTION_IDS:
+                return False
+            consume()
+        return True
+
+    def parse_and() -> bool:
+        if not parse_with():
+            return False
+        while current() == "AND":
+            consume("AND")
+            if not parse_with():
+                return False
+        return True
+
+    def parse_or() -> bool:
+        if not parse_and():
+            return False
+        while current() == "OR":
+            consume("OR")
+            if not parse_and():
+                return False
+        return True
+
+    return parse_or() and position == len(tokens)
 
 
 SUPPORTED_LICENSE_TYPES = {"open-source", "proprietary", "source-available", "unknown"}
@@ -353,8 +416,8 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
         if license_spdx is not None and not is_supported_spdx_license_id(license_spdx):
             errors.append(
                 f"licenseSpdx no admitido para {record.get('id')!r}: "
-                "debe ser un identificador individual de la lista SPDX habitual; "
-                "las expresiones compuestas aún no están soportadas."
+                "debe ser un identificador o expresión del subconjunto SPDX admitido; "
+                "comprueba operadores, paréntesis, identificadores y excepciones permitidos."
             )
         if isinstance(detail_path, str) and (root / detail_path).is_file():
             spdx_meta = re.search(
