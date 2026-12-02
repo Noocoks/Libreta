@@ -35,7 +35,7 @@ test.describe("Navegación principal", () => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
         const content = page.frameLocator("#page_frame");
-        await expect(content.locator("#home-title")).toHaveText("Libreta");
+        await expect(content.locator("#home-title")).toHaveText("Libreta.");
         await expect(content.locator(".home-panel-card")).toHaveCount(4);
         await expect(content.locator("#auto-breadcrumb")).toHaveCount(0);
 
@@ -78,15 +78,27 @@ test.describe("Navegación principal", () => {
         await expectTreeReady(page);
         const trigger = page.locator("#facet-trigger");
         await trigger.click();
-        await page.getByRole("button", { name: /Modding/ }).click();
-        const icons = await page.locator("#modding_tree_root").evaluate((root) => {
-            const values = {};
+        await page.locator('#facet-menu [data-facet="modding"]').click();
+        const icons = await page.locator("body").evaluate(() => {
+            const read = (root, selector) => {
+                const item = document.querySelector(root + " " + selector);
+                return item ? getComputedStyle(item.querySelector(":scope > a"), "::before") : null;
+            };
+            const library = read("#library_tree_root", 'li[data-cat="software"]');
+            const modding = read("#modding_tree_root", 'li[data-cat="modding"]');
+            const values = {
+                library: library && library.content,
+                modding: modding && modding.content,
+                windows: "", linux: "", android: ""
+            };
             ["windows", "linux", "android"].forEach((name) => {
-                const item = root.querySelector('[data-cat="modding-' + name + '"]');
+                const item = document.querySelector('#modding_tree_root li[data-cat="modding-' + name + '"]');
                 values[name] = item ? getComputedStyle(item.querySelector(":scope > a"), "::before").backgroundImage : "";
             });
             return values;
         });
+        expect(icons.library).not.toBe("none");
+        expect(icons.modding).not.toBe("none");
         expect(icons.windows).toContain("win.svg");
         expect(icons.linux).toContain("lnx.svg");
         expect(icons.android).toContain("andr.svg");
