@@ -36,22 +36,22 @@ test.describe("Historial y navegación inteligente", () => {
         await expect(page.locator("#recent-pages-empty")).toBeVisible();
         await expect(page.locator("#recent-pages-clear")).toBeDisabled();
 
-        await navigateRootSection(page, "ciberseguridad", "Ciberseguridad");
+        await navigateRootSection(page, "ciberseguridad", "Pentesting");
         await navigateRootSection(page, "android", "Android");
         await openRecentPanel(page);
 
         const entries = page.locator("#recent-pages-list .recent-page-link");
         await expect(entries).toHaveCount(2);
         await expect(entries.nth(0)).toHaveText("Android");
-        await expect(entries.nth(1)).toHaveText("Ciberseguridad");
+        await expect(entries.nth(1)).toHaveText("Pentesting");
 
         await entries.nth(1).click();
-        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Ciberseguridad");
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Pentesting");
     });
 
     test("persiste el historial al recargar y permite limpiarlo", async ({ page }) => {
         await openWiki(page);
-        await navigateRootSection(page, "ciberseguridad", "Ciberseguridad");
+        await navigateRootSection(page, "ciberseguridad", "Pentesting");
         await navigateRootSection(page, "android", "Android");
         await page.reload();
         await expectTreeReady(page);
@@ -69,7 +69,7 @@ test.describe("Historial y navegación inteligente", () => {
 
     test("atrás y adelante sincronizan el iframe con la ruta del navegador", async ({ page }) => {
         await openWiki(page);
-        await navigateRootSection(page, "ciberseguridad", "Ciberseguridad");
+        await navigateRootSection(page, "ciberseguridad", "Pentesting");
         await expect(page).toHaveURL(/#subpags\/ciberseguridad\/index\.html$/);
         const firstPath = await page.evaluate(() => window.history.state && window.history.state.libretaPath);
         expect(firstPath).toBe("subpags/ciberseguridad/index.html");
@@ -82,7 +82,7 @@ test.describe("Historial y navegación inteligente", () => {
 
         await page.evaluate(() => window.history.back());
         await expect(page).toHaveURL(/#subpags\/ciberseguridad\/index\.html$/);
-        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Ciberseguridad");
+        await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText("Pentesting");
 
         await page.evaluate(() => window.history.forward());
         await expect(page).toHaveURL(/#subpags\/android\/index\.html$/);
@@ -142,7 +142,7 @@ test.describe("Historial y navegación inteligente", () => {
         const entries = page.locator("#recent-pages-list .recent-page-link");
         await expect(entries).toHaveCount(8);
         await expect(entries.first()).toHaveText("Phishing");
-        await expect(entries.filter({ hasText: "Ciberseguridad" })).toHaveCount(0);
+        await expect(entries.filter({ hasText: "Pentesting" })).toHaveCount(0);
     });
 
 
@@ -193,9 +193,9 @@ test.describe("Historial y navegación inteligente", () => {
             });
         });
         await openWiki(page);
-        await navigateRootSection(page, "ciberseguridad", "Ciberseguridad");
+        await navigateRootSection(page, "ciberseguridad", "Pentesting");
         await openRecentPanel(page);
         await expect(page.locator("#recent-pages-list .recent-page-link")).toHaveCount(1);
-        await expect(page.locator("#recent-pages-list .recent-page-link").first()).toHaveText("Ciberseguridad");
+        await expect(page.locator("#recent-pages-list .recent-page-link").first()).toHaveText("Pentesting");
     });
 });
