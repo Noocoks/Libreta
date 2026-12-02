@@ -194,6 +194,9 @@ test.describe("Validación de mensajes del iframe", () => {
                 { type: "navigate", pathIndex: "0" },
                 { type: "navigate", pathIndex: null },
                 { type: "navigate", path: "https://attacker.invalid/" },
+                { type: "navigate-path", path: "https://attacker.invalid/" },
+                { type: "navigate-path", path: "../wiki.html" },
+                { type: "navigate-path", path: "subpags/not-registered/index.html" },
                 { type: "unknown-command", pathIndex: 0 }
             ];
             invalidMessages.forEach((message) => window.parent.postMessage(message, "*"));
