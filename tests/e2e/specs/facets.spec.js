@@ -35,6 +35,7 @@ async function chooseFacet(page, facetId) {
     await expect(option).toHaveAttribute("aria-pressed", "true");
     await expect(menu).toBeHidden();
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    if (!mobile) await expect(page.locator("body")).not.toHaveClass(/facet-menu-open/);
 
     if (facetId === "library" || facetId === "modding") {
         const destination = trees[facetId].sections[0];
@@ -81,6 +82,7 @@ test.describe("Selector de facetas", () => {
         await trigger.click();
         const menu = page.locator("#facet-menu");
         await expect(menu).toBeVisible();
+        await expect(page.locator("body")).not.toHaveClass(/facet-menu-open/);
         await expect(menu).toHaveAttribute("role", "dialog");
         const menuBounds = await menu.boundingBox();
         const menuIsPainted = await page.evaluate(({ x, y }) => {
@@ -105,6 +107,7 @@ test.describe("Selector de facetas", () => {
         await trigger.click();
         const menu = page.locator("#facet-menu");
         await expect(menu).toBeVisible();
+        await expect(page.locator("body")).toHaveClass(/facet-menu-open/);
         await expect(menu).toHaveAttribute("aria-modal", "true");
         expect(await menu.evaluate(element => element.parentElement === document.body)).toBe(true);
         const triggerBounds = await trigger.boundingBox();
@@ -184,7 +187,6 @@ test.describe("Selector de facetas", () => {
         await expect(modding.locator(":scope > li")).toHaveCount(1);
         const moddingRoot = modding.locator(":scope > li").first();
         await moddingRoot.locator(":scope > button[aria-expanded]").click();
-        const platformNodes = moddingRoot.locator(":scope > ul.subtree > li");
         const platform = trees.modding.sections[0].children[0];
         const windows = moddingRoot.locator(':scope > ul.subtree > li[data-cat="' + platform.cat + '"]');
         await expect(windows.locator(":scope > a")).toHaveText(platform.name);
