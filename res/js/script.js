@@ -117,7 +117,7 @@ function saveRecentPages() {
 
 function rememberRecentPage(path) {
     var node = findTreeNode(treeData.sections, path);
-    if (!node) return;
+    if (!node || path === HOME_PATH) return;
 
     recentPages = recentPages.filter(function (entry) {
         return entry.path !== path;
