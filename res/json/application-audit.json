@@ -102,12 +102,19 @@
       "status": "verified",
       "lastVerified": "2026-11-28",
       "sources": [
-        "https://bitwarden.com/help/password-manager-plans/",
         "https://bitwarden.com/open-source/",
-        "https://bitwarden.com/help/"
+        "https://bitwarden.com/help/password-manager-plans/",
+        "https://github.com/bitwarden/clients/blob/main/LICENSE.txt",
+        "https://github.com/bitwarden/clients/blob/main/LICENSE_GPL.txt",
+        "https://github.com/bitwarden/clients/blob/main/LICENSE_BITWARDEN.txt",
+        "https://github.com/bitwarden/clients"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Los clientes principales (Desktop, web, extensiones, móvil y CLI) declaran GPL-3.0. El repositorio separa el directorio bitwarden_license y módulos comerciales bajo Bitwarden License; el SPDX identifica la licencia GPL del código principal, no los módulos comerciales ni el servidor, cuyo repositorio/licencia son distintos.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/bitwarden/clients"
     },
     {
       "id": "blender",
@@ -178,8 +185,10 @@
         "https://www.bulkrenameutility.co.uk/License.php",
         "https://www.bulkrenameutility.co.uk/Download.php"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Software propietario. El EULA permite uso gratuito personal y privado en casa; el uso empresarial, comercial o gubernamental requiere una licencia de pago por equipo. No se asigna SPDX porque el proveedor no declara una licencia SPDX.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium"
     },
     {
       "id": "buzz",
@@ -225,11 +234,12 @@
       "status": "verified",
       "lastVerified": "2026-11-28",
       "sources": [
-        "https://www.cpuid.com/softwares/cpu-z.html",
-        "https://www.cpuid.com/softwares/cpu-z.html#version-history"
+        "https://www.cpuid.com/softwares/cpu-z.html"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Freeware propietario según la página oficial de CPUID. No se asigna SPDX porque el proveedor no declara una licencia SPDX; el SDK profesional es una oferta separada.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free"
     },
     {
       "id": "crystaldiskinfo",
@@ -240,11 +250,15 @@
       "sources": [
         "https://crystalmark.info/en/software/CrystalDiskInfo/",
         "https://crystalmark.info/en/software/crystaldiskinfo/crystaldiskinfo-license/",
-        "https://crystalmark.info/en/software/crystaldiskinfo/crystaldiskinfo-general-information/",
-        "https://crystalmark.info/en/download/"
+        "https://github.com/hiyohiyo/CrystalDiskInfo",
+        "https://github.com/hiyohiyo/CrystalDiskInfo/blob/master/LICENSE.txt"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial publica el código bajo MIT. Las ediciones y recursos gráficos pueden incluir elementos con condiciones propias; MIT identifica la licencia del código principal del repositorio.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/hiyohiyo/CrystalDiskInfo"
     },
     {
       "id": "curseforge",
@@ -253,12 +267,14 @@
       "status": "verified",
       "lastVerified": "2026-11-28",
       "sources": [
-        "https://www.curseforge.com/download/app",
-        "https://support.curseforge.com/support/solutions/articles/9000193488-getting-started/1000",
-        "https://www.overwolf.com/app/overwolf-curseforge"
+        "https://legal.overwolf.com/docs/overwolf/platform/platform-terms-of-use/",
+        "https://www.overwolf.com/app/overwolf-curseforge",
+        "https://support.curseforge.com/support/solutions/articles/9000193488-curseforge-app-getting-started"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Plataforma y cliente propietarios. La aplicación básica es gratuita y contiene anuncios; existe una suscripción opcional. Los términos oficiales conceden una licencia de uso personal y no comercial; los mods y addons publicados por terceros mantienen sus propias licencias.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium"
     },
     {
       "id": "davinci-resolve",
