@@ -18,8 +18,9 @@ async function chooseFacet(page, name) {
     const menu = page.locator("#facet-menu");
     await expect(trigger).toBeVisible();
     // Al cambiar de árbol, WebKit puede seguir recalculando el ancho del panel
-    // por el scrollbar. El control sigue visible; forzar solo el hit-test evita
-    // que Playwright espere indefinidamente a que termine ese recálculo.
+    // por el scrollbar. El control ya está verificado como visible; forzar el
+    // hit-test evita una espera de estabilidad ajena al cambio de faceta.
+    // Los tests específicos del menú cubren por separado su hit-testing real.
     await trigger.click({ force: true });
     await expect(menu).toBeVisible();
 
