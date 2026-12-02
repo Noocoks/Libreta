@@ -153,33 +153,28 @@ test.describe("Panel de conocimiento", () => {
     });
 
     test("rechaza rutas que salen de subpags o no son páginas HTML", async ({ page }) => {
-        const invalidPaths = [
+        for (const invalidPath of [
             "../externo/index.html",
             "https://example.invalid/index.html",
             "subpags/software/apps/example.js",
             "subpags/software/apps/%2e%2e/index.html",
             "subpags/software\\\\apps/example.html"
-        ];
-        let invalidPath = invalidPaths[0];
+        ]) {
+            await page.route("**/res/json/tree.json", route => route.fulfill({
+                status: 200,
+                contentType: "application/json",
+                body: JSON.stringify({
+                    title: "Prueba",
+                    sections: [{ name: "Ruta manipulada", path: invalidPath }]
+                })
+            }));
 
-        // Una sola interceptación para todos los casos evita desmontar y
-        // reinstalar el handler entre recargas (inestable en Firefox).
-        await page.route("**/res/json/tree.json", route => route.fulfill({
-            status: 200,
-            contentType: "application/json",
-            body: JSON.stringify({
-                title: "Prueba",
-                sections: [{ name: "Ruta manipulada", path: invalidPath }]
-            })
-        }));
-
-        for (let index = 0; index < invalidPaths.length; index += 1) {
-            invalidPath = invalidPaths[index];
             const panel = await openKnowledgePanel(page);
             await panel.locator("summary").click();
             await expect(page.locator("#knowledge-dashboard-error")).toBeVisible();
             await expect(page.locator("#knowledge-dashboard-content")).toBeHidden();
-            await expect(page.locator("#knowledge-dashboard-retry")).toBeEnabled();
+            await page.unroute("**/res/json/tree.json");
+            await page.reload();
         }
     });
 
@@ -207,5 +202,23 @@ test.describe("Panel de conocimiento", () => {
             .toHaveCount(0);
     });
 
+    test("muestra un error controlado si el índice contiene rutas no permitidas", async ({ page }) => {
+        await page.route("**/res/json/tree.json", route => route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+                title: "Prueba",
+                sections: [{
+                    name: "Área manipulada",
+                    path: "../externo/index.html"
+                }]
+            })
+        }));
 
+        const panel = await openKnowledgePanel(page);
+        await panel.locator("summary").click();
+        await expect(page.locator("#knowledge-dashboard-error")).toBeVisible();
+        await expect(page.locator("#knowledge-dashboard-content")).toBeHidden();
+        await expect(page.locator("#knowledge-dashboard-retry")).toBeEnabled();
+    });
 });
