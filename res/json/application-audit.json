@@ -483,10 +483,15 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://www.freecad.org/downloads",
-        "https://wiki.freecad.org/"
+        "https://wiki.freecad.org/",
+        "https://github.com/FreeCAD/FreeCAD/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El fichero LICENSE de la raíz del repositorio oficial contiene GNU LGPL versión 2.1. La documentación y los avisos del proyecto identifican LGPL-2.1-or-later para el código de FreeCAD; módulos, bibliotecas y recursos integrados pueden tener licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "LGPL-2.1-or-later",
+      "licenseRepository": "https://github.com/FreeCAD/FreeCAD"
     },
     {
       "id": "freefilesync",
@@ -1050,10 +1055,15 @@
         "https://github.com/microsoft/PowerToys",
         "https://learn.microsoft.com/en-us/windows/powertoys/",
         "https://learn.microsoft.com/en-us/windows/powertoys/install",
-        "https://learn.microsoft.com/en-us/windows/powertoys/data-and-privacy"
+        "https://learn.microsoft.com/en-us/windows/powertoys/data-and-privacy",
+        "https://github.com/microsoft/PowerToys/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El fichero LICENSE de la raíz del repositorio oficial contiene la licencia MIT. La verificación cubre el código del proyecto; componentes de terceros incluidos pueden conservar sus propias licencias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/microsoft/PowerToys"
     },
     {
       "id": "process-explorer-procexp",
@@ -1195,10 +1205,15 @@
         "https://rufus.ie/",
         "https://github.com/pbatard/rufus",
         "https://github.com/pbatard/rufus/wiki/FAQ",
-        "https://github.com/pbatard/rufus/wiki/Security"
+        "https://github.com/pbatard/rufus/wiki/Security",
+        "https://github.com/pbatard/rufus/blob/master/LICENSE.txt"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El fichero LICENSE.txt del repositorio oficial contiene GNU GPL versión 3. La licencia del proyecto se aplica conforme a sus términos; componentes externos pueden tener avisos propios.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/pbatard/rufus"
     },
     {
       "id": "rustdesk",
@@ -1225,10 +1240,15 @@
         "https://github.com/Genymobile/scrcpy",
         "https://github.com/Genymobile/scrcpy/blob/master/doc/windows.md",
         "https://github.com/Genymobile/scrcpy/blob/master/doc/connection.md",
-        "https://github.com/Genymobile/scrcpy/blob/master/FAQ.md"
+        "https://github.com/Genymobile/scrcpy/blob/master/FAQ.md",
+        "https://github.com/Genymobile/scrcpy/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El fichero LICENSE de la raíz del repositorio oficial contiene Apache License 2.0. La verificación se refiere al proyecto scrcpy; dependencias y binarios auxiliares pueden mantener licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/Genymobile/scrcpy"
     },
     {
       "id": "screentogif",
@@ -1324,10 +1344,15 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://syncthing.net/downloads/",
-        "https://docs.syncthing.net/"
+        "https://docs.syncthing.net/",
+        "https://github.com/syncthing/syncthing/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El fichero LICENSE de la raíz del repositorio oficial contiene Mozilla Public License 2.0. El proyecto integra dependencias y componentes de terceros con licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MPL-2.0",
+      "licenseRepository": "https://github.com/syncthing/syncthing"
     },
     {
       "id": "system-informer",
