@@ -532,10 +532,17 @@
       "sources": [
         "https://fluentflyout.com/download/",
         "https://fluentflyout.com/faq/",
-        "https://github.com/FluentFlyout/FluentFlyout"
+        "https://fluentflyout.com/download/",
+        "https://fluentflyout.com/faq/",
+        "https://github.com/unchihugo/FluentFlyout",
+        "https://github.com/unchihugo/FluentFlyout/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial identifica GPL-3.0 para el código del proyecto. La descarga de GitHub ofrece las funciones sin coste; la edición de Microsoft Store puede incluir extras opcionales de pago. Las bibliotecas de terceros mantienen sus propias licencias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/unchihugo/FluentFlyout"
     },
     {
       "id": "freecad",
@@ -1538,10 +1545,15 @@
         "https://systeminformer.com/downloads",
         "https://www.systeminformer.com/readme",
         "https://www.systeminformer.com/about.php",
-        "https://github.com/winsiderss/systeminformer"
+        "https://github.com/winsiderss/systeminformer",
+        "https://github.com/winsiderss/systeminformer/blob/master/LICENSE.txt"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "La página oficial del proyecto y el repositorio declaran MIT. Algunos componentes y dependencias de terceros pueden conservar avisos y licencias propios.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/winsiderss/systeminformer"
     },
     {
       "id": "tailscale",
@@ -1604,10 +1616,15 @@
       "sources": [
         "https://twinkletray.com/",
         "https://github.com/xanderfrangos/twinkle-tray",
-        "https://github.com/xanderfrangos/twinkle-tray/blob/master/README.md"
+        "https://github.com/xanderfrangos/twinkle-tray/blob/master/README.md",
+        "https://github.com/xanderfrangos/twinkle-tray/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con la documentación oficial; las condiciones de uso y compatibilidad se revisan de nuevo si cambia la versión.",
-      "licenseStatus": "unverified"
+      "note": "El README y el repositorio oficial declaran MIT. Las dependencias incluidas mantienen sus propias licencias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/xanderfrangos/twinkle-tray"
     },
     {
       "id": "ubisoft-connect",
@@ -1632,10 +1649,15 @@
       "sources": [
         "https://devolutions.net/unigetui/",
         "https://github.com/Devolutions/UniGetUI",
-        "https://github.com/Devolutions/UniGetUI/blob/main/README.md"
+        "https://github.com/Devolutions/UniGetUI/blob/main/README.md",
+        "https://github.com/Devolutions/UniGetUI/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial de Devolutions declara MIT para UniGetUI. Los gestores y paquetes de terceros que integra mantienen sus propias licencias y condiciones.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/Devolutions/UniGetUI"
     },
     {
       "id": "upscayl",
@@ -1647,10 +1669,15 @@
         "https://upscayl.org/",
         "https://github.com/upscayl/upscayl",
         "https://github.com/upscayl/upscayl/releases",
-        "https://github.com/upscayl/upscayl-ncnn"
+        "https://github.com/upscayl/upscayl-ncnn",
+        "https://github.com/upscayl/upscayl/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial declara GNU AGPL v3 para la aplicación. Los modelos, el backend NCNN y otras dependencias pueden estar sujetos a licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0-only",
+      "licenseRepository": "https://github.com/upscayl/upscayl"
     },
     {
       "id": "ventoy",
@@ -1725,10 +1752,15 @@
       "status": "verified",
       "lastVerified": "2026-11-28",
       "sources": [
-        "https://github.com/VSCodium/vscodium"
+        "https://github.com/VSCodium/vscodium",
+        "https://github.com/VSCodium/vscodium/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial declara MIT para los binarios de VSCodium y sus scripts de compilación. Las extensiones, servicios y componentes precompilados incluidos o descargados pueden tener licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/VSCodium/vscodium"
     },
     {
       "id": "vysor",
@@ -1767,10 +1799,15 @@
       "sources": [
         "https://windhawk.net/",
         "https://github.com/ramensoftware/windhawk",
-        "https://github.com/ramensoftware/windhawk-mods"
+        "https://github.com/ramensoftware/windhawk-mods",
+        "https://github.com/ramensoftware/windhawk/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con la documentación oficial; las condiciones de uso y compatibilidad se revisan de nuevo si cambia la versión.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial publica el núcleo de Windhawk bajo GPL-3.0-or-later. Los mods del catálogo son proyectos independientes y pueden tener licencias diferentes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/ramensoftware/windhawk"
     },
     {
       "id": "winscp",
@@ -1831,10 +1868,15 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://github.com/ChrisTitusTech/winutil",
-        "https://github.com/ChrisTitusTech/winutil/blob/main/docs/src/content/docs/guides/getting-started.mdx"
+        "https://github.com/ChrisTitusTech/winutil/blob/main/docs/src/content/docs/guides/getting-started.mdx",
+        "https://github.com/ChrisTitusTech/winutil/blob/main/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial declara MIT para WinUtil. Los instaladores, paquetes y herramientas externas que puede descargar o ejecutar mantienen sus propias licencias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/ChrisTitusTech/winutil"
     },
     {
       "id": "wiztree",
