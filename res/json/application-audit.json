@@ -275,10 +275,16 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://dbeaver.io/download/",
-        "https://dbeaver.com/docs/dbeaver/"
+        "https://dbeaver.com/docs/dbeaver/",
+        "https://github.com/dbeaver/dbeaver",
+        "https://github.com/dbeaver/dbeaver/blob/devel/LICENSE.md"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "DBeaver Community declara Apache-2.0 como licencia principal; el propio LICENSE.md enumera bibliotecas y componentes con licencias de terceros distintas. La edición PRO es comercial.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/dbeaver/dbeaver"
     },
     {
       "id": "deepl",
@@ -367,8 +373,12 @@
         "https://github.com/File-New-Project/EarTrumpet/blob/master/PRIVACY.md",
         "https://github.com/File-New-Project/EarTrumpet/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "La licencia del repositorio se basa en MIT, pero incluye exclusiones expresas para determinadas entidades legales. El SPDX refleja la licencia base y no sustituye la lectura de esas exclusiones.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/File-New-Project/EarTrumpet"
     },
     {
       "id": "epic-games-store",
@@ -441,10 +451,15 @@
         "https://www.mozilla.org/firefox/",
         "https://www.mozilla.org/en-US/MPL/2.0/",
         "https://support.mozilla.org/",
-        "https://firefox-source-docs.mozilla.org/"
+        "https://firefox-source-docs.mozilla.org/",
+        "https://github.com/mozilla-firefox/firefox"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Mozilla identifica MPL-2.0 como licencia del código de Firefox. La distribución puede incorporar componentes de terceros y binarios sujetos a condiciones adicionales; marcas y servicios no quedan licenciados por la MPL.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MPL-2.0",
+      "licenseRepository": "https://github.com/mozilla-firefox/firefox"
     },
     {
       "id": "flow-launcher",
@@ -456,10 +471,15 @@
         "https://www.flowlauncher.com/",
         "https://github.com/Flow-Launcher/Flow.Launcher",
         "https://github.com/Flow-Launcher/docs/blob/main/installation.md",
-        "https://github.com/Flow-Launcher/Flow.Launcher/releases"
+        "https://github.com/Flow-Launcher/Flow.Launcher/releases",
+        "https://github.com/Flow-Launcher/Flow.Launcher/blob/dev/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El repositorio oficial declara MIT para Flow Launcher. Los plugins comunitarios pueden tener licencias, autores y condiciones independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/Flow-Launcher/Flow.Launcher"
     },
     {
       "id": "fluentflyout",
@@ -648,10 +668,15 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://apps.kde.org/kdeconnect/",
-        "https://userbase.kde.org/KDEConnect"
+        "https://userbase.kde.org/KDEConnect",
+        "https://invent.kde.org/network/kdeconnect-kde"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "La ficha oficial de KDE identifica GPL-2.0+ (GPL-2.0-or-later) para KDE Connect. Los componentes y dependencias de terceros pueden mantener avisos de licencia propios.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": "https://invent.kde.org/network/kdeconnect-kde"
     },
     {
       "id": "kdenlive",
@@ -661,10 +686,16 @@
       "lastVerified": "2026-11-28",
       "sources": [
         "https://kdenlive.org/download/",
-        "https://docs.kdenlive.org/"
+        "https://docs.kdenlive.org/",
+        "https://github.com/KDE/kdenlive",
+        "https://github.com/KDE/kdenlive/blob/master/COPYING"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambian versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El archivo COPYING del proyecto contiene la GNU GPL versión 3. La licencia de Kdenlive no sustituye las condiciones de MLT, FFmpeg, códecs ni otros componentes y dependencias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/KDE/kdenlive"
     },
     {
       "id": "keepassxc",
@@ -904,10 +935,15 @@
         "https://notepad-plus-plus.org/",
         "https://github.com/notepad-plus-plus/notepad-plus-plus",
         "https://npp-user-manual.org/docs/getting-started/",
-        "https://github.com/notepad-plus-plus/notepad-plus-plus/blob/master/README.md"
+        "https://github.com/notepad-plus-plus/notepad-plus-plus/blob/master/README.md",
+        "https://github.com/notepad-plus-plus/notepad-plus-plus/blob/master/LICENSE"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "Notepad++ declara GPL versión 3 o posterior, con aclaraciones y excepciones adicionales recogidas en su archivo LICENSE. El SPDX expresa la licencia base; deben consultarse también esas condiciones específicas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/notepad-plus-plus/notepad-plus-plus"
     },
     {
       "id": "nvidia-profile-inspector",
@@ -1289,10 +1325,15 @@
         "https://getsharex.com/",
         "https://github.com/ShareX/ShareX",
         "https://github.com/ShareX/ShareX/blob/develop/README.md",
-        "https://github.com/ShareX/ShareX/blob/develop/PRIVACY.md"
+        "https://github.com/ShareX/ShareX/blob/develop/PRIVACY.md",
+        "https://github.com/ShareX/ShareX/blob/develop/LICENSE.txt"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "El archivo LICENSE.txt del repositorio oficial contiene GNU GPL versión 3. Los servicios externos configurables y sus APIs mantienen sus propias condiciones y políticas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/ShareX/ShareX"
     },
     {
       "id": "spicetify",
@@ -1600,10 +1641,16 @@
         "https://winscp.net/eng/index.php",
         "https://winscp.net/eng/docs/introduction",
         "https://winscp.net/eng/docs/protocols",
-        "https://winscp.net/eng/docs/security"
+        "https://winscp.net/eng/docs/security",
+        "https://sourceforge.net/p/winscp/code/HEAD/tree/",
+        "https://winscp.net/eng/docs/license"
       ],
-      "note": "Datos contrastados con fuentes oficiales; revisar de nuevo si cambia versión, licencia o requisitos.",
-      "licenseStatus": "unverified"
+      "note": "WinSCP se distribuye bajo GPL versión 3 o posterior. El sitio oficial aclara que el paquete de instalación, el conjunto de iconos y el ensamblado .NET tienen licencias separadas; no deben atribuirse automáticamente a la GPL principal.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://sourceforge.net/p/winscp/code/HEAD/tree/"
     },
     {
       "id": "winstep-nexus-dock",
