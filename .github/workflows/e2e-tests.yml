@@ -5,10 +5,8 @@ on:
     branches:
       - master
       - "security/**"
-  pull_request:
-    branches:
-      - master
-      - "security/hardening-2026"
+      - "ui/**"
+      - "fix/**"
   workflow_dispatch:
 
 permissions: {}

@@ -4,10 +4,8 @@ on:
   push:
     branches:
       - master
-  pull_request:
-    branches:
-      - master
-      - "security/hardening-2026"
+      - "ui/**"
+      - "fix/**"
   schedule:
     - cron: "17 3 * * 2"
   workflow_dispatch:
