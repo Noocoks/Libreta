@@ -91,7 +91,6 @@ SUPPORTED_SPDX_LICENSE_IDS = {
 }
 SUPPORTED_SPDX_EXCEPTION_IDS = {"Classpath-exception-2.0", "LLVM-exception", "OpenSSL-exception"}
 SPDX_TOKEN = re.compile(r"[A-Za-z0-9.+-]+|[()]")
-SPDX_OPERATORS = {"AND", "OR", "WITH"}
 
 
 def is_supported_spdx_license_id(value: object) -> bool:
@@ -121,7 +120,7 @@ def is_supported_spdx_license_id(value: object) -> bool:
             if not parse_or() or consume(")") is None:
                 return False
             return True
-        if token in SPDX_LICENSE_IDS:
+        if token in SUPPORTED_SPDX_LICENSE_IDS:
             consume()
             return True
         return False
