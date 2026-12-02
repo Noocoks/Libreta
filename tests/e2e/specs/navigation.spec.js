@@ -63,6 +63,17 @@ test.describe("Navegación principal", () => {
         await expect(content.locator("#auto-breadcrumb")).not.toContainText("Catálogo de aplicaciones");
     });
 
+    test("una ficha abierta directamente fuera del iframe conserva la misma ruta", async ({ page }) => {
+        await page.goto("subpags/software/apps/blender.html");
+        await expect(page.locator("main.application-detail > #auto-breadcrumb")).toContainText("Libreta");
+        await expect(page.locator("#auto-breadcrumb")).toContainText("Biblioteca");
+        await expect(page.locator("#auto-breadcrumb")).toContainText("Diseño, ilustración y creación visual");
+        await expect(page.locator(".application-breadcrumb")).toHaveCount(0);
+        await page.locator("#auto-breadcrumb a").first().click();
+        await expect(page).toHaveURL(/\/subpags\/inicio\.html$/);
+        await expect(page.locator("#home-title")).toHaveText("Libreta.");
+    });
+
     test("el diccionario utiliza la misma jerarquía de breadcrumbs", async ({ page }) => {
         await page.goto("wiki.html#subpags/diccionario/api/index.html");
         await expectTreeReady(page);
