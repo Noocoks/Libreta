@@ -1,5 +1,7 @@
-/* Sistema único de breadcrumbs: la jerarquía llega desde el árbol central del padre. */
+/* Breadcrumbs universales: árbol central en el iframe y el mismo árbol para URL directa. */
 var parentOrigin = null;
+var embeddedInWiki = window.parent !== window;
+var HOME_PATH = "subpags/inicio.html";
 try {
     parentOrigin = new URL(document.referrer).origin;
 } catch (error) {
@@ -15,20 +17,37 @@ if (document.readyState === "loading") {
     removeLocalBreadcrumbs();
 }
 
-window.addEventListener("message", function (e) {
-    if (e.source !== window.parent || e.origin !== parentOrigin ||
-        !e.data || typeof e.data !== "object" ||
-        e.data.type !== "breadcrumb" || !Array.isArray(e.data.breadcrumb)) return;
+function findBreadcrumbPath(nodes, targetPath, parents) {
+    parents = parents || [];
+    targetPath = targetPath.replace(/^\\/+/, "");
+    for (var i = 0; i < nodes.length; i++) {
+        var node = nodes[i];
+        var next = parents.concat(node);
+        if ((node.path || "").replace(/^\\/+/, "") === targetPath) return next;
+        if (Array.isArray(node.children)) {
+            var found = findBreadcrumbPath(node.children, targetPath, next);
+            if (found) return found;
+        }
+    }
+    return null;
+}
 
-    window.allowedTreePaths = Array.isArray(e.data.allowedPaths) ? e.data.allowedPaths : [];
-    var nodes = e.data.breadcrumb;
+function collectBreadcrumbPaths(nodes, paths) {
+    paths = paths || [];
+    nodes.forEach(function (node) {
+        if (typeof node.path === "string") paths.push(node.path.replace(/^\\/+/, ""));
+        if (Array.isArray(node.children)) collectBreadcrumbPaths(node.children, paths);
+    });
+    return paths;
+}
+
+function renderGlobalBreadcrumb(nodes, allowedPaths, basePath) {
+    window.allowedTreePaths = Array.isArray(allowedPaths) ? allowedPaths : [];
     var breadcrumb = document.getElementById("auto-breadcrumb");
-
-    if (nodes.length <= 1) {
+    if (!Array.isArray(nodes) || nodes.length <= 1) {
         if (breadcrumb) breadcrumb.remove();
         return;
     }
-
     if (!breadcrumb) {
         breadcrumb = document.createElement("nav");
         breadcrumb.id = "auto-breadcrumb";
@@ -52,14 +71,18 @@ window.addEventListener("message", function (e) {
         }
         if (index < nodes.length - 1 && typeof node.path === "string") {
             var link = document.createElement("a");
-            link.href = "#";
+            var normalizedPath = node.path.replace(/^\\/+/, "");
             link.textContent = node.name;
-            link.addEventListener("click", function (event) {
-                event.preventDefault();
-                var normalizedPath = node.path.replace(/^\/+/, "");
-                var pathIndex = window.allowedTreePaths.indexOf(normalizedPath);
-                if (pathIndex !== -1) window.parent.postMessage({ type: "navigate", pathIndex: pathIndex }, "*");
-            });
+            if (embeddedInWiki) {
+                link.href = "#";
+                link.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    var pathIndex = window.allowedTreePaths.indexOf(normalizedPath);
+                    if (pathIndex !== -1) window.parent.postMessage({ type: "navigate", pathIndex: pathIndex }, "*");
+                });
+            } else {
+                link.href = new URL(normalizedPath, new URL(basePath, window.location.origin)).href;
+            }
             breadcrumb.appendChild(link);
         } else {
             var current = document.createElement("span");
@@ -69,14 +92,83 @@ window.addEventListener("message", function (e) {
             breadcrumb.appendChild(current);
         }
     });
+}
+
+window.addEventListener("message", function (event) {
+    if (!embeddedInWiki || event.source !== window.parent || event.origin !== parentOrigin ||
+        !event.data || typeof event.data !== "object" ||
+        event.data.type !== "breadcrumb" || !Array.isArray(event.data.breadcrumb)) return;
+    renderGlobalBreadcrumb(event.data.breadcrumb, event.data.allowedPaths, null);
 });
+
+function loadStandaloneBreadcrumb() {
+    if (embeddedInWiki) return;
+    var stylesheet = document.querySelector('link[href*="res/css/styles.css"]');
+    if (!stylesheet) return;
+    var stylesheetPath = new URL(stylesheet.href).pathname;
+    var marker = "res/css/styles.css";
+    var markerIndex = stylesheetPath.lastIndexOf(marker);
+    if (markerIndex < 0) return;
+    var basePath = stylesheetPath.slice(0, markerIndex);
+    var currentPath = window.location.pathname.slice(basePath.length).replace(/^\\/+/, "");
+    if (!currentPath) return;
+
+    var baseUrl = new URL(basePath, window.location.origin);
+    var files = ["tree.json", "library-tree.json", "modding-tree.json", "glossary.json"];
+    Promise.all(files.map(function (file) {
+        return fetch(new URL("res/json/" + file, baseUrl), { credentials: "same-origin" })
+            .then(function (response) {
+                if (!response.ok) throw new Error("No se pudo cargar " + file);
+                return response.json();
+            });
+    })).then(function (data) {
+        var glossaryPaths = ["subpags/diccionario/index.html"];
+        if (data[3] && Array.isArray(data[3].concepts)) {
+            data[3].concepts.forEach(function (item) {
+                if (item && item.level >= 2 && typeof item.path === "string" &&
+                    /^subpags\\/diccionario\\/[a-z0-9-]+\\/index\\.html$/.test(item.path)) {
+                    glossaryPaths.push(item.path);
+                }
+            });
+        }
+        var dictionary = {
+            name: "Diccionario",
+            cat: "dictionary",
+            path: "subpags/diccionario/index.html",
+            children: data[3] && Array.isArray(data[3].concepts) ? data[3].concepts.filter(function (item) {
+                return item && item.level >= 2 && typeof item.term === "string" &&
+                    typeof item.path === "string" && glossaryPaths.indexOf(item.path) !== -1 &&
+                    item.path !== "subpags/diccionario/index.html";
+            }).map(function (item) { return { name: item.term, path: item.path }; }) : []
+        };
+        var root = {
+            name: "Libreta",
+            path: HOME_PATH,
+            children: data[0].sections.concat(data[1].sections, data[2].sections, [dictionary])
+        };
+        var nodes = findBreadcrumbPath([root], currentPath);
+        if (nodes && currentPath !== "subpags/software/apps/index.html") {
+            nodes = nodes.filter(function (node) { return node.cat !== "apps"; });
+        }
+        if (nodes) {
+            nodes = nodes.map(function (node) {
+                return node.cat === "software" ? Object.assign({}, node, { name: "Biblioteca" }) : node;
+            });
+        }
+        var paths = collectBreadcrumbPaths([root]).concat(glossaryPaths);
+        renderGlobalBreadcrumb(nodes || [], Array.from(new Set(paths)), basePath);
+    }).catch(function (error) {
+        console.warn("No se pudo resolver la ruta de navegación directa:", error);
+    });
+}
+loadStandaloneBreadcrumb();
 
 /* ==============================
    INTERCEPTAR ENLACES INTERNOS (BREADCRUMBS)
 ============================== */
 document.addEventListener("click", function (e) {
 
-    if (e.defaultPrevented) return;
+    if (!embeddedInWiki || e.defaultPrevented) return;
 
     var link = e.target.closest
         ? e.target.closest("a")
