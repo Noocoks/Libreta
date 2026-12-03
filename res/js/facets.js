@@ -30,14 +30,27 @@
     var searchPanel = document.querySelector(".index-search");
     if (searchPanel && secondary.parentElement) searchPanel.insertAdjacentElement("afterend", secondary);
 
-    function placeMenu(open, mobile) {
-        var destination = mobile && open ? document.body : switcher;
+    function placeMenu(open) {
+        var destination = open ? document.body : switcher;
         if (menu.parentElement !== destination) destination.appendChild(menu);
+        menu.classList.toggle("is-portaled", open);
+        if (!open) {
+            menu.style.removeProperty("left");
+            menu.style.removeProperty("top");
+        }
     }
 
     function syncMenuLayout() {
         var mobile = window.matchMedia("(max-width: 900px)").matches;
-        placeMenu(!menu.hidden, mobile);
+        placeMenu(!menu.hidden);
+        if (!menu.hidden && !mobile) {
+            var triggerRect = trigger.getBoundingClientRect();
+            var menuWidth = Math.min(560, window.innerWidth - 32);
+            var left = Math.max(16, Math.min(triggerRect.left, window.innerWidth - menuWidth - 16));
+            var top = Math.min(triggerRect.bottom + 9, Math.max(16, window.innerHeight - Math.min(menu.offsetHeight, window.innerHeight - 32) - 16));
+            menu.style.left = left + "px";
+            menu.style.top = top + "px";
+        }
         menu.setAttribute("aria-modal", String(mobile && !menu.hidden));
         var shell = document.querySelector(".two-panels");
         if (shell) {
@@ -52,7 +65,7 @@
     function setMenu(open, restoreFocus) {
         var mobile = window.matchMedia("(max-width: 900px)").matches;
         if (open) previousFocus = document.activeElement;
-        placeMenu(open, mobile);
+        placeMenu(open);
         menu.hidden = !open;
         trigger.setAttribute("aria-expanded", String(open));
         // El bloqueo del scroll solo es necesario para el diálogo móvil a pantalla completa.
