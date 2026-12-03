@@ -329,9 +329,10 @@
 
     trigger.addEventListener("click", function () { setMenu(menu.hidden); });
     if (close) close.addEventListener("click", function () { setMenu(false); });
-    menu.addEventListener("click", function (event) {
-        var option = event.target.closest("[data-facet]");
-        if (option) setFacet(option.dataset.facet, true);
+    options.forEach(function (option) {
+        option.addEventListener("click", function () {
+            setFacet(option.dataset.facet, true);
+        });
     });
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && !menu.hidden) {
