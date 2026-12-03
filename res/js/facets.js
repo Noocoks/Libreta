@@ -3,7 +3,11 @@
     var KEY = "libreta.active-facet.v1";
     var labels = { index: "Ciberseguridad", dictionary: "Diccionario", library: "Biblioteca", modding: "Modding" };
     var headings = { index: "CIBERSEGURIDAD", dictionary: "DICCIONARIO", library: "BIBLIOTECA", modding: "MODDING" };
-    var paths = { library: "subpags/software/index.html", modding: "subpags/modding/index.html" };
+    function getFacetStartPage(name) {
+        if (name === "dictionary") return "subpags/diccionario/index.html";
+        var dataset = window.treeDatasets && window.treeDatasets[name];
+        return dataset && typeof dataset.startPage === "string" ? dataset.startPage : null;
+    }
     var trigger = document.getElementById("facet-trigger");
     var switcher = document.getElementById("facet-switcher");
     var menu = document.getElementById("facet-menu");
@@ -305,12 +309,13 @@
             if (typeof window.libretaSetActiveTree === "function") window.libretaSetActiveTree(rootId);
             Object.keys(roots).forEach(function (key) { roots[key].hidden = roots[key].id !== rootId; });
             if (sharedSearch && sharedSearch.value) filterTree(sharedSearch.value);
-            if (name === "library" || name === "modding") {
-                if (typeof navigate === "function") navigate(paths[name], true);
-                var panel = document.querySelector(".tree-panel");
-                if (panel && window.matchMedia("(max-width: 900px)").matches && !panel.classList.contains("hidden") &&
-                    typeof toggle_tree_panel === "function") toggle_tree_panel();
-            }
+        }
+        var startPage = getFacetStartPage(name);
+        if (startPage && typeof navigate === "function") navigate(startPage, true);
+        if (name === "library" || name === "modding") {
+            var panel = document.querySelector(".tree-panel");
+            if (panel && window.matchMedia("(max-width: 900px)").matches && !panel.classList.contains("hidden") &&
+                typeof toggle_tree_panel === "function") toggle_tree_panel();
         }
         if (remember) {
             try { window.localStorage.setItem(KEY, name); } catch (error) { /* Preferencia opcional. */ }
