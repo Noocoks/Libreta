@@ -35,6 +35,12 @@ class TreeValidationTests(unittest.TestCase):
         _, errors = validate_tree_data(self.valid, self.root, require_start_page=True)
         self.assertTrue(any("startPage es obligatorio" in error for error in errors))
 
+    def test_start_page_may_be_the_root_section_route(self):
+        data = {**self.valid, "startPage": "subpags/example/index.html"}
+        paths, errors = validate_tree_data(data, self.root, require_start_page=True)
+        self.assertIn("subpags/example/index.html", paths)
+        self.assertEqual(errors, [])
+
     def test_accepts_valid_start_page_as_a_declared_route(self):
         page = self.root / "subpags" / "start.html"
         page.write_text("<h1>Start</h1>", encoding="utf-8")
