@@ -97,6 +97,40 @@ test.describe("Navegación principal", () => {
         await expect(page).toHaveURL(url => url.pathname.endsWith("/" + destination.path));
         await expect(page.locator("h1").first()).toHaveText(destination.name);
     });
+    test("cada faceta carga su portada y la raíz recupera el índice global", async ({ page }) => {
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        const content = page.frameLocator("#page_frame");
+        await expect(content.locator("#home-panel-grid")).toHaveAttribute("data-ready", "true");
+
+        const destinations = [
+            ["library", "subpags/software/index.html"],
+            ["modding", "subpags/modding/index.html"],
+            ["dictionary", "subpags/diccionario/index.html"],
+            ["index", trees.index.startPage]
+        ];
+
+        for (const [facet, path] of destinations) {
+            await page.locator("#facet-trigger").click();
+            await page.locator('[data-facet="' + facet + '"]').click();
+            await expect(page).toHaveURL(url => url.hash === "#" + path);
+        }
+
+        await content.locator("#auto-breadcrumb a").first().click();
+        await expect(page).toHaveURL(url => url.hash === "#" + trees.index.startPage);
+        await expect(content.locator("#home-panel-grid")).toHaveAttribute("data-ready", "true");
+        const expectedPaths = [
+            ...trees.index.sections,
+            ...trees.library.sections,
+            ...trees.modding.sections,
+            { path: "subpags/diccionario/index.html" }
+        ].map(node => node.path).sort();
+        const actualPaths = await content.locator(".home-panel-card[data-path]").evaluateAll(nodes =>
+            nodes.map(node => node.getAttribute("data-path")).sort()
+        );
+        expect(actualPaths).toEqual(expectedPaths);
+    });
+
     test("una ficha de aplicación usa los datos del inventario y muestra una única ruta", async ({ page }) => {
         const application = applicationAudit.applications.find(record => record.id === "blender");
         expect(application, "Debe existir la ficha representativa del catálogo").toBeDefined();
