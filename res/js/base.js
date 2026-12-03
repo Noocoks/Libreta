@@ -175,8 +175,10 @@ function sendActiveBreadcrumb(iframe, path) {
             allowedPaths: collectAllowedPaths(treeData.sections)
         }, "*");
         if (path === HOME_PATH) {
+            var homeRoot = treeData && Array.isArray(treeData.sections) ? treeData.sections[0] : null;
             iframe.contentWindow.postMessage({
                 type: "libreta:home-data",
+                areas: homeRoot && Array.isArray(homeRoot.children) ? homeRoot.children : [],
                 recentPages: recentPages.slice(0, RECENT_PAGES_LIMIT)
             }, "*");
         }
