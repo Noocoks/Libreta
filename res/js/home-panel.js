@@ -32,13 +32,11 @@
         dictionary: { icon: "Aa", description: "Conceptos técnicos, siglas, definiciones y relaciones.", action: "Consultar" }
     };
 
-    function renderHomeAreas(datasets) {
-        if (!grid) return;
-        var entries = [];
-        datasets.index.sections.forEach(function (node) { entries.push(node); });
-        datasets.library.sections.forEach(function (node) { entries.push(node); });
-        datasets.modding.sections.forEach(function (node) { entries.push(node); });
-        entries.push({ name: "Diccionario técnico", cat: "dictionary", path: "subpags/diccionario/index.html" });
+    function renderHomeAreas(entries) {
+        if (!grid || !Array.isArray(entries)) return;
+        entries = entries.filter(function (node) {
+            return node && typeof node.name === "string" && typeof node.path === "string";
+        });
 
         grid.replaceChildren();
         entries.forEach(function (node, index) {
@@ -56,7 +54,7 @@
             icon.setAttribute("aria-hidden", "true");
             icon.textContent = metadata.icon;
             var title = document.createElement("strong");
-            title.textContent = node.name;
+            title.textContent = node.cat === "dictionary" ? "Diccionario técnico" : node.name;
             var description = document.createElement("span");
             description.textContent = metadata.description;
             var action = document.createElement("span");
@@ -81,12 +79,14 @@
                     return response.json();
                 });
         })).then(function (data) {
-            var datasets = { index: data[0], library: data[1], modding: data[2] };
-            ["index", "library", "modding"].forEach(function (key) {
-                if (!datasets[key] || !Array.isArray(datasets[key].sections) || !datasets[key].sections.length ||
-                    typeof datasets[key].startPage !== "string") throw new Error("Árbol de navegación no válido: " + key);
+            var entries = [];
+            data.forEach(function (dataset, index) {
+                if (!dataset || !Array.isArray(dataset.sections) || !dataset.sections.length ||
+                    typeof dataset.startPage !== "string") throw new Error("Árbol de navegación no válido: " + index);
+                entries = entries.concat(dataset.sections);
             });
-            renderHomeAreas(datasets);
+            entries.push({ name: "Diccionario", cat: "dictionary", path: "subpags/diccionario/index.html" });
+            renderHomeAreas(entries);
         }).catch(function (error) {
             if (!grid) return;
             grid.replaceChildren();
@@ -99,13 +99,15 @@
         });
     }
 
-    loadHomeAreas();
+    if (window.parent === window) loadHomeAreas();
 
     window.addEventListener("message", function (event) {
         if (event.source !== window.parent || event.origin !== parentOrigin ||
             !event.data || typeof event.data !== "object" ||
             event.data.type !== "libreta:home-data" ||
             !Array.isArray(event.data.recentPages)) return;
+
+        if (Array.isArray(event.data.areas)) renderHomeAreas(event.data.areas);
 
         var list = document.getElementById("home-recent-list");
         var empty = document.getElementById("home-recent-empty");
