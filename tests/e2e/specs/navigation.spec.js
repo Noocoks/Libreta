@@ -105,9 +105,7 @@ test.describe("Navegación principal", () => {
 
         const destinations = [
             ["library", "subpags/software/index.html"],
-            ["modding", "subpags/modding/index.html"],
-            ["dictionary", "subpags/diccionario/index.html"],
-            ["index", trees.index.startPage]
+            ["modding", "subpags/modding/index.html"]
         ];
 
         for (const [facet, path] of destinations) {
@@ -118,6 +116,15 @@ test.describe("Navegación principal", () => {
 
         await content.locator("#auto-breadcrumb a").first().click();
         await expect(page).toHaveURL(url => url.hash === "#" + trees.index.startPage);
+
+        for (const [facet, path] of [
+            ["dictionary", "subpags/diccionario/index.html"],
+            ["index", trees.index.startPage]
+        ]) {
+            await page.locator("#facet-trigger").click();
+            await page.locator('[data-facet="' + facet + '"]').click();
+            await expect(page).toHaveURL(url => url.hash === "#" + path);
+        }
         await expect(content.locator("#home-panel-grid")).toHaveAttribute("data-ready", "true");
         const expectedPaths = [
             ...trees.index.sections,
