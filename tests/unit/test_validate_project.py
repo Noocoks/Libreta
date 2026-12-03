@@ -31,6 +31,10 @@ class TreeValidationTests(unittest.TestCase):
         self.assertEqual(paths, {"subpags/example/index.html"})
         self.assertEqual(errors, [])
 
+    def test_requires_start_page_when_configured_for_a_navigation_facet(self):
+        _, errors = validate_tree_data(self.valid, self.root, require_start_page=True)
+        self.assertTrue(any("startPage es obligatorio" in error for error in errors))
+
     def test_accepts_valid_start_page_as_a_declared_route(self):
         page = self.root / "subpags" / "start.html"
         page.write_text("<h1>Start</h1>", encoding="utf-8")
