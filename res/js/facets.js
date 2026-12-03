@@ -30,19 +30,19 @@
     var searchPanel = document.querySelector(".index-search");
     if (searchPanel && secondary.parentElement) searchPanel.insertAdjacentElement("afterend", secondary);
 
-    function placeMenu(open) {
-        var destination = open ? document.body : switcher;
+    function placeMenu(open, mobile) {
+        // En escritorio el menú permanece dentro del selector: evita que WebKit
+        // pierda su geometría de hit-testing al moverlo repetidamente al body.
+        // En móvil sí se porta al body para ocupar toda la pantalla.
+        var portaled = mobile && open;
+        var destination = portaled ? document.body : switcher;
         if (menu.parentElement !== destination) destination.appendChild(menu);
-        menu.classList.toggle("is-portaled", open);
-        if (!open) {
-            menu.style.removeProperty("left");
-            menu.style.removeProperty("top");
-        }
+        menu.classList.toggle("is-portaled", portaled);
     }
 
     function syncMenuLayout() {
         var mobile = window.matchMedia("(max-width: 900px)").matches;
-        placeMenu(!menu.hidden);
+        placeMenu(!menu.hidden, mobile);
         // La posición de escritorio vive en CSS: la CSP bloquea estilos inline
         // y WebKit no debe dejar el menú en su posición estática al volver a abrirlo.
         menu.setAttribute("aria-modal", String(mobile && !menu.hidden));
@@ -59,7 +59,7 @@
     function setMenu(open, restoreFocus) {
         var mobile = window.matchMedia("(max-width: 900px)").matches;
         if (open) previousFocus = document.activeElement;
-        placeMenu(open);
+        placeMenu(open, mobile);
         menu.hidden = !open;
         trigger.setAttribute("aria-expanded", String(open));
         // El bloqueo del scroll solo es necesario para el diálogo móvil a pantalla completa.
