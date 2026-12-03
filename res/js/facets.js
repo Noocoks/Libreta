@@ -43,14 +43,8 @@
     function syncMenuLayout() {
         var mobile = window.matchMedia("(max-width: 900px)").matches;
         placeMenu(!menu.hidden);
-        if (!menu.hidden && !mobile) {
-            var triggerRect = trigger.getBoundingClientRect();
-            var menuWidth = Math.min(560, window.innerWidth - 32);
-            var left = Math.max(16, Math.min(triggerRect.left, window.innerWidth - menuWidth - 16));
-            var top = Math.min(triggerRect.bottom + 9, Math.max(16, window.innerHeight - Math.min(menu.offsetHeight, window.innerHeight - 32) - 16));
-            menu.style.left = left + "px";
-            menu.style.top = top + "px";
-        }
+        // La posición de escritorio vive en CSS: la CSP bloquea estilos inline
+        // y WebKit no debe dejar el menú en su posición estática al volver a abrirlo.
         menu.setAttribute("aria-modal", String(mobile && !menu.hidden));
         var shell = document.querySelector(".two-panels");
         if (shell) {
