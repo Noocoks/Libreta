@@ -71,7 +71,7 @@
             var first = menu.querySelector("[data-facet]");
             if (first) first.focus();
         } else if (restoreFocus !== false && previousFocus && typeof previousFocus.focus === "function") {
-            previousFocus.focus();
+            previousFocus.focus({ preventScroll: true });
             previousFocus = null;
         }
     }
