@@ -21,11 +21,93 @@
         if (window.parent === window) { openStandalonePath(path); } else { window.parent.postMessage({ type: "navigate-path", path: path }, "*"); }
     });
 
+
+    var grid = document.getElementById("home-panel-grid");
+    var cardMetadata = {
+        ciberseguridad: { icon: "⌘", description: "Auditoría, reconocimiento, técnicas y laboratorios de seguridad.", action: "Explorar" },
+        android: { icon: "◇", description: "Administración, ADB, herramientas y personalización de Android.", action: "Explorar" },
+        ia: { icon: "⌁", description: "Modelos locales, integraciones y herramientas de inteligencia artificial.", action: "Explorar" },
+        software: { icon: "▤", description: "Aplicaciones organizadas por actividad, finalidad y plataforma.", action: "Explorar" },
+        modding: { icon: "⌬", description: "Sistemas operativos, ROMs y modificaciones.", action: "Explorar" },
+        dictionary: { icon: "Aa", description: "Conceptos técnicos, siglas, definiciones y relaciones.", action: "Consultar" }
+    };
+
+    function renderHomeAreas(entries) {
+        if (!grid || !Array.isArray(entries)) return;
+        entries = entries.filter(function (node) {
+            return node && typeof node.name === "string" && typeof node.path === "string";
+        });
+
+        grid.replaceChildren();
+        entries.forEach(function (node, index) {
+            var metadata = cardMetadata[node.cat] || { icon: "◇", description: "Consulta esta parte de la base de conocimiento.", action: "Explorar" };
+            var card = document.createElement("button");
+            card.type = "button";
+            card.className = "home-panel-card";
+            card.dataset.path = node.path;
+
+            var number = document.createElement("span");
+            number.className = "home-panel-card-index";
+            number.textContent = String(index + 1).padStart(2, "0");
+            var icon = document.createElement("span");
+            icon.className = "home-panel-card-icon";
+            icon.setAttribute("aria-hidden", "true");
+            icon.textContent = metadata.icon;
+            var title = document.createElement("strong");
+            title.textContent = node.cat === "dictionary" ? "Diccionario técnico" : node.name;
+            var description = document.createElement("span");
+            description.textContent = metadata.description;
+            var action = document.createElement("span");
+            action.className = "home-panel-card-action";
+            action.append(document.createTextNode(metadata.action + " "));
+            var arrow = document.createElement("span");
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.textContent = "→";
+            action.appendChild(arrow);
+            card.append(number, icon, title, description, action);
+            grid.appendChild(card);
+        });
+        grid.dataset.ready = "true";
+    }
+
+    function loadHomeAreas() {
+        var names = ["tree.json", "library-tree.json", "modding-tree.json"];
+        Promise.all(names.map(function (name) {
+            return fetch(new URL("res/json/" + name, baseUrl), { credentials: "same-origin" })
+                .then(function (response) {
+                    if (!response.ok) throw new Error("No se pudo cargar " + name);
+                    return response.json();
+                });
+        })).then(function (data) {
+            var entries = [];
+            data.forEach(function (dataset, index) {
+                if (!dataset || !Array.isArray(dataset.sections) || !dataset.sections.length ||
+                    typeof dataset.startPage !== "string") throw new Error("Árbol de navegación no válido: " + index);
+                entries = entries.concat(dataset.sections);
+            });
+            entries.push({ name: "Diccionario", cat: "dictionary", path: "subpags/diccionario/index.html" });
+            renderHomeAreas(entries);
+        }).catch(function (error) {
+            if (!grid) return;
+            grid.replaceChildren();
+            var message = document.createElement("p");
+            message.className = "home-panel-muted";
+            message.setAttribute("role", "alert");
+            message.textContent = "No se han podido cargar las áreas de Libreta. Recarga la página para volver a intentarlo.";
+            grid.appendChild(message);
+            console.error("No se pudo construir la portada global:", error);
+        });
+    }
+
+    if (window.parent === window) loadHomeAreas();
+
     window.addEventListener("message", function (event) {
         if (event.source !== window.parent || event.origin !== parentOrigin ||
             !event.data || typeof event.data !== "object" ||
             event.data.type !== "libreta:home-data" ||
             !Array.isArray(event.data.recentPages)) return;
+
+        if (Array.isArray(event.data.areas)) renderHomeAreas(event.data.areas);
 
         var list = document.getElementById("home-recent-list");
         var empty = document.getElementById("home-recent-empty");

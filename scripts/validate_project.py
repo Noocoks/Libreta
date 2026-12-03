@@ -52,7 +52,7 @@ def iter_tree_paths(nodes: list[dict]) -> set[str]:
     return paths
 
 
-def validate_tree_data(data: object, root: Path | None = None) -> tuple[set[str], list[str]]:
+def validate_tree_data(data: object, root: Path | None = None, require_start_page: bool = False) -> tuple[set[str], list[str]]:
     """Valida estructura, límites, unicidad y confinamiento de rutas del árbol."""
     errors: list[str] = []
     paths: set[str] = set()
@@ -65,6 +65,8 @@ def validate_tree_data(data: object, root: Path | None = None) -> tuple[set[str]
     if set(data) not in ({"title", "sections"}, {"title", "sections", "startPage"}):
         errors.append("tree.json solo puede contener las claves 'title', 'sections' y, opcionalmente, 'startPage'.")
     start_page = data.get("startPage")
+    if require_start_page and start_page is None:
+        errors.append("startPage es obligatorio para este árbol de navegación.")
     if start_page is not None:
         if (not isinstance(start_page, str) or not start_page or
                 start_page.startswith("/") or "\\" in start_page or "%" in start_page or
@@ -76,11 +78,9 @@ def validate_tree_data(data: object, root: Path | None = None) -> tuple[set[str]
         elif not (root_path / start_page).is_file():
             errors.append(f"startPage no existe: {start_page}.")
         else:
-            if start_page in seen_paths:
-                errors.append(f"Ruta duplicada en tree.json: {start_page}.")
-            else:
-                seen_paths.add(start_page)
-                paths.add(start_page)
+            # startPage puede ser también la ruta del nodo raíz de la faceta.
+            # La unicidad entre nodos se comprueba por separado durante el recorrido.
+            paths.add(start_page)
     title = data.get("title")
     if not isinstance(title, str) or not title.strip() or len(title) > 100:
         errors.append("title debe ser texto no vacío de hasta 100 caracteres.")
@@ -339,7 +339,7 @@ def check_json() -> dict[str, dict]:
 def check_tree(datasets: dict[str, dict]) -> set[str]:
     all_paths: set[str] = set()
     for label, data in datasets.items():
-        tree_paths, validation_errors = validate_tree_data(data)
+        tree_paths, validation_errors = validate_tree_data(data, require_start_page=True)
         ERRORS.extend(f"{label}: {error}" for error in validation_errors)
         for path in sorted(all_paths.intersection(tree_paths)):
             ERRORS.append(f"Ruta duplicada entre árboles de navegación: {path}")

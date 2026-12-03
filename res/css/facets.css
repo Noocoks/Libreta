@@ -53,6 +53,8 @@ body.facet-menu-open{overflow:hidden}
 @media(min-width:901px){
  .facet-menu{max-height:min(78vh,720px);overflow-y:auto}
 }
+/* En escritorio el menú absoluto permanece dentro del selector para evitar
+   errores de hit-testing al reparentar nodos en WebKit. */
 @media(prefers-reduced-motion:reduce){.facet-trigger,.facet-option{transition:none}}
 
 /* Iconografía de marca y diccionario contextual. */

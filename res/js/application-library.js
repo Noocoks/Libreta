@@ -360,6 +360,7 @@
 /* Logotipos vectoriales de marca disponibles localmente. */
 (function(){
 "use strict";
+var cards = Array.prototype.slice.call(document.querySelectorAll("[data-app-card]"));
 var icons={
 "portmaster":"portmaster",
 "wintoys":"wintoys",

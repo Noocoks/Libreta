@@ -3,7 +3,11 @@
     var KEY = "libreta.active-facet.v1";
     var labels = { index: "Ciberseguridad", dictionary: "Diccionario", library: "Biblioteca", modding: "Modding" };
     var headings = { index: "CIBERSEGURIDAD", dictionary: "DICCIONARIO", library: "BIBLIOTECA", modding: "MODDING" };
-    var paths = { library: "subpags/software/index.html", modding: "subpags/modding/index.html" };
+    function getFacetStartPage(name) {
+        if (name === "dictionary") return "subpags/diccionario/index.html";
+        var dataset = window.treeDatasets && window.treeDatasets[name];
+        return dataset && typeof dataset.startPage === "string" ? dataset.startPage : null;
+    }
     var trigger = document.getElementById("facet-trigger");
     var switcher = document.getElementById("facet-switcher");
     var menu = document.getElementById("facet-menu");
@@ -27,13 +31,20 @@
     if (searchPanel && secondary.parentElement) searchPanel.insertAdjacentElement("afterend", secondary);
 
     function placeMenu(open, mobile) {
-        var destination = mobile && open ? document.body : switcher;
+        // En escritorio el menú permanece dentro del selector: evita que WebKit
+        // pierda su geometría de hit-testing al moverlo repetidamente al body.
+        // En móvil sí se porta al body para ocupar toda la pantalla.
+        var portaled = mobile && open;
+        var destination = portaled ? document.body : switcher;
         if (menu.parentElement !== destination) destination.appendChild(menu);
+        menu.classList.toggle("is-portaled", portaled);
     }
 
     function syncMenuLayout() {
         var mobile = window.matchMedia("(max-width: 900px)").matches;
         placeMenu(!menu.hidden, mobile);
+        // La posición de escritorio vive en CSS: la CSP bloquea estilos inline
+        // y WebKit no debe dejar el menú en su posición estática al volver a abrirlo.
         menu.setAttribute("aria-modal", String(mobile && !menu.hidden));
         var shell = document.querySelector(".two-panels");
         if (shell) {
@@ -60,7 +71,7 @@
             var first = menu.querySelector("[data-facet]");
             if (first) first.focus();
         } else if (restoreFocus !== false && previousFocus && typeof previousFocus.focus === "function") {
-            previousFocus.focus();
+            previousFocus.focus({ preventScroll: true });
             previousFocus = null;
         }
     }
@@ -305,12 +316,13 @@
             if (typeof window.libretaSetActiveTree === "function") window.libretaSetActiveTree(rootId);
             Object.keys(roots).forEach(function (key) { roots[key].hidden = roots[key].id !== rootId; });
             if (sharedSearch && sharedSearch.value) filterTree(sharedSearch.value);
-            if (name === "library" || name === "modding") {
-                if (typeof navigate === "function") navigate(paths[name], true);
-                var panel = document.querySelector(".tree-panel");
-                if (panel && window.matchMedia("(max-width: 900px)").matches && !panel.classList.contains("hidden") &&
-                    typeof toggle_tree_panel === "function") toggle_tree_panel();
-            }
+        }
+        var startPage = getFacetStartPage(name);
+        if (startPage && typeof navigate === "function" && window.activeNavigationPath !== startPage) navigate(startPage, true);
+        if (name === "library" || name === "modding") {
+            var panel = document.querySelector(".tree-panel");
+            if (panel && window.matchMedia("(max-width: 900px)").matches && !panel.classList.contains("hidden") &&
+                typeof toggle_tree_panel === "function") toggle_tree_panel();
         }
         if (remember) {
             try { window.localStorage.setItem(KEY, name); } catch (error) { /* Preferencia opcional. */ }
@@ -324,9 +336,10 @@
 
     trigger.addEventListener("click", function () { setMenu(menu.hidden); });
     if (close) close.addEventListener("click", function () { setMenu(false); });
-    menu.addEventListener("click", function (event) {
-        var option = event.target.closest("[data-facet]");
-        if (option) setFacet(option.dataset.facet, true);
+    options.forEach(function (option) {
+        option.addEventListener("click", function () {
+            setFacet(option.dataset.facet, true);
+        });
     });
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && !menu.hidden) {
