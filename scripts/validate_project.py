@@ -78,11 +78,9 @@ def validate_tree_data(data: object, root: Path | None = None, require_start_pag
         elif not (root_path / start_page).is_file():
             errors.append(f"startPage no existe: {start_page}.")
         else:
-            if start_page in seen_paths:
-                errors.append(f"Ruta duplicada en tree.json: {start_page}.")
-            else:
-                seen_paths.add(start_page)
-                paths.add(start_page)
+            # startPage puede ser también la ruta del nodo raíz de la faceta.
+            # La unicidad entre nodos se comprueba por separado durante el recorrido.
+            paths.add(start_page)
     title = data.get("title")
     if not isinstance(title, str) or not title.strip() or len(title) > 100:
         errors.append("title debe ser texto no vacío de hasta 100 caracteres.")
