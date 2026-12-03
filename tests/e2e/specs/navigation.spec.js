@@ -66,6 +66,7 @@ test.describe("Navegación principal", () => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
         const content = page.frameLocator("#page_frame");
+        await expect(content.locator("#home-panel-grid")).toHaveAttribute("data-ready", "true");
         const expectedPaths = [
             ...trees.index.sections,
             ...trees.library.sections,
@@ -76,6 +77,7 @@ test.describe("Navegación principal", () => {
             nodes.map(node => node.getAttribute("data-path")).sort()
         );
         expect(actualPaths).toEqual(expectedPaths);
+        await expect(content.locator("#home-panel-grid .home-panel-card")).toHaveCount(expectedPaths.length);
         await expect(content.locator("#auto-breadcrumb")).toHaveCount(0);
 
         const library = trees.library.sections[0];
