@@ -311,7 +311,7 @@
             if (sharedSearch && sharedSearch.value) filterTree(sharedSearch.value);
         }
         var startPage = getFacetStartPage(name);
-        if (startPage && typeof navigate === "function") navigate(startPage, true);
+        if (startPage && typeof navigate === "function" && window.activeNavigationPath !== startPage) navigate(startPage, true);
         if (name === "library" || name === "modding") {
             var panel = document.querySelector(".tree-panel");
             if (panel && window.matchMedia("(max-width: 900px)").matches && !panel.classList.contains("hidden") &&
