@@ -53,7 +53,7 @@ body.facet-menu-open{overflow:hidden}
 @media(min-width:901px){
  .facet-menu{max-height:min(78vh,720px);overflow-y:auto}
 }
-.facet-menu.is-portaled{position:fixed;right:auto;bottom:auto;z-index:2000}
+@media(min-width:901px){.facet-menu.is-portaled{position:fixed;right:auto;bottom:auto;z-index:2000}}
 @media(prefers-reduced-motion:reduce){.facet-trigger,.facet-option{transition:none}}
 
 /* Iconografía de marca y diccionario contextual. */
