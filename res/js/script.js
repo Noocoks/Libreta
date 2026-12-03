@@ -1,4 +1,5 @@
 
+/* Estado y utilidades compartidas del índice: el router vive en base.js. */
 var treeData = null;
 var activeTreeRootId = "tree_root";
 var treeDatasets = { index: null, library: null, modding: null };
