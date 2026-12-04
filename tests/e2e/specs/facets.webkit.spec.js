@@ -595,6 +595,7 @@ test.describe("Selector de facetas", () => {
         }
 
         await test.step("conserva el contenido al ampliar el texto al 200 %", async () => {
+            await page.setViewportSize({ width: 768, height: 1024 });
             await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
                     await page.locator("#tree_search").fill("API");
                     await expect(page.locator(".facet-dictionary-entry").first()).toBeVisible();
