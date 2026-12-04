@@ -73,6 +73,8 @@
 .application-library .library-index a:hover{color:#f0a1b2}
 .application-library>h2{margin:1.5rem 0 .65rem;color:#f0f2f4;font-size:1.45rem}
 .glossary-directory .glossary-hero{margin-bottom:1.5rem}
+.glossary-directory .library-stats{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.25rem}
+.glossary-directory .library-stats strong{color:#f5f6f7;font-variant-numeric:tabular-nums}
 .glossary-directory-section{margin:1.2rem 0;padding:1.1rem}
 .glossary-directory-heading{margin:0 0 .9rem}
 .glossary-directory-heading>span{font-size:.67rem}
