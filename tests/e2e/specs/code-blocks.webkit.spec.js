@@ -179,7 +179,7 @@ test.describe("Bloques de código avanzados (WebKit optimizado)", () => {
                     await page.reload();
                     await expect(page.locator(".page")).toBeVisible();
                     await expect(page.locator(".page .code-block-toolbar").first()).toBeVisible();
-                    await openCodeDocument(page);
+
             
                     const toolbar = page.locator(".page .code-block-toolbar").first();
                     await expect(toolbar.locator("button")).toHaveCount(2);
@@ -194,7 +194,7 @@ test.describe("Bloques de código avanzados (WebKit optimizado)", () => {
                     await page.reload();
                     await expect(page.locator(".page")).toBeVisible();
                     await expect(page.locator(".page .code-block-toolbar").first()).toBeVisible();
-                    await openCodeDocument(page);
+
             
                     const selection = await page.locator(".page").evaluate(root => {
                         const paragraph = root.querySelector("p");
