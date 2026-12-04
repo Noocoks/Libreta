@@ -305,7 +305,7 @@ El recuento incluye comentarios y excluye líneas vacías. Es una métrica de vo
 
 ### Auditoría documental
 
-Existe una automatización mensual que genera una cola de revisión y un resumen en GitHub Actions. El análisis detecta, entre otros puntos, fichas sin fecha válida, revisiones con más de seis meses, rutas ausentes, fuentes no válidas, repositorios archivados y licencias pendientes. El proceso es de solo lectura: no modifica ni elimina fichas. Los avisos requieren evaluación humana y no equivalen por sí solos a un fallo confirmado. Consulta [el procedimiento de mantenimiento](docs/GUIA_BIBLIOTECA_APLICACIONES.md#ciclo-de-mantenimiento) y el [auditor documental](scripts/audit_documentation.py).
+El ciclo editorial común a todos los espacios está definido en [Mantenimiento documental](docs/documentation-maintenance.md): permite mantener contenido activo, estable, cerrado o retirado sin revisiones rutinarias innecesarias. Existe una automatización mensual que genera una cola de revisión y un resumen en GitHub Actions. El análisis detecta, entre otros puntos, fichas sin fecha válida, revisiones con más de seis meses, rutas ausentes, fuentes no válidas, repositorios archivados y licencias pendientes. El proceso es de solo lectura: no modifica ni elimina fichas. Los avisos requieren evaluación humana y no equivalen por sí solos a un fallo confirmado. Consulta [el procedimiento de mantenimiento](docs/GUIA_BIBLIOTECA_APLICACIONES.md#ciclo-de-mantenimiento) y el [auditor documental](scripts/audit_documentation.py).
 
 ## 07 / DESARROLLO LOCAL
 
