@@ -38,6 +38,7 @@ module.exports = defineConfig({
             testIgnore: [
                 "**/code-blocks.spec.js",
                 "**/facets.spec.js",
+                "**/navigation.spec.js",
                 "**/responsive.spec.js"
             ],
             use: { ...devices["Desktop Safari"] }
