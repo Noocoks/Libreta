@@ -49,6 +49,10 @@ def collect_sources(root: Path) -> tuple[dict[str, set[str]], dict[str, set[str]
 
     for area, relative in TREE_FILES.items():
         data = load_json(root, relative)
+        start_page = data.get("startPage")
+        if isinstance(start_page, str):
+            areas[area].add(start_page)
+            sources[start_page].add(relative)
         for node in iter_tree_nodes(data.get("sections", [])):
             path = node.get("path")
             if isinstance(path, str):
