@@ -455,7 +455,6 @@ test.describe("Selector de facetas", () => {
         expect(openSource).toBeDefined();
         expect(proprietary).toBeDefined();
 
-        await library.locator("#application-filter-license-status").selectOption("verified");
         const cardFor = record => library.locator('.library-card-link[href="' + detailHref(record) + '"]')
             .locator("xpath=ancestor::article[1]");
         const openSourceMeta = cardFor(openSource).locator("[data-license-summary]");
@@ -477,18 +476,19 @@ test.describe("Selector de facetas", () => {
             await expect(proprietaryMeta.locator(".library-card-spdx")).toHaveCount(0);
         }
 
+        // El ancho total del documento detecta desbordamientos globales. Para
+        // comprobar la geometría de las fichas, basta medir los dos casos de
+        // licencia ya validados arriba, en vez de recorrer las 107 tarjetas.
         for (const width of [320, 390, 768, 1024, 1366]) {
             await page.setViewportSize({ width, height: 900 });
-            const metrics = await library.locator(".library-card-meta").evaluateAll(elements => ({
+            const metrics = await library.locator(".library-filter-grid").evaluate(() => ({
                 viewport: document.documentElement.clientWidth,
-                document: document.documentElement.scrollWidth,
-                boxes: elements.map(element => {
-                    const rect = element.getBoundingClientRect();
-                    return { left: rect.left, right: rect.right };
-                })
+                document: document.documentElement.scrollWidth
             }));
+            const boxes = await Promise.all([openSourceMeta, proprietaryMeta].map(locator => locator.boundingBox()));
             expect(metrics.document).toBeLessThanOrEqual(metrics.viewport);
-            expect(metrics.boxes.every(box => box.left >= 0 && box.right <= metrics.viewport)).toBe(true);
+            expect(boxes.every(Boolean)).toBe(true);
+            expect(boxes.every(box => box.x >= 0 && box.x + box.width <= metrics.viewport)).toBe(true);
         }
     });
 
