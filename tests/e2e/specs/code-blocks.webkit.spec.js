@@ -1,4 +1,4 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("../helpers/webkit-test");
 
 async function openCodeDocument(page) {
     await page.goto("subpags/ciberseguridad/adfb/hydra/index.html");
