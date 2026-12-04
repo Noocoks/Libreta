@@ -162,7 +162,7 @@ def validate_registry(registry: Any, available_paths: set[str]) -> list[str]:
             parsed = urlparse(url) if isinstance(url, str) else None
             if not parsed or parsed.scheme != "https" or not parsed.netloc:
                 errors.append(f"{source_label}.url debe ser una URL HTTPS válida.")
-            if source.get("type") not in PROVENANCE_TYPES:
+            if not isinstance(source.get("type"), str) or source.get("type") not in PROVENANCE_TYPES:
                 errors.append(f"{source_label}.type debe ser uno de {sorted(PROVENANCE_TYPES)}.")
     return errors
 
@@ -188,7 +188,7 @@ def build_report(root: Path = ROOT) -> dict[str, Any]:
 
     documents = []
     issues: list[dict[str, str]] = []
-    declared_paths = set().union(*areas.values()) if areas else set()
+    declared_paths = set().union(*(paths for area, paths in areas.items() if area != "sin-clasificar")) if areas else set()
     for missing in sorted(declared_paths - available_paths):
         issues.append({
             "severity": "error", "code": "missing-page", "path": missing,
