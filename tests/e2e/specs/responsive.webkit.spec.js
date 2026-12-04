@@ -1,4 +1,4 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("../helpers/webkit-test");
 const { expectTreeReady } = require("../helpers/tree");
 
 const viewports = [
