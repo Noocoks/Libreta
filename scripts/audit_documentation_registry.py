@@ -133,7 +133,7 @@ def validate_registry(registry: Any, available_paths: set[str]) -> list[str]:
             seen.add(path)
 
         status = entry.get("status")
-        if status not in EDITORIAL_STATES:
+        if not isinstance(status, str) or status not in EDITORIAL_STATES:
             errors.append(f"{label}.status debe ser uno de {sorted(EDITORIAL_STATES)}.")
         review_date = parse_date(entry.get("lastEditorialReview"), f"{label}.lastEditorialReview", errors)
         if review_date and review_date > date.today():
