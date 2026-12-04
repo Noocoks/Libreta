@@ -93,12 +93,12 @@ Retirar no equivale a borrar. Antes de eliminar o mover una página:
 - Mantener una redirección cuando se retire una URL pública que pueda seguir utilizándose.
 - No presentar una alternativa como sustitución equivalente si no cubre las mismas funciones.
 
-## 6. Relación con auditorías específicas
+## 6. Registro editorial general\n\nLa primera base técnica del registro general se encuentra en `res/json/documentation-status.json`. El inventario se genera mediante `scripts/audit_documentation_registry.py`, que combina las páginas HTML existentes con los árboles de navegación, el glosario y la auditoría de aplicaciones. Las páginas todavía no clasificadas aparecen como `unclassified`; no se les asigna un estado automáticamente. El registro solo almacena metadatos editoriales y no duplica títulos, categorías, fuentes ni fechas de verificación técnica. La especificación completa está en `docs/documentation-registry.md`.\n\nEl inventario y su validador son de solo lectura. Una entrada editorial debe apuntar a una página existente; los estados `closed` y `retired` requieren una justificación. La fecha `lastEditorialReview` solo se registra tras una revisión humana terminada.\n\n## 7. Relación con auditorías específicas
 
 La auditoría existente de la Biblioteca de aplicaciones conserva sus controles especializados de licencia, precio, repositorio y fuentes. Este documento aporta el ciclo editorial común y no sustituye esos controles.
 
 Los demás espacios deberán adoptar estos estados y criterios cuando se diseñe e integre su registro general. Esa integración requerirá identificar sus fuentes de verdad, rutas, tipos de contenido y validaciones específicas; no basta con añadirles una fecha genérica. No se deben inventar fechas de revisión ni declarar cerradas páginas que todavía no se han contrastado. La cobertura se ampliará por áreas, manteniendo separadas las incidencias automáticas de las decisiones humanas.
 
-## 7. Principio de mantenimiento
+## 8. Principio de mantenimiento
 
 **Revisar cuando exista una razón, no por rutina vacía.** El objetivo es que el contenido cambiante reciba atención, el contenido estable no genere trabajo artificial y el contenido cerrado conserve su valor sin quedar abandonado ante cambios reales.
