@@ -247,139 +247,145 @@ test("iframe sandbox isolates documentation without allow-same-origin", async ({
 });
 
 test.describe("Validación de mensajes del iframe", () => {
-    test("rechaza mensajes inválidos y falsificados del iframe", async ({ page }) => {
-        test.setTimeout(60_000);
+    test("rechaza índices de navegación inválidos y mensajes desconocidos", async ({ page }) => {
         await page.goto("wiki.html");
         await openIndex(page);
         const firstSection = page.locator("#tree_root > li").first();
-        await firstSection.locator(":scope > a").click();
-        await closeIndex(page);
-        const iframe = page.locator("#page_frame");
-        const content = page.frameLocator("#page_frame");
-        await expect(content.locator("h1").first()).toBeVisible();
-        await test.step("rechaza índices de navegación inválidos y mensajes desconocidos", async () => {
-            const firstSection = page.locator("#tree_root > li").first();
-                    await expect(firstSection).toBeVisible();
-                    await firstSection.locator(":scope > a").click();
-                    await closeIndex(page);
-                    const iframe = page.locator("#page_frame");
-                    const content = page.frameLocator("#page_frame");
-                    await expect(content.locator("h1").first()).toBeVisible();
-            
-                    const before = await iframe.getAttribute("src");
-                    const drained = page.evaluate(() => new Promise(resolve => {
-                        const frameWindow = document.getElementById("page_frame").contentWindow;
-                        const listener = event => {
-                            if (event.source === frameWindow && event.data &&
-                                event.data.type === "__test:message-queue-drained") {
-                                window.removeEventListener("message", listener);
-                                resolve(true);
-                            }
-                        };
-                        window.addEventListener("message", listener);
-                    }));
-                    const frame = page.frameLocator("#page_frame");
-                    await frame.locator("body").evaluate(() => {
-                        const invalidMessages = [
-                            { type: "navigate", pathIndex: -1 },
-                            { type: "navigate", pathIndex: 999999 },
-                            { type: "navigate", pathIndex: 1.5 },
-                            { type: "navigate", pathIndex: "0" },
-                            { type: "navigate", pathIndex: null },
-                            { type: "navigate", path: "https://attacker.invalid/" },
-                            { type: "navigate-path", path: "https://attacker.invalid/" },
-                            { type: "navigate-path", path: "../wiki.html" },
-                            { type: "navigate-path", path: "subpags/not-registered/index.html" },
-                            { type: "unknown-command", pathIndex: 0 }
-                        ];
-                        invalidMessages.forEach(message => window.parent.postMessage(message, "*"));
-                        window.parent.postMessage({ type: "__test:message-queue-drained" }, "*");
-                    });
-                    await drained;
-                    await expect(iframe).toHaveAttribute("src", before);
-        });
-        await test.step("ignora mensajes falsificados desde la ventana principal", async () => {
-            const firstSection = page.locator("#tree_root > li").first();
-                    await expect(firstSection).toBeVisible();
-                    await firstSection.locator(":scope > a").click();
-                    const iframe = page.locator("#page_frame");
-                    const content = page.frameLocator("#page_frame");
-                    await expect(content.locator("h1").first()).toBeVisible();
-                    const before = await iframe.getAttribute("src");
-            
-                    await page.evaluate(() => {
-                        window.dispatchEvent(new MessageEvent("message", {
-                            data: { type: "navigate", pathIndex: 0 },
-                            origin: "null"
-                        }));
-                    });
-                    await expect(iframe).toHaveAttribute("src", before);
-        });
-    });
-    test("mantiene el enrutado interno, los enlaces externos y los anclajes", async ({ page, context }) => {
-        test.setTimeout(60_000);
-        await page.goto("wiki.html");
-        await openIndex(page);
-        const firstSection = page.locator('#tree_root > li[data-cat="ciberseguridad"]');
         await expect(firstSection).toBeVisible();
         await firstSection.locator(":scope > a").click();
         await closeIndex(page);
         const iframe = page.locator("#page_frame");
         const content = page.frameLocator("#page_frame");
         await expect(content.locator("h1").first()).toBeVisible();
-        await test.step("redirige enlaces internos permitidos a través del router", async () => {
-            await content.getByRole("link", { name: /Explorar OSINT/ }).click();
-            
-                    await expect(content.locator("h1").first()).toHaveText("OSINT (Open Source Intelligence)");
-                    await expect(page).toHaveURL(/#subpags\/ciberseguridad\/osint\/index\.html$/);
+
+        const before = await iframe.getAttribute("src");
+        const drained = page.evaluate(() => new Promise(resolve => {
+            const frameWindow = document.getElementById("page_frame").contentWindow;
+            const listener = event => {
+                if (event.source === frameWindow && event.data &&
+                    event.data.type === "__test:message-queue-drained") {
+                    window.removeEventListener("message", listener);
+                    resolve(true);
+                }
+            };
+            window.addEventListener("message", listener);
+        }));
+        const frame = page.frameLocator("#page_frame");
+        await frame.locator("body").evaluate(() => {
+            const invalidMessages = [
+                { type: "navigate", pathIndex: -1 },
+                { type: "navigate", pathIndex: 999999 },
+                { type: "navigate", pathIndex: 1.5 },
+                { type: "navigate", pathIndex: "0" },
+                { type: "navigate", pathIndex: null },
+                { type: "navigate", path: "https://attacker.invalid/" },
+                { type: "navigate-path", path: "https://attacker.invalid/" },
+                { type: "navigate-path", path: "../wiki.html" },
+                { type: "navigate-path", path: "subpags/not-registered/index.html" },
+                { type: "unknown-command", pathIndex: 0 }
+            ];
+            invalidMessages.forEach(message => window.parent.postMessage(message, "*"));
+            window.parent.postMessage({ type: "__test:message-queue-drained" }, "*");
         });
-        await test.step("abre enlaces HTTP(S) externos en una pestaña nueva y conserva la wiki", async () => {
-            await page.evaluate(path => window.navigate(path, true), "subpags/ciberseguridad/index.html");
-            await expect(content.locator("h1").first()).toBeVisible();
-            await expect(firstSection).toBeVisible();
-                    await firstSection.locator(":scope > a").click();
-                    await closeIndex(page);
-            
-                    const iframe = page.locator("#page_frame");
-                    const content = page.frameLocator("#page_frame");
-                    await expect(content.locator("h1").first()).toBeVisible();
-                    const originalSrc = await iframe.getAttribute("src");
-                    const originalUrl = page.url();
-            
-                    await context.route("https://example.org/**", (route) => route.fulfill({
-                        status: 200,
-                        contentType: "text/html",
-                        body: "<h1>External destination</h1>"
-                    }));
-            
-                    await content.locator("body").evaluate((body) => {
-                        const link = document.createElement("a");
-                        link.id = "external-link-security-test";
-                        link.href = "https://example.org/";
-                        link.target = "_self";
-                        link.textContent = "External security test";
-                        body.appendChild(link);
-                    });
-            
-                    const popupPromise = context.waitForEvent("page");
-                    await content.locator("#external-link-security-test").click();
-                    const popup = await popupPromise;
-                    await expect(popup).toHaveURL("https://example.org/");
-                    await expect(popup.locator("h1")).toHaveText("External destination");
-            
-                    await expect(iframe).toHaveAttribute("src", originalSrc);
-                    await expect(page).toHaveURL(originalUrl);
-                    await expect(content.locator("#external-link-security-test")).toHaveAttribute("target", "_blank");
-                    await expect(content.locator("#external-link-security-test")).toHaveAttribute("rel", /noopener/);
-                    await expect(content.locator("#external-link-security-test")).toHaveAttribute("rel", /noreferrer/);
+        await drained;
+        await expect(iframe).toHaveAttribute("src", before);
+    });
+
+    test("ignora mensajes falsificados desde la ventana principal", async ({ page }) => {
+        await page.goto("wiki.html");
+        await openIndex(page);
+        const firstSection = page.locator("#tree_root > li").first();
+        await expect(firstSection).toBeVisible();
+        await firstSection.locator(":scope > a").click();
+        const iframe = page.locator("#page_frame");
+        const content = page.frameLocator("#page_frame");
+        await expect(content.locator("h1").first()).toBeVisible();
+        const before = await iframe.getAttribute("src");
+
+        await page.evaluate(() => {
+            window.dispatchEvent(new MessageEvent("message", {
+                data: { type: "navigate", pathIndex: 0 },
+                origin: "null"
+            }));
         });
-        await test.step("no altera la navegación de enlaces internos ni los enlaces de anclaje", async () => {
-            const internalLink = content.locator('a[href*="osint/index.html"]').first();
-                    await expect(internalLink).not.toHaveAttribute("target", "_blank");
-                    const anchor = content.locator('a[href^="#"]').first();
-                    if (await anchor.count()) {
-                        await expect(anchor).not.toHaveAttribute("target", "_blank");
-                    }
+        await expect(iframe).toHaveAttribute("src", before);
+    });
+});
+
+test.describe("Enlaces del contenido", () => {
+    test("redirige enlaces internos permitidos a través del router", async ({ page }) => {
+        await page.goto("wiki.html");
+        await openIndex(page);
+        const firstSection = page.locator('#tree_root > li[data-cat="ciberseguridad"]');
+        await expect(firstSection).toBeVisible();
+        await firstSection.locator(":scope > a").click();
+        await closeIndex(page);
+
+        const content = page.frameLocator("#page_frame");
+        await expect(content.locator("h1").first()).toBeVisible();
+        await closeIndex(page);
+        await content.getByRole("link", { name: /Explorar OSINT/ }).click();
+
+        await expect(content.locator("h1").first()).toHaveText("OSINT (Open Source Intelligence)");
+        await expect(page).toHaveURL(/#subpags\/ciberseguridad\/osint\/index\.html$/);
+    });
+
+    test("abre enlaces HTTP(S) externos en una pestaña nueva y conserva la wiki", async ({ page, context }) => {
+        await page.goto("wiki.html");
+        await openIndex(page);
+        const firstSection = page.locator('#tree_root > li[data-cat="ciberseguridad"]');
+        await expect(firstSection).toBeVisible();
+        await firstSection.locator(":scope > a").click();
+        await closeIndex(page);
+
+        const iframe = page.locator("#page_frame");
+        const content = page.frameLocator("#page_frame");
+        await expect(content.locator("h1").first()).toBeVisible();
+        const originalSrc = await iframe.getAttribute("src");
+        const originalUrl = page.url();
+
+        await context.route("https://example.org/**", (route) => route.fulfill({
+            status: 200,
+            contentType: "text/html",
+            body: "<h1>External destination</h1>"
+        }));
+
+        await content.locator("body").evaluate((body) => {
+            const link = document.createElement("a");
+            link.id = "external-link-security-test";
+            link.href = "https://example.org/";
+            link.target = "_self";
+            link.textContent = "External security test";
+            body.appendChild(link);
         });
+
+        const popupPromise = context.waitForEvent("page");
+        await content.locator("#external-link-security-test").click();
+        const popup = await popupPromise;
+        await expect(popup).toHaveURL("https://example.org/");
+        await expect(popup.locator("h1")).toHaveText("External destination");
+
+        await expect(iframe).toHaveAttribute("src", originalSrc);
+        await expect(page).toHaveURL(originalUrl);
+        await expect(content.locator("#external-link-security-test")).toHaveAttribute("target", "_blank");
+        await expect(content.locator("#external-link-security-test")).toHaveAttribute("rel", /noopener/);
+        await expect(content.locator("#external-link-security-test")).toHaveAttribute("rel", /noreferrer/);
+    });
+
+    test("no altera la navegación de enlaces internos ni los enlaces de anclaje", async ({ page }) => {
+        await page.goto("wiki.html");
+        await openIndex(page);
+        const firstSection = page.locator('#tree_root > li[data-cat="ciberseguridad"]');
+        await firstSection.locator(":scope > a").click();
+        await closeIndex(page);
+
+        const content = page.frameLocator("#page_frame");
+        await expect(content.locator("h1").first()).toBeVisible();
+        const internalLink = content.locator('a[href*="osint/index.html"]').first();
+        await expect(internalLink).not.toHaveAttribute("target", "_blank");
+        const anchor = content.locator('a[href^="#"]').first();
+        if (await anchor.count()) {
+            await expect(anchor).not.toHaveAttribute("target", "_blank");
+        }
     });
 });
