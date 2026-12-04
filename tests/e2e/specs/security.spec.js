@@ -4,7 +4,7 @@ test.describe("Política CSP", () => {
     test("la CSP bloquea scripts, manejadores, estilos y declara la política estricta", async ({ page }) => {
         await page.goto("wiki.html");
         {
-            page }) => {
+            await page.goto("wiki.html");
                     const result = await page.evaluate(() => {
                         window.__libretaInlineProbe = false;
                         const script = document.createElement("script");
@@ -26,7 +26,7 @@ test.describe("Política CSP", () => {
                     expect(result.handlerExecuted).toBe(false);
         }
         {
-            page }) => {
+            await page.goto("wiki.html");
                     const result = await page.evaluate(() => {
                         const probe = document.createElement("div");
                         probe.id = "csp-style-probe";
@@ -50,7 +50,7 @@ test.describe("Política CSP", () => {
                     expect(result.policy).not.toContain("unsafe-inline");
         }
         {
-            page }) => {
+            await page.goto("wiki.html");
                     const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
                     expect(policy).toContain("script-src-attr 'none'");
                     expect(policy).toContain("style-src-attr 'none'");
