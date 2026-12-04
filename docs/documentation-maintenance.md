@@ -1,22 +1,24 @@
 # Mantenimiento documental de Libreta
 
-Este procedimiento es común a todos los espacios de Libreta: Ciberseguridad, Android, Inteligencia artificial, Diccionario, Biblioteca de aplicaciones y Modding. Las guías específicas pueden añadir controles, pero no deben contradecir esta política.
+Esta política define el criterio editorial común que se aplicará progresivamente a todos los espacios de Libreta: Ciberseguridad, Android, Inteligencia artificial, Diccionario, Biblioteca de aplicaciones y Modding. Las guías específicas pueden añadir controles, pero no deben contradecirla.
 
-Su objetivo es mantener la información fiable sin convertir cada explicación estable en una tarea de revisión perpetua. **Una ficha puede quedar cerrada editorialmente y seguir bajo vigilancia técnica.**
+**Estado actual:** la auditoría automática existente está implementada para la Biblioteca de aplicaciones mediante `scripts/audit_documentation.py` y `res/json/application-audit.json`. El resto de espacios todavía no dispone de un registro general de estados ni de cobertura automática equivalente. Este documento define el criterio; no afirma que la integración técnica ya esté terminada.
+
+Su objetivo es mantener la información fiable sin convertir cada explicación estable en una tarea de revisión perpetua. **Una ficha puede quedar cerrada editorialmente y seguir bajo vigilancia técnica cuando esa cobertura exista.**
 
 ## 1. Ciclo de vida editorial
 
-Cada documento debe poder encuadrarse en uno de estos estados:
+Cuando se incorpore una página al registro editorial general, podrá encuadrarse en uno de estos estados. Hasta que exista ese registro, estos estados son criterios de clasificación humana y no metadatos ya disponibles en todas las páginas:
 
 | Estado | Uso | Revisión ordinaria |
 |---|---|---|
 | `draft` | Investigación incompleta o contenido aún no publicable | Antes de publicar |
-| `active` | Contenido en evolución o dependiente de cambios frecuentes | Cada 6 meses como máximo |
-| `stable` | Contenido correcto y estable, aunque depende de fuentes o compatibilidad externas | Cada 12 meses como máximo |
+| `active` | Contenido en evolución o dependiente de cambios frecuentes | Orientativamente, cada 6 meses |
+| `stable` | Contenido correcto y estable, aunque depende de fuentes o compatibilidad externas | Orientativamente, cada 12 meses |
 | `closed` | Explicación completa cuyo alcance y comportamiento están suficientemente definidos | Sin revisión editorial periódica |
 | `retired` | Sistema, herramienta o procedimiento que ya no debe recomendarse | Sin revisión ordinaria; conservar contexto histórico si aporta valor |
 
-El estado describe la **situación editorial de la explicación**, no la disponibilidad del producto ni su licencia. Una aplicación puede seguir activa y tener una explicación cerrada sobre una función concreta; también puede estar archivada y necesitar una nota histórica.
+Los plazos son una pauta editorial propuesta, no una frecuencia aplicada por el auditor actual. Deben ajustarse según el riesgo y la velocidad de cambio de cada contenido. El estado describe la **situación editorial de la explicación**, no la disponibilidad del producto ni su licencia. Una aplicación puede seguir activa y tener una explicación cerrada sobre una función concreta; también puede estar archivada y necesitar una nota histórica.
 
 ### Qué significa cerrar una explicación
 
@@ -26,7 +28,7 @@ El estado describe la **situación editorial de la explicación**, no la disponi
 - La información esencial se ha contrastado con fuentes primarias disponibles.
 - No quedan apartados importantes pendientes ni afirmaciones especulativas.
 - Los requisitos, límites, riesgos y contexto temporal están indicados cuando proceda.
-- Las instrucciones se han validado hasta donde sea posible sin depender de pruebas futuras del usuario.
+- Las instrucciones se han validado hasta donde sea posible y se han indicado las pruebas pendientes; no se puede declarar verificada una operación que dependa de pruebas futuras aún no realizadas por el usuario.
 - La ficha no depende de precios, versiones, compatibilidad o servicios que cambien continuamente; o esos elementos están separados y se mantienen por otro mecanismo.
 - La fecha y el motivo del cierre quedan registrados.
 
@@ -47,7 +49,7 @@ Un fallo temporal de red, un bloqueo anti-bot o un resultado HTTP aislado no bas
 
 ## 3. Qué se comprueba automáticamente
 
-La auditoría automática debe limitarse a hechos que pueda comprobar de forma reproducible:
+La auditoría automática, a medida que se amplíe a cada espacio, debe limitarse a hechos que pueda comprobar de forma reproducible. **En su estado actual, el script existente comprueba únicamente los registros de aplicaciones**, entre otros:
 
 - Existencia de los documentos y validez de sus rutas.
 - Fechas y estados editoriales con formato permitido.
@@ -93,7 +95,7 @@ Retirar no equivale a borrar. Antes de eliminar o mover una página:
 
 La auditoría existente de la Biblioteca de aplicaciones conserva sus controles especializados de licencia, precio, repositorio y fuentes. Este documento aporta el ciclo editorial común y no sustituye esos controles.
 
-Los demás espacios deben adoptar los mismos estados y criterios al integrarse en el registro general. No se deben inventar fechas de revisión ni declarar cerradas páginas que todavía no se han contrastado. La cobertura se ampliará por áreas, manteniendo separadas las incidencias automáticas de las decisiones humanas.
+Los demás espacios deberán adoptar estos estados y criterios cuando se diseñe e integre su registro general. Esa integración requerirá identificar sus fuentes de verdad, rutas, tipos de contenido y validaciones específicas; no basta con añadirles una fecha genérica. No se deben inventar fechas de revisión ni declarar cerradas páginas que todavía no se han contrastado. La cobertura se ampliará por áreas, manteniendo separadas las incidencias automáticas de las decisiones humanas.
 
 ## 7. Principio de mantenimiento
 
