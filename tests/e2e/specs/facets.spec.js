@@ -224,6 +224,9 @@ test.describe("Selector de facetas", () => {
     });
 
     test("cada faceta conserva su árbol y su expansión de forma independiente", async ({ page }) => {
+        // Esta prueba realiza varios cambios reales de documento en WebKit.
+        // Mantiene las esperas funcionales estrictas, pero necesita más margen que el timeout global.
+        test.setTimeout(45_000);
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
