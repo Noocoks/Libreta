@@ -139,7 +139,7 @@ def validate_registry(registry: Any, available_paths: set[str]) -> list[str]:
         if review_date and review_date > date.today():
             errors.append(f"{label}.lastEditorialReview no puede estar en el futuro.")
         reason = entry.get("reason")
-        if status in {"closed", "retired"} and (not isinstance(reason, str) or not reason.strip()):
+        if isinstance(status, str) and status in {"closed", "retired"} and (not isinstance(reason, str) or not reason.strip()):
             errors.append(f"{label}.reason es obligatorio para los estados closed y retired.")
         if reason is not None and (not isinstance(reason, str) or len(reason) > 500):
             errors.append(f"{label}.reason debe ser texto de hasta 500 caracteres.")
