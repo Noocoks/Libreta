@@ -75,6 +75,10 @@ async function chooseFacet(page, facetId) {
         const destination = trees[facetId].sections[0];
         await expect(page).toHaveURL(url => url.hash === "#" + destination.path);
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText(destination.name);
+        // El H1 aparece antes de que termine el handshake de navegación del iframe.
+        // Espera al estado real de página lista antes de volver a interactuar con el panel:
+        // WebKit puede seguir recalculando el layout mientras el overlay de carga está activo.
+        await expect(page.locator("#page-load-overlay")).toHaveAttribute("aria-hidden", "true");
     } else if (facetId === "dictionary") {
         await expect(page.locator("#facet-secondary-view")).toBeVisible();
         await expect(page.locator(".facet-dictionary-status")).toHaveText(/^\d+ conceptos?$/);
