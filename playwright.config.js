@@ -23,14 +23,23 @@ module.exports = defineConfig({
     projects: [
         {
             name: "Firefox",
+            testIgnore: ["**/*.webkit.spec.js"],
             use: { ...devices["Desktop Firefox"] }
         },
         {
             name: "Chromium",
+            testIgnore: ["**/*.webkit.spec.js"],
             use: { ...devices["Desktop Chrome"] }
         },
         {
             name: "WebKit",
+            // Solo WebKit usa las variantes que agrupan cargas equivalentes;
+            // Chromium y Firefox mantienen exactamente sus archivos de prueba.
+            testIgnore: [
+                "**/code-blocks.spec.js",
+                "**/facets.spec.js",
+                "**/responsive.spec.js"
+            ],
             use: { ...devices["Desktop Safari"] }
         }
     ],
