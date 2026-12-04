@@ -23,7 +23,7 @@ test.describe("Exportación PDF y bloques de código", () => {
         const documentFrame = await openHydra(page);
         const frame = documentFrame;
         {
-            page }) => {
+            const documentFrame = await openHydra(page);
             
                     // Se crea un acordeón temporal para que la prueba no dependa del contenido editorial actual.
                     await documentFrame.locator(".page").evaluate(element => {
@@ -47,7 +47,7 @@ test.describe("Exportación PDF y bloques de código", () => {
                     await expect(testSection).not.toHaveAttribute("open", "");
         }
         {
-            page }) => {
+            const frame = await openHydra(page);
                     const code = frame.locator(".code-block-shell pre code").first();
                     await expect(code).toBeVisible();
                     const lineCount = await code.locator(".code-line").count();
