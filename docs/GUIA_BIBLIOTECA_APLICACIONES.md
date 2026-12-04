@@ -107,6 +107,8 @@ La [plantilla editorial](application-editorial-template.md) es una guía flexibl
 
 ## 7. Ciclo de mantenimiento
 
+Esta guía aplica los criterios comunes de [Mantenimiento documental](documentation-maintenance.md), incluidos los estados editoriales `active`, `stable`, `closed` y `retired`. Los controles específicos de licencias y aplicaciones descritos aquí se mantienen como complemento.
+
 ### Frecuencia
 
 - Ejecutar la auditoría automática mensual.
