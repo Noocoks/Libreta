@@ -440,7 +440,6 @@ test.describe("Selector de facetas", () => {
                     await library.locator("#application-filter-license-status").selectOption("verified");
                     await expectDisplayedCount(library.locator("#application-results"), licenseStatusCount("verified"));
         }
-
         {
             await library.locator("#application-filter-license-status").selectOption("verified");
                     const openSource = applicationAudit.applications.find(record =>
@@ -499,7 +498,6 @@ test.describe("Selector de facetas", () => {
                         expect(metrics.boxes.every(box => box.left >= 0 && box.right <= metrics.viewport)).toBe(true);
                     }
         }
-
         {
             await expect(library.locator("#application-filter-category")).toHaveCount(1);
             
