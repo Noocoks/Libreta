@@ -49,15 +49,17 @@ Un fallo temporal de red, un bloqueo anti-bot o un resultado HTTP aislado no bas
 
 ## 3. Qué se comprueba automáticamente
 
-La auditoría automática, a medida que se amplíe a cada espacio, debe limitarse a hechos que pueda comprobar de forma reproducible. **En su estado actual, el script existente comprueba únicamente los registros de aplicaciones**, entre otros:
+La auditoría automática debe limitarse a hechos que pueda comprobar de forma reproducible. **En su estado actual, el script existente se aplica únicamente a los registros de aplicaciones** y comprueba:
 
-- Existencia de los documentos y validez de sus rutas.
-- Fechas y estados editoriales con formato permitido.
-- Presencia y formato de fuentes registradas.
-- Disponibilidad HTTP como señal orientativa, nunca como prueba de veracidad.
-- Estado archivado de repositorios cuando exista una referencia inequívoca.
-- Cambios de metadatos de licencia cuando haya una fuente primaria comparable.
-- Coherencia entre índices, árboles, inventarios y documentos.
+- Existencia de los documentos asociados y validez de sus rutas.
+- Antigüedad de la fecha `lastVerified` y registros que superan el umbral de revisión configurado.
+- Presencia y disponibilidad de las fuentes registradas, con las limitaciones propias de las comprobaciones HTTP.
+- Estado archivado de repositorios cuando existe una referencia inequívoca.
+- Posibles cambios de licencia cuando hay metadatos comparables de una fuente identificada.
+
+Esta lista describe el alcance actual del auditor de aplicaciones; no implica que exista ya una auditoría general de todas las páginas ni que el script valide los estados editoriales definidos en esta política.
+
+**Controles que podrán incorporarse al ampliar el sistema:** coherencia entre índices, árboles, inventarios y documentos; validación estructural de metadatos editoriales; y comprobaciones específicas de las rutas y formatos de cada sección. Antes de presentarlos como controles activos, deberán implementarse y probarse en su fuente de verdad correspondiente.
 
 Los resultados se separan en:
 
