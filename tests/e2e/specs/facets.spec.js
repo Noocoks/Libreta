@@ -476,19 +476,30 @@ test.describe("Selector de facetas", () => {
             await expect(proprietaryMeta.locator(".library-card-spdx")).toHaveCount(0);
         }
 
-        // El ancho total del documento detecta desbordamientos globales. Para
-        // comprobar la geometría de las fichas, basta medir los dos casos de
-        // licencia ya validados arriba, en vez de recorrer las 107 tarjetas.
+        // Medimos solo las dos fichas ya validadas, manteniendo las
+        // coordenadas y el ancho de referencia dentro del mismo iframe.
+        const representativeHrefs = [detailHref(openSource), detailHref(proprietary)];
         for (const width of [320, 390, 768, 1024, 1366]) {
             await page.setViewportSize({ width, height: 900 });
-            const metrics = await library.locator(".library-filter-grid").evaluate(() => ({
-                viewport: document.documentElement.clientWidth,
-                document: document.documentElement.scrollWidth
-            }));
-            const boxes = await Promise.all([openSourceMeta, proprietaryMeta].map(locator => locator.boundingBox()));
+            const metrics = await library.locator(".library-card-meta").evaluateAll((elements, hrefs) => {
+                const boxes = elements
+                    .filter(element => {
+                        const link = element.closest("article")?.querySelector(".library-card-link");
+                        return link && hrefs.includes(link.getAttribute("href"));
+                    })
+                    .map(element => {
+                        const rect = element.getBoundingClientRect();
+                        return { left: rect.left, right: rect.right };
+                    });
+                return {
+                    viewport: document.documentElement.clientWidth,
+                    document: document.documentElement.scrollWidth,
+                    boxes
+                };
+            }, representativeHrefs);
             expect(metrics.document).toBeLessThanOrEqual(metrics.viewport);
-            expect(boxes.every(Boolean)).toBe(true);
-            expect(boxes.every(box => box.x >= 0 && box.x + box.width <= metrics.viewport)).toBe(true);
+            expect(metrics.boxes).toHaveLength(2);
+            expect(metrics.boxes.every(box => box.left >= 0 && box.right <= metrics.viewport)).toBe(true);
         }
     });
 
