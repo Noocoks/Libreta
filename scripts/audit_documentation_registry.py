@@ -91,7 +91,7 @@ def collect_sources(root: Path) -> tuple[dict[str, set[str]], dict[str, set[str]
             areas["indice"].add(relative)
         elif relative.startswith("subpags/ia/"):
             areas["indice"].add(relative)
-        else:
+        elif not any(relative in known_paths for known_paths in areas.values()):
             areas["sin-clasificar"].add(relative)
 
     return dict(areas), dict(sources)
