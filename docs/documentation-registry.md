@@ -1,57 +1,75 @@
-# Registro editorial documental
+# Registro documental general
 
-## Objetivo
+## Objetivo y principios
 
-Disponer de un inventario único y consultable de las páginas de Libreta y de su estado editorial, sin duplicar los datos que ya mantienen los árboles, el Diccionario o la auditoría de aplicaciones.
+El registro permite conocer qué documentación existe, su estado editorial, cuándo se revisó, qué fuentes respaldan la información y qué incidencias requieren atención. Se apoya en las fuentes de verdad actuales de Libreta y evita duplicar títulos, categorías, rutas o datos técnicos.
 
-El registro editorial no sustituye las fuentes de verdad existentes. Añade únicamente decisiones editoriales que hoy no están representadas de forma estructurada.
+El sistema es de solo lectura. Detecta, agrupa y prioriza señales; nunca edita páginas, inventa fechas, cambia licencias, cierra documentos ni elimina contenido. Los avisos automáticos son indicios que deben confirmarse antes de tomar decisiones editoriales.
 
 ## Fuentes de verdad
 
 | Área | Fuente principal | Datos que aporta |
 |---|---|---|
-| Índice (Ciberseguridad, Android e IA) | `res/json/tree.json` | Rutas, jerarquía y etiquetas de navegación |
+| Índice (Ciberseguridad, Android e IA) | `res/json/tree.json` | Rutas, jerarquía y etiquetas |
 | Biblioteca | `res/json/library-tree.json` | Rutas, jerarquía y categorías |
-| Biblioteca (verificación técnica) | `res/json/application-audit.json` | Ruta de ficha, `lastVerified`, fuentes, repositorio y licencia |
-| Diccionario | `res/json/glossary.json` | Identificador del concepto, término, nivel y ruta del artículo |
+| Biblioteca (verificación técnica) | `res/json/application-audit.json` | Fuentes, `lastVerified`, repositorio y licencia |
+| Diccionario | `res/json/glossary.json` | Identificador, término, nivel y ruta del artículo |
 | Modding | `res/json/modding-tree.json` | Rutas, jerarquía y etiquetas |
+| Contenido físico | HTML bajo `subpags/` | Existencia real de las páginas |
 
-El inventario también recorre las páginas HTML reales bajo `subpags/`. Así puede mostrar el contenido existente aunque todavía no tenga metadatos editoriales. Las fuentes estructuradas siguen siendo responsables de la navegación y de los datos propios de cada área.
+## Dimensiones independientes
 
-## Separación de estados
+- **Estado editorial:** `draft`, `active`, `stable`, `closed` o `retired`.
+- **Revisión editorial:** `lastEditorialReview`, registrada solo tras una revisión humana terminada.
+- **Verificación técnica:** en aplicaciones se reutiliza `lastVerified` de la auditoría existente; para otras páginas puede registrarse `lastTechnicalVerification`. No se confunden ambas fechas.
+- **Procedencia:** las fuentes añadidas al registro indican URL y tipo: `official-primary`, `technical-documentation`, `verified-secondary` o `unconfirmed`. Esta clasificación expresa la naturaleza y grado de contraste de la fuente, no garantiza por sí sola que cada afirmación esté demostrada.
+- **Incidencias:** hallazgos agrupados por código, gravedad y página; no son decisiones editoriales.
 
-No se reutiliza el campo técnico `status` de la auditoría de aplicaciones. Tampoco se cambia el significado de `lastVerified`.
+Las fuentes de las aplicaciones se obtienen de `application-audit.json`, sin copiarlas al registro general. Para otras áreas, las fuentes se añadirán progresivamente cuando se revisen sus contenidos.
 
-- `lastVerified`: cuándo se verificaron hechos técnicos de una aplicación.
-- `lastEditorialReview`: cuándo se revisó editorialmente la explicación.
-- `status`: estado del ciclo editorial (`draft`, `active`, `stable`, `closed` o `retired`).
+## Esquema editorial mínimo
 
-Una página sin entrada en el registro se presenta como `unclassified`; no se le asigna un estado por inferencia. Las fechas no se generan automáticamente ni se actualizan por ejecutar el auditor.
+`res/json/documentation-status.json` almacena solo metadatos que no existen en otras fuentes:
 
-## Registro mínimo
-
-`res/json/documentation-status.json` contiene solo excepciones y metadatos editoriales:
-
-- `path`: ruta relativa única de una página existente.
+- `path`: ruta relativa única a una página existente.
 - `status`: estado editorial.
-- `lastEditorialReview`: fecha ISO opcional, registrada tras una revisión humana real.
+- `lastEditorialReview`: fecha ISO opcional, tras revisión humana.
+- `lastTechnicalVerification`: fecha ISO opcional para contenido fuera de la auditoría específica de aplicaciones.
 - `reason`: motivo obligatorio para `closed` y `retired`.
 - `notes`: contexto editorial opcional.
+- `sources`: referencias opcionales con `url` HTTPS y tipo de procedencia.
 
-No se copian títulos, categorías, etiquetas, enlaces ni fuentes. Esos datos se obtienen de sus registros actuales.
+No se duplican nombres, categorías, enlaces de navegación, fuentes ya registradas ni fechas técnicas de aplicaciones.
 
-## Inventario y auditoría
+## Inventario, integridad e incidencias
 
-`scripts/audit_documentation_registry.py` combina las fuentes anteriores y el registro editorial para producir un informe por página, con totales por área y estado. Su ejecución es de solo lectura y admite salida JSON mediante `--json`.
+`scripts/audit_documentation_registry.py` combina las fuentes anteriores y produce un informe por página, totales por área/estado, trazabilidad disponible e incidencias agregadas. Admite salida JSON mediante `--json`.
 
-La validación detecta rutas inexistentes, entradas duplicadas, estados no permitidos, fechas inválidas y cierres o retiradas sin justificación. Que una página esté sin clasificar es un dato visible del inventario, no un error que impida publicar: la clasificación se realizará progresivamente y nunca se inventará para satisfacer una métrica.
+Controles implementados en esta base:
+
+- Rutas declaradas por árboles e inventarios que no tienen página HTML.
+- Páginas HTML que no aparecen en árboles o inventarios conocidos (informativas: pueden ser páginas independientes legítimas).
+- Documentos clasificados sin fuentes registradas en el sistema.
+- Metadatos editoriales inválidos, fechas futuras, rutas duplicadas o inexistentes, fuentes sin HTTPS o tipos de procedencia no permitidos.
+- Separación visible entre fecha de revisión editorial y fecha de verificación técnica.
+
+La validación de enlaces internos y referencias locales sigue correspondiendo a los validadores existentes del proyecto; el registro no duplica esa lógica. Los fallos de enlaces externos, cambios de licencia y repositorios archivados continúan bajo el auditor específico de aplicaciones hasta integrar controles equivalentes en otras áreas.
+
+El informe incluye una cola de incidencias con gravedad:
+
+- **error:** incoherencia estructural confirmable, como una ruta declarada sin archivo.
+- **warning:** falta de trazabilidad o dato que requiere contraste.
+- **info:** páginas no indexadas que deben clasificarse como independientes o incorporarse a su árbol.
+
+Los hallazgos se agregan en un único informe para evitar una notificación por cada página. Las páginas sin estado editorial siguen siendo `unclassified`; no se fuerzan clasificaciones para mejorar métricas.
 
 ## Evolución por fases
 
-1. **Fundación:** inventario general, esquema editorial mínimo y validación local.
-2. **Diccionario:** clasificar conceptos y artículos usando `glossary.json`, sin duplicar sus definiciones.
-3. **Biblioteca:** integrar el estado editorial con la auditoría técnica existente, conservando ambas dimensiones.
-4. **Modding:** clasificar sistemas, herramientas y guías a partir de `modding-tree.json`.
+1. **Fundación:** inventario, metadatos editoriales, procedencia, verificación diferenciada e integridad básica.
+2. **Diccionario:** revisar conceptos y artículos usando `glossary.json`, sin duplicar sus definiciones.
+3. **Biblioteca:** conectar estado editorial con auditoría técnica existente, conservando ambas dimensiones y ampliando la trazabilidad solo donde falte.
+4. **Modding:** clasificar sistemas, herramientas y guías desde `modding-tree.json`.
 5. **Índice:** clasificar contenido de Ciberseguridad, Android e IA desde `tree.json`.
+6. **Consulta:** cuando los datos estén integrados, presentar un panel/resumen y una cola de incidencias priorizada.
 
-La interfaz de consulta y los avisos de mantenimiento se abordarán cuando los datos estén integrados y sean fiables. No se marcará contenido como cerrado sin revisión de su contenido y sus fuentes.
+La cadencia de revisión depende del riesgo y de la velocidad de cambio. `closed` elimina la revisión editorial periódica, pero no impide reabrir el documento ante una corrección, vulnerabilidad, cambio técnico o fuente contradictoria.
