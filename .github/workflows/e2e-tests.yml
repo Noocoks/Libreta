@@ -95,10 +95,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Install Firefox
         run: npx playwright install firefox
-      # Benchmark controlado: 5 workers solo para Firefox; si no mejora sin
-      # aumentar reintentos o fallos, se vuelve al valor global de 4.
       - name: Run Firefox suite including responsive breakpoints
-        run: npx playwright test --project=Firefox --workers=5
+        run: npx playwright test --project=Firefox
       - name: Upload Firefox diagnostics
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -136,10 +134,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Verify Playwright version
         run: npx --no-install playwright --version
-      # Benchmark controlado: 5 workers solo para WebKit; si no mejora sin
-      # aumentar reintentos o fallos, se vuelve al valor global de 4.
       - name: Run WebKit suite including responsive breakpoints
-        run: npx playwright test --project=WebKit --workers=5
+        run: npx playwright test --project=WebKit
       - name: Upload WebKit diagnostics
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
