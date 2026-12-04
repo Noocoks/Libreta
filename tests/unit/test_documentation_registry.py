@@ -1,0 +1,94 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.audit_documentation_registry import build_report, validate_registry
+
+
+class DocumentationRegistryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        for relative in (
+            "res/json/tree.json",
+            "res/json/library-tree.json",
+            "res/json/modding-tree.json",
+            "res/json/glossary.json",
+            "res/json/application-audit.json",
+            "res/json/documentation-status.json",
+            "subpags/ciberseguridad/index.html",
+            "subpags/diccionario/index.html",
+            "subpags/diccionario/kernel/index.html",
+        ):
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if relative.endswith(".html"):
+                path.write_text("<h1>Test</h1>", encoding="utf-8")
+        (self.root / "res/json/tree.json").write_text(json.dumps({
+            "sections": [{"path": "subpags/ciberseguridad/index.html", "children": []}]
+        }), encoding="utf-8")
+        for name in ("library-tree.json", "modding-tree.json"):
+            (self.root / "res/json" / name).write_text('{"sections":[]}', encoding="utf-8")
+        (self.root / "res/json/glossary.json").write_text(json.dumps({
+            "concepts": [{"path": "subpags/diccionario/kernel/index.html"}]
+        }), encoding="utf-8")
+        (self.root / "res/json/application-audit.json").write_text('{"applications":[]}', encoding="utf-8")
+        (self.root / "res/json/documentation-status.json").write_text(
+            '{"version":1,"documents":[]}', encoding="utf-8"
+        )
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_inventory_joins_existing_sources_without_assigning_editorial_states(self):
+        report = build_report(self.root)
+        self.assertEqual(report["totalDocuments"], 3)
+        self.assertEqual(report["classifiedDocuments"], 0)
+        self.assertEqual(report["unclassifiedDocuments"], 3)
+        kernel = next(item for item in report["documents"] if item["path"].endswith("/kernel/index.html"))
+        self.assertEqual(kernel["areas"], ["diccionario"])
+        self.assertEqual(kernel["status"], "unclassified")
+
+    def test_accepts_valid_closed_and_retired_reasons(self):
+        paths = {"subpags/ciberseguridad/index.html"}
+        registry = {"version": 1, "documents": [{
+            "path": "subpags/ciberseguridad/index.html",
+            "status": "closed",
+            "lastEditorialReview": "2026-12-01",
+            "reason": "Alcance completo y contrastado."
+        }]}
+        self.assertEqual(validate_registry(registry, paths), [])
+
+    def test_rejects_closed_without_reason(self):
+        registry = {"version": 1, "documents": [{
+            "path": "subpags/ciberseguridad/index.html",
+            "status": "closed"
+        }]}
+        errors = validate_registry(registry, {"subpags/ciberseguridad/index.html"})
+        self.assertTrue(any("reason es obligatorio" in error for error in errors))
+
+    def test_rejects_duplicate_and_unknown_paths(self):
+        path = "subpags/ciberseguridad/index.html"
+        registry = {"version": 1, "documents": [
+            {"path": path, "status": "active"},
+            {"path": path, "status": "stable"},
+            {"path": "subpags/missing/index.html", "status": "draft"}
+        ]}
+        errors = validate_registry(registry, {path})
+        self.assertTrue(any("repite la ruta" in error for error in errors))
+        self.assertTrue(any("no apunta" in error for error in errors))
+
+    def test_rejects_invalid_status_and_dates(self):
+        registry = {"version": 1, "documents": [{
+            "path": "subpags/ciberseguridad/index.html",
+            "status": "finished",
+            "lastEditorialReview": "ayer"
+        }]}
+        errors = validate_registry(registry, {"subpags/ciberseguridad/index.html"})
+        self.assertTrue(any("status debe ser" in error for error in errors))
+        self.assertTrue(any("fecha ISO válida" in error for error in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()
