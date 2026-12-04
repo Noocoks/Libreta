@@ -18,6 +18,7 @@ class DocumentationRegistryTests(unittest.TestCase):
             "res/json/application-audit.json",
             "res/json/documentation-status.json",
             "subpags/ciberseguridad/index.html",
+            "subpags/inicio.html",
             "subpags/diccionario/index.html",
             "subpags/diccionario/kernel/index.html",
         ):
@@ -26,6 +27,7 @@ class DocumentationRegistryTests(unittest.TestCase):
             if relative.endswith(".html"):
                 path.write_text("<h1>Test</h1>", encoding="utf-8")
         (self.root / "res/json/tree.json").write_text(json.dumps({
+            "startPage": "subpags/inicio.html",
             "sections": [{"path": "subpags/ciberseguridad/index.html", "children": []}]
         }), encoding="utf-8")
         for name in ("library-tree.json", "modding-tree.json"):
@@ -43,9 +45,11 @@ class DocumentationRegistryTests(unittest.TestCase):
 
     def test_inventory_joins_existing_sources_without_assigning_editorial_states(self):
         report = build_report(self.root)
-        self.assertEqual(report["totalDocuments"], 3)
+        self.assertEqual(report["totalDocuments"], 4)
         self.assertEqual(report["classifiedDocuments"], 0)
-        self.assertEqual(report["unclassifiedDocuments"], 3)
+        self.assertEqual(report["unclassifiedDocuments"], 4)
+        start_page = next(item for item in report["documents"] if item["path"] == "subpags/inicio.html")
+        self.assertEqual(start_page["areas"], ["indice"])
         kernel = next(item for item in report["documents"] if item["path"].endswith("/kernel/index.html"))
         self.assertEqual(kernel["areas"], ["diccionario"])
         self.assertEqual(kernel["status"], "unclassified")
