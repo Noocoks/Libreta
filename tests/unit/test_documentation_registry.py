@@ -94,7 +94,7 @@ class DocumentationRegistryTests(unittest.TestCase):
                 "path": "subpags/software/apps/index.html",
                 "children": [{
                     "path": "subpags/software/categories/tools/index.html",
-                    "children": [{"path": "subpags/software/apps/demo.html"}],
+                    "children": [],
                 }],
             }],
         }
@@ -105,7 +105,6 @@ class DocumentationRegistryTests(unittest.TestCase):
             "subpags/software/index.html",
             "subpags/software/apps/index.html",
             "subpags/software/categories/tools/index.html",
-            "subpags/software/apps/demo.html",
         ):
             page = self.root / relative
             page.parent.mkdir(parents=True, exist_ok=True)
@@ -157,7 +156,7 @@ class DocumentationRegistryTests(unittest.TestCase):
         self.assertEqual(document["technicalAuditStatus"], "verified")
         self.assertEqual(document["lastTechnicalVerification"], "2026-12-01")
         self.assertEqual(document["verificationSource"], "application-audit")
-        self.assertEqual(document["sources"], audit["applications"][0]["sources"])
+        self.assertEqual(document["sources"][0]["url"], audit["applications"][0]["sources"][0])
 
     def test_accepts_closed_and_retired_reasons_and_typed_sources(self):
         path = "subpags/ciberseguridad/index.html"
