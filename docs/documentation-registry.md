@@ -25,7 +25,7 @@ El sistema es de solo lectura. Detecta, agrupa y prioriza señales; nunca edita 
 - **Procedencia:** las fuentes añadidas al registro indican URL y tipo: `official-primary`, `technical-documentation`, `verified-secondary` o `unconfirmed`. Esta clasificación expresa la naturaleza y grado de contraste de la fuente, no garantiza por sí sola que cada afirmación esté demostrada.
 - **Incidencias:** hallazgos agrupados por código, gravedad y página; no son decisiones editoriales.
 
-Las fuentes de las aplicaciones se obtienen de `application-audit.json`, sin copiarlas al registro general. Para otras áreas, las fuentes se añadirán progresivamente cuando se revisen sus contenidos.
+Las fuentes de las aplicaciones se obtienen de `application-audit.json`, sin copiarlas al registro general. En el Diccionario, las fuentes técnicas de los artículos desarrollados se incorporan al registro general; la portada es una página de navegación derivada de `glossary.json` y no requiere fuentes técnicas independientes. Las demás áreas se integrarán progresivamente.
 
 ## Esquema editorial mínimo
 
@@ -66,7 +66,7 @@ Los hallazgos se agregan en un único informe para evitar una notificación por 
 ## Evolución por fases
 
 1. **Fundación:** inventario, metadatos editoriales, procedencia, verificación diferenciada e integridad básica.
-2. **Diccionario:** revisar conceptos y artículos usando `glossary.json`, sin duplicar sus definiciones.
+2. **Diccionario:** integrado. Los 21 conceptos siguen teniendo `glossary.json` como fuente de verdad; sus 8 artículos desarrollados cuentan con estado editorial y procedencia técnica en el registro. La portada permanece `active` por su naturaleza de índice. No se asigna una fecha de revisión editorial sin revisión humana.
 3. **Biblioteca:** conectar estado editorial con auditoría técnica existente, conservando ambas dimensiones y ampliando la trazabilidad solo donde falte.
 4. **Modding:** clasificar sistemas, herramientas y guías desde `modding-tree.json`.
 5. **Índice:** clasificar contenido de Ciberseguridad, Android e IA desde `tree.json`.
