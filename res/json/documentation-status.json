@@ -1,4 +1,106 @@
 {
   "version": 2,
-  "documents": []
+  "documents": [
+    {
+      "path": "subpags/diccionario/api/index.html",
+      "status": "stable",
+      "lastTechnicalVerification": "2026-12-06",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/API",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/diccionario/bios-uefi/index.html",
+      "status": "stable",
+      "lastTechnicalVerification": "2026-12-06",
+      "sources": [
+        {
+          "url": "https://uefi.org/specs/UEFI/2.11/01_Introduction.html",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-installing-using-the-mbr-or-gpt-partition-style",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/diccionario/cgroups/index.html",
+      "status": "stable",
+      "lastTechnicalVerification": "2026-12-06",
+      "sources": [
+        {
+          "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/diccionario/contenedores/index.html",
+      "status": "stable",
+      "lastTechnicalVerification": "2026-12-06",
+      "sources": [
+        {
+          "url": "https://docs.docker.com/learn/content/what-is-a-container/",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/diccionario/csp/index.html",
+      "status": "stable",
+      "lastTechnicalVerification": "2026-12-06",
+      "sources": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/diccionario/index.html",
+      "status": "active",
+      "notes": "Página de navegación derivada de res/json/glossary.json. No contiene documentación técnica independiente; la procedencia técnica se registra en cada artículo desarrollado."
+    },
+    {
+      "path": "subpags/diccionario/kernel/index.html",
+      "status": "stable",
+      "lastTechnicalVerification": "2026-12-06",
+      "sources": [
+        {
+          "url": "https://docs.kernel.org/core-api/index.html",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://docs.kernel.org/kbuild/modules.html",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/diccionario/namespaces/index.html",
+      "status": "stable",
+      "lastTechnicalVerification": "2026-12-06",
+      "sources": [
+        {
+          "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/diccionario/tls/index.html",
+      "status": "stable",
+      "lastTechnicalVerification": "2026-12-06",
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+          "type": "official-primary"
+        }
+      ]
+    }
+  ]
 }
