@@ -1278,7 +1278,7 @@ document.addEventListener("click", function (ev) {
             var currentUrl = new URL(window.location.href);
             if (currentUrl.origin !== baseUrl.origin ||
                 !currentUrl.pathname.startsWith(baseUrl.pathname)) return "";
-            return decodeURIComponent(currentUrl.pathname.slice(baseUrl.pathname.length)).replace(/^\\/+/, "");
+            return decodeURIComponent(currentUrl.pathname.slice(baseUrl.pathname.length)).replace(/^\/+/, "");
         } catch (error) {
             return "";
         }
@@ -1292,7 +1292,7 @@ document.addEventListener("click", function (ev) {
             var currentPath = getCurrentDocumentPath();
             var concepts = currentPath ? data.concepts.filter(function (item) {
                 return !item || typeof item.path !== "string" ||
-                    item.path.replace(/^\\/+/, "") !== currentPath;
+                    item.path.replace(/^\/+/, "") !== currentPath;
             }) : data.concepts;
             enhanceText(root, concepts);
         }).catch(function (error) {
