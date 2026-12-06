@@ -214,9 +214,11 @@ def build_report(root: Path = ROOT) -> dict[str, Any]:
         # no contiene afirmaciones técnicas propias que requieran fuentes externas.
         is_glossary_index = path == "subpags/diccionario/index.html"
         is_library_navigation = (
-            path.startswith("subpags/software/")
-            and path not in app_records
-            and "res/json/library-tree.json" in source_files.get(path, set())
+            "res/json/library-tree.json" in source_files.get(path, set())
+            and (
+                path in {"subpags/software/index.html", "subpags/software/apps/index.html"}
+                or (path.startswith("subpags/software/categories/") and path.endswith("/index.html"))
+            )
         )
         if (metadata.get("status", "unclassified") != "unclassified"
                 and not references and not app_sources
