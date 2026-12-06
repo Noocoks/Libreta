@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.audit_documentation_registry import build_report, validate_registry
+from scripts.audit_documentation_registry import ROOT, build_report, validate_registry
 
 
 class DocumentationRegistryTests(unittest.TestCase):
@@ -49,6 +49,43 @@ class DocumentationRegistryTests(unittest.TestCase):
         kernel = next(item for item in report["documents"] if item["path"].endswith("/kernel/index.html"))
         self.assertEqual(kernel["areas"], ["diccionario"])
         self.assertEqual(kernel["status"], "unclassified")
+
+    def test_dictionary_index_does_not_require_external_provenance(self):
+        path = "subpags/diccionario/index.html"
+        registry = {"version": 2, "documents": [{
+            "path": path, "status": "active",
+            "notes": "Página de navegación derivada de glossary.json."
+        }]}
+        (self.root / "res/json/documentation-status.json").write_text(
+            json.dumps(registry), encoding="utf-8"
+        )
+        report = build_report(self.root)
+        self.assertFalse(any(
+            issue["code"] == "missing-provenance" and issue["path"] == path
+            for issue in report["issues"]
+        ))
+
+    def test_dictionary_articles_are_registered_with_technical_sources(self):
+        glossary = json.loads((ROOT / "res/json/glossary.json").read_text(encoding="utf-8"))
+        registry = json.loads((ROOT / "res/json/documentation-status.json").read_text(encoding="utf-8"))
+        article_paths = {
+            concept["path"] for concept in glossary["concepts"]
+            if isinstance(concept, dict) and isinstance(concept.get("path"), str)
+        }
+        entries = {entry["path"]: entry for entry in registry["documents"]}
+        self.assertTrue(article_paths)
+        self.assertTrue(article_paths.issubset(entries))
+        for path in article_paths:
+            entry = entries[path]
+            self.assertEqual(entry["status"], "stable")
+            self.assertTrue(entry.get("lastTechnicalVerification"))
+            self.assertTrue(entry.get("sources"))
+            self.assertNotIn("lastEditorialReview", entry)
+
+        index = entries["subpags/diccionario/index.html"]
+        self.assertEqual(index["status"], "active")
+        self.assertIn("glossary.json", index["notes"])
+        self.assertNotIn("lastEditorialReview", index)
 
     def test_accepts_closed_and_retired_reasons_and_typed_sources(self):
         path = "subpags/ciberseguridad/index.html"
