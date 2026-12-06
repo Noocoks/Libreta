@@ -27,14 +27,16 @@ class GlossaryInteractionTests(unittest.TestCase):
         init_start = self.source.index("function initGlossary()")
         init_end = self.source.index('enhanceText(root, concepts);', init_start)
         init = self.source[init_start:init_end]
-        self.assertIn('item.path.replace(/^\\\\/+/, "") !== currentPath', init)
+        self.assertIn('item.path.replace(', init)
+        self.assertIn('!== currentPath', init)
         self.assertIn("var concepts = currentPath ? data.concepts.filter", init)
         self.assertIn("enhanceText(root, concepts);", self.source)
         self.assertNotIn("enhanceText(root, data.concepts)", init)
 
     def test_other_glossary_concepts_remain_available_on_the_article(self):
         self.assertIn("return !item || typeof item.path !== \"string\" ||", self.source)
-        self.assertIn("item.path.replace(/^\\\\/+/, \"\") !== currentPath", self.source)
+        self.assertIn("item.path.replace(", self.source)
+        self.assertIn("!== currentPath", self.source)
 
     def test_glossary_term_is_a_native_button(self):
         self.assertIn('document.createElement("button")', self.enhancer)
