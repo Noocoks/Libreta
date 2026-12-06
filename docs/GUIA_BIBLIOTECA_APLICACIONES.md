@@ -131,6 +131,8 @@ Esta guía aplica los criterios comunes de [Mantenimiento documental](documentat
 
 La auditoría es de solo lectura y genera una cola de trabajo. Un estado HTTP no demuestra que el contenido sea correcto; puede haber bloqueos anti-bot, redirecciones o fallos temporales. Del mismo modo, un repositorio archivado no obliga automáticamente a retirar la aplicación: requiere valorar mantenimiento, seguridad, alternativas y contexto.
 
+La auditoría específica de aplicaciones es la fuente de verdad para `status` técnico, `lastVerified`, fuentes, licencia y modelo económico. El registro documental general no duplica esos datos: los presenta como información técnica derivada y mantiene independiente el estado editorial. Una aplicación con auditoría técnica `verified` no pasa automáticamente a estado editorial `stable`; esa clasificación requiere revisión humana.
+
 No borrar ni reclasificar automáticamente fichas por un aviso del auditor. La decisión editorial debe quedar revisable en una PR.
 
 ## 8. Alta, actualización y retirada

@@ -101,6 +101,96 @@
           "type": "official-primary"
         }
       ]
+    },
+    {
+      "path": "subpags/software/index.html",
+      "status": "active",
+      "notes": "Portada de la Biblioteca: orientación y navegación derivadas del catálogo y de res/json/library-tree.json. No contiene una ficha técnica independiente."
+    },
+    {
+      "path": "subpags/software/apps/index.html",
+      "status": "active",
+      "notes": "Índice del catálogo derivado de res/json/library-tree.json y de las fichas individuales. Los datos técnicos, licencias, fuentes y fechas de verificación permanecen en application-audit.json."
+    },
+    {
+      "path": "subpags/software/categories/personalizacion-y-escritorio/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/administracion-y-mantenimiento-del-sistema/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/archivos-compresion-y-gestion-documental/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/redes-transferencia-y-acceso-remoto/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/navegacion-privacidad-y-credenciales/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/audio-musica-y-produccion-sonora/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/captura-streaming-y-comunicacion-audiovisual/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/diseno-ilustracion-y-creacion-visual/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/video-edicion-y-posproduccion/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/descargas-y-medios-de-instalacion/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/hardware-diagnostico-y-perifericos/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/videojuegos-y-experiencia-gaming/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/productividad-organizacion-y-oficina/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/inteligencia-artificial-y-automatizacion/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/desarrollo-y-herramientas-para-programadores/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/documentos-y-pdf/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
     }
   ]
 }

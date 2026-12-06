@@ -87,6 +87,77 @@ class DocumentationRegistryTests(unittest.TestCase):
         self.assertIn("glossary.json", index["notes"])
         self.assertNotIn("lastEditorialReview", index)
 
+    def test_library_navigation_pages_do_not_require_external_provenance(self):
+        library = {
+            "startPage": "subpags/software/index.html",
+            "sections": [{
+                "path": "subpags/software/apps/index.html",
+                "children": [{
+                    "path": "subpags/software/categories/tools/index.html",
+                    "children": [],
+                }],
+            }],
+        }
+        (self.root / "res/json/library-tree.json").write_text(
+            json.dumps(library), encoding="utf-8"
+        )
+        for relative in (
+            "subpags/software/index.html",
+            "subpags/software/apps/index.html",
+            "subpags/software/categories/tools/index.html",
+        ):
+            page = self.root / relative
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text("<h1>Library</h1>", encoding="utf-8")
+        registry = {"version": 2, "documents": [
+            {"path": "subpags/software/index.html", "status": "active"},
+            {"path": "subpags/software/apps/index.html", "status": "active"},
+            {"path": "subpags/software/categories/tools/index.html", "status": "active"},
+        ]}
+        (self.root / "res/json/documentation-status.json").write_text(
+            json.dumps(registry), encoding="utf-8"
+        )
+        report = build_report(self.root)
+        self.assertFalse(any(
+            issue["code"] == "missing-provenance"
+            and issue["path"].startswith("subpags/software/")
+            for issue in report["issues"]
+        ))
+
+    def test_application_editorial_state_stays_unclassified_and_uses_existing_technical_audit(self):
+        path = "subpags/software/apps/demo.html"
+        page = self.root / path
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text("<h1>Demo</h1>", encoding="utf-8")
+        library = {
+            "startPage": "subpags/inicio.html",
+            "sections": [{"path": "subpags/software/index.html", "children": [
+                {"path": "subpags/software/apps/index.html", "children": [
+                    {"path": path}
+                ]}
+            ]}],
+        }
+        (self.root / "res/json/library-tree.json").write_text(
+            json.dumps(library), encoding="utf-8"
+        )
+        audit = {"applications": [{
+            "id": "demo", "name": "Demo", "path": path, "status": "verified",
+            "lastVerified": "2026-12-01",
+            "sources": ["https://example.org/official"],
+            "licenseStatus": "verified", "licenseType": "open-source",
+            "pricingModel": "free",
+        }]}
+        (self.root / "res/json/application-audit.json").write_text(
+            json.dumps(audit), encoding="utf-8"
+        )
+        report = build_report(self.root)
+        document = next(item for item in report["documents"] if item["path"] == path)
+        self.assertEqual(document["status"], "unclassified")
+        self.assertEqual(document["technicalAuditStatus"], "verified")
+        self.assertEqual(document["lastTechnicalVerification"], "2026-12-01")
+        self.assertEqual(document["verificationSource"], "application-audit")
+        self.assertEqual(document["sources"][0]["url"], audit["applications"][0]["sources"][0])
+
     def test_accepts_closed_and_retired_reasons_and_typed_sources(self):
         path = "subpags/ciberseguridad/index.html"
         registry = {"version": 2, "documents": [{

@@ -213,8 +213,16 @@ def build_report(root: Path = ROOT) -> dict[str, Any]:
         # El índice del Diccionario es una página de navegación derivada de glossary.json;
         # no contiene afirmaciones técnicas propias que requieran fuentes externas.
         is_glossary_index = path == "subpags/diccionario/index.html"
+        is_library_navigation = (
+            "res/json/library-tree.json" in source_files.get(path, set())
+            and (
+                path in {"subpags/software/index.html", "subpags/software/apps/index.html"}
+                or (path.startswith("subpags/software/categories/") and path.endswith("/index.html"))
+            )
+        )
         if (metadata.get("status", "unclassified") != "unclassified"
-                and not references and not app_sources and not is_glossary_index):
+                and not references and not app_sources
+                and not is_glossary_index and not is_library_navigation):
             issues.append({
                 "severity": "warning", "code": "missing-provenance", "path": path,
                 "message": "Documento clasificado sin fuentes registradas en el sistema; revisar trazabilidad.",
@@ -226,6 +234,7 @@ def build_report(root: Path = ROOT) -> dict[str, Any]:
             "lastEditorialReview": metadata.get("lastEditorialReview"),
             "lastTechnicalVerification": app.get("lastVerified") or metadata.get("lastTechnicalVerification"),
             "verificationSource": "application-audit" if app else ("editorial-registry" if metadata.get("lastTechnicalVerification") else None),
+            "technicalAuditStatus": app.get("status"),
             "reason": metadata.get("reason"),
             "notes": metadata.get("notes"),
             "sources": references,
