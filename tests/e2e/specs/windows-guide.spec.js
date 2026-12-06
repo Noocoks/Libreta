@@ -15,7 +15,7 @@ async function expectBreadcrumb(page, path) {
 }
 
 test.describe("Biblioteca de aplicaciones", () => {
-    test("el catálogo conserva la correspondencia completa entre categorías, fichas e inventario", async ({ page }) => {
+    test("el catálogo conserva la correspondencia completa entre categorías, fichas e inventario", async ({ page, browserName }) => {
         await page.goto("subpags/software/index.html");
         const body = page.locator("body");
         const sections = body.locator(".library-category");
@@ -32,14 +32,29 @@ test.describe("Biblioteca de aplicaciones", () => {
             await section.locator("summary").click();
 
             const expected = (category.children || []).map(item => catalogHref(item.path)).sort();
-            const actual = await section.locator(".library-card-link").evaluateAll(links =>
-                links.map(link => link.getAttribute("href")).sort()
-            );
+            let actual;
+            let renderedNames;
+            if (browserName === "webkit") {
+                // Una sola lectura del DOM obtiene ambos datos sin cambiar las comprobaciones.
+                const cards = await section.locator(".library-card").evaluateAll(items =>
+                    items.map(card => ({
+                        href: card.querySelector(".library-card-link")?.getAttribute("href") || "",
+                        title: card.querySelector(".library-card-title")?.textContent?.trim() || ""
+                    }))
+                );
+                actual = cards.map(card => card.href).sort();
+                renderedNames = cards.map(card => card.title);
+            } else {
+                actual = await section.locator(".library-card-link").evaluateAll(links =>
+                    links.map(link => link.getAttribute("href")).sort()
+                );
+                renderedNames = (await section.locator(".library-card-title").allTextContents())
+                    .map(value => value.trim());
+            }
             expect(actual, "Las fichas de cada categoría deben corresponder a sus nodos del árbol")
                 .toEqual(expected);
 
-            const renderedNames = await section.locator(".library-card-title").allTextContents();
-            expect(renderedNames.map(value => value.trim()))
+            expect(renderedNames)
                 .toEqual((category.children || []).map(item => item.name));
 
             catalogPaths.push(...actual);

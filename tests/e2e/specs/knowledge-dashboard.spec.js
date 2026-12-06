@@ -173,13 +173,25 @@ test.describe("Panel de conocimiento", () => {
             })
         }));
 
-        for (const candidate of invalidPaths) {
-            invalidPath = candidate;
-            const panel = await openKnowledgePanel(page);
-            await panel.locator("summary").click();
+        const panel = await openKnowledgePanel(page);
+        await panel.locator("summary").click();
+
+        for (let index = 0; index < invalidPaths.length; index++) {
+            invalidPath = invalidPaths[index];
+
+            // El botón de reintento vuelve a consultar el árbol. Reutilizar la
+            // página evita recargar wiki.html y reinicializar toda la navegación
+            // para cada variante de ruta manipulada.
+            if (index > 0) {
+                const treeResponse = page.waitForResponse(response =>
+                    response.url().includes("/res/json/tree.json")
+                );
+                await page.locator("#knowledge-dashboard-retry").click();
+                await treeResponse;
+            }
+
             await expect(page.locator("#knowledge-dashboard-error")).toBeVisible();
             await expect(page.locator("#knowledge-dashboard-content")).toBeHidden();
-            if (candidate !== invalidPaths[invalidPaths.length - 1]) await page.reload();
         }
     });
 

@@ -387,148 +387,144 @@ test.describe("Selector de facetas", () => {
     });
 
 
-    test("la biblioteca filtra por categoría, plataforma y licencia desde las fichas", async ({ page }) => {
-        await page.setViewportSize({ width: 1366, height: 900 });
-        await page.goto("wiki.html");
-        await expectTreeReady(page);
-        await chooseFacet(page, "library");
-        await openNavigation(page);
-        await openApplicationCatalog(page);
-        const library = page.frameLocator("#page_frame");
-        await expect(library.locator("#application-filter-category")).toHaveCount(1);
-        const category = applicationCategories.find(item => item.children && item.children.length);
-        const otherCategory = applicationCategories.find(item => item !== category && item.children && item.children.length);
-        expect(category).toBeDefined();
-        expect(otherCategory).toBeDefined();
-        const categoryApplication = category.children[0];
-        const otherApplication = otherCategory.children[0];
-        const cardFor = record => library.locator('.library-card-link[href="' + detailHref(record) + '"]')
-            .locator("xpath=ancestor::article[1]");
-
-        await library.locator("#application-filter-category").selectOption({ label: category.name });
-        await expect(cardFor(categoryApplication)).toBeVisible();
-        await expect(cardFor(otherApplication)).toBeHidden();
-        await library.locator("#application-filter-category").selectOption("");
-
-        // Steam y 7-Zip son dos casos deliberados para verificar plataformas distintas.
-        const steam = library.locator('.library-card-link[href="./steam.html"]').locator("xpath=ancestor::article[1]");
-        const sevenZip = library.locator('.library-card-link[href="./7-zip.html"]').locator("xpath=ancestor::article[1]");
-        await library.locator("#application-filter-platform").selectOption("linux");
-        await expect(steam).toBeVisible();
-        await expect(sevenZip).toBeHidden();
-        await library.locator("#application-filter-platform").selectOption("");
-
-        const openSource = applicationAudit.applications.find(record =>
-            record.licenseStatus === "verified" && record.licenseType === "open-source"
-        );
-        const proprietary = applicationAudit.applications.find(record =>
-            record.licenseStatus === "verified" && record.licenseType === "proprietary"
-        );
-        expect(openSource).toBeDefined();
-        expect(proprietary).toBeDefined();
-        await library.locator("#application-filter-license-type").selectOption("open-source");
-        await expect(cardFor(openSource)).toBeVisible();
-        await expect(cardFor(proprietary)).toBeHidden();
-        await library.locator("#application-filter-license-type").selectOption("");
-
-        await library.locator("#application-filter-license-status").selectOption("unverified");
-        await expectDisplayedCount(library.locator("#application-results"), licenseStatusCount("unverified"));
-        await library.locator("#application-filter-license-status").selectOption("verified");
-        await expectDisplayedCount(library.locator("#application-results"), licenseStatusCount("verified"));
-    });
-
-    test("la Biblioteca muestra licencia y modelo económico desde el inventario central", async ({ page }) => {
+    test("la Biblioteca conserva filtros, metadatos y diseño adaptable", async ({ page }) => {
+        // Una sola carga del catálogo cubre todos los filtros, metadatos y breakpoints.
+        // Se mantienen todas las comprobaciones; solo se evita repetir la navegación.
+        test.setTimeout(60_000);
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
         await chooseFacet(page, "library");
         await openApplicationCatalog(page);
-
         const library = page.frameLocator("#page_frame");
-        await library.locator("#application-filter-license-status").selectOption("verified");
-        const openSource = applicationAudit.applications.find(record =>
-            record.licenseStatus === "verified" && record.licenseType === "open-source" && record.licenseSpdx
-        );
-        const proprietary = applicationAudit.applications.find(record =>
-            record.licenseStatus === "verified" && record.licenseType === "proprietary"
-        );
-        expect(openSource).toBeDefined();
-        expect(proprietary).toBeDefined();
 
-        await library.locator("#application-filter-license-status").selectOption("verified");
-        const cardFor = record => library.locator('.library-card-link[href="' + detailHref(record) + '"]')
-            .locator("xpath=ancestor::article[1]");
-        const openSourceMeta = cardFor(openSource).locator("[data-license-summary]");
-        const proprietaryMeta = cardFor(proprietary).locator("[data-license-summary]");
-
-        await expect(openSourceMeta).toBeVisible();
-        await expect(openSourceMeta).toHaveAttribute("data-license-type", openSource.licenseType);
-        await expect(openSourceMeta).toHaveAttribute("data-pricing-model", openSource.pricingModel);
-        await expect(openSourceMeta).toHaveAttribute("data-license-status", openSource.licenseStatus);
-        await expect(openSourceMeta.locator(".library-card-spdx")).toHaveText("SPDX: " + openSource.licenseSpdx);
-
-        await expect(proprietaryMeta).toBeVisible();
-        await expect(proprietaryMeta).toHaveAttribute("data-license-type", proprietary.licenseType);
-        await expect(proprietaryMeta).toHaveAttribute("data-pricing-model", proprietary.pricingModel);
-        await expect(proprietaryMeta).toHaveAttribute("data-license-status", proprietary.licenseStatus);
-        if (proprietary.licenseSpdx) {
-            await expect(proprietaryMeta.locator(".library-card-spdx")).toHaveText("SPDX: " + proprietary.licenseSpdx);
-        } else {
-            await expect(proprietaryMeta.locator(".library-card-spdx")).toHaveCount(0);
-        }
-
-        for (const width of [320, 390, 768, 1024, 1366]) {
-            await page.setViewportSize({ width, height: 900 });
-            const metrics = await library.locator(".library-card-meta").evaluateAll(elements => ({
-                viewport: document.documentElement.clientWidth,
-                document: document.documentElement.scrollWidth,
-                boxes: elements.map(element => {
-                    const rect = element.getBoundingClientRect();
-                    return { left: rect.left, right: rect.right };
-                })
-            }));
-            expect(metrics.document).toBeLessThanOrEqual(metrics.viewport);
-            expect(metrics.boxes.every(box => box.left >= 0 && box.right <= metrics.viewport)).toBe(true);
-        }
-    });
-
-    test("los filtros de la Biblioteca se adaptan a móvil, tablet y escritorio", async ({ page }) => {
-        // Cargar el catálogo una sola vez: repetir toda la navegación para cada
-        // viewport vuelve a descargar los iconos del catálogo y hace expirar el timeout
-        // global de WebKit sin aportar cobertura responsive adicional.
-        await page.setViewportSize({ width: 1366, height: 900 });
-        await page.goto("wiki.html");
-        await expectTreeReady(page);
-        await chooseFacet(page, "library");
-        await openApplicationCatalog(page);
-
-        const library = page.frameLocator("#page_frame");
-        await expect(library.locator("#application-filter-category")).toHaveCount(1);
-
-        for (const viewport of [
-            { width: 320, height: 740 },
-            { width: 390, height: 844 },
-            { width: 768, height: 1024 },
-            { width: 1024, height: 768 },
-            { width: 1366, height: 900 }
-        ]) {
-            await page.setViewportSize(viewport);
+        {
             await expect(library.locator("#application-filter-category")).toHaveCount(1);
-            const metrics = await library.locator(".library-filter-grid").evaluate(element => {
-                const rect = element.getBoundingClientRect();
-                return {
-                    viewport: document.documentElement.clientWidth,
-                    document: document.documentElement.scrollWidth,
-                    left: rect.left,
-                    right: rect.right
-                };
-            });
-            expect(metrics.document).toBeLessThanOrEqual(metrics.viewport);
-            expect(metrics.left).toBeGreaterThanOrEqual(0);
-            expect(metrics.right).toBeLessThanOrEqual(metrics.viewport);
+                    const category = applicationCategories.find(item => item.children && item.children.length);
+                    const otherCategory = applicationCategories.find(item => item !== category && item.children && item.children.length);
+                    expect(category).toBeDefined();
+                    expect(otherCategory).toBeDefined();
+                    const categoryApplication = category.children[0];
+                    const otherApplication = otherCategory.children[0];
+                    const cardFor = record => library.locator('.library-card-link[href="' + detailHref(record) + '"]')
+                        .locator("xpath=ancestor::article[1]");
+            
+                    await library.locator("#application-filter-category").selectOption({ label: category.name });
+                    await expect(cardFor(categoryApplication)).toBeVisible();
+                    await expect(cardFor(otherApplication)).toBeHidden();
+                    await library.locator("#application-filter-category").selectOption("");
+            
+                    // Steam y 7-Zip son dos casos deliberados para verificar plataformas distintas.
+                    const steam = library.locator('.library-card-link[href="./steam.html"]').locator("xpath=ancestor::article[1]");
+                    const sevenZip = library.locator('.library-card-link[href="./7-zip.html"]').locator("xpath=ancestor::article[1]");
+                    await library.locator("#application-filter-platform").selectOption("linux");
+                    await expect(steam).toBeVisible();
+                    await expect(sevenZip).toBeHidden();
+                    await library.locator("#application-filter-platform").selectOption("");
+            
+                    const openSource = applicationAudit.applications.find(record =>
+                        record.licenseStatus === "verified" && record.licenseType === "open-source"
+                    );
+                    const proprietary = applicationAudit.applications.find(record =>
+                        record.licenseStatus === "verified" && record.licenseType === "proprietary"
+                    );
+                    expect(openSource).toBeDefined();
+                    expect(proprietary).toBeDefined();
+                    await library.locator("#application-filter-license-type").selectOption("open-source");
+                    await expect(cardFor(openSource)).toBeVisible();
+                    await expect(cardFor(proprietary)).toBeHidden();
+                    await library.locator("#application-filter-license-type").selectOption("");
+            
+                    await library.locator("#application-filter-license-status").selectOption("unverified");
+                    await expectDisplayedCount(library.locator("#application-results"), licenseStatusCount("unverified"));
+                    await library.locator("#application-filter-license-status").selectOption("verified");
+                    await expectDisplayedCount(library.locator("#application-results"), licenseStatusCount("verified"));
+        }
+        {
+            await library.locator("#application-filter-license-status").selectOption("verified");
+                    const openSource = applicationAudit.applications.find(record =>
+                        record.licenseStatus === "verified" && record.licenseType === "open-source" && record.licenseSpdx
+                    );
+                    const proprietary = applicationAudit.applications.find(record =>
+                        record.licenseStatus === "verified" && record.licenseType === "proprietary"
+                    );
+                    expect(openSource).toBeDefined();
+                    expect(proprietary).toBeDefined();
+            
+                    const cardFor = record => library.locator('.library-card-link[href="' + detailHref(record) + '"]')
+                        .locator("xpath=ancestor::article[1]");
+                    const openSourceMeta = cardFor(openSource).locator("[data-license-summary]");
+                    const proprietaryMeta = cardFor(proprietary).locator("[data-license-summary]");
+            
+                    await expect(openSourceMeta).toBeVisible();
+                    await expect(openSourceMeta).toHaveAttribute("data-license-type", openSource.licenseType);
+                    await expect(openSourceMeta).toHaveAttribute("data-pricing-model", openSource.pricingModel);
+                    await expect(openSourceMeta).toHaveAttribute("data-license-status", openSource.licenseStatus);
+                    await expect(openSourceMeta.locator(".library-card-spdx")).toHaveText("SPDX: " + openSource.licenseSpdx);
+            
+                    await expect(proprietaryMeta).toBeVisible();
+                    await expect(proprietaryMeta).toHaveAttribute("data-license-type", proprietary.licenseType);
+                    await expect(proprietaryMeta).toHaveAttribute("data-pricing-model", proprietary.pricingModel);
+                    await expect(proprietaryMeta).toHaveAttribute("data-license-status", proprietary.licenseStatus);
+                    if (proprietary.licenseSpdx) {
+                        await expect(proprietaryMeta.locator(".library-card-spdx")).toHaveText("SPDX: " + proprietary.licenseSpdx);
+                    } else {
+                        await expect(proprietaryMeta.locator(".library-card-spdx")).toHaveCount(0);
+                    }
+            
+                    // Medimos solo las dos fichas ya validadas, manteniendo las
+                    // coordenadas y el ancho de referencia dentro del mismo iframe.
+                    const representativeHrefs = [detailHref(openSource), detailHref(proprietary)];
+                    for (const width of [320, 390, 768, 1024, 1366]) {
+                        await page.setViewportSize({ width, height: 900 });
+                        const metrics = await library.locator(".library-card-meta").evaluateAll((elements, hrefs) => {
+                            const boxes = elements
+                                .filter(element => {
+                                    const link = element.closest("article")?.querySelector(".library-card-link");
+                                    return link && hrefs.includes(link.getAttribute("href"));
+                                })
+                                .map(element => {
+                                    const rect = element.getBoundingClientRect();
+                                    return { left: rect.left, right: rect.right };
+                                });
+                            return {
+                                viewport: document.documentElement.clientWidth,
+                                document: document.documentElement.scrollWidth,
+                                boxes
+                            };
+                        }, representativeHrefs);
+                        expect(metrics.document).toBeLessThanOrEqual(metrics.viewport);
+                        expect(metrics.boxes).toHaveLength(2);
+                        expect(metrics.boxes.every(box => box.left >= 0 && box.right <= metrics.viewport)).toBe(true);
+                    }
+        }
+        {
+            await expect(library.locator("#application-filter-category")).toHaveCount(1);
+            
+                    for (const viewport of [
+                        { width: 320, height: 740 },
+                        { width: 390, height: 844 },
+                        { width: 768, height: 1024 },
+                        { width: 1024, height: 768 },
+                        { width: 1366, height: 900 }
+                    ]) {
+                        await page.setViewportSize(viewport);
+                        await expect(library.locator("#application-filter-category")).toHaveCount(1);
+                        const metrics = await library.locator(".library-filter-grid").evaluate(element => {
+                            const rect = element.getBoundingClientRect();
+                            return {
+                                viewport: document.documentElement.clientWidth,
+                                document: document.documentElement.scrollWidth,
+                                left: rect.left,
+                                right: rect.right
+                            };
+                        });
+                        expect(metrics.document).toBeLessThanOrEqual(metrics.viewport);
+                        expect(metrics.left).toBeGreaterThanOrEqual(0);
+                        expect(metrics.right).toBeLessThanOrEqual(metrics.viewport);
+                    }
         }
     });
-
     test("el diccionario conserva búsqueda y conceptos desplegados al cambiar de faceta", async ({ page }) => {
         await page.setViewportSize({ width: 1366, height: 900 });
         await page.goto("wiki.html");

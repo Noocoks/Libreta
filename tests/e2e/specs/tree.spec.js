@@ -72,7 +72,7 @@ test.describe("Controles del árbol", () => {
         );
     });
 
-    test("Modding conserva las plataformas y ramas declaradas en su árbol", async ({ page }) => {
+    test("Modding conserva las plataformas y ramas declaradas en su árbol", async ({ page, browserName }) => {
         const moddingData = trees.modding.sections[0];
         await selectFacet(page, "modding");
         const panelToggle = page.locator("#tree_panel_toggle_btn");
@@ -102,9 +102,23 @@ test.describe("Controles del árbol", () => {
                 await toggle.click();
                 const descendants = rendered.locator(":scope > ul.subtree > li");
                 await expect(descendants).toHaveCount(children.length);
-                for (let childIndex = 0; childIndex < children.length; childIndex += 1) {
-                    await expect(descendants.nth(childIndex)).toHaveAttribute("data-path", children[childIndex].path);
-                    await expect(descendants.nth(childIndex).locator(":scope > a")).toHaveText(children[childIndex].name);
+                if (browserName === "webkit") {
+                    // Tras confirmar la expansión y el número de ramas, leer sus datos juntos.
+                    const actualChildren = await descendants.evaluateAll(items =>
+                        items.map(item => ({
+                            path: item.getAttribute("data-path"),
+                            name: item.querySelector(":scope > a")?.textContent?.trim() || ""
+                        }))
+                    );
+                    expect(actualChildren.map(item => item.path))
+                        .toEqual(children.map(child => child.path));
+                    expect(actualChildren.map(item => item.name))
+                        .toEqual(children.map(child => child.name));
+                } else {
+                    for (let childIndex = 0; childIndex < children.length; childIndex += 1) {
+                        await expect(descendants.nth(childIndex)).toHaveAttribute("data-path", children[childIndex].path);
+                        await expect(descendants.nth(childIndex).locator(":scope > a")).toHaveText(children[childIndex].name);
+                    }
                 }
             }
         }
