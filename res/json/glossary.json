@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-12-06",
   "concepts": [
     {
       "id": "api",
@@ -356,6 +356,1341 @@
       "related": [
         "kernel",
         "contenedor"
+      ]
+    },
+    {
+      "id": "gpu",
+      "term": "GPU",
+      "aliases": [
+        "unidad de procesamiento gráfico",
+        "graphics processing unit"
+      ],
+      "definition": "Procesador especializado en ejecutar operaciones muy paralelas, especialmente las relacionadas con gráficos, vídeo y determinados cálculos científicos o de inteligencia artificial.",
+      "category": "Hardware",
+      "level": 1,
+      "related": [
+        "cpu",
+        "ram"
+      ]
+    },
+    {
+      "id": "vram",
+      "term": "VRAM",
+      "aliases": [
+        "memoria de vídeo"
+      ],
+      "definition": "Memoria dedicada o reservada para almacenar datos que necesita la GPU, como texturas, búferes y modelos. Su capacidad y velocidad influyen en las cargas gráficas que puede manejar.",
+      "category": "Hardware",
+      "level": 1,
+      "related": [
+        "gpu",
+        "ram"
+      ]
+    },
+    {
+      "id": "soc",
+      "term": "SoC",
+      "aliases": [
+        "system on a chip",
+        "sistema en un chip"
+      ],
+      "definition": "Circuito integrado que reúne en un mismo chip varios componentes de un sistema, como CPU, GPU, controladores de memoria y módulos de comunicación.",
+      "category": "Hardware",
+      "level": 1,
+      "related": [
+        "cpu",
+        "gpu"
+      ]
+    },
+    {
+      "id": "chipset",
+      "term": "Chipset",
+      "aliases": [
+        "conjunto de chips"
+      ],
+      "definition": "Conjunto de circuitos que coordina comunicaciones entre el procesador, la memoria y distintos dispositivos de una plataforma. Su función concreta depende de la arquitectura del equipo.",
+      "category": "Hardware",
+      "level": 1,
+      "related": [
+        "cpu",
+        "ram"
+      ]
+    },
+    {
+      "id": "microcode",
+      "term": "Microcódigo",
+      "aliases": [
+        "microcode"
+      ],
+      "definition": "Capa de instrucciones internas que permite a un procesador implementar o corregir determinadas operaciones de su arquitectura. Las actualizaciones pueden corregir erratas y problemas de seguridad.",
+      "category": "Hardware",
+      "level": 1,
+      "related": [
+        "cpu"
+      ]
+    },
+    {
+      "id": "pcie",
+      "term": "PCIe",
+      "aliases": [
+        "peripheral component interconnect express",
+        "pci express"
+      ],
+      "definition": "Estándar de interconexión de alta velocidad que permite conectar componentes como tarjetas gráficas, unidades NVMe y tarjetas de expansión a la plataforma del equipo.",
+      "category": "Hardware",
+      "level": 1,
+      "related": [
+        "gpu",
+        "ssd"
+      ]
+    },
+    {
+      "id": "bus",
+      "term": "Bus",
+      "aliases": [
+        "bus de datos",
+        "bus de comunicación"
+      ],
+      "definition": "Canal o conjunto de líneas y protocolos que permite intercambiar datos, direcciones o señales de control entre componentes electrónicos.",
+      "category": "Hardware",
+      "level": 1,
+      "related": [
+        "cpu",
+        "ram"
+      ]
+    },
+    {
+      "id": "hilo-logico",
+      "term": "Hilo lógico",
+      "aliases": [
+        "procesador lógico",
+        "logical processor"
+      ],
+      "definition": "Unidad de ejecución que el sistema operativo puede planificar como procesador disponible. Un núcleo físico puede exponer más de un hilo lógico mediante tecnologías de multihilo simultáneo.",
+      "category": "Hardware",
+      "level": 1,
+      "related": [
+        "cpu"
+      ]
+    },
+    {
+      "id": "frecuencia-reloj",
+      "term": "Frecuencia de reloj",
+      "aliases": [
+        "frecuencia de CPU",
+        "clock speed"
+      ],
+      "definition": "Número de ciclos de reloj que realiza un componente por segundo. Se expresa normalmente en hercios y no determina por sí sola el rendimiento, que también depende de la arquitectura y la carga.",
+      "category": "Hardware",
+      "level": 1,
+      "related": [
+        "cpu"
+      ]
+    },
+    {
+      "id": "tdp",
+      "term": "TDP",
+      "aliases": [
+        "thermal design power",
+        "potencia de diseño térmico"
+      ],
+      "definition": "Referencia térmica utilizada por el fabricante para dimensionar la refrigeración de un componente. No equivale necesariamente al consumo eléctrico máximo ni al consumo real.",
+      "category": "Hardware",
+      "level": 1,
+      "related": [
+        "cpu",
+        "gpu"
+      ]
+    },
+    {
+      "id": "thermal-throttling",
+      "term": "Thermal throttling",
+      "aliases": [
+        "estrangulamiento térmico",
+        "limitación térmica"
+      ],
+      "definition": "Reducción automática del rendimiento o de la frecuencia de un componente cuando alcanza límites térmicos o eléctricos, con el fin de protegerlo y mantenerlo dentro de condiciones seguras.",
+      "category": "Hardware",
+      "level": 1,
+      "related": [
+        "cpu",
+        "gpu"
+      ]
+    },
+    {
+      "id": "cuello-botella",
+      "term": "Cuello de botella",
+      "aliases": [
+        "bottleneck"
+      ],
+      "definition": "Recurso o etapa que limita el rendimiento total de un sistema porque no puede procesar trabajo al ritmo de los demás componentes.",
+      "category": "Hardware",
+      "level": 1,
+      "related": [
+        "cpu",
+        "gpu",
+        "ram"
+      ]
+    },
+    {
+      "id": "daemon",
+      "term": "Daemon",
+      "aliases": [
+        "servicio en segundo plano",
+        "demonio"
+      ],
+      "definition": "Proceso que se ejecuta en segundo plano y ofrece una función del sistema o de una aplicación, normalmente sin interacción directa continua con el usuario.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "kernel"
+      ]
+    },
+    {
+      "id": "proceso",
+      "term": "Proceso",
+      "aliases": [
+        "process"
+      ],
+      "definition": "Instancia de un programa en ejecución, con su propio contexto y recursos asignados por el sistema operativo, como memoria virtual, identificadores y descriptores.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "cpu",
+        "ram",
+        "kernel"
+      ]
+    },
+    {
+      "id": "hilo",
+      "term": "Hilo de ejecución",
+      "aliases": [
+        "thread",
+        "hilo"
+      ],
+      "definition": "Secuencia de instrucciones planificable dentro de un proceso. Los hilos de un mismo proceso suelen compartir memoria y recursos, aunque mantienen su propio estado de ejecución.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "proceso",
+        "cpu"
+      ]
+    },
+    {
+      "id": "scheduler",
+      "term": "Planificador",
+      "aliases": [
+        "scheduler",
+        "planificador de procesos"
+      ],
+      "definition": "Componente del sistema operativo que decide qué tarea o hilo obtiene tiempo de ejecución en un procesador y cuándo se produce el cambio entre tareas.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "proceso",
+        "hilo",
+        "cpu"
+      ]
+    },
+    {
+      "id": "system-call",
+      "term": "Llamada al sistema",
+      "aliases": [
+        "system call",
+        "syscall"
+      ],
+      "definition": "Mecanismo controlado mediante el que un programa solicita al kernel operaciones privilegiadas, como acceder a archivos, crear procesos o comunicarse con dispositivos.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "kernel",
+        "proceso"
+      ]
+    },
+    {
+      "id": "user-space",
+      "term": "Espacio de usuario",
+      "aliases": [
+        "user space",
+        "modo usuario"
+      ],
+      "definition": "Entorno de ejecución donde funcionan normalmente las aplicaciones con privilegios limitados. Para realizar operaciones protegidas deben solicitar servicios al kernel mediante interfaces controladas.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "kernel",
+        "system-call"
+      ]
+    },
+    {
+      "id": "bootloader",
+      "term": "Cargador de arranque",
+      "aliases": [
+        "boot loader",
+        "gestor de arranque"
+      ],
+      "definition": "Programa que participa en el inicio del equipo y carga o prepara el sistema operativo para su ejecución. Puede ofrecer opciones para seleccionar entre varios sistemas o kernels.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "bios-uefi",
+        "kernel"
+      ]
+    },
+    {
+      "id": "init-system",
+      "term": "Sistema de inicio",
+      "aliases": [
+        "init system",
+        "sistema init"
+      ],
+      "definition": "Conjunto de componentes que inicia y supervisa servicios y procesos del sistema durante el arranque y, según su diseño, durante toda la sesión.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "daemon",
+        "proceso"
+      ]
+    },
+    {
+      "id": "filesystem",
+      "term": "Sistema de archivos",
+      "aliases": [
+        "filesystem",
+        "file system"
+      ],
+      "definition": "Método y estructura lógica que utiliza un sistema para organizar, nombrar, almacenar y recuperar archivos y directorios en un dispositivo o volumen.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "ssd",
+        "ram"
+      ]
+    },
+    {
+      "id": "particion",
+      "term": "Partición",
+      "aliases": [
+        "partición de disco",
+        "disk partition"
+      ],
+      "definition": "División lógica de un dispositivo de almacenamiento que permite organizar el espacio en regiones independientes, cada una de las cuales puede contener un sistema de archivos u otros datos.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "filesystem",
+        "ssd"
+      ]
+    },
+    {
+      "id": "swap",
+      "term": "Swap",
+      "aliases": [
+        "espacio de intercambio",
+        "memoria de intercambio"
+      ],
+      "definition": "Espacio de almacenamiento que el sistema puede utilizar para trasladar páginas de memoria que no necesita mantener en RAM en ese momento. No sustituye a la memoria física en rendimiento.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "ram",
+        "ssd"
+      ]
+    },
+    {
+      "id": "memoria-virtual",
+      "term": "Memoria virtual",
+      "aliases": [
+        "virtual memory"
+      ],
+      "definition": "Abstracción que proporciona a cada proceso un espacio de direcciones propio y permite gestionar la memoria mediante traducción de direcciones, protección y paginación.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "ram",
+        "proceso"
+      ]
+    },
+    {
+      "id": "variable-entorno",
+      "term": "Variable de entorno",
+      "aliases": [
+        "environment variable",
+        "variable ambiental"
+      ],
+      "definition": "Valor asociado al entorno de un proceso que puede configurar su comportamiento, como rutas, idioma, opciones de ejecución o ubicaciones de archivos.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": [
+        "proceso"
+      ]
+    },
+    {
+      "id": "gestor-paquetes",
+      "term": "Gestor de paquetes",
+      "aliases": [
+        "package manager",
+        "administrador de paquetes"
+      ],
+      "definition": "Herramienta que instala, actualiza, configura y elimina software, normalmente resolviendo dependencias y consultando repositorios de paquetes.",
+      "category": "Sistemas",
+      "level": 1,
+      "related": []
+    },
+    {
+      "id": "ip",
+      "term": "IP",
+      "aliases": [
+        "internet protocol",
+        "protocolo de internet"
+      ],
+      "definition": "Familia de protocolos que permite direccionar y transportar paquetes entre redes. IP proporciona entrega de mejor esfuerzo y no garantiza por sí mismo que los paquetes lleguen.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "ipv4",
+        "ipv6",
+        "lan"
+      ]
+    },
+    {
+      "id": "ipv4",
+      "term": "IPv4",
+      "aliases": [
+        "internet protocol version 4"
+      ],
+      "definition": "Versión de IP que utiliza direcciones de 32 bits, normalmente representadas como cuatro números decimales separados por puntos.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "ip",
+        "nat"
+      ]
+    },
+    {
+      "id": "ipv6",
+      "term": "IPv6",
+      "aliases": [
+        "internet protocol version 6"
+      ],
+      "definition": "Versión de IP que utiliza direcciones de 128 bits y amplía enormemente el espacio de direccionamiento, además de incorporar cambios en el formato de los paquetes y la configuración de red.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "ip"
+      ]
+    },
+    {
+      "id": "mac-address",
+      "term": "Dirección MAC",
+      "aliases": [
+        "media access control address",
+        "dirección física"
+      ],
+      "definition": "Identificador utilizado en una interfaz de red para la comunicación dentro de un enlace de capa 2. Su formato y ámbito dependen del tipo de tecnología de red.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "lan"
+      ]
+    },
+    {
+      "id": "subnet-mask",
+      "term": "Máscara de subred",
+      "aliases": [
+        "máscara de red",
+        "subnet mask"
+      ],
+      "definition": "Valor que permite separar la parte de red y la parte de host de una dirección IP en una red IPv4, definiendo qué direcciones pertenecen a la misma subred.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "ip",
+        "gateway"
+      ]
+    },
+    {
+      "id": "gateway",
+      "term": "Gateway",
+      "aliases": [
+        "puerta de enlace",
+        "pasarela de red",
+        "default gateway"
+      ],
+      "definition": "Dispositivo o nodo al que un equipo entrega tráfico destinado a otras redes cuando no puede alcanzarlo directamente dentro de su red local.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "ip",
+        "lan",
+        "nat"
+      ]
+    },
+    {
+      "id": "dhcp",
+      "term": "DHCP",
+      "aliases": [
+        "dynamic host configuration protocol",
+        "protocolo de configuración dinámica de host"
+      ],
+      "definition": "Protocolo que permite asignar automáticamente a los dispositivos parámetros de configuración de red, como dirección IP, máscara, puerta de enlace y servidores DNS.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "ip",
+        "dns",
+        "lan"
+      ]
+    },
+    {
+      "id": "nat",
+      "term": "NAT",
+      "aliases": [
+        "network address translation",
+        "traducción de direcciones de red"
+      ],
+      "definition": "Técnica que modifica direcciones IP y, en ocasiones, puertos de los paquetes al atravesar un dispositivo de red para permitir distintas formas de interconexión entre espacios de direcciones.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "ip",
+        "ipv4",
+        "gateway"
+      ]
+    },
+    {
+      "id": "puerto",
+      "term": "Puerto de red",
+      "aliases": [
+        "network port"
+      ],
+      "definition": "Número lógico que identifica un punto de comunicación asociado a un servicio o proceso en los protocolos de transporte que utilizan puertos, como TCP y UDP.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "tcp",
+        "udp",
+        "socket"
+      ]
+    },
+    {
+      "id": "socket",
+      "term": "Socket",
+      "aliases": [
+        "conector de red"
+      ],
+      "definition": "Extremo de comunicación que una aplicación utiliza para enviar o recibir datos. Puede representarse mediante una combinación de dirección, puerto y protocolo, según el tipo de socket.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "tcp",
+        "udp",
+        "puerto"
+      ]
+    },
+    {
+      "id": "tcp",
+      "term": "TCP",
+      "aliases": [
+        "transmission control protocol",
+        "protocolo de control de transmisión"
+      ],
+      "definition": "Protocolo de transporte orientado a conexión que ofrece un flujo de bytes ordenado y mecanismos de retransmisión y control de congestión para una comunicación fiable.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "ip",
+        "puerto",
+        "socket"
+      ]
+    },
+    {
+      "id": "udp",
+      "term": "UDP",
+      "aliases": [
+        "user datagram protocol",
+        "protocolo de datagramas de usuario"
+      ],
+      "definition": "Protocolo de transporte sin conexión que envía datagramas sin garantizar entrega, orden ni ausencia de duplicados. Su menor sobrecarga resulta útil cuando la aplicación gestiona esos aspectos o prioriza la latencia.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "ip",
+        "puerto",
+        "socket"
+      ]
+    },
+    {
+      "id": "vlan",
+      "term": "VLAN",
+      "aliases": [
+        "virtual local area network",
+        "red de área local virtual"
+      ],
+      "definition": "Segmentación lógica de una red de capa 2 que permite separar dominios de difusión sobre una misma infraestructura física mediante identificadores de VLAN.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "lan"
+      ]
+    },
+    {
+      "id": "proxy",
+      "term": "Proxy",
+      "aliases": [
+        "servidor proxy",
+        "intermediario de red"
+      ],
+      "definition": "Servidor o servicio que actúa como intermediario entre un cliente y otro sistema, reenviando solicitudes y pudiendo aplicar controles, caché, filtrado o registro.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "http",
+        "https"
+      ]
+    },
+    {
+      "id": "vpn",
+      "term": "VPN",
+      "aliases": [
+        "virtual private network",
+        "red privada virtual"
+      ],
+      "definition": "Tecnología que crea un canal lógico protegido a través de otra red para conectar usuarios o redes. La privacidad y seguridad dependen del protocolo, la configuración y los extremos implicados.",
+      "category": "Redes",
+      "level": 1,
+      "related": [
+        "ip",
+        "tls"
+      ]
+    },
+    {
+      "id": "sdk",
+      "term": "SDK",
+      "aliases": [
+        "software development kit",
+        "kit de desarrollo de software"
+      ],
+      "definition": "Conjunto de herramientas, bibliotecas, documentación y utilidades que facilita desarrollar aplicaciones para una plataforma o servicio concreto.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "api",
+        "framework"
+      ]
+    },
+    {
+      "id": "ide",
+      "term": "IDE",
+      "aliases": [
+        "integrated development environment",
+        "entorno de desarrollo integrado"
+      ],
+      "definition": "Aplicación que reúne herramientas de desarrollo, como editor de código, navegación por proyectos, depuración y ejecución, en una misma interfaz.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "sdk",
+        "compilador"
+      ]
+    },
+    {
+      "id": "compilador",
+      "term": "Compilador",
+      "aliases": [
+        "compiler"
+      ],
+      "definition": "Programa que transforma código fuente en otra representación, como código máquina, bytecode o un formato intermedio, realizando normalmente análisis y comprobaciones durante el proceso.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "interprete",
+        "runtime"
+      ]
+    },
+    {
+      "id": "interprete",
+      "term": "Intérprete",
+      "aliases": [
+        "interpreter"
+      ],
+      "definition": "Programa que ejecuta instrucciones de un lenguaje mediante su análisis y evaluación, sin requerir necesariamente generar previamente un ejecutable nativo independiente.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "runtime",
+        "compilador"
+      ]
+    },
+    {
+      "id": "runtime",
+      "term": "Runtime",
+      "aliases": [
+        "entorno de ejecución",
+        "runtime environment"
+      ],
+      "definition": "Entorno y componentes necesarios para ejecutar un programa, que pueden incluir bibliotecas, gestión de memoria, servicios y una máquina virtual o intérprete.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "framework",
+        "libreria"
+      ]
+    },
+    {
+      "id": "framework",
+      "term": "Framework",
+      "aliases": [
+        "marco de trabajo"
+      ],
+      "definition": "Estructura reutilizable que proporciona componentes, convenciones y un flujo de trabajo para desarrollar software dentro de una arquitectura determinada.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "libreria",
+        "sdk"
+      ]
+    },
+    {
+      "id": "libreria",
+      "term": "Biblioteca de software",
+      "aliases": [
+        "library",
+        "librería"
+      ],
+      "definition": "Conjunto reutilizable de funciones, clases o componentes que un programa puede incorporar para realizar tareas concretas sin implementar toda esa funcionalidad desde cero.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "api",
+        "framework"
+      ]
+    },
+    {
+      "id": "endpoint",
+      "term": "Endpoint",
+      "aliases": [
+        "punto de acceso",
+        "punto final"
+      ],
+      "definition": "Dirección o punto definido de una interfaz o servicio donde un cliente puede realizar una operación o intercambiar información.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "api",
+        "http"
+      ]
+    },
+    {
+      "id": "rest",
+      "term": "REST",
+      "aliases": [
+        "representational state transfer"
+      ],
+      "definition": "Estilo arquitectónico para diseñar sistemas distribuidos, basado en restricciones como recursos identificables, interfaz uniforme y comunicación sin estado a nivel de interacción.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "api",
+        "http",
+        "json"
+      ]
+    },
+    {
+      "id": "graphql",
+      "term": "GraphQL",
+      "aliases": [
+        "lenguaje de consulta GraphQL"
+      ],
+      "definition": "Lenguaje de consulta y entorno de ejecución para APIs que permite al cliente solicitar los campos concretos que necesita mediante un esquema tipado.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "api",
+        "json"
+      ]
+    },
+    {
+      "id": "websocket",
+      "term": "WebSocket",
+      "aliases": [
+        "protocolo websocket"
+      ],
+      "definition": "Protocolo que establece una comunicación bidireccional persistente entre cliente y servidor sobre una conexión, útil para intercambios interactivos en tiempo real.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "http",
+        "tcp"
+      ]
+    },
+    {
+      "id": "dom",
+      "term": "DOM",
+      "aliases": [
+        "document object model",
+        "modelo de objetos del documento"
+      ],
+      "definition": "Representación estructurada de un documento web como un árbol de nodos que los scripts pueden consultar y modificar mediante interfaces del navegador.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": []
+    },
+    {
+      "id": "json",
+      "term": "JSON",
+      "aliases": [
+        "javascript object notation"
+      ],
+      "definition": "Formato de texto ligero para representar e intercambiar datos estructurados mediante objetos, listas, cadenas, números, booleanos y valores nulos.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "api"
+      ]
+    },
+    {
+      "id": "yaml",
+      "term": "YAML",
+      "aliases": [
+        "yaml ain't markup language"
+      ],
+      "definition": "Formato de serialización de datos legible por personas que utiliza principalmente indentación para representar estructuras, listas y valores. Se emplea con frecuencia en archivos de configuración.",
+      "category": "Desarrollo",
+      "level": 1,
+      "related": [
+        "json"
+      ]
+    },
+    {
+      "id": "hash",
+      "term": "Hash",
+      "aliases": [
+        "función hash",
+        "resumen criptográfico"
+      ],
+      "definition": "Resultado de aplicar una función que transforma datos de longitud arbitraria en una salida de tamaño definido. Las funciones hash criptográficas buscan resistencia a colisiones y a la recuperación del contenido original.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "firma-digital"
+      ]
+    },
+    {
+      "id": "salt",
+      "term": "Salt",
+      "aliases": [
+        "sal criptográfica"
+      ],
+      "definition": "Dato aleatorio o único que se combina con una contraseña antes de derivar su representación almacenada, dificultando que tablas precalculadas se reutilicen entre usuarios o registros.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "hash"
+      ]
+    },
+    {
+      "id": "cifrado-simetrico",
+      "term": "Cifrado simétrico",
+      "aliases": [
+        "encryption simétrica",
+        "clave secreta"
+      ],
+      "definition": "Método criptográfico en el que las partes utilizan una misma clave secreta para cifrar y descifrar datos. La protección depende de mantener esa clave confidencial y gestionarla correctamente.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "cifrado-asimetrico",
+        "tls"
+      ]
+    },
+    {
+      "id": "cifrado-asimetrico",
+      "term": "Cifrado asimétrico",
+      "aliases": [
+        "criptografía asimétrica",
+        "clave pública y privada"
+      ],
+      "definition": "Método criptográfico que utiliza un par de claves relacionadas: una pública y otra privada. Según el algoritmo y el uso, permite establecer secretos o realizar operaciones de firma digital.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "cifrado-simetrico",
+        "firma-digital",
+        "pki"
+      ]
+    },
+    {
+      "id": "firma-digital",
+      "term": "Firma digital",
+      "aliases": [
+        "firma criptográfica"
+      ],
+      "definition": "Mecanismo criptográfico que permite comprobar la autenticidad y la integridad de unos datos mediante una clave privada y verificar el resultado con la clave pública correspondiente.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "hash",
+        "cifrado-asimetrico",
+        "pki"
+      ]
+    },
+    {
+      "id": "certificado-digital",
+      "term": "Certificado digital",
+      "aliases": [
+        "certificado electrónico",
+        "certificado de clave pública"
+      ],
+      "definition": "Documento digital que vincula una identidad con una clave pública y que está firmado por una entidad emisora o autoridad de certificación conforme a un perfil determinado.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "pki",
+        "tls",
+        "firma-digital"
+      ]
+    },
+    {
+      "id": "pki",
+      "term": "PKI",
+      "aliases": [
+        "public key infrastructure",
+        "infraestructura de clave pública"
+      ],
+      "definition": "Conjunto de políticas, roles, procesos y tecnologías que permiten emitir, distribuir, validar y revocar certificados digitales y gestionar relaciones de confianza basadas en claves públicas.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "certificado-digital",
+        "firma-digital",
+        "tls"
+      ]
+    },
+    {
+      "id": "mfa",
+      "term": "MFA",
+      "aliases": [
+        "autenticación multifactor",
+        "multi-factor authentication"
+      ],
+      "definition": "Método de autenticación que exige dos o más factores independientes, como algo que el usuario sabe, posee o es, para reducir el riesgo de acceso no autorizado.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "sso"
+      ]
+    },
+    {
+      "id": "sso",
+      "term": "SSO",
+      "aliases": [
+        "single sign-on",
+        "inicio de sesión único"
+      ],
+      "definition": "Sistema de autenticación que permite a una persona acceder a varias aplicaciones o servicios mediante una misma sesión o proveedor de identidad, según las relaciones de confianza configuradas.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "mfa"
+      ]
+    },
+    {
+      "id": "rbac",
+      "term": "RBAC",
+      "aliases": [
+        "role-based access control",
+        "control de acceso basado en roles"
+      ],
+      "definition": "Modelo de control de acceso que asigna permisos a roles y después asocia usuarios o identidades a esos roles, facilitando la administración de autorizaciones.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "mfa"
+      ]
+    },
+    {
+      "id": "minimo-privilegio",
+      "term": "Principio de mínimo privilegio",
+      "aliases": [
+        "least privilege",
+        "mínimo privilegio"
+      ],
+      "definition": "Principio de seguridad que limita los permisos de cada usuario, proceso o servicio a los estrictamente necesarios para realizar su función.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "rbac",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "sandbox",
+      "term": "Sandbox",
+      "aliases": [
+        "entorno aislado",
+        "caja de arena"
+      ],
+      "definition": "Entorno restringido en el que se ejecuta software o contenido para limitar su acceso a recursos y reducir el impacto de comportamientos no confiables.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "minimo-privilegio"
+      ]
+    },
+    {
+      "id": "vulnerabilidad",
+      "term": "Vulnerabilidad",
+      "aliases": [
+        "debilidad de seguridad"
+      ],
+      "definition": "Debilidad de diseño, implementación, configuración o proceso que puede ser aprovechada para afectar a la confidencialidad, integridad o disponibilidad de un sistema.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "exploit"
+      ]
+    },
+    {
+      "id": "exploit",
+      "term": "Exploit",
+      "aliases": [
+        "código de explotación"
+      ],
+      "definition": "Técnica, secuencia o programa que aprovecha una vulnerabilidad para provocar un comportamiento no previsto en un sistema. Su impacto depende de la vulnerabilidad y de las condiciones de explotación.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "vulnerabilidad"
+      ]
+    },
+    {
+      "id": "zero-day",
+      "term": "Zero-day",
+      "aliases": [
+        "día cero",
+        "vulnerabilidad de día cero"
+      ],
+      "definition": "Vulnerabilidad para la que no existe una corrección disponible o cuyo conocimiento y explotación preceden a la disponibilidad de una solución efectiva. El uso del término depende del contexto temporal.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "vulnerabilidad",
+        "exploit"
+      ]
+    },
+    {
+      "id": "fuerza-bruta",
+      "term": "Ataque de fuerza bruta",
+      "aliases": [
+        "brute force",
+        "fuerza bruta"
+      ],
+      "definition": "Intento de descubrir una credencial o secreto probando sistemáticamente numerosas combinaciones posibles, normalmente limitado por el coste computacional y las defensas del servicio.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "mfa"
+      ]
+    },
+    {
+      "id": "ids-ips",
+      "term": "IDS/IPS",
+      "aliases": [
+        "intrusion detection system",
+        "intrusion prevention system",
+        "detección y prevención de intrusiones"
+      ],
+      "definition": "Sistemas que analizan eventos o tráfico para identificar actividad potencialmente maliciosa. Un IDS alerta sobre hallazgos, mientras que un IPS puede intervenir para bloquear o limitar tráfico.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "firewall"
+      ]
+    },
+    {
+      "id": "edr",
+      "term": "EDR",
+      "aliases": [
+        "endpoint detection and response",
+        "detección y respuesta en endpoints"
+      ],
+      "definition": "Tecnología de seguridad que recopila y analiza actividad de equipos finales para detectar comportamientos sospechosos y facilitar la investigación y respuesta ante incidentes.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "ids-ips"
+      ]
+    },
+    {
+      "id": "siem",
+      "term": "SIEM",
+      "aliases": [
+        "security information and event management",
+        "gestión de eventos e información de seguridad"
+      ],
+      "definition": "Plataforma que centraliza y correlaciona registros y eventos de distintas fuentes para detectar patrones, generar alertas y apoyar la investigación de seguridad.",
+      "category": "Ciberseguridad",
+      "level": 1,
+      "related": [
+        "edr",
+        "ids-ips"
+      ]
+    },
+    {
+      "id": "base-datos",
+      "term": "Base de datos",
+      "aliases": [
+        "database",
+        "bd"
+      ],
+      "definition": "Conjunto organizado de datos almacenados de forma estructurada o semiestructurada y gestionados para permitir su consulta, modificación y mantenimiento.",
+      "category": "Datos",
+      "level": 1,
+      "related": [
+        "sql",
+        "nosql",
+        "transaccion"
+      ]
+    },
+    {
+      "id": "sql",
+      "term": "SQL",
+      "aliases": [
+        "structured query language",
+        "lenguaje de consulta estructurado"
+      ],
+      "definition": "Lenguaje utilizado para definir, consultar y manipular datos en sistemas de bases de datos relacionales, además de gestionar estructuras y permisos según el sistema.",
+      "category": "Datos",
+      "level": 1,
+      "related": [
+        "base-datos",
+        "transaccion"
+      ]
+    },
+    {
+      "id": "nosql",
+      "term": "NoSQL",
+      "aliases": [
+        "base de datos no relacional"
+      ],
+      "definition": "Categoría amplia de sistemas de bases de datos que no se basan exclusivamente en el modelo relacional tradicional y que pueden utilizar documentos, clave-valor, grafos o familias de columnas.",
+      "category": "Datos",
+      "level": 1,
+      "related": [
+        "base-datos"
+      ]
+    },
+    {
+      "id": "transaccion",
+      "term": "Transacción",
+      "aliases": [
+        "database transaction",
+        "transacción de base de datos"
+      ],
+      "definition": "Unidad lógica de operaciones sobre datos que se ejecuta como un conjunto coherente, con reglas que determinan cuándo sus cambios se confirman o se revierten.",
+      "category": "Datos",
+      "level": 1,
+      "related": [
+        "base-datos",
+        "acid"
+      ]
+    },
+    {
+      "id": "acid",
+      "term": "ACID",
+      "aliases": [
+        "atomicidad consistencia aislamiento durabilidad"
+      ],
+      "definition": "Conjunto de propiedades de las transacciones de bases de datos: atomicidad, consistencia, aislamiento y durabilidad. Su implementación concreta depende del motor y de la configuración.",
+      "category": "Datos",
+      "level": 1,
+      "related": [
+        "transaccion",
+        "base-datos"
+      ]
+    },
+    {
+      "id": "replicacion",
+      "term": "Replicación",
+      "aliases": [
+        "replication",
+        "réplica de datos"
+      ],
+      "definition": "Proceso de mantener copias de datos o servicios en varios nodos para mejorar disponibilidad, distribución de carga o recuperación. Puede ser síncrono o asíncrono y requiere gestionar la coherencia.",
+      "category": "Datos e infraestructura",
+      "level": 1,
+      "related": [
+        "base-datos",
+        "backup"
+      ]
+    },
+    {
+      "id": "backup",
+      "term": "Copia de seguridad",
+      "aliases": [
+        "backup",
+        "respaldo"
+      ],
+      "definition": "Copia de datos que se conserva para poder recuperarlos tras pérdidas, errores o incidentes. Su utilidad depende de la frecuencia, integridad, aislamiento y pruebas de restauración.",
+      "category": "Almacenamiento",
+      "level": 1,
+      "related": [
+        "snapshot",
+        "raid"
+      ]
+    },
+    {
+      "id": "snapshot",
+      "term": "Snapshot",
+      "aliases": [
+        "instantánea",
+        "captura de estado"
+      ],
+      "definition": "Representación de un estado de un volumen, sistema o conjunto de datos en un momento determinado. No siempre es independiente del almacenamiento original ni sustituye por sí sola a una copia de seguridad.",
+      "category": "Almacenamiento",
+      "level": 1,
+      "related": [
+        "backup",
+        "filesystem"
+      ]
+    },
+    {
+      "id": "raid",
+      "term": "RAID",
+      "aliases": [
+        "redundant array of independent disks",
+        "matriz redundante de discos"
+      ],
+      "definition": "Técnica que combina varios dispositivos de almacenamiento para distribuir datos y, según el nivel, mejorar rendimiento o tolerar determinados fallos. RAID no sustituye a las copias de seguridad.",
+      "category": "Almacenamiento",
+      "level": 1,
+      "related": [
+        "ssd",
+        "backup"
+      ]
+    },
+    {
+      "id": "nas",
+      "term": "NAS",
+      "aliases": [
+        "network attached storage",
+        "almacenamiento conectado a la red"
+      ],
+      "definition": "Dispositivo o sistema que ofrece almacenamiento compartido a través de una red, normalmente mediante protocolos de acceso a archivos.",
+      "category": "Almacenamiento",
+      "level": 1,
+      "related": [
+        "lan",
+        "backup"
+      ]
+    },
+    {
+      "id": "san",
+      "term": "SAN",
+      "aliases": [
+        "storage area network",
+        "red de área de almacenamiento"
+      ],
+      "definition": "Red especializada que proporciona acceso a almacenamiento a nivel de bloque a servidores, separando el tráfico de almacenamiento de otras comunicaciones de datos.",
+      "category": "Almacenamiento",
+      "level": 1,
+      "related": [
+        "nas",
+        "raid"
+      ]
+    },
+    {
+      "id": "latencia",
+      "term": "Latencia",
+      "aliases": [
+        "delay",
+        "retardo"
+      ],
+      "definition": "Tiempo que transcurre entre iniciar una operación y obtener una respuesta o resultado. En redes suele medirse como el tiempo que tarda un paquete en ir y volver, aunque depende de la métrica utilizada.",
+      "category": "Conceptos generales",
+      "level": 1,
+      "related": []
+    },
+    {
+      "id": "disponibilidad",
+      "term": "Disponibilidad",
+      "aliases": [
+        "availability",
+        "uptime"
+      ],
+      "definition": "Proporción del tiempo en que un sistema o servicio está operativo y accesible conforme a unos criterios definidos. Debe medirse con una ventana temporal y una definición de servicio concretas.",
+      "category": "Conceptos generales",
+      "level": 1,
+      "related": [
+        "redundancia",
+        "tolerancia-fallos"
+      ]
+    },
+    {
+      "id": "escalabilidad",
+      "term": "Escalabilidad",
+      "aliases": [
+        "scalability"
+      ],
+      "definition": "Capacidad de un sistema para mantener o mejorar su funcionamiento cuando aumenta la carga, mediante la ampliación de recursos o el reparto del trabajo.",
+      "category": "Conceptos generales",
+      "level": 1,
+      "related": [
+        "redundancia"
+      ]
+    },
+    {
+      "id": "redundancia",
+      "term": "Redundancia",
+      "aliases": [
+        "redundancy"
+      ],
+      "definition": "Duplicación planificada de componentes, rutas o datos para evitar que un único fallo provoque la interrupción de un servicio o la pérdida de información.",
+      "category": "Conceptos generales",
+      "level": 1,
+      "related": [
+        "disponibilidad",
+        "tolerancia-fallos"
+      ]
+    },
+    {
+      "id": "tolerancia-fallos",
+      "term": "Tolerancia a fallos",
+      "aliases": [
+        "fault tolerance",
+        "resiliencia ante fallos"
+      ],
+      "definition": "Capacidad de un sistema para continuar ofreciendo un servicio aceptable cuando uno o varios de sus componentes fallan, dentro de los límites previstos en su diseño.",
+      "category": "Conceptos generales",
+      "level": 1,
+      "related": [
+        "redundancia",
+        "disponibilidad"
+      ]
+    },
+    {
+      "id": "observabilidad",
+      "term": "Observabilidad",
+      "aliases": [
+        "observability"
+      ],
+      "definition": "Capacidad de inferir el estado interno de un sistema a partir de sus señales externas, habitualmente registros, métricas y trazas, para comprender su comportamiento y diagnosticar problemas.",
+      "category": "Conceptos generales",
+      "level": 1,
+      "related": []
+    },
+    {
+      "id": "telemetria",
+      "term": "Telemetría",
+      "aliases": [
+        "telemetry"
+      ],
+      "definition": "Recopilación y transmisión automática de datos sobre el funcionamiento, estado o uso de un sistema para supervisarlo, analizarlo o detectar anomalías.",
+      "category": "Conceptos generales",
+      "level": 1,
+      "related": [
+        "observabilidad"
       ]
     }
   ]
