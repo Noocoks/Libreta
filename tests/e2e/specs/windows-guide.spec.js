@@ -36,10 +36,10 @@ test.describe("Biblioteca de aplicaciones", () => {
             let renderedNames;
             if (browserName === "webkit") {
                 // Una sola lectura del DOM obtiene ambos datos sin cambiar las comprobaciones.
-                const cards = await section.locator(".library-card-link").evaluateAll(links =>
-                    links.map(link => ({
-                        href: link.getAttribute("href"),
-                        title: link.querySelector(".library-card-title")?.textContent?.trim() || ""
+                const cards = await section.locator(".library-card").evaluateAll(items =>
+                    items.map(card => ({
+                        href: card.querySelector(".library-card-link")?.getAttribute("href") || "",
+                        title: card.querySelector(".library-card-title")?.textContent?.trim() || ""
                     }))
                 );
                 actual = cards.map(card => card.href).sort();
