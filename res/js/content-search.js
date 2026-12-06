@@ -54,12 +54,22 @@
         });
     }
 
+    function walkDictionaryTree(map, nodes) {
+        (nodes || []).forEach(function (node) {
+            if (node && typeof node.path === "string" && node.path.indexOf("subpags/diccionario/") === 0) {
+                addDocument(map, node, "dictionary");
+            }
+            if (node && Array.isArray(node.children)) walkDictionaryTree(map, node.children);
+        });
+    }
+
     function collectDocuments() {
         var map = new Map();
         var datasets = window.treeDatasets || {};
-        walkTree(map, window.treeData && window.treeData.sections ? window.treeData.sections : datasets.index && datasets.index.sections, "index");
+        walkTree(map, datasets.index && datasets.index.sections, "index");
         walkTree(map, datasets.library && datasets.library.sections, "library");
         walkTree(map, datasets.modding && datasets.modding.sections, "modding");
+        walkDictionaryTree(map, window.treeData && window.treeData.sections);
 
         var glossaryPaths = Array.isArray(window.glossaryArticlePaths) ? window.glossaryArticlePaths : [];
         glossaryPaths.forEach(function (path) {
