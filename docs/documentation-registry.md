@@ -68,7 +68,7 @@ Los hallazgos se agregan en un único informe para evitar una notificación por 
 ## Evolución por fases
 
 1. **Fundación:** inventario, metadatos editoriales, procedencia, verificación diferenciada e integridad básica.
-2. **Diccionario:** integrado. Los 21 conceptos siguen teniendo `glossary.json` como fuente de verdad; sus 8 artículos desarrollados cuentan con estado editorial y procedencia técnica en el registro. La portada permanece `active` por su naturaleza de índice. No se asigna una fecha de revisión editorial sin revisión humana.
+2. **Diccionario:** integrado. Los 113 conceptos siguen teniendo `glossary.json` como fuente de verdad; sus 8 artículos desarrollados cuentan con estado editorial y procedencia técnica en el registro. La portada permanece `active` por su naturaleza de índice. No se asigna una fecha de revisión editorial sin revisión humana.
 3. **Biblioteca:** integrada. Las 18 páginas de navegación tienen estado editorial `active`; las 107 fichas reutilizan la auditoría técnica existente y siguen sin clasificación editorial hasta revisión humana.
 4. **Modding:** clasificar sistemas, herramientas y guías desde `modding-tree.json`.
 5. **Índice:** clasificar contenido de Ciberseguridad, Android e IA desde `tree.json`.
