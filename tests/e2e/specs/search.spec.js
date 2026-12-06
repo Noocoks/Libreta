@@ -34,6 +34,18 @@ test.describe("Buscador y etiquetas", () => {
         await expect(page.locator('#tree_root li[data-path="' + accentedTagNode.path + '"] > a')).toBeVisible();
     });
 
+    test("encuentra texto interno de una ficha y permite abrir el resultado", async ({ page }) => {
+        const search = page.locator("#tree_search");
+        const results = page.locator("#content-search-results");
+        await search.fill("datablocks");
+        await expect(results).toBeVisible();
+        const blender = results.locator('[data-path="subpags/software/apps/blender.html"]');
+        await expect(blender).toBeVisible({ timeout: 45000 });
+        await expect(blender.locator(".content-search-snippet")).toContainText("datablocks");
+        await blender.click();
+        await expect(page.locator("#page_frame")).toHaveAttribute("src", /blender\.html/);
+    });
+
     test("limpia la búsqueda y restaura el árbol completo", async ({ page }) => {
         expect(searchableNode).toBeDefined();
         const search = page.locator("#tree_search");
