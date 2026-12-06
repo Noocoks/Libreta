@@ -236,6 +236,7 @@
                                 relatedButton.textContent = relatedItem.term;
                                 relatedButton.addEventListener("click", function () {
                                     if (sharedSearch) sharedSearch.value = relatedItem.term;
+                                    if (window.libretaUpdateContentSearch) window.libretaUpdateContentSearch(relatedItem.term);
                                     update(relatedItem.term);
                                     if (sharedSearch) sharedSearch.focus();
                                 });
