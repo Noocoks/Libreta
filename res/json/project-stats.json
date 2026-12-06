@@ -1,7 +1,7 @@
 {
-    "generated_at": "2026-12-06T13:04:33+00:00",
+    "generated_at": "2026-12-06T15:08:47+00:00",
     "total_files": 317,
-    "total_lines": 32408,
+    "total_lines": 33883,
     "counting": "non-empty lines",
     "languages": [
         {
@@ -20,7 +20,7 @@
             "key": "json",
             "label": "JSON",
             "files": 9,
-            "lines": 5311
+            "lines": 6748
         },
         {
             "key": "css",
@@ -32,7 +32,7 @@
             "key": "python",
             "label": "Python",
             "files": 23,
-            "lines": 3182
+            "lines": 3220
         },
         {
             "key": "markdown",
