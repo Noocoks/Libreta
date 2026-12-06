@@ -11,6 +11,7 @@
     var indexPromise = null;
     var indexedDocuments = [];
     var debounceHandle = null;
+    var waitingForTree = false;
     var MAX_RESULTS = 12;
     var CONCURRENCY = 6;
     var scopeLabels = {
@@ -225,6 +226,17 @@
             return;
         }
         panel.hidden = false;
+        if (!window.__libretaTreeReady) {
+            status.textContent = "Cargando navegación para preparar la búsqueda…";
+            if (!waitingForTree) {
+                waitingForTree = true;
+                window.addEventListener("libreta:tree-ready", function () {
+                    waitingForTree = false;
+                    updateContentSearch(input.value);
+                }, { once: true });
+            }
+            return;
+        }
         if (indexedDocuments.length) {
             renderResults(query);
             return;
