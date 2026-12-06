@@ -2,6 +2,41 @@
   "version": 2,
   "documents": [
     {
+      "path": "subpags/android/herramientas_adb/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://developer.android.com/tools/adb",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://developer.android.com/tools/releases/platform-tools",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/android/index.html",
+      "status": "active",
+      "notes": "Portada de Android: navegación de herramientas y recursos derivada de tree.json."
+    },
+    {
+      "path": "subpags/android/magisk/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/topjohnwu/Magisk",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://topjohnwu.github.io/Magisk/",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
       "path": "subpags/android/so/crdroid/index.html",
       "status": "active",
       "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
@@ -37,6 +72,393 @@
         {
           "url": "https://download.lineageos.org/",
           "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/android/stores_sin_gs/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://f-droid.org/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://auroraoss.com/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://github.com/ImranR98/Obtainium",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://github.com/Droid-ify/client",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/adfb/hydra/arq/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/vanhauser-thc/thc-hydra",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://github.com/vanhauser-thc/thc-hydra/blob/master/hydra.1",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/adfb/hydra/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/vanhauser-thc/thc-hydra",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/adfb/hydra/lab/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/vanhauser-thc/thc-hydra",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://github.com/vanhauser-thc/thc-hydra/releases",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/adfb/index.html",
+      "status": "active",
+      "notes": "Índice temático de ataques de fuerza bruta; organiza las fichas y laboratorios de Hydra y Medusa."
+    },
+    {
+      "path": "subpags/ciberseguridad/adfb/medusa/arq/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://jmk-foofus.github.io/medusa/medusa.html",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://github.com/jmk-foofus/medusa",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/adfb/medusa/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://jmk-foofus.github.io/medusa/medusa.html",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/adfb/medusa/lab/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/jmk-foofus/medusa",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://github.com/jmk-foofus/medusa/releases",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://jmk-foofus.github.io/medusa/medusa.html",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/efrp/index.html",
+      "status": "active",
+      "notes": "Índice temático de escaneo de redes y puertos; organiza las fichas de Legion y Nmap/Zenmap."
+    },
+    {
+      "path": "subpags/ciberseguridad/efrp/legion/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/Hackman238/legion",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://gitlab.com/kalilinux/packages/legion",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/efrp/nmap/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://nmap.org/book/man.html",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://nmap.org/book/man-version-detection.html",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://nmap.org/book/nse.html",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://nmap.org/zenmap/",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/index.html",
+      "status": "active",
+      "notes": "Portada de Ciberseguridad/Pentesting: navegación de la sección derivada de tree.json."
+    },
+    {
+      "path": "subpags/ciberseguridad/osint/exiftool/cmds/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://exiftool.org/exiftool_pod.html",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/osint/exiftool/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://exiftool.org/exiftool_pod.html",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://exiftool.org/TagNames/",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/osint/holehe/arq/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/megadose/holehe",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/osint/holehe/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/megadose/holehe",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/osint/index.html",
+      "status": "active",
+      "notes": "Índice temático de OSINT; organiza las fichas de ExifTool y Holehe."
+    },
+    {
+      "path": "subpags/ciberseguridad/phishing/gophish/arq/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://docs.getgophish.com/user-guide/documentation/campaigns",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://docs.getgophish.com/user-guide/documentation/sending-profiles",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://docs.getgophish.com/user-guide/documentation/groups",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/phishing/gophish/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://docs.getgophish.com/user-guide/",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/phishing/gophish/lab/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/gophish/gophish/releases",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/phishing/gophish/perUse/caps/codes/landing_pages/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://docs.getgophish.com/user-guide/building-your-first-campaign/creating-the-landing-page",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://docs.getgophish.com/api-documentation/landing-pages",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/phishing/gophish/perUse/caps/codes/mail_templates/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://docs.getgophish.com/user-guide/building-your-first-campaign/creating-the-template",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://docs.getgophish.com/user-guide/documentation/campaigns",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/phishing/gophish/perUse/caps/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/gophish/gophish",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://github.com/mailhog/MailHog",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://docs.getgophish.com/user-guide/documentation/sending-profiles",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://getgophish.com/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://docs.getgophish.com/user-guide/",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://docs.getgophish.com/user-guide/documentation/groups",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://docs.getgophish.com/user-guide/documentation/templates",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://docs.getgophish.com/user-guide/building-your-first-campaign/creating-the-landing-page",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://docs.getgophish.com/user-guide/documentation/campaigns",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/phishing/gophish/perUse/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://docs.getgophish.com/user-guide/",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://github.com/mailhog/MailHog",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/phishing/index.html",
+      "status": "active",
+      "notes": "Índice temático de phishing y simulación; organiza las fichas de GoPhish y MailHog."
+    },
+    {
+      "path": "subpags/ciberseguridad/phishing/mailhog/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/mailhog/MailHog",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://github.com/mailhog/MailHog/blob/master/docs/CONFIG.md",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ciberseguridad/phishing/mailhog/ini/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/mailhog/MailHog",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://github.com/mailhog/MailHog/blob/master/docs/CONFIG.md",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://docs.docker.com/reference/cli/docker/container/run/",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://docs.docker.com/get-started/docker-concepts/running-containers/publishing-ports/",
+          "type": "technical-documentation"
         }
       ]
     },
@@ -140,6 +562,252 @@
           "type": "official-primary"
         }
       ]
+    },
+    {
+      "path": "subpags/ia/index.html",
+      "status": "active",
+      "notes": "Portada de Inteligencia Artificial: navegación de la sección derivada de tree.json."
+    },
+    {
+      "path": "subpags/ia/proyecto_local/anthropic/comprobante/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/es/about-claude/models/overview",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ia/proyecto_local/anthropic/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/get-started",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/api",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://console.anthropic.com/settings/keys",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://github.com/anthropics/anthropic-sdk-python",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://pypi.org/project/anthropic/",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ia/proyecto_local/apis/comprobante/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://platform.openai.com/docs/quickstart",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/intro",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://pypi.org/project/python-dotenv/",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ia/proyecto_local/apis/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://platform.openai.com/api-keys",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://console.anthropic.com/settings/keys",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.openai.com/docs/quickstart",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.openai.com/docs/api-reference",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/intro",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/api",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://pypi.org/project/python-dotenv/",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ia/proyecto_local/dualvers/index.html",
+      "status": "active",
+      "notes": "Índice de las iteraciones del sistema de selección entre versiones/modelos de proveedores."
+    },
+    {
+      "path": "subpags/ia/proyecto_local/dualvers/v1/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/models",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/overview",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ia/proyecto_local/dualvers/v2/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://platform.openai.com/docs/models",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/overview",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.claude.com/docs/es/about-claude/models/overview",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ia/proyecto_local/dualvers/v3/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/models",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/overview",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ia/proyecto_local/git/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://git-scm.com/docs",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://git-scm.com/docs/gitignore",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://docs.github.com/en/repositories/working-with-files/using-files/ignoring-files",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ia/proyecto_local/index.html",
+      "status": "active",
+      "notes": "Índice del proyecto de IA local; agrupa integraciones, APIs, entornos y versiones."
+    },
+    {
+      "path": "subpags/ia/proyecto_local/openai/comprobante/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/models",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/ia/proyecto_local/openai/index.html",
+      "status": "active",
+      "notes": "Ficha técnica o práctica dependiente de herramientas, versiones o servicios externos. Se registran las fuentes oficiales y documentación técnica enlazadas en la propia página; requiere contraste de las afirmaciones antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://github.com/TheR1D/shell_gpt",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://pypi.org/project/shell-gpt/",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://openai.com/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://platform.openai.com/docs/quickstart",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.openai.com/docs/api-reference",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.openai.com/docs/models",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://platform.openai.com/api-keys",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://github.com/openai/openai-python",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://pypi.org/project/openai/",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/inicio.html",
+      "status": "active",
+      "notes": "Portada general del Índice: página de entrada y navegación definida por tree.json."
     },
     {
       "path": "subpags/modding/android/index.html",
