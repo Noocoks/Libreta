@@ -310,6 +310,9 @@ function changeFrame(file_path) {
     return navigate(file_path, true);
 }
 
+/* API pública para controles externos al router, como la búsqueda global. */
+window.changeFrame = changeFrame;
+
 
 
 /* ==============================
