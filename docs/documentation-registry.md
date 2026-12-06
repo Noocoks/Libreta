@@ -27,6 +27,8 @@ El sistema es de solo lectura. Detecta, agrupa y prioriza señales; nunca edita 
 
 Las fuentes de las aplicaciones se obtienen de `application-audit.json`, sin copiarlas al registro general. La Biblioteca está integrada: sus 18 páginas de navegación (portada, catálogo y 16 categorías) se clasifican como `active`; las 107 fichas individuales conservan `application-audit.json` como fuente de verdad para estado técnico, `lastVerified`, fuentes, licencia y modelo económico. El informe expone el estado de esa auditoría por separado mediante `technicalAuditStatus`. Las fichas permanecen `unclassified` en la dimensión editorial hasta una revisión humana; `verified` en la auditoría técnica no equivale a `stable` editorial. No se duplican fuentes ni fechas en el registro general.
 
+El Índice está integrado: sus 44 páginas proceden de `tree.json` (portada general y 43 páginas de Ciberseguridad, Android e IA). Diez portadas/índices se clasifican como `active` y no requieren fuentes técnicas independientes porque su función es organizar la navegación; las 34 fichas restantes registran las referencias oficiales y técnicas ya enlazadas en sus páginas. Todas permanecen `active`, sin fechas de verificación técnica ni estados `stable`/`closed` hasta un contraste individual de sus afirmaciones.
+
 En el Diccionario, las fuentes técnicas de los artículos desarrollados se incorporan al registro general; la portada es una página de navegación derivada de `glossary.json` y no requiere fuentes técnicas independientes. Modding está integrado: sus 19 páginas proceden de `modding-tree.json`; 5 índices de navegación están clasificados como `active` sin exigir fuentes propias, y 14 fichas de sistemas/proyectos están clasificadas como `active` con las referencias oficiales que ya mantienen sus páginas. No se asignan fechas de verificación técnica ni estados `stable` hasta contrastar cada explicación con la documentación vigente. Las dos páginas Android bajo `subpags/android/so/` se atribuyen a Modding porque están incluidas en su árbol.
 
 ## Esquema editorial mínimo
@@ -71,7 +73,7 @@ Los hallazgos se agregan en un único informe para evitar una notificación por 
 2. **Diccionario:** integrado. Los 113 conceptos siguen teniendo `glossary.json` como fuente de verdad; sus 8 artículos desarrollados cuentan con estado editorial y procedencia técnica en el registro. La portada permanece `active` por su naturaleza de índice. No se asigna una fecha de revisión editorial sin revisión humana.
 3. **Biblioteca:** integrada. Las 18 páginas de navegación tienen estado editorial `active`; las 107 fichas reutilizan la auditoría técnica existente y siguen sin clasificación editorial hasta revisión humana.
 4. **Modding:** integrado. Sus 19 páginas están clasificadas como `active`; 14 fichas conservan fuentes oficiales y quedan pendientes de contraste técnico individual antes de pasar a `stable` o `closed`.
-5. **Índice:** clasificar contenido de Ciberseguridad, Android e IA desde `tree.json`.
-6. **Consulta:** cuando los datos estén integrados, presentar un panel/resumen y una cola de incidencias priorizada.
+5. **Índice:** integrado. Sus 44 páginas están clasificadas; las 34 fichas conservan fuentes oficiales/técnicas y quedan pendientes de contraste individual antes de pasar a `stable` o `closed`.
+6. **Consulta:** siguiente mejora opcional, cuando el inventario completo haya sido revisado y se decida si un panel/resumen aporta valor real.
 
 La cadencia de revisión depende del riesgo y de la velocidad de cambio. `closed` elimina la revisión editorial periódica, pero no impide reabrir el documento ante una corrección, vulnerabilidad, cambio técnico o fuente contradictoria.
