@@ -32,6 +32,7 @@
         if (!node || typeof node.path !== "string" || !node.path.trim()) return;
         var path = node.path.replace(/^\/+/, "");
         if (!/^[a-z0-9_/-]+\.html$/i.test(path)) return;
+        if (path.indexOf("subpags/diccionario/") === 0) scope = "dictionary";
         var entry = map.get(path);
         if (!entry) {
             entry = { path: path, title: typeof node.name === "string" ? node.name : path, tags: [], scope: scope };
@@ -55,7 +56,7 @@
     function collectDocuments() {
         var map = new Map();
         var datasets = window.treeDatasets || {};
-        walkTree(map, datasets.index && datasets.index.sections, "index");
+        walkTree(map, window.treeData && window.treeData.sections ? window.treeData.sections : datasets.index && datasets.index.sections, "index");
         walkTree(map, datasets.library && datasets.library.sections, "library");
         walkTree(map, datasets.modding && datasets.modding.sections, "modding");
 
