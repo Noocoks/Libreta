@@ -11,7 +11,7 @@ function setActiveTreeRoot(id) {
         var root = document.getElementById(rootId); if (root) root.hidden = rootId !== id;
     });
     var input = document.getElementById("tree_search");
-    if (input) { input.setAttribute("aria-label", id === "library_tree_root" ? "Buscar en la biblioteca de aplicaciones" : id === "modding_tree_root" ? "Buscar en Modding" : "Buscar en el índice"); input.placeholder = id === "library_tree_root" ? "Buscar aplicaciones…" : id === "modding_tree_root" ? "Buscar modificaciones…" : "Buscar en el índice…"; }
+    if (input) { input.setAttribute("aria-label", "Buscar en toda Libreta"); input.placeholder = "Buscar en toda Libreta…"; }
 }
 window.libretaSetActiveTree = setActiveTreeRoot;
 var activeNavigationPath = null;
