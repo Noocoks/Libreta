@@ -44,7 +44,7 @@ test.describe("Buscador y etiquetas", () => {
         await expect(blender).toBeVisible({ timeout: 30000 });
         await expect(blender.locator(".content-search-snippet")).toContainText("datablocks");
         await blender.click();
-        await expect(page.locator("#page_frame")).toHaveAttribute("src", /blender\\.html/);
+        await expect(page.locator("#page_frame")).toHaveAttribute("src", /blender\.html/);
 
         await search.fill("LTSC");
         const atlas = results.locator('[data-path="subpags/modding/windows/atlasos/index.html"]');
