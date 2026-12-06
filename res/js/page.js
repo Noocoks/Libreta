@@ -1270,13 +1270,31 @@ document.addEventListener("click", function (ev) {
             node.parentNode.replaceChild(fragment, node);
         });
     }
+    function getCurrentDocumentPath() {
+        var script = document.querySelector('script[src*="/res/js/page.js"]');
+        if (!script) return "";
+        try {
+            var baseUrl = new URL("../", new URL(script.src, document.baseURI));
+            var currentUrl = new URL(window.location.href);
+            if (currentUrl.origin !== baseUrl.origin ||
+                !currentUrl.pathname.startsWith(baseUrl.pathname)) return "";
+            return decodeURIComponent(currentUrl.pathname.slice(baseUrl.pathname.length)).replace(/^\/+/, "");
+        } catch (error) {
+            return "";
+        }
+    }
     function initGlossary() {
         var root = document.querySelector(".page") || document.body;
         if (!root || root.dataset.glossaryEnhanced === "true") return;
         root.dataset.glossaryEnhanced = "true";
         loadGlossary().then(function (data) {
             if (!data || data.version !== 1 || !Array.isArray(data.concepts)) throw new Error("Estructura de glosario inválida");
-            enhanceText(root, data.concepts);
+            var currentPath = getCurrentDocumentPath();
+            var concepts = currentPath ? data.concepts.filter(function (item) {
+                return !item || typeof item.path !== "string" ||
+                    item.path.replace(/^\/+/, "") !== currentPath;
+            }) : data.concepts;
+            enhanceText(root, concepts);
         }).catch(function (error) {
             delete root.dataset.glossaryEnhanced;
             console.error("Diccionario contextual no disponible:", error);
