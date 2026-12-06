@@ -534,6 +534,7 @@ function loadTree() {
         if (root) { root.replaceChildren(); var message = document.createElement("li"); message.className = "tree-load-error"; message.textContent = "No se pudo cargar la navegación. Recarga la página o inténtalo más tarde."; root.appendChild(message); }
         window.__libretaTreeError = error && error.message ? error.message : "Error de carga";
         window.__libretaTreeReady = true;
+        window.dispatchEvent(new CustomEvent("libreta:tree-ready"));
     });
 }
 
