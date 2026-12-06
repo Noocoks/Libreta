@@ -210,8 +210,8 @@ def build_report(root: Path = ROOT) -> dict[str, Any]:
             {"url": url, "type": "not-classified"}
             for url in app_sources if isinstance(url, str)
         ]
-        # El índice del Diccionario es una página de navegación derivada de glossary.json;
-        # no contiene afirmaciones técnicas propias que requieran fuentes externas.
+        # Los índices de Diccionario, Biblioteca y Modding son páginas de navegación
+        # derivadas de sus fuentes estructuradas; no requieren procedencia técnica propia.
         is_glossary_index = path == "subpags/diccionario/index.html"
         is_library_navigation = (
             "res/json/library-tree.json" in source_files.get(path, set())
@@ -220,9 +220,20 @@ def build_report(root: Path = ROOT) -> dict[str, Any]:
                 or (path.startswith("subpags/software/categories/") and path.endswith("/index.html"))
             )
         )
+        is_modding_navigation = (
+            "res/json/modding-tree.json" in source_files.get(path, set())
+            and path in {
+                "subpags/modding/index.html",
+                "subpags/modding/windows/index.html",
+                "subpags/modding/linux/index.html",
+                "subpags/modding/android/index.html",
+                "subpags/android/so/index.html",
+            }
+        )
         if (metadata.get("status", "unclassified") != "unclassified"
                 and not references and not app_sources
-                and not is_glossary_index and not is_library_navigation):
+                and not is_glossary_index and not is_library_navigation
+                and not is_modding_navigation):
             issues.append({
                 "severity": "warning", "code": "missing-provenance", "path": path,
                 "message": "Documento clasificado sin fuentes registradas en el sistema; revisar trazabilidad.",

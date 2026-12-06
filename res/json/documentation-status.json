@@ -2,6 +2,45 @@
   "version": 2,
   "documents": [
     {
+      "path": "subpags/android/so/crdroid/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://crdroid.net/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://github.com/crdroidandroid",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/android/so/index.html",
+      "status": "active",
+      "notes": "Índice de sistemas operativos Android referenciado desde Modding; la navegación y selección de ROMs se derivan de res/json/modding-tree.json."
+    },
+    {
+      "path": "subpags/android/so/lineage/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://lineageos.org/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://wiki.lineageos.org/",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://download.lineageos.org/",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
       "path": "subpags/diccionario/api/index.html",
       "status": "stable",
       "lastTechnicalVerification": "2026-12-06",
@@ -103,19 +142,261 @@
       ]
     },
     {
-      "path": "subpags/software/index.html",
+      "path": "subpags/modding/android/index.html",
       "status": "active",
-      "notes": "Portada de la Biblioteca: orientación y navegación derivadas del catálogo y de res/json/library-tree.json. No contiene una ficha técnica independiente."
+      "notes": "Índice de ROMs y modificaciones Android derivado de res/json/modding-tree.json; la compatibilidad y los procedimientos se desarrollan en las fichas específicas."
+    },
+    {
+      "path": "subpags/modding/index.html",
+      "status": "active",
+      "notes": "Portada de Modding: navegación derivada de res/json/modding-tree.json. Resume las áreas y precauciones generales, sin constituir una guía técnica independiente."
+    },
+    {
+      "path": "subpags/modding/linux/arch-linux/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://archlinux.org/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://wiki.archlinux.org/title/Installation_guide",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://archlinux.org/news/",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/modding/linux/blackarch/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://www.blackarch.org/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://www.blackarch.org/guide.html",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://github.com/BlackArch/blackarch",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/modding/linux/cachyos/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://cachyos.org/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://wiki.cachyos.org/",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://github.com/CachyOS",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/modding/linux/debian/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://www.debian.org/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://www.debian.org/releases/stable/installmanual",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://www.debian.org/security/",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/modding/linux/fedora/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://fedoraproject.org/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://docs.fedoraproject.org/",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://fedoraproject.org/wiki/Fedora_Release_Life_Cycle",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/modding/linux/index.html",
+      "status": "active",
+      "notes": "Índice de distribuciones GNU/Linux derivado de res/json/modding-tree.json; las características y procedimientos específicos se documentan en cada ficha."
+    },
+    {
+      "path": "subpags/modding/linux/kali-linux/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://www.kali.org/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://www.kali.org/docs/introduction/should-i-use-kali-linux/",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/modding/linux/linux-mint/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://linuxmint.com/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://linuxmint-installation-guide.readthedocs.io/en/latest/",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://linuxmint.com/download_all.php",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/modding/linux/parrot-os/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://parrotsec.org/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://www.parrotsec.org/docs/",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://github.com/ParrotSec",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/modding/linux/red-hat-enterprise-linux/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/modding/linux/steamos/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://store.steampowered.com/steamos",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://www.steamdeck.com/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://partner.steamgames.com/doc/steamdeck/proton",
+          "type": "technical-documentation"
+        }
+      ]
+    },
+    {
+      "path": "subpags/modding/linux/ubuntu/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://ubuntu.com/desktop",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://ubuntu.com/about/release-cycle",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://ubuntu.com/desktop/flavors",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://kubuntu.org/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://lubuntu.me/",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/modding/windows/atlasos/index.html",
+      "status": "active",
+      "notes": "Contenido técnico dependiente de versiones, compatibilidad o mantenimiento del proyecto. Las fuentes oficiales ya enlazadas en la ficha se conservan como procedencia; requiere contraste específico antes de asignar stable o closed.",
+      "sources": [
+        {
+          "url": "https://atlasos.net/",
+          "type": "official-primary"
+        },
+        {
+          "url": "https://atlasos.net/docs/install/requirements/",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://docs.atlasos.net/getting-started/",
+          "type": "technical-documentation"
+        },
+        {
+          "url": "https://github.com/Atlas-OS/Atlas",
+          "type": "official-primary"
+        }
+      ]
+    },
+    {
+      "path": "subpags/modding/windows/index.html",
+      "status": "active",
+      "notes": "Índice de modificaciones de Windows derivado de res/json/modding-tree.json; la información técnica específica permanece en las fichas de cada proyecto."
     },
     {
       "path": "subpags/software/apps/index.html",
       "status": "active",
       "notes": "Índice del catálogo derivado de res/json/library-tree.json y de las fichas individuales. Los datos técnicos, licencias, fuentes y fechas de verificación permanecen en application-audit.json."
-    },
-    {
-      "path": "subpags/software/categories/personalizacion-y-escritorio/index.html",
-      "status": "active",
-      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
     },
     {
       "path": "subpags/software/categories/administracion-y-mantenimiento-del-sistema/index.html",
@@ -124,16 +405,6 @@
     },
     {
       "path": "subpags/software/categories/archivos-compresion-y-gestion-documental/index.html",
-      "status": "active",
-      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
-    },
-    {
-      "path": "subpags/software/categories/redes-transferencia-y-acceso-remoto/index.html",
-      "status": "active",
-      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
-    },
-    {
-      "path": "subpags/software/categories/navegacion-privacidad-y-credenciales/index.html",
       "status": "active",
       "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
     },
@@ -148,12 +419,7 @@
       "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
     },
     {
-      "path": "subpags/software/categories/diseno-ilustracion-y-creacion-visual/index.html",
-      "status": "active",
-      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
-    },
-    {
-      "path": "subpags/software/categories/video-edicion-y-posproduccion/index.html",
+      "path": "subpags/software/categories/desarrollo-y-herramientas-para-programadores/index.html",
       "status": "active",
       "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
     },
@@ -163,17 +429,17 @@
       "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
     },
     {
+      "path": "subpags/software/categories/diseno-ilustracion-y-creacion-visual/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/documentos-y-pdf/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
       "path": "subpags/software/categories/hardware-diagnostico-y-perifericos/index.html",
-      "status": "active",
-      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
-    },
-    {
-      "path": "subpags/software/categories/videojuegos-y-experiencia-gaming/index.html",
-      "status": "active",
-      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
-    },
-    {
-      "path": "subpags/software/categories/productividad-organizacion-y-oficina/index.html",
       "status": "active",
       "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
     },
@@ -183,14 +449,39 @@
       "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
     },
     {
-      "path": "subpags/software/categories/desarrollo-y-herramientas-para-programadores/index.html",
+      "path": "subpags/software/categories/navegacion-privacidad-y-credenciales/index.html",
       "status": "active",
       "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
     },
     {
-      "path": "subpags/software/categories/documentos-y-pdf/index.html",
+      "path": "subpags/software/categories/personalizacion-y-escritorio/index.html",
       "status": "active",
       "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/productividad-organizacion-y-oficina/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/redes-transferencia-y-acceso-remoto/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/video-edicion-y-posproduccion/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/categories/videojuegos-y-experiencia-gaming/index.html",
+      "status": "active",
+      "notes": "Página de navegación de categoría derivada de res/json/library-tree.json. Las fichas individuales conservan su documentación y auditoría técnica propias."
+    },
+    {
+      "path": "subpags/software/index.html",
+      "status": "active",
+      "notes": "Portada de la Biblioteca: orientación y navegación derivadas del catálogo y de res/json/library-tree.json. No contiene una ficha técnica independiente."
     }
   ]
 }

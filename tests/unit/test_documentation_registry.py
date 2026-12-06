@@ -124,6 +124,46 @@ class DocumentationRegistryTests(unittest.TestCase):
             for issue in report["issues"]
         ))
 
+    def test_modding_navigation_pages_do_not_require_external_provenance(self):
+        navigation = [
+            "subpags/modding/index.html",
+            "subpags/modding/windows/index.html",
+            "subpags/modding/linux/index.html",
+            "subpags/modding/android/index.html",
+            "subpags/android/so/index.html",
+        ]
+        for relative in navigation:
+            page = self.root / relative
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text("<h1>Modding</h1>", encoding="utf-8")
+        tree = {
+            "startPage": navigation[0],
+            "sections": [
+                {"path": navigation[0], "children": [
+                    {"path": navigation[1], "children": []},
+                    {"path": navigation[2], "children": []},
+                    {"path": navigation[3], "children": [
+                        {"path": navigation[4], "children": []}
+                    ]},
+                ]}
+            ],
+        }
+        (self.root / "res/json/modding-tree.json").write_text(
+            json.dumps(tree), encoding="utf-8"
+        )
+        registry = {"version": 2, "documents": [
+            {"path": path, "status": "active", "notes": "Índice de navegación."}
+            for path in navigation
+        ]}
+        (self.root / "res/json/documentation-status.json").write_text(
+            json.dumps(registry), encoding="utf-8"
+        )
+        report = build_report(self.root)
+        self.assertFalse(any(
+            issue["code"] == "missing-provenance" and issue["path"] in navigation
+            for issue in report["issues"]
+        ))
+
     def test_application_editorial_state_stays_unclassified_and_uses_existing_technical_audit(self):
         path = "subpags/software/apps/demo.html"
         page = self.root / path
