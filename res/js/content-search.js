@@ -209,8 +209,7 @@
             button.className = "content-search-link";
             button.dataset.path = match.document.path;
             button.addEventListener("click", function () {
-                if (typeof window.navigate === "function") window.navigate(match.document.path, true);
-                else if (typeof window.changeFrame === "function") window.changeFrame(match.document.path);
+                if (typeof window.changeFrame === "function") window.changeFrame(match.document.path);
             });
             var heading = document.createElement("span");
             heading.className = "content-search-title";
