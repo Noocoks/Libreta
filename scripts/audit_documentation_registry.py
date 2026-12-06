@@ -210,7 +210,11 @@ def build_report(root: Path = ROOT) -> dict[str, Any]:
             {"url": url, "type": "not-classified"}
             for url in app_sources if isinstance(url, str)
         ]
-        if metadata.get("status", "unclassified") != "unclassified" and not references and not app_sources:
+        # El índice del Diccionario es una página de navegación derivada de glossary.json;
+        # no contiene afirmaciones técnicas propias que requieran fuentes externas.
+        is_glossary_index = path == "subpags/diccionario/index.html"
+        if (metadata.get("status", "unclassified") != "unclassified"
+                and not references and not app_sources and not is_glossary_index):
             issues.append({
                 "severity": "warning", "code": "missing-provenance", "path": path,
                 "message": "Documento clasificado sin fuentes registradas en el sistema; revisar trazabilidad.",
