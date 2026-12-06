@@ -229,6 +229,7 @@
             renderResults(query);
             return;
         }
+        if (indexPromise) return;
         status.textContent = "Preparando el índice de contenido…";
         buildIndex().then(function () {
             var latestQuery = input.value.trim();
