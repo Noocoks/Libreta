@@ -210,8 +210,23 @@ def build_report(root: Path = ROOT) -> dict[str, Any]:
             {"url": url, "type": "not-classified"}
             for url in app_sources if isinstance(url, str)
         ]
-        # Los índices de Diccionario, Biblioteca y Modding son páginas de navegación
-        # derivadas de sus fuentes estructuradas; no requieren procedencia técnica propia.
+        # Las páginas de navegación del Índice, Diccionario, Biblioteca y Modding
+        # derivan su estructura de fuentes JSON; no requieren procedencia técnica propia.
+        is_index_navigation = (
+            "res/json/tree.json" in source_files.get(path, set())
+            and path in {
+                "subpags/inicio.html",
+                "subpags/ciberseguridad/index.html",
+                "subpags/ciberseguridad/adfb/index.html",
+                "subpags/ciberseguridad/efrp/index.html",
+                "subpags/ciberseguridad/osint/index.html",
+                "subpags/ciberseguridad/phishing/index.html",
+                "subpags/android/index.html",
+                "subpags/ia/index.html",
+                "subpags/ia/proyecto_local/index.html",
+                "subpags/ia/proyecto_local/dualvers/index.html",
+            }
+        )
         is_glossary_index = path == "subpags/diccionario/index.html"
         is_library_navigation = (
             "res/json/library-tree.json" in source_files.get(path, set())
@@ -232,8 +247,8 @@ def build_report(root: Path = ROOT) -> dict[str, Any]:
         )
         if (metadata.get("status", "unclassified") != "unclassified"
                 and not references and not app_sources
-                and not is_glossary_index and not is_library_navigation
-                and not is_modding_navigation):
+                and not is_index_navigation and not is_glossary_index
+                and not is_library_navigation and not is_modding_navigation):
             issues.append({
                 "severity": "warning", "code": "missing-provenance", "path": path,
                 "message": "Documento clasificado sin fuentes registradas en el sistema; revisar trazabilidad.",
