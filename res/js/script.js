@@ -552,6 +552,7 @@ function searchByTag(tag) {
         input.value = "";
 
         filterTree("");
+        if (window.libretaUpdateContentSearch) window.libretaUpdateContentSearch("");
 
         return;
     }
@@ -559,6 +560,7 @@ function searchByTag(tag) {
     input.value = tag;
 
     filterTree(tag);
+    if (window.libretaUpdateContentSearch) window.libretaUpdateContentSearch(tag);
 
     input.focus();
 }
@@ -578,6 +580,7 @@ function clearTreeSearch() {
     if (!(window.libretaHandleFacetSearch && window.libretaHandleFacetSearch(""))) {
         filterTree("");
     }
+    if (window.libretaUpdateContentSearch) window.libretaUpdateContentSearch("");
 
     input.focus();
 }
