@@ -100,12 +100,11 @@ function getAllowedPath(file_path) {
         return null;
     }
 
-    if (!treeData || !Array.isArray(treeData.sections)) {
-        return null;
+    var canonicalTreePath = null;
+    if (treeData && Array.isArray(treeData.sections)) {
+        canonicalTreePath = findCanonicalTreePath(treeData.sections, relativePath);
+        if (canonicalTreePath !== null) return canonicalTreePath;
     }
-
-    var canonicalTreePath = findCanonicalTreePath(treeData.sections, relativePath);
-    if (canonicalTreePath !== null) return canonicalTreePath;
 
     /*
      * La búsqueda global indexa los tres árboles originales por separado.
