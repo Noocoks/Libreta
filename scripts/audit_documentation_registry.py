@@ -15,7 +15,10 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from scripts.validate_project import compatibility_redirect_paths
+if __package__:
+    from scripts.validate_project import compatibility_redirect_paths
+else:
+    from validate_project import compatibility_redirect_paths
 
 ROOT = Path(__file__).resolve().parent.parent
 TREE_FILES = {
