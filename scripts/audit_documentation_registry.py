@@ -90,6 +90,8 @@ def collect_sources(root: Path) -> tuple[dict[str, set[str]], dict[str, set[str]
 
     for page in (root / "subpags").rglob("*.html"):
         relative = page.relative_to(root).as_posix()
+        if relative in areas["compatibilidad"]:
+            continue
         if relative.startswith("subpags/software/"):
             areas["biblioteca"].add(relative)
         elif relative.startswith("subpags/modding/") or relative.startswith("subpags/android/so/"):
