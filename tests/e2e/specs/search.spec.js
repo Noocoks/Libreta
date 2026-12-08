@@ -34,6 +34,34 @@ test.describe("Buscador y etiquetas", () => {
         await expect(page.locator('#tree_root li[data-path="' + accentedTagNode.path + '"] > a')).toBeVisible();
     });
 
+    test("busca contenido y abre resultados de Biblioteca, Modding y Diccionario", async ({ page }) => {
+        test.setTimeout(40000);
+        const search = page.locator("#tree_search");
+        const results = page.locator("#content-search-results");
+
+        await search.fill("datablocks");
+        const blender = results.locator('[data-path="subpags/software/apps/blender.html"]');
+        await expect(blender).toBeVisible({ timeout: 30000 });
+        await expect(blender.locator(".content-search-snippet")).toContainText("datablocks");
+        await blender.click();
+        const documentFrame = page.frameLocator("#page_frame");
+        await expect(documentFrame.locator("h1").first()).toHaveText("Blender");
+
+        await search.fill("LTSC");
+        const atlas = results.locator('[data-path="subpags/modding/windows/atlasos/index.html"]');
+        await expect(atlas).toBeVisible();
+        await expect(atlas.locator(".content-search-scope")).toHaveText("Modding");
+        await atlas.click();
+        await expect(documentFrame.locator("h1").first()).toHaveText("AtlasOS");
+
+        await search.fill("Secure Boot");
+        const bios = results.locator('[data-path="subpags/diccionario/bios-uefi/index.html"]');
+        await expect(bios).toBeVisible();
+        await expect(bios.locator(".content-search-scope")).toHaveText("Diccionario");
+        await bios.click();
+        await expect(documentFrame.locator("h1").first()).toHaveText("BIOS y UEFI");
+    });
+
     test("limpia la búsqueda y restaura el árbol completo", async ({ page }) => {
         expect(searchableNode).toBeDefined();
         const search = page.locator("#tree_search");

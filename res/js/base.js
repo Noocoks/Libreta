@@ -100,12 +100,24 @@ function getAllowedPath(file_path) {
         return null;
     }
 
-    if (!treeData || !Array.isArray(treeData.sections)) {
-        return null;
+    var canonicalTreePath = null;
+    if (treeData && Array.isArray(treeData.sections)) {
+        canonicalTreePath = findCanonicalTreePath(treeData.sections, relativePath);
+        if (canonicalTreePath !== null) return canonicalTreePath;
     }
 
-    var canonicalTreePath = findCanonicalTreePath(treeData.sections, relativePath);
-    if (canonicalTreePath !== null) return canonicalTreePath;
+    /*
+     * La búsqueda global indexa los tres árboles originales por separado.
+     * Mantenerlos también como allowlist evita depender de que el árbol
+     * combinado esté disponible o sincronizado en el momento de navegar.
+     */
+    var datasetKeys = ["index", "library", "modding"];
+    for (var datasetIndex = 0; datasetIndex < datasetKeys.length; datasetIndex++) {
+        var dataset = treeDatasets && treeDatasets[datasetKeys[datasetIndex]];
+        if (!dataset || !Array.isArray(dataset.sections)) continue;
+        canonicalTreePath = findCanonicalTreePath(dataset.sections, relativePath);
+        if (canonicalTreePath !== null) return canonicalTreePath;
+    }
 
     /* Los artículos del diccionario se derivan de glossary.json validado. */
     return glossaryArticlePaths.indexOf(relativePath) !== -1 ? relativePath : null;
@@ -309,6 +321,9 @@ function navigate(file_path, push = true) {
 function changeFrame(file_path) {
     return navigate(file_path, true);
 }
+
+/* API pública para controles externos al router, como la búsqueda global. */
+window.changeFrame = changeFrame;
 
 
 

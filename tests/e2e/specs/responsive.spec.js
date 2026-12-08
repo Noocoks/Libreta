@@ -82,7 +82,7 @@ test("los controles principales tienen nombres accesibles y se alcanzan con tecl
     await expect(toggle).toBeVisible();
     await page.keyboard.press("Tab");
     await expect(page.locator(":focus")).toBeVisible();
-    await expect(page.locator("#tree_search")).toHaveAttribute("aria-label", "Buscar en el índice");
+    await expect(page.locator("#tree_search")).toHaveAttribute("aria-label", "Buscar en toda Libreta");
     await expect(page.locator("#facet-trigger")).toHaveAttribute("aria-haspopup", "dialog");
     await expect(page.locator("#facet-menu")).toHaveAttribute("role", "dialog");
 });

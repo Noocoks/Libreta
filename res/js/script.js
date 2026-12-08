@@ -11,7 +11,7 @@ function setActiveTreeRoot(id) {
         var root = document.getElementById(rootId); if (root) root.hidden = rootId !== id;
     });
     var input = document.getElementById("tree_search");
-    if (input) { input.setAttribute("aria-label", id === "library_tree_root" ? "Buscar en la biblioteca de aplicaciones" : id === "modding_tree_root" ? "Buscar en Modding" : "Buscar en el índice"); input.placeholder = id === "library_tree_root" ? "Buscar aplicaciones…" : id === "modding_tree_root" ? "Buscar modificaciones…" : "Buscar en el índice…"; }
+    if (input) { input.setAttribute("aria-label", "Buscar en toda Libreta"); input.placeholder = "Buscar en toda Libreta…"; }
 }
 window.libretaSetActiveTree = setActiveTreeRoot;
 var activeNavigationPath = null;
@@ -534,6 +534,7 @@ function loadTree() {
         if (root) { root.replaceChildren(); var message = document.createElement("li"); message.className = "tree-load-error"; message.textContent = "No se pudo cargar la navegación. Recarga la página o inténtalo más tarde."; root.appendChild(message); }
         window.__libretaTreeError = error && error.message ? error.message : "Error de carga";
         window.__libretaTreeReady = true;
+        window.dispatchEvent(new CustomEvent("libreta:tree-ready"));
     });
 }
 
@@ -552,6 +553,7 @@ function searchByTag(tag) {
         input.value = "";
 
         filterTree("");
+        if (window.libretaUpdateContentSearch) window.libretaUpdateContentSearch("");
 
         return;
     }
@@ -559,6 +561,7 @@ function searchByTag(tag) {
     input.value = tag;
 
     filterTree(tag);
+    if (window.libretaUpdateContentSearch) window.libretaUpdateContentSearch(tag);
 
     input.focus();
 }
@@ -578,6 +581,7 @@ function clearTreeSearch() {
     if (!(window.libretaHandleFacetSearch && window.libretaHandleFacetSearch(""))) {
         filterTree("");
     }
+    if (window.libretaUpdateContentSearch) window.libretaUpdateContentSearch("");
 
     input.focus();
 }

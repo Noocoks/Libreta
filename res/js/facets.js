@@ -236,6 +236,7 @@
                                 relatedButton.textContent = relatedItem.term;
                                 relatedButton.addEventListener("click", function () {
                                     if (sharedSearch) sharedSearch.value = relatedItem.term;
+                                    if (window.libretaUpdateContentSearch) window.libretaUpdateContentSearch(relatedItem.term);
                                     update(relatedItem.term);
                                     if (sharedSearch) sharedSearch.focus();
                                 });
@@ -295,8 +296,8 @@
         active = name;
         if (treeControls) treeControls.hidden = name === "dictionary";
         if (sharedSearch) {
-            sharedSearch.setAttribute("aria-label", name === "dictionary" ? "Buscar en el diccionario técnico" : name === "library" ? "Buscar en la biblioteca de aplicaciones" : name === "modding" ? "Buscar en Modding" : "Buscar en el índice");
-            sharedSearch.placeholder = name === "dictionary" ? "Buscar conceptos, siglas o definiciones…" : name === "library" ? "Buscar aplicaciones…" : name === "modding" ? "Buscar modificaciones…" : "Buscar en el índice…";
+            sharedSearch.setAttribute("aria-label", "Buscar en toda Libreta");
+            sharedSearch.placeholder = "Buscar en toda Libreta…";
         }
         current.textContent = labels[name];
         heading.textContent = headings[name];

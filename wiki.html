@@ -56,6 +56,12 @@
 
                 <div class="facet-secondary-view" id="facet-secondary-view" hidden></div>
 
+                <section class="content-search-results" id="content-search-results" aria-labelledby="content-search-heading" hidden>
+                    <h2 class="content-search-heading" id="content-search-heading">Coincidencias en el contenido</h2>
+                    <p class="content-search-status" id="content-search-status" role="status" aria-live="polite"></p>
+                    <ul class="content-search-list" id="content-search-list"></ul>
+                </section>
+
                 <details class="reader-settings" id="reader-settings">
                     <summary>Preferencias de lectura</summary>
                     <div class="reader-settings-content">
@@ -92,7 +98,7 @@
 
                 <!-- Buscador -->
                 <div class="index-search">
-                    <input type="text" id="tree_search" aria-label="Buscar en el índice" placeholder="Buscar en el índice…">
+                    <input type="text" id="tree_search" aria-label="Buscar en toda Libreta" placeholder="Buscar en toda Libreta…">
                     <button id="tree_search_clear" type="button" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">✘</button>
                 </div>
 
@@ -190,6 +196,7 @@
     <script src="/Libreta/res/js/knowledge-dashboard.js" defer></script>
     <script src="/Libreta/res/js/wiki-controls.js" defer></script>
     <script src="/Libreta/res/js/facets.js" defer></script>
+    <script src="/Libreta/res/js/content-search.js" defer></script>
 </body>
 
 </html>
