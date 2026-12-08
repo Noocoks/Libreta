@@ -15,6 +15,11 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+if __package__:
+    from scripts.validate_project import compatibility_redirect_paths
+else:
+    from validate_project import compatibility_redirect_paths
+
 ROOT = Path(__file__).resolve().parent.parent
 TREE_FILES = {
     "indice": "res/json/tree.json",
@@ -79,8 +84,14 @@ def collect_sources(root: Path) -> tuple[dict[str, set[str]], dict[str, set[str]
             areas["biblioteca"].add(path)
             sources[path].add(APPLICATION_AUDIT_FILE)
 
+    # Las páginas antiguas solo se excluyen del aviso de huérfanas si el
+    # validador común confirma que conservan su destino de sustitución.
+    areas["compatibilidad"].update(compatibility_redirect_paths(root))
+
     for page in (root / "subpags").rglob("*.html"):
         relative = page.relative_to(root).as_posix()
+        if relative in areas["compatibilidad"]:
+            continue
         if relative.startswith("subpags/software/"):
             areas["biblioteca"].add(relative)
         elif relative.startswith("subpags/modding/") or relative.startswith("subpags/android/so/"):

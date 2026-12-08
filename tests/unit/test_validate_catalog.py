@@ -266,6 +266,24 @@ class DocumentationAuditTests(unittest.TestCase):
         self.assertEqual(len(baseline), 1)
         self.assertEqual(baseline[0]["severity"], "manual")
 
+    def test_does_not_require_spdx_baseline_for_verified_proprietary_apps(self):
+        record = {
+            **self.record,
+            "licenseStatus": "verified",
+            "licenseType": "proprietary",
+        }
+        findings = audit_documentation({"applications": [record]}, self.root, date(2026, 11, 30))
+        self.assertFalse(any(item["kind"] == "license-baseline-missing" for item in findings))
+
+    def test_still_requires_spdx_baseline_for_verified_nonproprietary_apps(self):
+        record = {
+            **self.record,
+            "licenseStatus": "verified",
+            "licenseType": "open-source",
+        }
+        findings = audit_documentation({"applications": [record]}, self.root, date(2026, 11, 30))
+        self.assertTrue(any(item["kind"] == "license-baseline-missing" for item in findings))
+
     def test_flags_missing_pages_and_invalid_sources(self):
         record = {**self.record, "path": "subpags/software/apps/missing.html", "sources": ["javascript:alert(1)"]}
         findings = audit_documentation({"applications": [record]}, self.root, date(2026, 11, 30))
