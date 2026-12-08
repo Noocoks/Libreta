@@ -282,6 +282,44 @@ class DocumentationRegistryTests(unittest.TestCase):
         self.assertTrue(any("URL HTTPS válida" in error for error in errors))
         self.assertTrue(any(".type debe ser" in error for error in errors))
 
+    def test_valid_compatibility_redirects_are_not_reported_as_unindexed_pages(self):
+        redirects = {
+            "subpags/windows/index.html": (
+                "../software/index.html", "subpags/software/index.html"
+            ),
+            "subpags/windows/apps/index.html": (
+                "../../software/apps/index.html", "subpags/software/apps/index.html"
+            ),
+            "subpags/ciberseguridad/portmaster/index.html": (
+                "../../software/apps/portmaster.html", "subpags/software/apps/portmaster.html"
+            ),
+        }
+        for source, (reference, target) in redirects.items():
+            source_page = self.root / source
+            target_page = self.root / target
+            source_page.parent.mkdir(parents=True, exist_ok=True)
+            target_page.parent.mkdir(parents=True, exist_ok=True)
+            target_page.write_text("<h1>Destino</h1>", encoding="utf-8")
+            html = f'<a href="{reference}">Abrir destino</a>'
+            if source.endswith("portmaster/index.html"):
+                canonical = "https://noocoks.github.io/Libreta/" + target
+                html = (
+                    f'<meta http-equiv="refresh" content="0; url={reference}">'
+                    f'<link rel="canonical" href="{canonical}">' + html
+                )
+            source_page.write_text(html, encoding="utf-8")
+
+        report = build_report(self.root)
+        redirect_paths = set(redirects)
+        unindexed = {
+            issue["path"] for issue in report["issues"]
+            if issue["code"] == "unindexed-page"
+        }
+        self.assertTrue(redirect_paths.isdisjoint(unindexed))
+        for document in report["documents"]:
+            if document["path"] in redirect_paths:
+                self.assertEqual(document["areas"], ["compatibilidad"])
+
     def test_reports_unindexed_pages_as_information_not_validation_failure(self):
         report = build_report(self.root)
         self.assertGreaterEqual(report["integrity"]["unindexedPages"], 0)
