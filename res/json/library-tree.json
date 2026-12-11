@@ -229,6 +229,18 @@
                     "software",
                     "administracion-y-mantenimiento-del-sistema"
                   ]
+                },
+                {
+                  "name": "CrapFixer",
+                  "cat": "crapfixer",
+                  "path": "subpags/software/apps/crapfixer.html",
+                  "tags": [
+                    "software",
+                    "windows",
+                    "mantenimiento",
+                    "privacidad",
+                    "administracion-y-mantenimiento-del-sistema"
+                  ]
                 }
               ]
             },
@@ -484,6 +496,18 @@
                   "tags": [
                     "software",
                     "navegacion-privacidad-y-credenciales"
+                  ]
+                },
+                {
+                  "name": "VeraCrypt",
+                  "cat": "veracrypt",
+                  "path": "subpags/software/apps/veracrypt.html",
+                  "tags": [
+                    "software",
+                    "navegacion-privacidad-y-credenciales",
+                    "cifrado",
+                    "proteccion de datos",
+                    "volumenes"
                   ]
                 }
               ]
@@ -1073,6 +1097,18 @@
                   "tags": [
                     "software",
                     "inteligencia-artificial-y-automatizacion"
+                  ]
+                },
+                {
+                  "name": "Heretic",
+                  "cat": "heretic",
+                  "path": "subpags/software/apps/heretic.html",
+                  "tags": [
+                    "software",
+                    "inteligencia-artificial-y-automatizacion",
+                    "llm",
+                    "modelos de lenguaje",
+                    "archivado"
                   ]
                 }
               ]
