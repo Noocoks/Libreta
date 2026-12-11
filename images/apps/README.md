@@ -100,8 +100,8 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 | `neuralagent.png` | ProductCool listing for NeuralAgent; image supplied for its Product Hunt product listing |
 | `wiztree.png` | Chocolatey community package — extracted WizTree application icon; package references Antibody Software official release |
 | `wintoys.png` | Microsoft Store — ficha oficial de Wintoys (Product ID 9P8LTPGCBZXD), tile 300 px |
-
 | `crapfixer.png` | [CrapFixer — icono oficial de la aplicación](https://github.com/builtbybel/CrapFixer/blob/main/CrapFixer/Assets/AppIcon.png) |
+| `heretic.png` | [Heretic — logotipo oficial publicado en el sitio del proyecto](https://github.com/p-e-w/heretic-website/blob/master/public/logo.png) |
 | `veracrypt.svg` | [VeraCrypt — icono oficial del repositorio](https://github.com/veracrypt/VeraCrypt/blob/master/src/Resources/Icons/VeraCrypt.svg) |
 
 ## Criterios de mantenimiento
@@ -110,7 +110,6 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 - No sustituir un logotipo oficial por un icono inventado o de un proyecto homónimo.
 - Mantener la relación de aspecto con `object-fit: contain`.
 - Si no existe un recurso fiable o no se puede comprobar su procedencia, conservar el fallback tipográfico de la tarjeta.
-- Heretic: el README oficial muestra su logotipo mediante un adjunto de GitHub, pero no se localizó un recurso de icono dentro del repositorio archivado. Se conserva el fallback tipográfico y no se redibuja ni sustituye la marca.
 - Los SVG se validan para rechazar scripts, elementos activos y referencias externas. PNG, ICO y GIF se validan por firma y tamaño.
 
 | `portmaster.svg` | [Safing Portmaster](https://github.com/safing/portmaster/blob/development/assets/data/icons/pm_light_contrast.svg) |
