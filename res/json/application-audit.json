@@ -1852,9 +1852,9 @@
         "https://github.com/veracrypt/VeraCrypt",
         "https://github.com/veracrypt/VeraCrypt/blob/master/License.txt"
       ],
-      "note": "License.txt declara que VeraCrypt está multi-licenciado bajo Apache License 2.0 y TrueCrypt License 3.0. La licencia compuesta se clasifica como código abierto, pero no se registra un SPDX único porque TrueCrypt License 3.0 no dispone de un identificador SPDX estándar equivalente. La versión estable consultada es 1.26.31 (02-11-2026).",
+      "note": "License.txt declara que VeraCrypt está multi-licenciado bajo Apache License 2.0 y TrueCrypt License 3.0. El proyecto publica el código fuente y se presenta como open source, pero TrueCrypt License 3.0 no dispone de un identificador SPDX estándar y el texto no se reduce a una única licencia; por prudencia, el registro lo clasifica como código fuente disponible sin inventar una expresión SPDX. La versión estable consultada es 1.26.31 (02-11-2026).",
       "licenseStatus": "verified",
-      "licenseType": "open-source",
+      "licenseType": "source-available",
       "pricingModel": "free",
       "licenseRepository": "https://github.com/veracrypt/VeraCrypt"
     },
