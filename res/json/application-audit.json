@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-02",
+  "updated": "2026-12-11",
   "policy": "free-functional-tier",
   "applications": [
     {
@@ -240,6 +240,26 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "free"
+    },
+    {
+      "id": "crapfixer",
+      "name": "CrapFixer",
+      "path": "subpags/software/apps/crapfixer.html",
+      "status": "verified",
+      "lastVerified": "2026-12-11",
+      "sources": [
+        "https://github.com/builtbybel/CrapFixer",
+        "https://github.com/builtbybel/CrapFixer/releases",
+        "https://github.com/builtbybel/CrapFixer/blob/main/README.md",
+        "https://github.com/builtbybel/CrapFixer/blob/main/CrapFixer/CrapFixer.csproj",
+        "https://github.com/builtbybel/CrapFixer/blob/main/LICENSE"
+      ],
+      "note": "La licencia MIT y la distribución gratuita se confirman en las fuentes del proyecto. La versión publicada consultada es 2.01.41 (28-08-2026) y el proyecto compila para .NET Framework 4.8. Las funciones de explicación por IA y análisis de registros externos son opcionales; deben revisarse por separado desde el punto de vista de privacidad.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/builtbybel/CrapFixer"
     },
     {
       "id": "crystaldiskinfo",
@@ -648,6 +668,27 @@
       "pricingModel": "free",
       "licenseSpdx": "GPL-2.0-only",
       "licenseRepository": "https://github.com/HandBrake/HandBrake"
+    },
+    {
+      "id": "heretic",
+      "name": "Heretic",
+      "path": "subpags/software/apps/heretic.html",
+      "status": "verified",
+      "lastVerified": "2026-12-11",
+      "sources": [
+        "https://github.com/p-e-w/heretic",
+        "https://github.com/p-e-w/heretic/blob/master/README.md",
+        "https://github.com/p-e-w/heretic/blob/master/pyproject.toml",
+        "https://github.com/p-e-w/heretic/blob/master/LICENSE",
+        "https://heretic-project.org/installation",
+        "https://github.com/p-e-w/heretic/issues/601"
+      ],
+      "note": "El repositorio oficial está archivado, por lo que la ficha se conserva como caso técnico y no como software mantenido. pyproject.toml declara AGPL-3.0-or-later, Python 3.10 o posterior y el paquete heretic-llm; la guía de instalación requiere PyTorch 2.6 o posterior. La licencia del código no se extiende automáticamente a los modelos base ni a servicios externos.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0-or-later",
+      "licenseRepository": "https://github.com/p-e-w/heretic"
     },
     {
       "id": "heroic-games-launcher",
@@ -1795,6 +1836,27 @@
       "pricingModel": "free",
       "licenseSpdx": "GPL-3.0-or-later",
       "licenseRepository": "https://github.com/ventoy/Ventoy"
+    },
+    {
+      "id": "veracrypt",
+      "name": "VeraCrypt",
+      "path": "subpags/software/apps/veracrypt.html",
+      "status": "verified",
+      "lastVerified": "2026-12-11",
+      "sources": [
+        "https://veracrypt.io/",
+        "https://veracrypt.io/en/Downloads.html",
+        "https://veracrypt.io/en/Documentation.html",
+        "https://veracrypt.io/en/Supported%20Operating%20Systems.html",
+        "https://veracrypt.io/en/Release%20Notes.html",
+        "https://github.com/veracrypt/VeraCrypt",
+        "https://github.com/veracrypt/VeraCrypt/blob/master/License.txt"
+      ],
+      "note": "License.txt declara que VeraCrypt está multi-licenciado bajo Apache License 2.0 y TrueCrypt License 3.0. El proyecto publica el código fuente y se presenta como open source, pero TrueCrypt License 3.0 no dispone de un identificador SPDX estándar y el texto no se reduce a una única licencia; por prudencia, el registro lo clasifica como código fuente disponible sin inventar una expresión SPDX. La versión estable consultada es 1.26.31 (02-11-2026).",
+      "licenseStatus": "verified",
+      "licenseType": "source-available",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/veracrypt/VeraCrypt"
     },
     {
       "id": "visual-studio-code",

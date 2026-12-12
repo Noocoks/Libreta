@@ -2,7 +2,7 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **107 aplicaciones**.
+Total registrado: **110 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
 | --- | --- |
@@ -19,6 +19,7 @@ Total registrado: **107 aplicaciones**.
 | Buzz | buzz |
 | CapFrameX | capframex |
 | CPU-Z | cpu-z |
+| CrapFixer | crapfixer |
 | CrystalDiskInfo | crystaldiskinfo |
 | CurseForge | curseforge |
 | DaVinci Resolve | davinci-resolve |
@@ -41,6 +42,7 @@ Total registrado: **107 aplicaciones**.
 | Geek Uninstaller | geek-uninstaller |
 | GIMP | gimp |
 | HandBrake | handbrake |
+| Heretic | heretic |
 | Heroic Games Launcher | heroic-games-launcher |
 | Inkscape | inkscape |
 | Java (JDK) | java-jdk |
@@ -101,6 +103,7 @@ Total registrado: **107 aplicaciones**.
 | UniGetUI | unigetui |
 | Upscayl | upscayl |
 | Ventoy | ventoy |
+| VeraCrypt | veracrypt |
 | Visual Studio Code | visual-studio-code |
 | VLC | vlc |
 | VoiceMeeter | voicemeeter |

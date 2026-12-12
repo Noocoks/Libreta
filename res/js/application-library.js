@@ -362,6 +362,7 @@
 "use strict";
 var cards = Array.prototype.slice.call(document.querySelectorAll("[data-app-card]"));
 var icons={
+"crapfixer":"crapfixer","heretic":"heretic","veracrypt":"veracrypt",
 "portmaster":"portmaster",
 "wintoys":"wintoys",
 "neuralagent":"neuralagent",
@@ -392,7 +393,7 @@ var icons={
 "keepassxc":"keepassxc","proton-vpn":"protonvpn","winamp":"winamp","inkscape":"inkscape","kdenlive":"kdenlive","dbeaver-community":"dbeaver","joplin":"joplin","vscodium":"vscodium","syncthing":"syncthing","freecad":"freecad","mixxx":"mixxx","files":"files","rainmeter":"rainmeter","librewolf":"librewolf","sharex":"sharex","davinci-resolve":"davinciresolve","vlc":"vlcmediaplayer","deepl":"deepl","apache-netbeans":"apachenetbeanside","notepad":"notepadplusplus","nvidia-profile-inspector":"nvidia","nilesoft-shell":"nilesoft-shell","translucenttb":"translucenttb","lively-wallpaper":"lively-wallpaper","twinkle-tray":"twinkle-tray","system-informer":"system-informer","scrcpy":"scrcpy","upscayl":"upscayl","losslesscut":"losslesscut","unigetui":"unigetui","rufus":"rufus","ventoy":"ventoy","eartrumpet":"eartrumpet","spicetify":"spicetify","screentogif":"screentogif","flow-launcher":"flow-launcher","powertoys":"powertoys","buzz":"buzz","ditto":"ditto","bulk-crap-uninstaller":"bulk-crap-uninstaller","playnite":"playnite","winscp":"winscp","magpie":"magpie","responsively-app":"responsively-app","handbrake":"handbrake","capframex":"capframex","text-grab":"text-grab","visual-studio-code":"visual-studio-code","fluentflyout":"fluentflyout","fan-control":"fan-control","openrgb":"openrgb","littlebigmouse":"littlebigmouse","crystaldiskinfo":"crystaldiskinfo","kde-connect":"kdeconnect","windhawk":"windhawk","seelen-ui":"seelen-ui","quicklook":"quicklook","curseforge":"curseforge","msi-afterburner":"msi","heroic-games-launcher":"heroic"
 };
 var iconExtensions={
-"wintoys":"png",
+"crapfixer":"png","heretic":"png","veracrypt":"svg","wintoys":"png",
 "neuralagent":"png",
 "wiztree":"png",
 "everything":"ico",

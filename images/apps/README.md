@@ -100,6 +100,9 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 | `neuralagent.png` | ProductCool listing for NeuralAgent; image supplied for its Product Hunt product listing |
 | `wiztree.png` | Chocolatey community package — extracted WizTree application icon; package references Antibody Software official release |
 | `wintoys.png` | Microsoft Store — ficha oficial de Wintoys (Product ID 9P8LTPGCBZXD), tile 300 px |
+| `crapfixer.png` | [CrapFixer — icono oficial de la aplicación](https://github.com/builtbybel/CrapFixer/blob/main/CrapFixer/Assets/AppIcon.png) |
+| `heretic.png` | [Heretic — logotipo oficial publicado en el sitio del proyecto](https://github.com/p-e-w/heretic-website/blob/master/public/logo.png) |
+| `veracrypt.svg` | [VeraCrypt — icono oficial del repositorio](https://github.com/veracrypt/VeraCrypt/blob/master/src/Resources/Icons/VeraCrypt.svg) |
 
 ## Criterios de mantenimiento
 
