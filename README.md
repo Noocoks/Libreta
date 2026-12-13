@@ -23,7 +23,7 @@ Una base de conocimiento técnica, modular y en evolución continua. Libreta re�
 <p>
   <img src="https://img.shields.io/badge/STATUS-ACTIVE-0D1117?style=flat-square&labelColor=790018" alt="Estado activo"/>
   <img src="https://img.shields.io/badge/STACK-HTML%20·%20CSS%20·%20JS-0D1117?style=flat-square&labelColor=790018" alt="Stack tecnológico"/>
-  <img src="https://img.shields.io/badge/APPLICATIONS-107-0D1117?style=flat-square&labelColor=790018" alt="107 aplicaciones"/>
+  <img src="https://img.shields.io/badge/APPLICATIONS-110-0D1117?style=flat-square&labelColor=790018" alt="110 aplicaciones"/>
   <img src="https://img.shields.io/badge/CATEGORIES-16-0D1117?style=flat-square&labelColor=790018" alt="16 categorías"/>
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_files&label=SOURCE%20FILES&style=flat-square&labelColor=790018&color=0D1117" alt="Archivos contabilizados"/>
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_lines&label=NONEMPTY%20LINES&style=flat-square&labelColor=790018&color=0D1117" alt="Líneas no vacías"/>
@@ -99,7 +99,7 @@ La información se organiza en árboles y espacios especializados para que cada 
 | **Ciberseguridad** | Reconocimiento, redes, OSINT, auditoría, análisis y prácticas de seguridad. |
 | **Android** | ADB, Fastboot, herramientas, sistemas, personalización y procedimientos. |
 | **Inteligencia artificial** | Modelos, APIs, asistentes, integración y automatización. |
-| **Diccionario** | 21 conceptos técnicos, definiciones, alias y relaciones entre términos. |
+| **Diccionario** | 113 conceptos técnicos registrados; 8 cuentan con artículos desarrollados y fuentes técnicas. |
 | **Biblioteca de aplicaciones** | Catálogo general de software organizado por sectores y casos de uso. |
 | **Modding** | Recursos, herramientas y documentación específica de modificación y personalización. |
 
@@ -118,7 +118,7 @@ El árbol principal, el de la Biblioteca y el de Modding se mantienen como datos
 
 ## 03 / BIBLIOTECA DE APLICACIONES
 
-**107 aplicaciones · 16 categorías · 48 candidatas registradas**
+**110 aplicaciones · 16 categorías · 48 candidatas registradas**
 
 La Biblioteca es uno de los espacios que más ha crecido recientemente. No pretende limitarse a herramientas de ciberseguridad: reúne software general de Windows para productividad, desarrollo, creatividad, mantenimiento, personalización, comunicación, juegos y otros usos cotidianos.
 
@@ -175,7 +175,7 @@ El esquema de auditoría de licencias está en su **versión 3**. Separa concept
 - **licenseRepository:** repositorio principal utilizado como referencia.
 - **pricingModel:** modelo económico (gratuito, freemium, de pago, suscripción, prueba o desconocido).
 
-**Estado registrado a 2 de diciembre de 2026:** las 107 aplicaciones del inventario tienen sus metadatos de licencia verificados; no quedan registros pendientes. La clasificación distingue software de código abierto y propietario, así como modalidades gratuitas y freemium. La verificación de licencia es independiente de la revisión editorial de cada ficha: el registro identifica qué se ha comprobado y enlaza las fuentes que respaldan la clasificación.
+**Estado registrado a 12 de diciembre de 2026:** las 110 aplicaciones del inventario tienen sus metadatos de licencia verificados; no quedan registros de licencia pendientes. La clasificación distingue software de código abierto y propietario, así como modalidades gratuitas y freemium. La verificación de licencia es independiente de la revisión editorial de cada ficha: el registro identifica qué se ha comprobado y enlaza las fuentes que respaldan la clasificación.
 
 ### Plantilla y validación
 
@@ -374,7 +374,7 @@ Libreta ha evolucionado desde una wiki de apuntes hacia un sistema documental m�
 Las prioridades de mantenimiento son:
 
 1. Investigar y aprobar candidatas antes de crear nuevas fichas.
-2. Reducir las licencias pendientes mediante investigación basada en fuentes primarias.
+2. Mantener la verificación de licencias al día y revisar cualquier cambio mediante fuentes primarias.
 3. Mantener los validadores alineados con los esquemas y la arquitectura reales.
 4. Revisar periódicamente enlaces, compatibilidad, precios, funciones y estado de los proyectos.
 5. Medir rendimiento y experiencia con datos reproducibles antes de optimizar.
