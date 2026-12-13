@@ -12,7 +12,7 @@ APPLICATIONS = ROOT / "res/json/application-audit.json"
 GLOSSARY = ROOT / "res/json/glossary.json"
 README = ROOT / "README.md"
 
-APP_BADGE = re.compile(r'APPLICATIONS-(\d+)-0D1117[^"]*alt="(\d+) aplicaciones"')
+APP_BADGE = re.compile(r'APPLICATIONS-(\d+)-0D1117[^>]*alt="(\d+) aplicaciones"')
 APP_SUMMARY = re.compile(r"\*\*(\d+) aplicaciones ·")
 GLOSSARY_SUMMARY = re.compile(
     r"\|\s*\*\*Diccionario\*\*\s*\|\s*(\d+) conceptos técnicos registrados; "
