@@ -165,3 +165,8 @@
 #auto-breadcrumb .separator{color:#7d8994}
 #auto-breadcrumb .current{color:#e4e7ea}
 @media(max-width:600px){.application-detail{width:100%}.application-detail-hero h1{gap:.65rem}.application-detail-logo{width:50px;height:50px;padding:6px}}
+
+/* Logotipo junto al nombre en las fichas nuevas de aplicaciones. */
+.application-detail-title{display:flex;align-items:center;gap:.75rem}
+.application-detail-logo{display:block;flex:0 0 3.1rem;width:3.1rem;height:3.1rem;object-fit:contain}
+@media(max-width:480px){.application-detail-title{gap:.55rem}.application-detail-logo{flex-basis:2.65rem;width:2.65rem;height:2.65rem}}
