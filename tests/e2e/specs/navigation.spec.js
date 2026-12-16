@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const { expectTreeReady, expectAllTreesMatchData } = require("../helpers/tree");
-const { trees, glossary, applicationAudit, flatten, breadcrumbNodes } = require("../helpers/navigation-data");
+const { trees, glossary, applicationAudit, flatten, breadcrumbNodes, cleanRoute } = require("../helpers/navigation-data");
 
 async function openIndex(page) {
     const toggle = page.locator("#tree_panel_toggle_btn");
@@ -82,7 +82,7 @@ test.describe("Navegación principal", () => {
 
         const library = trees.library.sections[0];
         await content.locator('.home-panel-card[data-path="' + library.path + '"]').click();
-        await expect(page).toHaveURL(url => url.hash === "#" + library.path);
+        await expect(page).toHaveURL(url => url.hash === "#" + cleanRoute(library.path));
         await expect(content.locator("h1").first()).toHaveText(library.name);
         await expectBreadcrumbPath(content, library.path);
 
@@ -90,11 +90,17 @@ test.describe("Navegación principal", () => {
         await expect(content.locator("#home-title")).toBeVisible();
         await expect(content.locator("#home-recent-list")).toContainText(library.name);
     });
+    test("las rutas de directorio y sus enlaces omiten index.html", async ({ page }) => {
+        await page.goto("subpags/android/index.html");
+        await expect(page).toHaveURL(url => url.pathname.endsWith("/subpags/android/"));
+        const adbLink = page.getByRole("link", { name: /Abrir documentación/ }).first();
+        await expect(adbLink).toHaveAttribute("href", "./herramientas_adb/");
+    });
     test("el panel inicial funciona también fuera del iframe", async ({ page }) => {
         await page.goto("subpags/inicio.html");
         const destination = trees.index.sections[0];
         await page.locator('[data-path="' + destination.path + '"]').click();
-        await expect(page).toHaveURL(url => url.pathname.endsWith("/" + destination.path));
+        await expect(page).toHaveURL(url => url.pathname.endsWith("/" + cleanRoute(destination.path)));
         await expect(page.locator("h1").first()).toHaveText(destination.name);
     });
     test("cada faceta carga su portada y la raíz recupera el índice global", async ({ page }) => {
@@ -111,7 +117,7 @@ test.describe("Navegación principal", () => {
         for (const [facet, path] of destinations) {
             await page.locator("#facet-trigger").click();
             await page.locator('[data-facet="' + facet + '"]').click();
-            await expect(page).toHaveURL(url => url.hash === "#" + path);
+            await expect(page).toHaveURL(url => url.hash === "#" + cleanRoute(path));
         }
 
         await content.locator("#auto-breadcrumb a").first().click();
@@ -123,7 +129,7 @@ test.describe("Navegación principal", () => {
         ]) {
             await page.locator("#facet-trigger").click();
             await page.locator('[data-facet="' + facet + '"]').click();
-            await expect(page).toHaveURL(url => url.hash === "#" + path);
+            await expect(page).toHaveURL(url => url.hash === "#" + cleanRoute(path));
         }
         await expect(content.locator("#home-panel-grid")).toHaveAttribute("data-ready", "true");
         const expectedPaths = [
@@ -164,7 +170,7 @@ test.describe("Navegación principal", () => {
     test("los artículos del diccionario usan la jerarquía central", async ({ page }) => {
         const concept = glossary.concepts.find(item => item.level >= 2 && typeof item.path === "string");
         expect(concept, "El glosario debe exponer artículos navegables").toBeDefined();
-        await page.goto("wiki.html#" + concept.path);
+        await page.goto("wiki.html#" + cleanRoute(concept.path));
         await expectTreeReady(page);
         const content = page.frameLocator("#page_frame");
         await expect(content.locator("h1").first()).toHaveText(concept.term);
@@ -329,7 +335,7 @@ test.describe("Enlaces del contenido", () => {
         await content.getByRole("link", { name: /Explorar OSINT/ }).click();
 
         await expect(content.locator("h1").first()).toHaveText("OSINT (Open Source Intelligence)");
-        await expect(page).toHaveURL(/#subpags\/ciberseguridad\/osint\/index\.html$/);
+        await expect(page).toHaveURL(/#subpags\/ciberseguridad\/osint\/$/);
     });
 
     test("abre enlaces HTTP(S) externos en una pestaña nueva y conserva la wiki", async ({ page, context }) => {
@@ -383,7 +389,8 @@ test.describe("Enlaces del contenido", () => {
 
         const content = page.frameLocator("#page_frame");
         await expect(content.locator("h1").first()).toBeVisible();
-        const internalLink = content.locator('a[href*="osint/index.html"]').first();
+        const internalLink = content.locator('a[href*="osint/"]').first();
+        await expect(internalLink).toHaveAttribute("href", /osint\/$/);
         await expect(internalLink).not.toHaveAttribute("target", "_blank");
         const anchor = content.locator('a[href^="#"]').first();
         if (await anchor.count()) {
