@@ -107,7 +107,7 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 ## Recursos añadidos en diciembre de 2026
 
 | `qview.svg` | [qView — icono oficial del repositorio](https://github.com/jurplel/qView/blob/main/dist/linux/hicolor/scalable/apps/com.interversehq.qView.svg) |
-| `mpc-hc.svg` | [MPC-HC — icono oficial del repositorio](https://github.com/clsid2/mpc-hc/blob/develop/src/mpc-hc/res/icon.ico); el ICO original se conserva embebido en un contenedor SVG local para mantener la carga uniforme. |
+| `mpc-hc.svg` | [MPC-HC — icono oficial del repositorio](https://github.com/clsid2/mpc-hc/blob/develop/src/mpc-hc/res/icon.ico); el fotograma PNG de 256 × 256 del ICO original se conserva embebido en un contenedor SVG local para mantener la carga uniforme. |
 | `vivaldi.svg` | [Simple Icons — Vivaldi](https://github.com/simple-icons/simple-icons/blob/develop/icons/vivaldi.svg), glifo de marca distribuido bajo CC0 1.0; la marca registrada pertenece a Vivaldi Technologies. |
 
 ## Criterios de mantenimiento
