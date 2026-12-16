@@ -1050,7 +1050,7 @@
         "https://github.com/clsid2/mpc-hc/releases",
         "https://github.com/clsid2/mpc-hc/blob/develop/COPYING.txt"
       ],
-      "note": "El repositorio actual de clsid2 mantiene el desarrollo y declara GPL v3 o posterior. La ficha distingue esta continuación del repositorio original mpc-hc/mpc-hc, archivado en 2020.",
+      "note": "El repositorio actual de clsid2 mantiene el desarrollo y declara GNU GPL versión 3 (GPL-3.0-only). La ficha distingue esta continuación del repositorio original mpc-hc/mpc-hc, archivado en 2020.",
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
