@@ -509,6 +509,18 @@
                     "proteccion de datos",
                     "volumenes"
                   ]
+                },
+                {
+                  "name": "Vivaldi",
+                  "cat": "vivaldi",
+                  "path": "subpags/software/apps/vivaldi.html",
+                  "tags": [
+                    "software",
+                    "navegador",
+                    "chromium",
+                    "pestañas",
+                    "privacidad"
+                  ]
                 }
               ]
             },
@@ -720,6 +732,18 @@
                     "3D",
                     "ingeniería"
                   ]
+                },
+                {
+                  "name": "qView",
+                  "cat": "qview",
+                  "path": "subpags/software/apps/qview.html",
+                  "tags": [
+                    "software",
+                    "imágenes",
+                    "visor",
+                    "fotografía",
+                    "multiplataforma"
+                  ]
                 }
               ]
             },
@@ -777,6 +801,18 @@
                     "edición",
                     "montaje",
                     "posproducción"
+                  ]
+                },
+                {
+                  "name": "MPC-HC",
+                  "cat": "mpc-hc",
+                  "path": "subpags/software/apps/mpc-hc.html",
+                  "tags": [
+                    "software",
+                    "vídeo",
+                    "audio",
+                    "reproductor",
+                    "subtítulos"
                   ]
                 }
               ]
