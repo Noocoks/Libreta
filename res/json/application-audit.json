@@ -1054,7 +1054,7 @@
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
-      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseSpdx": "GPL-3.0-only",
       "licenseRepository": "https://github.com/clsid2/mpc-hc"
     },
     {
