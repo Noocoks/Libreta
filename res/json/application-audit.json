@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-11",
+  "updated": "2026-12-16",
   "policy": "free-functional-tier",
   "applications": [
     {
@@ -1039,6 +1039,25 @@
       "licenseRepository": "https://github.com/mixxxdj/mixxx"
     },
     {
+      "id": "mpc-hc",
+      "name": "MPC-HC",
+      "path": "subpags/software/apps/mpc-hc.html",
+      "status": "verified",
+      "lastVerified": "2026-12-16",
+      "sources": [
+        "https://github.com/clsid2/mpc-hc",
+        "https://github.com/clsid2/mpc-hc/blob/develop/Readme.md",
+        "https://github.com/clsid2/mpc-hc/blob/develop/COPYING.txt",
+        "https://github.com/clsid2/mpc-hc/releases"
+      ],
+      "note": "La ficha se refiere a la continuación mantenida por clsid2, no al repositorio histórico original. El proyecto declara GPLv3; integra componentes como LAV Filters y MediaInfo, cuyas licencias y ciclos de actualización son independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/clsid2/mpc-hc"
+    },
+    {
       "id": "msi-afterburner",
       "name": "MSI Afterburner",
       "path": "subpags/software/apps/msi-afterburner.html",
@@ -1377,6 +1396,25 @@
       "pricingModel": "free",
       "licenseSpdx": "GPL-3.0-only",
       "licenseRepository": "https://github.com/QL-Win/QuickLook"
+    },
+    {
+      "id": "qview",
+      "name": "qView",
+      "path": "subpags/software/apps/qview.html",
+      "status": "verified",
+      "lastVerified": "2026-12-16",
+      "sources": [
+        "https://interversehq.com/qview/",
+        "https://interversehq.com/qview/download/",
+        "https://github.com/jurplel/qView",
+        "https://github.com/jurplel/qView/blob/main/LICENSE"
+      ],
+      "note": "Visor de imágenes minimalista y multiplataforma. El repositorio oficial y los metadatos AppStream del proyecto identifican GPL-3.0-or-later. Las compilaciones y paquetes de cada plataforma pueden incorporar dependencias con licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/jurplel/qView"
     },
     {
       "id": "rainmeter",
@@ -1875,6 +1913,24 @@
       "licenseType": "proprietary",
       "pricingModel": "free",
       "licenseSource": "https://code.visualstudio.com/license"
+    },
+    {
+      "id": "vivaldi",
+      "name": "Vivaldi",
+      "path": "subpags/software/apps/vivaldi.html",
+      "status": "verified",
+      "lastVerified": "2026-12-16",
+      "sources": [
+        "https://vivaldi.com/",
+        "https://vivaldi.com/es/download/",
+        "https://help.vivaldi.com/desktop/privacy/is-vivaldi-open-source/",
+        "https://vivaldi.com/privacy/vivaldi-end-user-license-agreement/"
+      ],
+      "note": "Navegador gratuito de licencia propietaria. Vivaldi publica el código de Chromium y parte de sus cambios y componentes bajo licencias abiertas, pero la interfaz propia permanece cerrada y el navegador completo no se distribuye bajo una licencia open source unificada.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseSource": "https://vivaldi.com/privacy/vivaldi-end-user-license-agreement/"
     },
     {
       "id": "vlc",
