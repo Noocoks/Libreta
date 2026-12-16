@@ -1045,7 +1045,7 @@
       "status": "verified",
       "lastVerified": "2026-12-16",
       "sources": [
-        "https://mpchc.org/",
+        "https://mpc-hc.org/",
         "https://github.com/clsid2/mpc-hc",
         "https://github.com/clsid2/mpc-hc/releases",
         "https://github.com/clsid2/mpc-hc/blob/develop/COPYING.txt"
