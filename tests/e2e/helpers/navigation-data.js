@@ -14,6 +14,10 @@ const trees = {
 const glossary = readJson("res/json/glossary.json");
 const applicationAudit = readJson("res/json/application-audit.json");
 
+function cleanRoute(route) {
+    return String(route || "").replace(/\/index\.html$/, "/");
+}
+
 function flatten(nodes, parents = []) {
     return (nodes || []).flatMap(node => {
         const chain = parents.concat(node);
@@ -56,5 +60,6 @@ module.exports = {
     applicationAudit,
     flatten,
     findNodePath,
-    breadcrumbNodes
+    breadcrumbNodes,
+    cleanRoute
 };
