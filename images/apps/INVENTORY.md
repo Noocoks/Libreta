@@ -2,7 +2,7 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **110 aplicaciones**.
+Total registrado: **113 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
 | --- | --- |
@@ -61,6 +61,7 @@ Total registrado: **110 aplicaciones**.
 | LosslessCut | losslesscut |
 | Magpie | magpie |
 | Mixxx | mixxx |
+| MPC-HC | mpc-hc |
 | MSI Afterburner | msi-afterburner |
 | NeuralAgent | neuralagent |
 | Nilesoft Shell | nilesoft-shell |
@@ -79,6 +80,7 @@ Total registrado: **110 aplicaciones**.
 | Proton VPN | proton-vpn |
 | qBittorrent | qbittorrent |
 | QuickLook | quicklook |
+| qView | qview |
 | Rainmeter | rainmeter |
 | RAMMap | rammap |
 | Recuva | recuva |
@@ -105,6 +107,7 @@ Total registrado: **110 aplicaciones**.
 | Ventoy | ventoy |
 | VeraCrypt | veracrypt |
 | Visual Studio Code | visual-studio-code |
+| Vivaldi | vivaldi |
 | VLC | vlc |
 | VoiceMeeter | voicemeeter |
 | VSCodium | vscodium |
