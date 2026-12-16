@@ -119,10 +119,10 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-    # Imagen oficial con WebKit y sus dependencias nativas ya instaladas.
-    # Así se evita apt-get y la descarga de bibliotecas en cada ejecución.
+    # Keep the browser image version aligned with the Playwright npm package.
+    # This image includes the matching WebKit build and native dependencies.
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
       options: --ipc=host
     steps:
       - name: Checkout repository
