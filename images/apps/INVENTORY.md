@@ -60,8 +60,8 @@ Total registrado: **113 aplicaciones**.
 | LocalSend | localsend |
 | LosslessCut | losslesscut |
 | Magpie | magpie |
-| MPC-HC | mpc-hc |
 | Mixxx | mixxx |
+| MPC-HC | mpc-hc |
 | MSI Afterburner | msi-afterburner |
 | NeuralAgent | neuralagent |
 | Nilesoft Shell | nilesoft-shell |
