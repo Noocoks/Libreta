@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const { expectTreeReady } = require("../helpers/tree");
-const { trees, flatten } = require("../helpers/navigation-data");
+const { trees, flatten, cleanRoute } = require("../helpers/navigation-data");
 
 async function selectFacet(page, id) {
     await page.locator("#facet-trigger").click();
@@ -65,7 +65,7 @@ test.describe("Controles del árbol", () => {
         await expect(catalogLink).toHaveText(catalogNode.name);
         await catalogLink.click();
 
-        await expect(page).toHaveURL(url => url.hash === "#" + catalogNode.path);
+        await expect(page).toHaveURL(url => url.hash === "#" + cleanRoute(catalogNode.path));
         const content = page.frameLocator("#page_frame");
         await expect(content.locator(".library-category")).toHaveCount(
             trees.library.sections[0].children.find(node => node.cat === "apps").children.length
