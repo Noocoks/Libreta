@@ -98,7 +98,7 @@ test.describe("Carga y transiciones de documentos", () => {
         await expect(content.locator("h1").first()).toHaveText("Ataques de fuerza bruta");
         await expect(page.locator(".page-panel")).toHaveClass(/is-entering/);
         await expect(page.locator(".page-panel")).not.toHaveClass(/is-loading|is-error/);
-        await expect(page).toHaveURL(/#subpags\\/ciberseguridad\\/adfb\\/$/);
+        await expect(page).toHaveURL(/#subpags\/ciberseguridad\/adfb\/$/);
     });
 
     test("muestra un error recuperable si la página no anuncia que está lista", async ({ page }) => {
