@@ -4,7 +4,7 @@ Los recursos se almacenan localmente para evitar dependencias de CDNs, evitar pe
 
 ## Simple Icons
 
-La mayoría de los glifos vectoriales de marca proceden de [Simple Icons](https://github.com/simple-icons/simple-icons), distribuido bajo **CC0 1.0**. Se usan sin alterar su geometría. En esta ampliación se incorporan Files, Rainmeter, LibreWolf, ShareX, DaVinci Resolve, VLC, DeepL, Apache NetBeans, Notepad++ y NVIDIA (marca del fabricante para identificar NVIDIA Profile Inspector).
+La mayoría de los glifos vectoriales de marca proceden de [Simple Icons](https://github.com/simple-icons/simple-icons), distribuido bajo **CC0 1.0**. Se usan sin alterar su geometría. En esta ampliación se incorporan Files, Rainmeter, LibreWolf, ShareX, DaVinci Resolve, VLC, DeepL, Apache NetBeans, Notepad++, NVIDIA (marca del fabricante para identificar NVIDIA Profile Inspector) y Vivaldi.
 
 ## Recursos oficiales de los proyectos
 
@@ -12,6 +12,8 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 
 | Archivo | Procedencia |
 | --- | --- |
+| `qview.svg` | [qView — icono vectorial oficial](https://github.com/jurplel/qView/blob/main/dist/linux/hicolor/scalable/apps/com.interversehq.qView.svg) |
+| `mpc-hc.svg` | [MPC-HC — icono oficial de cabecera del proyecto, conservado como PNG embebido](https://github.com/clsid2/mpc-hc/blob/develop/src/mpc-hc/res/web/img/headericon.png) |
 | `mixxx.svg` | [Mixxx](https://github.com/mixxxdj/mixxx/blob/main/res/images/icons/scalable/apps/mixxx.svg) |
 | `kdeconnect.svg` | [KDE Connect](https://invent.kde.org/network/kdeconnect-kde/-/blob/master/icons/app/sc-apps-kdeconnect.svg) |
 | `windhawk.svg` | [Windhawk](https://github.com/ramensoftware/windhawk/blob/main/src/windhawk-core/ui/icons/main-icon-no-background.svg) |
@@ -104,12 +106,6 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 | `heretic.png` | [Heretic — logotipo oficial publicado en el sitio del proyecto](https://github.com/p-e-w/heretic-website/blob/master/public/logo.png) |
 | `veracrypt.svg` | [VeraCrypt — icono oficial del repositorio](https://github.com/veracrypt/VeraCrypt/blob/master/src/Resources/Icons/VeraCrypt.svg) |
 
-## Recursos añadidos en diciembre de 2026
-
-| `qview.svg` | [qView — icono oficial del repositorio](https://github.com/jurplel/qView/blob/main/dist/linux/hicolor/scalable/apps/com.interversehq.qView.svg) |
-| `mpc-hc.svg` | [MPC-HC — icono oficial del repositorio](https://github.com/clsid2/mpc-hc/blob/develop/src/mpc-hc/res/icon.ico); el fotograma PNG de 256 × 256 del ICO original se conserva embebido en un contenedor SVG local para mantener la carga uniforme. |
-| `vivaldi.svg` | [Simple Icons — Vivaldi](https://github.com/simple-icons/simple-icons/blob/develop/icons/vivaldi.svg), glifo de marca distribuido bajo CC0 1.0; la marca registrada pertenece a Vivaldi Technologies. |
-
 ## Criterios de mantenimiento
 
 - No redibujar ni deformar las marcas.
@@ -119,3 +115,6 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 - Los SVG se validan para rechazar scripts, elementos activos y referencias externas. PNG, ICO y GIF se validan por firma y tamaño.
 
 | `portmaster.svg` | [Safing Portmaster](https://github.com/safing/portmaster/blob/development/assets/data/icons/pm_light_contrast.svg) |
+
+
+El icono `vivaldi.svg` procede de [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/vivaldi.svg), distribuido bajo CC0 1.0. Reproduce el identificador gráfico de la marca; no implica que el navegador sea software libre ni que Libreta adquiera derechos sobre la marca Vivaldi.
