@@ -333,16 +333,6 @@
                     "software",
                     "archivos-compresion-y-gestion-documental"
                   ]
-                },
-                {
-                  "name": "qView",
-                  "cat": "qview",
-                  "path": "subpags/software/apps/qview.html",
-                  "tags": [
-                    "software",
-                    "archivos-compresion-y-gestion-documental",
-                    "visor de imágenes"
-                  ]
                 }
               ]
             },
@@ -526,8 +516,10 @@
                   "path": "subpags/software/apps/vivaldi.html",
                   "tags": [
                     "software",
-                    "navegacion-privacidad-y-credenciales",
-                    "navegador"
+                    "navegador",
+                    "chromium",
+                    "pestañas",
+                    "privacidad"
                   ]
                 }
               ]
@@ -740,6 +732,18 @@
                     "3D",
                     "ingeniería"
                   ]
+                },
+                {
+                  "name": "qView",
+                  "cat": "qview",
+                  "path": "subpags/software/apps/qview.html",
+                  "tags": [
+                    "software",
+                    "imágenes",
+                    "visor",
+                    "fotografía",
+                    "multiplataforma"
+                  ]
                 }
               ]
             },
@@ -805,8 +809,10 @@
                   "path": "subpags/software/apps/mpc-hc.html",
                   "tags": [
                     "software",
-                    "video-edicion-y-posproduccion",
-                    "reproductor multimedia"
+                    "vídeo",
+                    "audio",
+                    "reproductor",
+                    "subtítulos"
                   ]
                 }
               ]
