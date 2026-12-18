@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "policy": "free-functional-tier",
   "applications": [
     {
@@ -728,6 +728,24 @@
       "pricingModel": "free",
       "licenseSource": "https://gitlab.com/inkscape/inkscape/-/blob/master/COPYING",
       "licenseSpdx": "GPL-3.0-or-later"
+    },
+    {
+      "id": "irfanview",
+      "name": "IrfanView",
+      "path": "subpags/software/apps/irfanview.html",
+      "status": "verified",
+      "lastVerified": "2026-12-18",
+      "sources": [
+        "https://www.irfanview.com/",
+        "https://www.irfanview.com/main_download_engl.htm",
+        "https://www.irfanview.com/eula.htm",
+        "https://www.irfanview.com/faq.htm"
+      ],
+      "note": "Freeware para uso privado no comercial y educativo; el uso empresarial o comercial requiere adquirir una licencia. Es software propietario y no se le asigna SPDX de código abierto.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseSource": "https://www.irfanview.com/eula.htm"
     },
     {
       "id": "java-jdk",
@@ -1662,6 +1680,27 @@
       "licenseType": "proprietary",
       "pricingModel": "free",
       "licenseSource": "https://store.steampowered.com/subscriber_agreement/"
+    },
+    {
+      "id": "sumatrapdf",
+      "name": "SumatraPDF",
+      "path": "subpags/software/apps/sumatrapdf.html",
+      "status": "verified",
+      "lastVerified": "2026-12-18",
+      "sources": [
+        "https://www.sumatrapdfreader.org/free-pdf-reader",
+        "https://www.sumatrapdfreader.org/manual",
+        "https://www.sumatrapdfreader.org/docs/Supported-document-formats",
+        "https://github.com/sumatrapdfreader/sumatrapdf",
+        "https://github.com/sumatrapdfreader/sumatrapdf/blob/master/COPYING",
+        "https://github.com/sumatrapdfreader/sumatrapdf/blob/master/AUTHORS"
+      ],
+      "note": "El código principal se distribuye bajo GPL-3.0; src/base y src/mui incluyen componentes BSD y AUTHORS advierte de condiciones AGPLv3 derivadas de MuPDF. GPL-3.0-only identifica la licencia principal, no sustituye la revisión de las licencias de cada componente y dependencia.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/sumatrapdfreader/sumatrapdf"
     },
     {
       "id": "sunshine",

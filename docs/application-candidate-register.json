@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "scoreScale": {
     "minimum": 0,
     "maximum": 5
@@ -481,7 +481,7 @@
       "category": "Diseño, ilustración y creación visual",
       "purpose": "Visor y conversor de imágenes con procesamiento por lotes.",
       "officialSource": "https://www.irfanview.com/",
-      "status": "pending-research",
+      "status": "already-in-catalog",
       "scores": {
         "utility": null,
         "maintenance": null,
@@ -489,11 +489,12 @@
         "freeTier": null,
         "distinctiveness": null
       },
-      "reviewedAt": null,
-      "reviewNotes": "",
-      "decisionReason": "",
+      "reviewedAt": "2026-12-18",
+      "reviewNotes": "Visor y conversor de Windows con procesamiento por lotes y soporte amplio de formatos; la ficha distingue el uso personal/educativo gratuito del uso comercial de pago.",
+      "decisionReason": "Ficha publicada y licencia contrastada con la EULA oficial.",
       "overlapGroup": "image-viewers",
-      "overlapNotes": "Comparar con ImageGlass y XnView MP; justificar funciones de conversión por lotes y extensiones."
+      "overlapNotes": "Comparar con ImageGlass y XnView MP; justificar funciones de conversión por lotes y extensiones.",
+      "matchedInventorySlug": "irfanview"
     },
     {
       "id": "xnview-mp",
@@ -802,7 +803,7 @@
       "category": "Documentos y PDF",
       "purpose": "Lector ligero de PDF y otros formatos de documentos y libros.",
       "officialSource": "https://www.sumatrapdfreader.org/free-pdf-reader",
-      "status": "pending-research",
+      "status": "already-in-catalog",
       "scores": {
         "utility": null,
         "maintenance": null,
@@ -810,14 +811,15 @@
         "freeTier": null,
         "distinctiveness": null
       },
-      "reviewedAt": null,
-      "reviewNotes": "",
-      "decisionReason": "",
+      "reviewedAt": "2026-12-18",
+      "reviewNotes": "Lector ligero y local de múltiples formatos; se diferencia de PDFgear al priorizar lectura y rapidez frente a edición y conversión.",
+      "decisionReason": "Ficha publicada; licencia principal GPL-3.0 y excepciones de componentes documentadas desde el repositorio oficial.",
       "overlapGroup": "pdf-reading",
       "overlapNotes": "Comparar con PDFgear ya catalogado; destacar ligereza y lectura frente a edición.",
       "relatedCatalogSlugs": [
         "pdfgear"
-      ]
+      ],
+      "matchedInventorySlug": "sumatrapdf"
     },
     {
       "id": "calibre",
