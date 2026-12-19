@@ -757,6 +757,20 @@
                     "fotografía",
                     "diseño-ilustracion-y-creacion-visual"
                   ]
+                },
+                {
+                  "name": "Sculta",
+                  "cat": "sculta",
+                  "path": "subpags/software/apps/sculta.html",
+                  "tags": [
+                    "software",
+                    "3D",
+                    "CAD",
+                    "modelado",
+                    "Rust",
+                    "agentes de IA",
+                    "diseño-ilustracion-y-creacion-visual"
+                  ]
                 }
               ]
             },
