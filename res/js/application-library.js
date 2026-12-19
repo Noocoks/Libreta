@@ -362,6 +362,7 @@
 "use strict";
 var cards = Array.prototype.slice.call(document.querySelectorAll("[data-app-card]"));
 var icons={
+"sculta":"sculta",
 "irfanview":"irfanview","sumatrapdf":"sumatrapdf",
 "mpc-hc":"mpc-hc","qview":"qview","vivaldi":"vivaldi",
 "crapfixer":"crapfixer","heretic":"heretic","veracrypt":"veracrypt",
