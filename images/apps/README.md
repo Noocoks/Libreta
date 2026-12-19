@@ -118,3 +118,12 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 
 
 El icono `vivaldi.svg` procede de [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/vivaldi.svg), distribuido bajo CC0 1.0. Reproduce el identificador gráfico de la marca; no implica que el navegador sea software libre ni que Libreta adquiera derechos sobre la marca Vivaldi.
+
+
+## Marcas y recursos gráficos con atribución
+
+- `irfanview.png`: icono original de IrfanView atribuido a Irfan Skiljan. Wikimedia Commons documenta el origen en el sitio oficial, la autorización archivada por VRT y la licencia CC BY-SA 4.0: [IrfanView Logo2.png](https://commons.wikimedia.org/wiki/File:IrfanView_Logo2.png).
+- `sumatrapdf.png`: logotipo de aplicación publicado en el [repositorio oficial de SumatraPDF](https://github.com/sumatrapdfreader/sumatrapdf/blob/master/src/gfx/appx/SumatraLogo310x310.png). La atribución de los iconos de Windows se documenta en [AUTHORS](https://github.com/sumatrapdfreader/sumatrapdf/blob/master/AUTHORS).
+
+
+- `sculta.svg`: vectorización tipográfica del wordmark «SCULTA» y del bloque verde que aparecen en la esquina superior izquierda de la imagen `assets/readme_hero.png` del [README oficial](https://github.com/wrong-nebula/sculta/blob/main/README.md). El repositorio no publica un SVG o icono independiente; el recurso local reproduce únicamente esa marca denominativa, sin reutilizar la captura completa.

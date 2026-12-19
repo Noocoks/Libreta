@@ -2,7 +2,7 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **113 aplicaciones**.
+Total registrado: **116 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
 | --- | --- |
@@ -45,6 +45,7 @@ Total registrado: **113 aplicaciones**.
 | Heretic | heretic |
 | Heroic Games Launcher | heroic-games-launcher |
 | Inkscape | inkscape |
+| IrfanView | irfanview |
 | Java (JDK) | java-jdk |
 | JDownloader | jdownloader |
 | Joplin | joplin |
@@ -90,10 +91,12 @@ Total registrado: **113 aplicaciones**.
 | RustDesk | rustdesk |
 | scrcpy | scrcpy |
 | ScreenToGif | screentogif |
+| Sculta | sculta |
 | Seelen UI | seelen-ui |
 | ShareX | sharex |
 | Spicetify | spicetify |
 | Steam | steam |
+| SumatraPDF | sumatrapdf |
 | Sunshine | sunshine |
 | Syncthing | syncthing |
 | System Informer | system-informer |

@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { expectTreeReady } = require("../helpers/tree");
 const { applicationAudit, applicationCategories } = require("../helpers/application-catalog-data");
-const { trees, glossary, flatten } = require("../helpers/navigation-data");
+const { trees, glossary, flatten, cleanRoute } = require("../helpers/navigation-data");
 const licenseStatusCount = value => applicationAudit.applications.filter(record => record.licenseStatus === value).length;
 const projectRoot = path.resolve(__dirname, "../../..");
 const detailHref = record => "./" + record.path.split("/").pop();
@@ -73,7 +73,7 @@ async function chooseFacet(page, facetId) {
 
     if (facetId === "library" || facetId === "modding") {
         const destination = trees[facetId].sections[0];
-        await expect(page).toHaveURL(url => url.hash === "#" + destination.path);
+        await expect(page).toHaveURL(url => url.hash === "#" + cleanRoute(destination.path));
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText(destination.name);
         // El H1 aparece antes de que termine el handshake de navegación del iframe.
         // Espera al estado real de página lista antes de volver a interactuar con el panel:
@@ -95,7 +95,7 @@ async function openApplicationCatalog(page) {
         .find(node => node.cat === "apps");
     if (!catalogNode) throw new Error("El árbol de Biblioteca no declara el nodo de catálogo.");
 
-    await expect(page).toHaveURL(url => url.hash === "#" + libraryRoot.path);
+    await expect(page).toHaveURL(url => url.hash === "#" + cleanRoute(libraryRoot.path));
     const root = page.locator("#library_tree_root");
     const rootNode = root.locator(":scope > li").first();
     const toggle = rootNode.locator(":scope > button[aria-expanded]");
@@ -105,7 +105,7 @@ async function openApplicationCatalog(page) {
     await expect(catalogLink).toBeVisible();
     await catalogLink.click();
 
-    await expect(page).toHaveURL(url => url.hash === "#" + catalogNode.path);
+    await expect(page).toHaveURL(url => url.hash === "#" + cleanRoute(catalogNode.path));
     const library = page.frameLocator("#page_frame");
     await expect(library.locator(".library-filter-grid")).toHaveCount(1);
 }

@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
         await route.fulfill({ response });
     });
 
-    await page.route("**/subpags/**/*.html", async (route) => {
+    await page.route("**/subpags/**", async (route) => {
         await fulfillDocumentForLocalTest(route);
     });
 });
@@ -44,10 +44,10 @@ test.describe("Carga y transiciones de documentos", () => {
         await expect(panel).toHaveClass(/is-loading|is-entering/);
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toBeVisible();
         await expect.poll(() => page.frames().some((frame) =>
-            frame.url().includes("/subpags/ciberseguridad/index.html")
+            frame.url().includes("/subpags/ciberseguridad/")
         )).toBe(true);
         const documentFrame = page.frames().find((frame) =>
-            frame.url().includes("/subpags/ciberseguridad/index.html")
+            frame.url().includes("/subpags/ciberseguridad/")
         );
         expect(documentFrame).toBeTruthy();
         const loadedResources = await documentFrame.evaluate(() => ({
@@ -69,7 +69,7 @@ test.describe("Carga y transiciones de documentos", () => {
         await expectTreeReady(page);
         let releaseResponse;
         const responseGate = new Promise((resolve) => { releaseResponse = resolve; });
-        await page.route("**/subpags/ciberseguridad/index.html", async (route) => {
+        await page.route("**/subpags/ciberseguridad/**", async (route) => {
             const response = await route.fetch();
             await responseGate;
             await fulfillDocumentForLocalTest(route, response);
@@ -98,13 +98,13 @@ test.describe("Carga y transiciones de documentos", () => {
         await expect(content.locator("h1").first()).toHaveText("Ataques de fuerza bruta");
         await expect(page.locator(".page-panel")).toHaveClass(/is-entering/);
         await expect(page.locator(".page-panel")).not.toHaveClass(/is-loading|is-error/);
-        await expect(page).toHaveURL(/#subpags\/ciberseguridad\/adfb\/index\.html$/);
+        await expect(page).toHaveURL(/#subpags\/ciberseguridad\/adfb\/$/);
     });
 
     test("muestra un error recuperable si la página no anuncia que está lista", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await page.route("**/subpags/ciberseguridad/index.html", (route) => route.abort());
+        await page.route("**/subpags/ciberseguridad/**", (route) => route.abort());
         await page.evaluate(() => { window.NAVIGATION_LOAD_TIMEOUT = 250; });
         await page.evaluate(() => window.navigate("subpags/ciberseguridad/index.html", true));
 
@@ -119,7 +119,7 @@ test.describe("Carga y transiciones de documentos", () => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
         let fail = true;
-        await page.route("**/subpags/ciberseguridad/index.html", async (route) => {
+        await page.route("**/subpags/ciberseguridad/**", async (route) => {
             if (fail) {
                 await route.abort();
                 return;
@@ -159,7 +159,7 @@ test.describe("Carga y transiciones de documentos", () => {
         await page.setViewportSize({ width: 390, height: 844 });
         await page.goto("wiki.html");
         await expectTreeReady(page);
-        await page.route("**/subpags/ciberseguridad/index.html", (route) => route.abort());
+        await page.route("**/subpags/ciberseguridad/**", (route) => route.abort());
         await page.evaluate(() => { window.NAVIGATION_LOAD_TIMEOUT = 250; });
         await page.evaluate(() => window.navigate("subpags/ciberseguridad/index.html", true));
         await expect(page.getByRole("alert")).toBeVisible({ timeout: 3000 });

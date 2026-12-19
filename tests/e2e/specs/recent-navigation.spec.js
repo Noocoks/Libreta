@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const { expectTreeReady } = require("../helpers/tree");
-const { trees, flatten } = require("../helpers/navigation-data");
+const { trees, flatten, cleanRoute } = require("../helpers/navigation-data");
 
 const [firstSection, secondSection] = trees.index.sections;
 if (!firstSection || !secondSection) throw new Error("El árbol principal necesita al menos dos secciones.");
@@ -72,22 +72,22 @@ test.describe("Historial y navegación inteligente", () => {
     test("atrás y adelante sincronizan el iframe con la ruta del navegador", async ({ page }) => {
         await openWiki(page);
         await navigateRootSection(page, firstSection);
-        await expect(page).toHaveURL(url => url.hash === "#" + firstSection.path);
+        await expect(page).toHaveURL(url => url.hash === "#" + cleanRoute(firstSection.path));
         const firstPath = await page.evaluate(() => window.history.state && window.history.state.libretaPath);
         expect(firstPath).toBe(firstSection.path);
 
         await navigateRootSection(page, secondSection);
-        await expect(page).toHaveURL(url => url.hash === "#" + secondSection.path);
+        await expect(page).toHaveURL(url => url.hash === "#" + cleanRoute(secondSection.path));
         const secondPath = await page.evaluate(() => window.history.state && window.history.state.libretaPath);
         expect(secondPath).toBe(secondSection.path);
         expect(secondPath).not.toBe(firstPath);
 
         await page.evaluate(() => window.history.back());
-        await expect(page).toHaveURL(url => url.hash === "#" + firstSection.path);
+        await expect(page).toHaveURL(url => url.hash === "#" + cleanRoute(firstSection.path));
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText(firstSection.name);
 
         await page.evaluate(() => window.history.forward());
-        await expect(page).toHaveURL(url => url.hash === "#" + secondSection.path);
+        await expect(page).toHaveURL(url => url.hash === "#" + cleanRoute(secondSection.path));
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toHaveText(secondSection.name);
     });
 
@@ -164,6 +164,9 @@ test.describe("Historial y navegación inteligente", () => {
         expect(await page.locator("#page_frame").getAttribute("src")).toBe(initialFrameSrc);
         const canonical = await page.evaluate(path => window.getAllowedPath(path), secondSection.path);
         expect(canonical).toBe(secondSection.path);
+        const cleanPath = cleanRoute(secondSection.path);
+        const cleanCanonical = await page.evaluate(path => window.getAllowedPath(path), cleanPath);
+        expect(cleanCanonical).toBe(secondSection.path);
     });
 
     test("un fragmento externo manipulado no carga contenido en el iframe", async ({ page }) => {

@@ -9,6 +9,11 @@ function getIframe() {
     return document.getElementById("page_frame");
 }
 
+/* La allowlist conserva rutas físicas, pero el navegador publica directorios. */
+function getPublicRoutePath(path) {
+    return typeof path === "string" ? path.replace(/\/index\.html$/i, "/") : path;
+}
+
 function getAllowedPath(file_path) {
 
     if (
@@ -74,6 +79,12 @@ function getAllowedPath(file_path) {
     }
 
     /*
+     * Las rutas públicas terminadas en / representan el index.html del
+     * directorio. La allowlist sigue devolviendo la ruta física registrada.
+     */
+    var routeCandidate = relativePath.endsWith("/") ? relativePath + "index.html" : relativePath;
+
+    /*
      * Devuelve la ruta canónica almacenada en el árbol, nunca la cadena
      * proporcionada por la URL. La comparación exacta aplica la allowlist:
      * el valor que llega al sink de navegación procede de tree.json.
@@ -102,7 +113,7 @@ function getAllowedPath(file_path) {
 
     var canonicalTreePath = null;
     if (treeData && Array.isArray(treeData.sections)) {
-        canonicalTreePath = findCanonicalTreePath(treeData.sections, relativePath);
+        canonicalTreePath = findCanonicalTreePath(treeData.sections, routeCandidate);
         if (canonicalTreePath !== null) return canonicalTreePath;
     }
 
@@ -115,12 +126,12 @@ function getAllowedPath(file_path) {
     for (var datasetIndex = 0; datasetIndex < datasetKeys.length; datasetIndex++) {
         var dataset = treeDatasets && treeDatasets[datasetKeys[datasetIndex]];
         if (!dataset || !Array.isArray(dataset.sections)) continue;
-        canonicalTreePath = findCanonicalTreePath(dataset.sections, relativePath);
+        canonicalTreePath = findCanonicalTreePath(dataset.sections, routeCandidate);
         if (canonicalTreePath !== null) return canonicalTreePath;
     }
 
     /* Los artículos del diccionario se derivan de glossary.json validado. */
-    return glossaryArticlePaths.indexOf(relativePath) !== -1 ? relativePath : null;
+    return glossaryArticlePaths.indexOf(routeCandidate) !== -1 ? routeCandidate : null;
 }
 
 var navigationLoadTimer = null;
@@ -252,7 +263,7 @@ window.addEventListener("message", function (event) {
 
     var expectedPath;
     try {
-        expectedPath = new URL(activeNavigationPath, window.location.href).pathname;
+        expectedPath = new URL(getPublicRoutePath(activeNavigationPath), window.location.href).pathname;
     } catch (error) {
         return;
     }
@@ -296,7 +307,8 @@ function navigate(file_path, push = true) {
         setPagePanelState("error");
     }, NAVIGATION_LOAD_TIMEOUT);
 
-    var targetUrl = new URL(allowedPath, window.location.href).href;
+    var publicPath = getPublicRoutePath(allowedPath);
+    var targetUrl = new URL(publicPath, window.location.href).href;
     if (iframe.hasAttribute("src") && iframe.contentWindow) {
         try {
             iframe.contentWindow.location.replace(targetUrl);
@@ -309,7 +321,7 @@ function navigate(file_path, push = true) {
 
     if (push) {
         var nextUrl = new URL(window.location.href);
-        nextUrl.hash = allowedPath;
+        nextUrl.hash = publicPath;
         if (nextUrl.href !== window.location.href) {
             window.history.pushState({ libretaPath: allowedPath }, "", nextUrl.href);
         }
@@ -402,6 +414,13 @@ function syncNavigationFromLocation() {
         // local permitida para evitar dejar el panel vacío tras rechazarlo.
         navigate(HOME_PATH, false);
         return;
+    }
+
+    var publicPath = getPublicRoutePath(canonicalPath);
+    if (path !== publicPath) {
+        var normalizedUrl = new URL(window.location.href);
+        normalizedUrl.hash = publicPath;
+        window.history.replaceState(window.history.state, "", normalizedUrl.href);
     }
 
     if (canonicalPath !== activeNavigationPath && !navigate(canonicalPath, false)) {
