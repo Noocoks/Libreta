@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "policy": "free-functional-tier",
   "applications": [
     {
@@ -1603,6 +1603,26 @@
       "pricingModel": "free",
       "licenseSpdx": "MS-PL",
       "licenseRepository": "https://github.com/NickeManarin/ScreenToGif"
+    },
+    {
+      "id": "sculta",
+      "name": "Sculta",
+      "path": "subpags/software/apps/sculta.html",
+      "status": "verified",
+      "lastVerified": "2026-12-19",
+      "sources": [
+        "https://github.com/wrong-nebula/sculta",
+        "https://github.com/wrong-nebula/sculta/blob/main/README.md",
+        "https://github.com/wrong-nebula/sculta/blob/main/LICENSE",
+        "https://github.com/wrong-nebula/sculta/releases",
+        "https://github.com/wrong-nebula/sculta/tree/main/docs"
+      ],
+      "note": "Motor de modelado 3D headless para agentes de IA. La licencia GPL-3.0-or-later está declarada en el README y LICENSE oficiales. No se ha localizado un icono independiente en el repositorio; el README incorpora el wordmark dentro de su imagen de presentación.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/wrong-nebula/sculta"
     },
     {
       "id": "seelen-ui",
