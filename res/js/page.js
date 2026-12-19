@@ -8,6 +8,48 @@ try {
     parentOrigin = null;
 }
 
+function getPublicRoutePath(path) {
+    return typeof path === "string" ? path.replace(/\/index\.html$/i, "/") : path;
+}
+
+function normalizeIndexLinks() {
+    document.querySelectorAll("a[href]").forEach(function (link) {
+        var href = link.getAttribute("href");
+        if (!href || href.trim().startsWith("#")) return;
+
+        var target;
+        try {
+            target = new URL(href, window.location.href);
+        } catch (error) {
+            return;
+        }
+
+        if (target.origin !== window.location.origin || !/\/index\.html$/i.test(target.pathname)) return;
+
+        var separatorIndex = href.search(/[?#]/);
+        var pathPart = separatorIndex === -1 ? href : href.slice(0, separatorIndex);
+        var suffix = separatorIndex === -1 ? "" : href.slice(separatorIndex);
+        var cleanPath = pathPart.replace(/index\.html$/i, "");
+        if (!cleanPath) cleanPath = "./";
+        link.setAttribute("href", cleanPath + suffix);
+    });
+
+    /* También limpia las visitas directas que aún lleguen con /index.html. */
+    if (!embeddedInWiki) {
+        var currentUrl = new URL(window.location.href);
+        if (/\/index\.html$/i.test(currentUrl.pathname)) {
+            currentUrl.pathname = currentUrl.pathname.replace(/index\.html$/i, "");
+            window.history.replaceState(window.history.state, "", currentUrl.href);
+        }
+    }
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", normalizeIndexLinks, { once: true });
+} else {
+    normalizeIndexLinks();
+}
+
 function removeLocalBreadcrumbs() {
     document.querySelectorAll(".application-breadcrumb").forEach(function (item) { item.remove(); });
 }
@@ -81,7 +123,7 @@ function renderGlobalBreadcrumb(nodes, allowedPaths, basePath) {
                     if (pathIndex !== -1) window.parent.postMessage({ type: "navigate", pathIndex: pathIndex }, "*");
                 });
             } else {
-                link.href = new URL(normalizedPath, new URL(basePath, window.location.origin)).href;
+                link.href = new URL(getPublicRoutePath(normalizedPath), new URL(basePath, window.location.origin)).href;
             }
             breadcrumb.appendChild(link);
         } else {
@@ -112,6 +154,7 @@ function loadStandaloneBreadcrumb() {
     var basePath = stylesheetPath.slice(0, markerIndex);
     var currentPath = window.location.pathname.slice(basePath.length).replace(/^\/+/, "");
     if (!currentPath) return;
+    if (currentPath.endsWith("/")) currentPath += "index.html";
 
     var baseUrl = new URL(basePath, window.location.origin);
     var files = ["tree.json", "library-tree.json", "modding-tree.json", "glossary.json"];
@@ -235,7 +278,8 @@ document.addEventListener("click", function (e) {
         var relative = target.pathname.startsWith(basePath)
             ? decodeURIComponent(target.pathname.slice(basePath.length))
             : "";
-        allowedPath = window.allowedTreePaths.indexOf(relative) !== -1 ? relative : null;
+        var canonicalRelative = relative.endsWith("/") ? relative + "index.html" : relative;
+        allowedPath = window.allowedTreePaths.indexOf(canonicalRelative) !== -1 ? canonicalRelative : null;
     } catch (error) {
         return;
     }

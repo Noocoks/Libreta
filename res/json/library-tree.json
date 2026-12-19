@@ -744,6 +744,33 @@
                     "fotografía",
                     "multiplataforma"
                   ]
+                },
+                {
+                  "name": "IrfanView",
+                  "cat": "irfanview",
+                  "path": "subpags/software/apps/irfanview.html",
+                  "tags": [
+                    "software",
+                    "imágenes",
+                    "visor",
+                    "conversión",
+                    "fotografía",
+                    "diseño-ilustracion-y-creacion-visual"
+                  ]
+                },
+                {
+                  "name": "Sculta",
+                  "cat": "sculta",
+                  "path": "subpags/software/apps/sculta.html",
+                  "tags": [
+                    "software",
+                    "3D",
+                    "CAD",
+                    "modelado",
+                    "Rust",
+                    "agentes de IA",
+                    "diseño-ilustracion-y-creacion-visual"
+                  ]
                 }
               ]
             },
@@ -1251,6 +1278,19 @@
                   "path": "subpags/software/apps/pdfgear.html",
                   "tags": [
                     "software",
+                    "documentos-y-pdf"
+                  ]
+                },
+                {
+                  "name": "SumatraPDF",
+                  "cat": "sumatrapdf",
+                  "path": "subpags/software/apps/sumatrapdf.html",
+                  "tags": [
+                    "software",
+                    "pdf",
+                    "epub",
+                    "documentos",
+                    "lector",
                     "documentos-y-pdf"
                   ]
                 }
