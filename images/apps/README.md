@@ -126,4 +126,4 @@ El icono `vivaldi.svg` procede de [Simple Icons](https://github.com/simple-icons
 - `sumatrapdf.png`: logotipo de aplicación publicado en el [repositorio oficial de SumatraPDF](https://github.com/sumatrapdfreader/sumatrapdf/blob/master/src/gfx/appx/SumatraLogo310x310.png). La atribución de los iconos de Windows se documenta en [AUTHORS](https://github.com/sumatrapdfreader/sumatrapdf/blob/master/AUTHORS).
 
 
-- `sculta.svg`: pendiente de recurso gráfico independiente. El repositorio oficial no publica un icono separado; el wordmark «SCULTA» aparece integrado en `assets/readme_hero.png` del README. No se reutiliza la captura completa como icono ni se crea un sustituto no oficial.
+- `sculta.svg`: vectorización tipográfica del wordmark «SCULTA» y del bloque verde que aparecen en la esquina superior izquierda de la imagen `assets/readme_hero.png` del [README oficial](https://github.com/wrong-nebula/sculta/blob/main/README.md). El repositorio no publica un SVG o icono independiente; el recurso local reproduce únicamente esa marca denominativa, sin reutilizar la captura completa.
