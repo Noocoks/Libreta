@@ -95,7 +95,8 @@ Total registrado: **116 aplicaciones**.
 | ShareX | sharex |
 | Spicetify | spicetify |
 | Steam | steam |
-| Sculta | sculta |\n| SumatraPDF | sumatrapdf |
+| Sculta | sculta |
+| SumatraPDF | sumatrapdf |
 | Sunshine | sunshine |
 | Syncthing | syncthing |
 | System Informer | system-informer |
