@@ -238,18 +238,6 @@
             "correo",
             "suplantacion"
           ]
-        },
-        {
-          "name": "Herramientas de ciberseguridad",
-          "cat": "herramientas",
-          "path": "subpags/ciberseguridad/herramientas/index.html",
-          "tags": [
-            "ciberseguridad",
-            "análisis-de-redes",
-            "monitorización",
-            "forense",
-            "defensa"
-          ]
         }
       ],
       "tags": [
