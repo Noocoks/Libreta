@@ -91,11 +91,11 @@ Total registrado: **116 aplicaciones**.
 | RustDesk | rustdesk |
 | scrcpy | scrcpy |
 | ScreenToGif | screentogif |
+| Sculta | sculta |
 | Seelen UI | seelen-ui |
 | ShareX | sharex |
 | Spicetify | spicetify |
 | Steam | steam |
-| Sculta | sculta |
 | SumatraPDF | sumatrapdf |
 | Sunshine | sunshine |
 | Syncthing | syncthing |
