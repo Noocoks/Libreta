@@ -2,7 +2,7 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **180 aplicaciones**.
+Total registrado: **185 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
 | --- | --- |
@@ -28,6 +28,7 @@ Total registrado: **180 aplicaciones**.
 | CPU-Z | cpu-z |
 | CrapFixer | crapfixer |
 | CrystalDiskInfo | crystaldiskinfo |
+| CrystalDiskMark | crystaldiskmark |
 | CurseForge | curseforge |
 | darktable | darktable |
 | Dashy | dashy |
@@ -62,6 +63,7 @@ Total registrado: **180 aplicaciones**.
 | GIMP | gimp |
 | GitHub Desktop | github-desktop |
 | Glances | glances |
+| GPU-Z | gpu-z |
 | Grafana | grafana |
 | HandBrake | handbrake |
 | Heretic | heretic |
@@ -69,6 +71,7 @@ Total registrado: **180 aplicaciones**.
 | Homarr | homarr |
 | Homepage | homepage-dashboard |
 | HTTPie | httpie |
+| HWiNFO | hwinfo |
 | Immich | immich |
 | Inkscape | inkscape |
 | Insomnia | insomnia |
@@ -113,6 +116,7 @@ Total registrado: **180 aplicaciones**.
 | OBS Studio | obs-studio |
 | Obsidian | obsidian |
 | OCRmyPDF | ocrmypdf |
+| Open Hardware Monitor | open-hardware-monitor |
 | OpenRGB | openrgb |
 | OpenShot | openshot |
 | Paperless-ngx | paperless-ngx |
@@ -171,6 +175,7 @@ Total registrado: **180 aplicaciones**.
 | Vaultwarden | vaultwarden |
 | Ventoy | ventoy |
 | VeraCrypt | veracrypt |
+| Victoria | victoria |
 | Visual Studio Code | visual-studio-code |
 | Vivaldi | vivaldi |
 | VLC | vlc |
