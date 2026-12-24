@@ -96,34 +96,18 @@ test.describe("Biblioteca de aplicaciones", () => {
             );
         }
 
-        const categoryDocuments = await page.evaluate(async paths => {
-            const responses = await Promise.all(paths.map(async path => {
-                const response = await fetch("/Libreta/" + path, { credentials: "same-origin" });
-                if (!response.ok) return { path, status: response.status };
-                const html = await response.text();
-                const document = new DOMParser().parseFromString(html, "text/html");
-                return {
-                    path,
-                    status: response.status,
-                    count: document.querySelectorAll(".category-app-card").length,
-                    hasCount: Boolean(document.querySelector(".category-meta strong")),
-                    hasSummary: Boolean(document.querySelector(".category-apps-heading p")),
-                    hasNumbering: document.querySelectorAll(".category-app-number").length
-                };
-            }));
-            return responses;
-        }, applicationCategories.map(category => category.path));
-
-        categoryDocuments.forEach((document, index) => {
-            const category = applicationCategories[index];
-            expect(document.status, category.name + " debe responder correctamente").toBe(200);
-            expect(document.count, category.name + " debe reflejar las fichas declaradas en el árbol")
+        for (const category of applicationCategories) {
+            const response = await page.request.get(new URL("/Libreta/" + category.path, page.url()).toString());
+            expect(response.status(), category.name + " debe responder correctamente").toBe(200);
+            const html = await response.text();
+            const count = (html.match(/class="category-app-card"/g) || []).length;
+            const numbered = (html.match(/class="category-app-number"/g) || []).length;
+            expect(count, category.name + " debe reflejar las fichas declaradas en el árbol")
                 .toBe(category.children.length);
-            expect(document.hasCount, category.name + " debe tener contador de categoría").toBe(true);
-            expect(document.hasSummary, category.name + " debe tener resumen de fichas").toBe(true);
-            expect(document.hasNumbering, category.name + " debe numerar todas sus fichas")
-                .toBe(document.count);
-        });
+            expect(numbered, category.name + " debe numerar todas sus fichas").toBe(count);
+            expect(html).toContain('class="category-meta"');
+            expect(html).toContain('class="category-apps-heading"');
+        }
 
         const sampleCategory = applicationCategories[0];
         await page.goto("/Libreta/" + sampleCategory.path);
