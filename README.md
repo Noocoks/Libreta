@@ -45,6 +45,12 @@ Una base de conocimiento técnica, modular y en evolución continua. Libreta re�
 
 ---
 
+## Normas para agentes de IA
+
+Antes de analizar o modificar el repositorio, cualquier agente de IA debe leer íntegramente [AGENTS.md](AGENTS.md) y las instrucciones específicas de los directorios afectados. Ese documento establece el protocolo de trabajo, los límites de autorización, las reglas de seguridad, los criterios editoriales y las pruebas obligatorias.
+
+---
+
 ## 00 / ÍNDICE
 
 - [01 — Qué es Libreta](#01--qué-es-libreta)
