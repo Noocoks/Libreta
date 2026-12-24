@@ -68,11 +68,11 @@ test.describe("Biblioteca de aplicaciones", () => {
         const sampleCard = body.locator('.library-card-link[href="' + catalogHref(sample.path) + '"]')
             .locator("xpath=ancestor::article[1]");
         const normalizedQuery = sample.name.toLocaleLowerCase("es")
-            .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         const expectedMatches = await body.locator("[data-app-card]").evaluateAll((cards, query) =>
             cards.filter(card => {
                 const haystack = (card.getAttribute("data-search") || card.textContent || "")
-                    .toLocaleLowerCase("es").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+                    .toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
                 return haystack.includes(query);
             }).length,
             normalizedQuery
