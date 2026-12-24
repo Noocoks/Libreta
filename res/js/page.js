@@ -1454,11 +1454,14 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!category) return;
     var cards = Array.prototype.slice.call(category.querySelectorAll(".category-app-card"));
     var count = cards.length;
+    var isExtension = category.getAttribute("data-category-kind") === "extension";
     var metaCount = category.querySelector(".category-meta strong");
     if (metaCount) {
         metaCount.textContent = String(count);
         if (metaCount.nextSibling && metaCount.nextSibling.nodeType === 3) {
-            metaCount.nextSibling.nodeValue = count === 1 ? " aplicación catalogada" : " aplicaciones catalogadas";
+            metaCount.nextSibling.nodeValue = count === 1
+                ? (isExtension ? " extensión catalogada" : " aplicación catalogada")
+                : (isExtension ? " extensiones catalogadas" : " aplicaciones catalogadas");
         }
     }
     var summary = category.querySelector(".category-apps-heading p");
@@ -1468,6 +1471,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     cards.forEach(function (card, index) {
         var number = card.querySelector(".category-app-number");
-        if (number) number.textContent = "APLICACIÓN " + String(index + 1).padStart(2, "0");
+        if (number) number.textContent = (isExtension ? "EXTENSIÓN " : "APLICACIÓN ") + String(index + 1).padStart(2, "0");
     });
 });
