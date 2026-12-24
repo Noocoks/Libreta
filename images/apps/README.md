@@ -116,6 +116,11 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `stirling-pdf.svg` | [Stirling-PDF — favicon SVG oficial](https://github.com/Stirling-Tools/Stirling-PDF/blob/main/app/core/src/main/resources/static/favicon.svg) |
 | `ocrmypdf.svg` | [OCRmyPDF — logotipo SVG oficial](https://github.com/ocrmypdf/OCRmyPDF/blob/main/docs/images/logo.svg) |
 
+| `crystaldiskmark.svg` | [CrystalDiskMark — icono oficial del repositorio](https://github.com/hiyohiyo/CrystalDiskMark/blob/master/res/DiskMark.ico) · contenedor SVG con el icono original |
+| `open-hardware-monitor.svg` | [Open Hardware Monitor — icono oficial del repositorio](https://github.com/openhardwaremonitor/openhardwaremonitor/blob/master/Resources/icon.ico) · contenedor SVG con el icono original |
+
+**Logotipos pendientes de verificación local:** HWiNFO, GPU-Z y Victoria. No se han añadido sustitutos ni recursos de terceros no verificados como marca original.
+
 Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
 
 ## Iconos de aplicaciones de Papirus
