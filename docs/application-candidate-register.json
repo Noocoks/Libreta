@@ -2026,6 +2026,150 @@
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://codeberg.org/tenacityteam/tenacity. Documentación: https://codeberg.org/tenacityteam/tenacity. Fork de Audacity; desarrollo en Codeberg, GitHub es espejo de solo lectura.",
       "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+    },
+    {
+      "id": "zotero",
+      "name": "Zotero",
+      "category": "Investigación y organización del conocimiento",
+      "purpose": "Gestor bibliográfico y de investigación para recopilar fuentes, organizar referencias, anotar documentos y generar citas.",
+      "officialSource": "https://www.zotero.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: AGPL-3.0-only. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/zotero/zotero. Documentación: https://www.zotero.org/support/. Código fuente AGPLv3; almacenamiento remoto adicional de pago.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+    },
+    {
+      "id": "logseq",
+      "name": "Logseq",
+      "category": "Investigación y organización del conocimiento",
+      "purpose": "Herramienta local-first de notas enlazadas y organización del conocimiento basada en bloques, páginas y grafos.",
+      "officialSource": "https://www.logseq.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: AGPL-3.0-only. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/logseq/logseq. Documentación: https://docs.logseq.com/. Aplicación gratuita y local-first; sincronización oficial y servicios adicionales pueden ser opcionales y de pago.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+    },
+    {
+      "id": "drawio-desktop",
+      "name": "draw.io Desktop (diagrams.net)",
+      "category": "Documentación, diagramación y PDF",
+      "purpose": "Aplicación de escritorio para crear diagramas técnicos, flujos, redes, organigramas y esquemas sin depender del navegador.",
+      "officialSource": "https://www.diagrams.net/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/jgraph/drawio-desktop. Documentación: https://www.drawio.com/doc/. El empaquetado Desktop declara GPL-3.0; la aplicación web y sus componentes pueden tener condiciones distintas.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+    },
+    {
+      "id": "freeplane",
+      "name": "Freeplane",
+      "category": "Investigación y organización del conocimiento",
+      "purpose": "Aplicación libre de mapas mentales para organizar ideas, conocimiento, proyectos y relaciones entre conceptos.",
+      "officialSource": "https://www.freeplane.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/freeplane/freeplane. Documentación: https://docs.freeplane.org/. El repositorio oficial declara GPL-2.0. Aplicación multiplataforma escrita en Java.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+    },
+    {
+      "id": "element-desktop",
+      "name": "Element Desktop",
+      "category": "Comunicación y colaboración",
+      "purpose": "Cliente de escritorio para Matrix que permite mensajería cifrada, salas, espacios y colaboración federada.",
+      "officialSource": "https://element.io/en/download",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: multilicencia/open-core. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/element-hq/element-web. Documentación: https://web-docs.element.dev/. El repositorio histórico element-desktop fue archivado, pero la aplicación sigue disponible y el wrapper de escritorio se mantiene en el monorepo element-web. Multilicencia AGPLv3+/GPLv3+/comercial.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+    },
+    {
+      "id": "jitsi-meet",
+      "name": "Jitsi Meet",
+      "category": "Comunicación y colaboración",
+      "purpose": "Plataforma abierta de videoconferencia para reuniones desde navegador o despliegue autoalojado.",
+      "officialSource": "https://jitsi.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: Apache-2.0. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/jitsi/jitsi-meet. Documentación: https://jitsi.github.io/handbook/. Apache-2.0; la edición autoalojada es abierta y los servicios gestionados JaaS pueden tener coste.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+    },
+    {
+      "id": "stirling-pdf",
+      "name": "Stirling-PDF",
+      "category": "Documentación, diagramación y PDF",
+      "purpose": "Plataforma web y autoalojable para editar, convertir, combinar, dividir, firmar y procesar documentos PDF.",
+      "officialSource": "https://www.stirling.com/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 4,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: multilicencia/open-core. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/Stirling-Tools/Stirling-PDF. Documentación: https://docs.stirlingpdf.com/. Open-core: núcleo MIT y módulos seleccionados bajo Stirling PDF User License; self-hosted gratuito con planes Team/Enterprise.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+    },
+    {
+      "id": "ocrmypdf",
+      "name": "OCRmyPDF",
+      "category": "Documentación, diagramación y PDF",
+      "purpose": "Herramienta CLI que añade una capa de texto OCR a PDF escaneados para hacerlos buscables.",
+      "officialSource": "https://ocrmypdf.readthedocs.io/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MPL-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/ocrmypdf/OCRmyPDF. Documentación: https://ocrmypdf.readthedocs.io/. MPL-2.0 para el núcleo; componentes auxiliares y documentación pueden tener licencias distintas.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
     }
   ]
 }
