@@ -2548,14 +2548,16 @@
         "https://www.proxmox.com/en/products/proxmox-virtual-environment/overview",
         "https://git.proxmox.com/",
         "https://pve.proxmox.com/pve-docs/",
-        "https://www.proxmox.com/en/products/proxmox-virtual-environment/get-started"
+        "https://www.proxmox.com/en/products/proxmox-virtual-environment/get-started",
+        "https://www.proxmox.com/en/products/proxmox-virtual-environment/features"
       ],
       "note": "El código fuente se publica bajo AGPLv3. El uso básico es gratuito; soporte y repositorio Enterprise requieren suscripción.",
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "freemium",
-      "licenseSpdx": "AGPL-3.0",
-      "licenseRepository": "https://git.proxmox.com/"
+      "licenseSpdx": "AGPL-3.0-only",
+      "licenseRepository": null,
+      "licenseSource": "https://www.proxmox.com/en/products/proxmox-virtual-environment/features"
     },
     {
       "id": "casaos",
@@ -2592,7 +2594,7 @@
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
-      "licenseSpdx": "AGPL-3.0",
+      "licenseSpdx": "AGPL-3.0-only",
       "licenseRepository": "https://github.com/grafana/grafana"
     },
     {
@@ -2630,7 +2632,7 @@
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
-      "licenseSpdx": "GPL-2.0",
+      "licenseSpdx": "GPL-2.0-only",
       "licenseRepository": "https://github.com/jellyfin/jellyfin"
     },
     {
@@ -2649,7 +2651,7 @@
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
-      "licenseSpdx": "AGPL-3.0",
+      "licenseSpdx": "AGPL-3.0-only",
       "licenseRepository": "https://github.com/immich-app/immich"
     },
     {
@@ -2687,7 +2689,7 @@
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "freemium",
-      "licenseSpdx": "AGPL-3.0",
+      "licenseSpdx": "AGPL-3.0-or-later",
       "licenseRepository": "https://github.com/nextcloud/server"
     },
     {
@@ -2706,7 +2708,7 @@
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
-      "licenseSpdx": "AGPL-3.0",
+      "licenseSpdx": "AGPL-3.0-only",
       "licenseRepository": "https://github.com/dani-garcia/vaultwarden"
     },
     {
@@ -2725,7 +2727,7 @@
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
-      "licenseSpdx": "AGPL-3.0",
+      "licenseSpdx": "AGPL-3.0-only",
       "licenseRepository": "https://github.com/FreshRSS/FreshRSS"
     },
     {
@@ -3049,7 +3051,8 @@
       "licenseType": "open-source",
       "pricingModel": "free",
       "licenseSpdx": "GPL-2.0-or-later",
-      "licenseRepository": "https://invent.kde.org/graphics/digikam"
+      "licenseRepository": null,
+      "licenseSource": "https://invent.kde.org/graphics/digikam"
     },
     {
       "id": "scribus",
@@ -3258,7 +3261,8 @@
       "licenseType": "open-source",
       "pricingModel": "free",
       "licenseSpdx": "GPL-2.0-or-later",
-      "licenseRepository": "https://codeberg.org/tenacityteam/tenacity"
+      "licenseRepository": null,
+      "licenseSource": "https://codeberg.org/tenacityteam/tenacity/src/branch/main/LICENSE.txt"
     },
     {
       "id": "zotero",
@@ -3346,13 +3350,17 @@
         "https://element.io/en/download",
         "https://github.com/element-hq/element-web",
         "https://web-docs.element.dev/",
-        "https://github.com/element-hq/element-desktop"
+        "https://github.com/element-hq/element-desktop",
+        "https://github.com/element-hq/element-desktop/blob/develop/LICENSE-AGPL-3.0"
       ],
       "note": "El repositorio histórico element-desktop fue archivado, pero la aplicación sigue disponible y el wrapper de escritorio se mantiene en el monorepo element-web. Multilicencia AGPLv3+/GPLv3+/comercial.",
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "freemium",
-      "licenseRepository": "https://github.com/element-hq/element-web"
+      "licenseRepository": "https://github.com/element-hq/element-desktop",
+      "licenseSpdx": "AGPL-3.0-only",
+      "licenseNotes": "AGPL-3.0-only para el código del cliente de escritorio; dependencias y componentes externos conservan sus licencias.",
+      "licenseSource": "https://github.com/element-hq/element-desktop/blob/develop/LICENSE-AGPL-3.0"
     },
     {
       "id": "jitsi-meet",
@@ -3426,7 +3434,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "freemium",
-      "licenseRepository": "https://www.hwinfo.com/"
+      "licenseRepository": null,
+      "licenseSource": "https://www.hwinfo.com/license/"
     },
     {
       "id": "gpu-z",
@@ -3444,7 +3453,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "free",
-      "licenseRepository": "https://www.techpowerup.com/gpuz/"
+      "licenseRepository": null,
+      "licenseSource": "https://www.techpowerup.com/gpuz/"
     },
     {
       "id": "crystaldiskmark",
@@ -3500,7 +3510,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "free",
-      "licenseRepository": "https://hdd.by/"
+      "licenseRepository": null,
+      "licenseSource": "https://hdd.by/"
     },
     {
       "id": "activitywatch",
@@ -3688,7 +3699,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "free",
-      "licenseRepository": "https://keypirinha.com/"
+      "licenseRepository": null,
+      "licenseSource": "https://keypirinha.com/license.html"
     },
     {
       "id": "lightbulb",
@@ -3725,7 +3737,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "freemium",
-      "licenseRepository": "https://www.listary.com/"
+      "licenseRepository": null,
+      "licenseSource": "https://www.listary.com/"
     },
     {
       "id": "super-productivity",
@@ -3781,7 +3794,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "free",
-      "licenseRepository": "https://www.highrez.co.uk/downloads/XMouseButtonControl.htm"
+      "licenseRepository": null,
+      "licenseSource": "https://www.xmousebuttoncontrol.com/terms-and-conditions"
     },
     {
       "id": "f-lux",
@@ -3799,7 +3813,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "freemium",
-      "licenseRepository": "https://justgetflux.com/"
+      "licenseRepository": null,
+      "licenseSource": "https://justgetflux.com/eula.html"
     },
     {
       "id": "avidemux",
@@ -4044,7 +4059,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "free",
-      "licenseRepository": "https://www.foobar2000.org/"
+      "licenseRepository": null,
+      "licenseSource": "https://www.foobar2000.org/?page=License"
     },
     {
       "id": "mp3tag",
@@ -4062,7 +4078,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "freemium",
-      "licenseRepository": "https://www.mp3tag.de/en/"
+      "licenseRepository": null,
+      "licenseSource": "https://www.mp3tag.de/en/"
     },
     {
       "id": "musicbee",
@@ -4080,7 +4097,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "free",
-      "licenseRepository": "https://www.getmusicbee.com/"
+      "licenseRepository": null,
+      "licenseSource": "https://www.getmusicbee.com/"
     },
     {
       "id": "musicbrainz-picard",
@@ -4155,7 +4173,10 @@
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
-      "licenseRepository": "https://github.com/nvaccess/nvda"
+      "licenseRepository": "https://github.com/nvaccess/nvda",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseNotes": "GPL-2.0-or-later con dos excepciones especiales descritas en copying.txt.",
+      "licenseSource": "https://github.com/nvaccess/nvda/blob/master/copying.txt"
     },
     {
       "id": "pdf24-creator",
@@ -4173,7 +4194,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "free",
-      "licenseRepository": "https://tools.pdf24.org/en/creator"
+      "licenseRepository": null,
+      "licenseSource": "https://tools.pdf24.org/en/creator"
     },
     {
       "id": "pdfsam-basic",
@@ -4210,8 +4232,9 @@
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
-      "licenseRepository": "https://peazip.github.io/",
-      "licenseSpdx": "LGPL-3.0-or-later"
+      "licenseRepository": null,
+      "licenseSpdx": "LGPL-3.0-or-later",
+      "licenseSource": "https://peazip.github.io/peazip-legal.html"
     },
     {
       "id": "shutter-encoder",
@@ -4267,8 +4290,9 @@
       "licenseStatus": "verified",
       "licenseType": "open-source",
       "pricingModel": "free",
-      "licenseRepository": "https://www.thunderbird.net/",
-      "licenseSpdx": "MPL-2.0"
+      "licenseRepository": null,
+      "licenseSpdx": "MPL-2.0",
+      "licenseSource": "https://www.mozilla.org/en-US/MPL/2.0/"
     },
     {
       "id": "windirstat",
@@ -4324,7 +4348,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "freemium",
-      "licenseRepository": "https://antibody-software.com/wizfile/"
+      "licenseRepository": null,
+      "licenseSource": "https://antibody-software.com/wizfile/eula"
     },
     {
       "id": "xnview-mp",
@@ -4342,7 +4367,8 @@
       "licenseStatus": "verified",
       "licenseType": "proprietary",
       "pricingModel": "freemium",
-      "licenseRepository": "https://www.xnview.com/en/xnview-mp/"
+      "licenseRepository": null,
+      "licenseSource": "https://www.xnview.com/en/xnview-mp/"
     }
   ],
   "excluded": [
