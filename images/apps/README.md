@@ -52,7 +52,6 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `littlebigmouse.ico` | [LittleBigMouse](https://github.com/mgth/LittleBigMouse/blob/master/LittleBigMouse.Ui/LittleBigMouse.Ui.Avalonia/Assets/lbm-logo.ico) |
 | `crystaldiskinfo.ico` | [CrystalDiskInfo](https://github.com/hiyohiyo/CrystalDiskInfo/blob/master/resA/DiskInfo.ico) |
 | `portmaster.svg` | [Safing Portmaster](https://github.com/safing/portmaster/blob/development/assets/data/icons/pm_light_contrast.svg) |
-
 | `adguard-home.svg` | [AdGuard Home — favicon vectorial oficial del repositorio](https://github.com/AdguardTeam/AdGuardHome/blob/master/client_v2/public/assets/favicon.svg) |
 | `nginx-proxy-manager.svg` | [Nginx Proxy Manager — marca oficial del frontend](https://github.com/NginxProxyManager/nginx-proxy-manager/blob/develop/frontend/public/images/logo-no-text.svg) |
 | `traefik.svg` | [Traefik Proxy — logotipo vertical oficial de documentación](https://github.com/traefik/traefik/blob/master/docs/content/assets/img/traefikproxy-vertical-logo-color.svg) |
@@ -63,12 +62,10 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `glances.svg` | [Glances — logotipo vectorial oficial de la documentación](https://github.com/nicolargo/glances/blob/develop/docs/_static/Glances%20Logo.svg) |
 | `prometheus.svg` | [Prometheus — logotipo vectorial oficial](https://github.com/prometheus/prometheus/blob/main/documentation/images/prometheus-logo.svg) |
 | `grafana.svg` | [Grafana — icono vectorial del proyecto oficial](https://github.com/grafana/grafana/blob/main/packages/grafana-ui/src/components/PageLoader/grafana_icon.svg) |
-
 | `technitium-dns-server.svg` | [Technitium DNS Server — logo PNG del panel web oficial, conservado dentro de un contenedor SVG](https://github.com/TechnitiumSoftware/DnsServer/blob/master/DnsServerCore/www/img/logo.png) |
 | `dashy.svg` | [Dashy — logo PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/Lissy93/dashy/blob/master/public/web-icons/dashy-logo.png) |
 | `dozzle.svg` | [Dozzle — logotipo SVG oficial](https://github.com/amir20/dozzle/blob/main/assets/logo.svg) |
 | `scrutiny.svg` | [Scrutiny — logotipo SVG oficial del frontend](https://github.com/AnalogJ/scrutiny/blob/master/webapp/frontend/src/assets/images/logo/scrutiny-logo-dark.svg) |
-
 | `immich.svg` | [Immich — logotipo SVG oficial del repositorio](https://github.com/immich-app/immich/blob/main/design/immich-logo.svg) |
 | `paperless-ngx.svg` | [Paperless-ngx — logotipo SVG oficial de la documentación](https://github.com/paperless-ngx/paperless-ngx/blob/dev/docs/assets/logo_full_white.svg) |
 | `vaultwarden.svg` | [Vaultwarden — logotipo SVG oficial del proyecto](https://github.com/dani-garcia/vaultwarden/blob/main/resources/vaultwarden-logo-auto.svg) |
@@ -76,7 +73,6 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `navidrome.svg` | [Navidrome — icono PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/navidrome/navidrome/blob/master/resources/logo-192x192.png) |
 | `casaos.svg` | [CasaOS — icono de marca de selfh.st/icons](https://github.com/selfhst/icons/blob/main/svg/casaos.svg) · CC BY 4.0 |
 | `unbound.svg` | [Unbound — icono de marca de selfh.st/icons](https://github.com/selfhst/icons/blob/main/svg/unbound.svg) · CC BY 4.0 |
-
 | `db-browser-for-sqlite.svg` | [DB Browser for SQLite — logotipo SVG del repositorio](https://github.com/sqlitebrowser/sqlitebrowser/blob/master/images/logo.svg) |
 | `devtoys.svg` | [DevToys — icono vectorial oficial del proyecto](https://github.com/DevToys-app/DevToys/blob/main/assets/logo/MacOS/Preview/Icon-MacOS-Preview.svg) |
 | `meld.svg` | [Meld — icono de aplicación oficial GNOME](https://github.com/GNOME/meld/blob/main/data/icons/hicolor/scalable/apps/org.gnome.Meld.svg) |
@@ -87,14 +83,12 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `github-desktop.svg` | [GitHub Desktop — icono PNG oficial de la aplicación, conservado dentro de un contenedor SVG](https://github.com/desktop/desktop/blob/development/app/static/common/logo-64x64@2x.png) |
 | `windows-terminal.svg` | [Windows Terminal — icono PNG oficial de la aplicación, conservado dentro de un contenedor SVG](https://github.com/microsoft/terminal/blob/main/res/terminal/images-Can/Square150x150Logo.scale-400.png) |
 | `powershell-7.svg` | [PowerShell — icono PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/PowerShell/PowerShell/blob/master/assets/StoreLogo.png) |
-
 | `darktable.svg` | [darktable — icono vectorial oficial del proyecto](https://github.com/darktable-org/darktable/blob/master/data/pixmaps/scalable/darktable_macos_icon.svg) |
 | `rawtherapee.svg` | [RawTherapee — icono SVG oficial](https://github.com/RawTherapee/RawTherapee/blob/dev/rtdata/icons/hicolor/scalable/apps/rawtherapee.svg) |
 | `digikam.svg` | [digiKam — icono PNG oficial del proyecto KDE, conservado dentro de un contenedor SVG](https://github.com/KDE/digikam/blob/master/core/data/icons/apps/128-apps-digikam.png) |
 | `scribus.svg` | [Scribus — icono SVG oficial del proyecto](https://github.com/scribusproject/scribus/blob/master/OSX-package/inputs/scribus-icon2.svg) |
 | `penpot.svg` | [Penpot — logotipo SVG oficial](https://github.com/penpot/penpot/blob/develop/frontend/resources/images/assets/penpot-logo.svg) |
 | `fontforge.svg` | [FontForge — icono SVG del proyecto](https://github.com/fontforge/fontforge/blob/master/desktop/icons-older/fontforge.svg) |
-
 | `shotcut.svg` | [Shotcut — logotipo SVG oficial](https://github.com/mltframework/shotcut/blob/master/icons/shotcut-logo-64.svg) |
 | `openshot.svg` | [OpenShot — icono PNG oficial de 256 px, conservado dentro de un contenedor SVG](https://github.com/OpenShot/openshot-qt/blob/develop/xdg/icon/256/openshot-qt.png) |
 | `mpv.svg` | [mpv — icono PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/mpv-player/mpv/blob/master/etc/mpv-icon-8bit-128x128.png) |
@@ -103,7 +97,6 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `musescore-studio.svg` | [MuseScore Studio — icono SVG oficial](https://github.com/musescore/MuseScore/blob/main/share/icons/AppIcon/AppIcon.icon/Assets/1x1%20Colour.svg) |
 | `tenacity.svg` | [Tenacity — logotipo PNG oficial, conservado dentro de un contenedor SVG](https://codeberg.org/tenacityteam/tenacity/src/branch/main/images/TenacityLogo.png) |
 | `natron.svg` | [Natron — icono SVG oficial del proyecto](https://github.com/NatronGitHub/Natron/blob/RB-2.6/Gui/Resources/Images/natronIcon.svg) |
-
 | `zotero.svg` | [Zotero — icono simbólico oficial del proyecto](https://github.com/zotero/zotero/blob/main/app/linux/icons/symbolic.svg) |
 | `logseq.svg` | [Logseq — icono PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/logseq/logseq/blob/master/resources/icon.png) |
 | `drawio-desktop.svg` | [draw.io Desktop — icono SVG oficial](https://github.com/jgraph/drawio-desktop/blob/dev/build/icon.svg) |
@@ -112,7 +105,6 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `jitsi-meet.svg` | [Jitsi Meet — favicon SVG oficial](https://github.com/jitsi/jitsi-meet/blob/master/images/favicon.svg) |
 | `stirling-pdf.svg` | [Stirling-PDF — favicon SVG oficial](https://github.com/Stirling-Tools/Stirling-PDF/blob/main/app/core/src/main/resources/static/favicon.svg) |
 | `ocrmypdf.svg` | [OCRmyPDF — logotipo SVG oficial](https://github.com/ocrmypdf/OCRmyPDF/blob/main/docs/images/logo.svg) |
-
 | `crystaldiskmark.svg` | [CrystalDiskMark — icono oficial del repositorio](https://github.com/hiyohiyo/CrystalDiskMark/blob/master/res/DiskMark.ico) · contenedor SVG con el icono original |
 | `open-hardware-monitor.svg` | [Open Hardware Monitor — icono oficial del repositorio](https://github.com/openhardwaremonitor/openhardwaremonitor/blob/master/Resources/icon.ico) · contenedor SVG con el icono original |
 
@@ -130,51 +122,28 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 
 
 | `activitywatch.svg` | [ActivityWatch — logotipo PNG oficial del sitio del proyecto, conservado dentro de un contenedor SVG](https://github.com/ActivityWatch/activitywatch.github.io/blob/master/img/logo.png) |
-
 | `avidemux.svg` | [Avidemux — icono oficial del repositorio](https://github.com/mean00/avidemux2/blob/master/appImage/avidemux.png) · contenedor SVG con imagen original |
-
 | `balenaetcher.svg` | [balenaEtcher — logotipo SVG oficial](https://github.com/balena-io/etcher/blob/master/lib/gui/assets/etcher-logo-light.svg) |
-
 | `caesium-image-compressor.svg` | [Caesium Image Compressor — logotipo PNG oficial](https://github.com/Lymphatus/caesium-image-compressor/blob/main/resources/icons/logo.png) · contenedor SVG con imagen original |
-
 | `calibre.svg` | [Calibre — logotipo SVG oficial](https://github.com/kovidgoyal/calibre/blob/master/imgsrc/calibre.svg) |
-
 | `czkawka.svg` | [Czkawka — icono SVG incluido en el repositorio del proyecto](https://github.com/qarmin/czkawka/blob/master/cedinia/assets/icons/nav_logo.svg) |
-
 | `dupeguru.svg` | [dupeGuru — logotipo PNG oficial del repositorio](https://github.com/arsenetar/dupeguru/blob/master/images/dgpe_logo_128.png) · contenedor SVG |
-
 | `duplicati.svg` | [Duplicati — icono SVG oficial](https://github.com/duplicati/duplicati/blob/master/Assets/application%20icon/application_icon.svg) |
-
 | `flameshot.svg` | [Flameshot — icono PNG oficial del proyecto](https://github.com/flameshot-org/flameshot/blob/master/data/img/app/flameshot.png) · contenedor SVG |
-
 | `floorp.svg` | [Floorp — marca vectorial de Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/floorp.svg) |
-
 | `foobar2000.svg` | [foobar2000 — marca vectorial de Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/foobar2000.svg) |
-
 | `greenshot.svg` | [Greenshot — icono ICO oficial del proyecto](https://github.com/greenshot/greenshot/blob/main/src/Greenshot.Base/Resources/GreenshotResources/Greenshot.Icon.ico) · contenedor SVG |
-
 | `imageglass.svg` | [ImageGlass — icono ICO oficial de 256 px](https://github.com/d2phap/ImageGlass/blob/develop/source/ImageGlass.Lib/Assets/icon256.ico) · contenedor SVG |
-
 | `kopia.svg` | [Kopia — icono SVG oficial](https://github.com/kopia/kopia/blob/master/icons/kopia-app-1024.svg) |
-
 | `musicbrainz-picard.svg` | [MusicBrainz Picard — icono PNG oficial del repositorio](https://github.com/metabrainz/picard/blob/master/resources/images/512x512/macos_icon.png) · contenedor SVG |
-
 | `nanazip.svg` | [NanaZip — icono PNG oficial del proyecto](https://github.com/M2Team/NanaZip/blob/main/Assets/PackageAssets/Square150x150Logo.scale-100.png) · contenedor SVG; logo original sin alterar |
-
 | `naps2.svg` | [NAPS2 — icono original extraído del paquete ICNS oficial](https://github.com/cyanfish/naps2/blob/master/NAPS2.App.Mac/Icon.icns) · contenedor SVG con PNG embebido |
-
 | `nvda.svg` | [NVDA — logotipo SVG oficial](https://github.com/nvaccess/nvda/blob/master/source/images/nvda.svg) |
-
 | `pdfsam-basic.svg` | [PDFsam Basic — icono SVG oficial](https://github.com/torakiki/pdfsam/blob/master/pdfsam-basic/src/deb/icon.svg) |
-
 | `shutter-encoder.svg` | [Shutter Encoder — logotipo PNG oficial](https://github.com/paulpacifico/shutter-encoder/blob/master/logo.png) · contenedor SVG |
-
 | `subtitle-edit.svg` | [Subtitle Edit — logotipo SVG del repositorio oficial](https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/assets/images/logo.svg) |
-
 | `thunderbird.svg` | [Thunderbird — marca vectorial de Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/thunderbird.svg) |
-
 | `windirstat.svg` | [WinDirStat — logotipo SVG oficial](https://github.com/windirstat/windirstat/blob/master/windirstat/logos/logo_color.svg) |
-
 | `winmerge.svg` | [WinMerge — logotipo PNG oficial](https://github.com/WinMerge/winmerge/blob/master/Docs/Logos/WinMerge_logo_24bit.png) · contenedor SVG |
 
 Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
