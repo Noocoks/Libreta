@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-19",
+  "updated": "2026-12-24",
   "scoreScale": {
     "minimum": 0,
     "maximum": 5
@@ -1018,6 +1018,402 @@
       "decisionReason": "",
       "overlapGroup": "image-viewers",
       "overlapNotes": "Comparar con ImageGlass e IrfanView; justificar catalogación y gestión de colecciones."
+    },
+    {
+      "id": "adguard-home",
+      "name": "AdGuard Home",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Servidor DNS de red local para bloquear publicidad, rastreo y dominios maliciosos en todos los dispositivos que utilizan su resolución.",
+      "officialSource": "https://adguard.com/adguard-home/overview.html",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/AdguardTeam/AdGuardHome. Documentación: https://github.com/AdguardTeam/AdGuardHome/wiki. El repositorio oficial declara GPL-3.0. El servicio DNS básico es gratuito y autoalojado.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "pi-hole",
+      "name": "Pi-hole",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Servidor DNS sinkhole para bloquear dominios no deseados en toda una red sin extensiones en cada dispositivo.",
+      "officialSource": "https://pi-hole.net/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: EUPL-1.2. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/pi-hole/pi-hole. Documentación: https://docs.pi-hole.net/. El núcleo actual declara EUPL-1.2, con excepciones históricas y componentes de terceros con licencias propias.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "technitium-dns-server",
+      "name": "Technitium DNS Server",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Servidor DNS autoritativo y recursivo autoalojable con consola web y soporte para protocolos DNS cifrados.",
+      "officialSource": "https://technitium.com/dns/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/TechnitiumSoftware/DnsServer. Documentación: https://github.com/TechnitiumSoftware/DnsServer/wiki. El repositorio oficial declara GPL-3.0. Comprueba los requisitos de runtime de la versión elegida.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "unbound",
+      "name": "Unbound",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Resolvedor DNS recursivo, validador DNSSEC y caché diseñado para ofrecer resolución controlada y eficiente.",
+      "officialSource": "https://nlnetlabs.nl/projects/unbound/about/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: BSD-3-Clause. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/NLnetLabs/unbound. Documentación: https://unbound.docs.nlnetlabs.nl/en/latest/. El repositorio oficial declara BSD-3-Clause. Las dependencias opcionales mantienen sus propias licencias.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "nginx-proxy-manager",
+      "name": "Nginx Proxy Manager",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Interfaz web para gestionar hosts de proxy inverso, certificados TLS y redirecciones sobre Nginx.",
+      "officialSource": "https://nginxproxymanager.com/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/NginxProxyManager/nginx-proxy-manager. Documentación: https://nginxproxymanager.com/guide/. El repositorio oficial declara MIT. La interfaz no sustituye la protección de los servicios publicados.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "caddy",
+      "name": "Caddy",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Servidor web y proxy inverso multiplataforma con HTTPS automático y configuración compacta.",
+      "officialSource": "https://caddyserver.com/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: Apache-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/caddyserver/caddy. Documentación: https://caddyserver.com/docs/. El repositorio oficial declara Apache-2.0. Los módulos externos pueden tener licencias independientes.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "traefik",
+      "name": "Traefik Proxy",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Proxy inverso y balanceador de carga orientado a servicios dinámicos, contenedores y entornos cloud-native.",
+      "officialSource": "https://traefik.io/traefik/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/traefik/traefik. Documentación: https://doc.traefik.io/traefik/. El repositorio de Traefik Proxy declara MIT. No confundir la edición comunitaria con productos comerciales.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "dockge",
+      "name": "Dockge",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Panel autoalojado para organizar y administrar proyectos Docker Compose mediante una interfaz web.",
+      "officialSource": "https://dockge.kuma.pet/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/louislam/dockge. Documentación: https://github.com/louislam/dockge. El repositorio oficial declara MIT. Montar el socket Docker concede privilegios elevados sobre el host.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "portainer-ce",
+      "name": "Portainer Community Edition",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Interfaz web para administrar entornos de contenedores Docker, Swarm, Podman y Kubernetes.",
+      "officialSource": "https://www.portainer.io/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: Zlib. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/portainer/portainer. Documentación: https://docs.portainer.io/. La API del repositorio oficial identifica Zlib. Portainer CE es gratuito para homelab y aprendizaje; Business Edition es distinto.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Herramienta autoalojada de monitorización de disponibilidad para servicios, páginas web y endpoints.",
+      "officialSource": "https://uptime.kuma.pet/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/louislam/uptime-kuma. Documentación: https://github.com/louislam/uptime-kuma/wiki. El repositorio oficial declara MIT. La monitorización desde una sola ubicación no garantiza disponibilidad global.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "beszel",
+      "name": "Beszel",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Sistema ligero de monitorización de servidores con gráficos históricos, métricas de contenedores y alertas.",
+      "officialSource": "https://beszel.dev/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/henrygd/beszel. Documentación: https://beszel.dev/guide/introduction. El repositorio oficial declara MIT. No sustituye una plataforma completa de logs, trazas o APM.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "scrutiny",
+      "name": "Scrutiny",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Panel de monitorización S.M.A.R.T. para unidades de almacenamiento, con histórico de atributos y tendencias de salud.",
+      "officialSource": "https://github.com/AnalogJ/scrutiny",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/AnalogJ/scrutiny. Documentación: https://github.com/AnalogJ/scrutiny#readme. El repositorio oficial declara MIT. S.M.A.R.T. no predice todos los fallos y no sustituye las copias de seguridad.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "dozzle",
+      "name": "Dozzle",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Visor web en tiempo real de los registros de contenedores Docker, Swarm y Kubernetes.",
+      "officialSource": "https://dozzle.dev/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/amir20/dozzle. Documentación: https://dozzle.dev/guide/. El repositorio oficial declara MIT. No es un sistema de retención o análisis de logs a largo plazo.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "homepage-dashboard",
+      "name": "Homepage",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Panel de inicio autoalojado para reunir accesos directos, estado de servicios e integraciones de homelab.",
+      "officialSource": "https://gethomepage.dev/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/gethomepage/homepage. Documentación: https://gethomepage.dev/. El repositorio oficial declara GPL-3.0. Las integraciones consumen APIs de servicios independientes.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "homarr",
+      "name": "Homarr",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Dashboard autoalojado para reunir aplicaciones, widgets, accesos directos e integraciones en una interfaz visual.",
+      "officialSource": "https://homarr.dev/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: Apache-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/homarr-labs/homarr. Documentación: https://homarr.dev/docs/. La documentación oficial declara Apache-2.0. Los servicios conectados mantienen sus propias condiciones.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "dashy",
+      "name": "Dashy",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Dashboard personal autoalojado para reunir marcadores, widgets, comprobaciones de estado y accesos a servicios.",
+      "officialSource": "https://dashy.to/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/Lissy93/dashy. Documentación: https://dashy.to/docs. El repositorio oficial declara MIT. Es un dashboard, no un sistema de monitorización.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "netdata",
+      "name": "Netdata",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Plataforma de observabilidad para recopilar y visualizar métricas de sistemas, aplicaciones, contenedores y servicios.",
+      "officialSource": "https://www.netdata.cloud/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: GPL-3.0. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/netdata/netdata. Documentación: https://learn.netdata.cloud/. El agente principal es GPLv3+; la UI y Netdata Cloud tienen condiciones separadas y Cloud ofrece niveles gratuitos y de pago.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "glances",
+      "name": "Glances",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Monitor de sistema multiplataforma que muestra el uso de CPU, memoria, almacenamiento, red y procesos.",
+      "officialSource": "https://nicolargo.github.io/glances/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: LGPL-3.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/nicolargo/glances. Documentación: https://glances.readthedocs.io/en/latest/. El proyecto publica LGPL-3.0-only en COPYING; plugins y dependencias pueden añadir licencias propias.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "proxmox-ve",
+      "name": "Proxmox Virtual Environment",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Plataforma de virtualización bare-metal basada en Debian con máquinas virtuales KVM y contenedores LXC.",
+      "officialSource": "https://www.proxmox.com/en/products/proxmox-virtual-environment/overview",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: AGPL-3.0. Modelo económico de la edición catalogada: freemium. Repositorio: https://git.proxmox.com/. Documentación: https://pve.proxmox.com/pve-docs/. El código fuente se publica bajo AGPLv3. El uso básico es gratuito; soporte y repositorio Enterprise requieren suscripción.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "casaos",
+      "name": "CasaOS",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Sistema de nube personal autoalojada con panel web para instalar y administrar aplicaciones en un servidor doméstico.",
+      "officialSource": "https://casaos.zimaspace.com/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: Apache-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/IceWhaleTech/CasaOS. Documentación: https://wiki.casaos.io/. El repositorio oficial declara Apache-2.0. Las aplicaciones instaladas mantienen sus propias licencias.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Plataforma de visualización y exploración de métricas, logs y trazas procedentes de múltiples fuentes.",
+      "officialSource": "https://grafana.com/oss/grafana/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: AGPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/grafana/grafana. Documentación: https://grafana.com/docs/grafana/latest/. El repositorio oficial declara AGPL-3.0 para Grafana OSS. Enterprise y Cloud son ofertas separadas.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "category": "Servidores, infraestructura y homelab",
+      "purpose": "Sistema de monitorización y base de datos de series temporales que recopila métricas mediante scraping y PromQL.",
+      "officialSource": "https://prometheus.io/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: Apache-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/prometheus/prometheus. Documentación: https://prometheus.io/docs/introduction/overview/. El proyecto oficial declara Apache-2.0. Alertmanager y exportadores son componentes relacionados con sus propios repositorios.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
     }
   ]
 }
