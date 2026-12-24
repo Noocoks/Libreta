@@ -2,18 +2,22 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **185 aplicaciones**.
+Total registrado: **201 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
 | --- | --- |
 | 7-Zip | 7-zip |
+| ActivityWatch | activitywatch |
 | AdGuard Home | adguard-home |
+| AltSnap | altsnap |
 | Apache NetBeans | apache-netbeans |
 | Ardour | ardour |
 | Audacity | audacity |
 | Audiobookshelf | audiobookshelf |
+| Auto Dark Mode | auto-dark-mode |
 | AutoHotkey | autohotkey |
 | Autoruns | autoruns |
+| Beeftext | beeftext |
 | Beszel | beszel |
 | Bitwarden | bitwarden |
 | Blender | blender |
@@ -25,6 +29,7 @@ Total registrado: **185 aplicaciones**.
 | Caddy | caddy |
 | CapFrameX | capframex |
 | CasaOS | casaos |
+| CopyQ | copyq |
 | CPU-Z | cpu-z |
 | CrapFixer | crapfixer |
 | CrystalDiskInfo | crystaldiskinfo |
@@ -48,11 +53,15 @@ Total registrado: **185 aplicaciones**.
 | EarTrumpet | eartrumpet |
 | Element Desktop | element-desktop |
 | Epic Games Store | epic-games-store |
+| espanso | espanso |
 | Everything | everything |
+| f.lux | f-lux |
 | Fan Control | fan-control |
+| File Converter | file-converter |
 | Files | files |
 | Firefox | firefox |
 | Flow Launcher | flow-launcher |
+| Fluent Search | fluent-search |
 | FluentFlyout | fluentflyout |
 | FontForge | fontforge |
 | FreeCAD | freecad |
@@ -63,6 +72,7 @@ Total registrado: **185 aplicaciones**.
 | GIMP | gimp |
 | GitHub Desktop | github-desktop |
 | Glances | glances |
+| GlazeWM | glazewm |
 | GPU-Z | gpu-z |
 | Grafana | grafana |
 | HandBrake | handbrake |
@@ -84,11 +94,14 @@ Total registrado: **185 aplicaciones**.
 | KDE Connect | kde-connect |
 | Kdenlive | kdenlive |
 | KeePassXC | keepassxc |
+| Keypirinha | keypirinha |
 | Krita | krita |
 | Letos | letos |
 | LibreOffice | libreoffice |
 | LibreWolf | librewolf |
+| LightBulb | lightbulb |
 | Lightshot | lightshot |
+| Listary | listary |
 | LittleBigMouse | littlebigmouse |
 | Lively Wallpaper | lively-wallpaper |
 | LMMS | lmms |
@@ -153,11 +166,13 @@ Total registrado: **185 aplicaciones**.
 | Seelen UI | seelen-ui |
 | ShareX | sharex |
 | Shotcut | shotcut |
+| SoundSwitch | soundswitch |
 | Spicetify | spicetify |
 | Steam | steam |
 | Stirling-PDF | stirling-pdf |
 | SumatraPDF | sumatrapdf |
 | Sunshine | sunshine |
+| Super Productivity | super-productivity |
 | Syncthing | syncthing |
 | System Informer | system-informer |
 | Tailscale | tailscale |
@@ -190,4 +205,5 @@ Total registrado: **185 aplicaciones**.
 | Wintoys | wintoys |
 | WinUtil (Chris Titus Tech) | winutil-chris-titus-tech |
 | WizTree | wiztree |
+| X-Mouse Button Control | x-mouse-button-control |
 | Zotero | zotero |
