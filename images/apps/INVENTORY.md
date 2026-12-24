@@ -2,7 +2,7 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **172 aplicaciones**.
+Total registrado: **180 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
 | --- | --- |
@@ -42,8 +42,10 @@ Total registrado: **172 aplicaciones**.
 | Docker Desktop | docker-desktop |
 | Dockge | dockge |
 | Dozzle | dozzle |
+| draw.io Desktop (diagrams.net) | drawio-desktop |
 | DroidCam | droidcam |
 | EarTrumpet | eartrumpet |
+| Element Desktop | element-desktop |
 | Epic Games Store | epic-games-store |
 | Everything | everything |
 | Fan Control | fan-control |
@@ -54,6 +56,7 @@ Total registrado: **172 aplicaciones**.
 | FontForge | fontforge |
 | FreeCAD | freecad |
 | FreeFileSync | freefilesync |
+| Freeplane | freeplane |
 | FreshRSS | freshrss |
 | Geek Uninstaller | geek-uninstaller |
 | GIMP | gimp |
@@ -73,6 +76,7 @@ Total registrado: **172 aplicaciones**.
 | Java (JDK) | java-jdk |
 | JDownloader | jdownloader |
 | Jellyfin | jellyfin |
+| Jitsi Meet | jitsi-meet |
 | Joplin | joplin |
 | KDE Connect | kde-connect |
 | Kdenlive | kdenlive |
@@ -86,6 +90,7 @@ Total registrado: **172 aplicaciones**.
 | Lively Wallpaper | lively-wallpaper |
 | LMMS | lmms |
 | LocalSend | localsend |
+| Logseq | logseq |
 | LosslessCut | losslesscut |
 | Magpie | magpie |
 | Meld | meld |
@@ -107,6 +112,7 @@ Total registrado: **172 aplicaciones**.
 | O&O ShutUp10++ | o-o-shutup10 |
 | OBS Studio | obs-studio |
 | Obsidian | obsidian |
+| OCRmyPDF | ocrmypdf |
 | OpenRGB | openrgb |
 | OpenShot | openshot |
 | Paperless-ngx | paperless-ngx |
@@ -145,6 +151,7 @@ Total registrado: **172 aplicaciones**.
 | Shotcut | shotcut |
 | Spicetify | spicetify |
 | Steam | steam |
+| Stirling-PDF | stirling-pdf |
 | SumatraPDF | sumatrapdf |
 | Sunshine | sunshine |
 | Syncthing | syncthing |
@@ -178,3 +185,4 @@ Total registrado: **172 aplicaciones**.
 | Wintoys | wintoys |
 | WinUtil (Chris Titus Tech) | winutil-chris-titus-tech |
 | WizTree | wiztree |
+| Zotero | zotero |
