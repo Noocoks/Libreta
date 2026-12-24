@@ -110,6 +110,60 @@
                     "software",
                     "personalizacion-y-escritorio"
                   ]
+                },
+                {
+                  "name": "AltSnap",
+                  "cat": "altsnap",
+                  "path": "subpags/software/apps/altsnap.html",
+                  "tags": [
+                    "software",
+                    "personalización-y-escritorio"
+                  ]
+                },
+                {
+                  "name": "Auto Dark Mode",
+                  "cat": "auto-dark-mode",
+                  "path": "subpags/software/apps/auto-dark-mode.html",
+                  "tags": [
+                    "software",
+                    "personalización-y-escritorio"
+                  ]
+                },
+                {
+                  "name": "f.lux",
+                  "cat": "f-lux",
+                  "path": "subpags/software/apps/f-lux.html",
+                  "tags": [
+                    "software",
+                    "personalización-y-escritorio"
+                  ]
+                },
+                {
+                  "name": "LightBulb",
+                  "cat": "lightbulb",
+                  "path": "subpags/software/apps/lightbulb.html",
+                  "tags": [
+                    "software",
+                    "personalización-y-escritorio"
+                  ]
+                },
+                {
+                  "name": "GlazeWM",
+                  "cat": "glazewm",
+                  "path": "subpags/software/apps/glazewm.html",
+                  "tags": [
+                    "software",
+                    "personalización-y-escritorio"
+                  ]
+                },
+                {
+                  "name": "X-Mouse Button Control",
+                  "cat": "x-mouse-button-control",
+                  "path": "subpags/software/apps/x-mouse-button-control.html",
+                  "tags": [
+                    "software",
+                    "personalización-y-escritorio"
+                  ]
                 }
               ]
             },
@@ -332,6 +386,15 @@
                   "tags": [
                     "software",
                     "archivos-compresion-y-gestion-documental"
+                  ]
+                },
+                {
+                  "name": "File Converter",
+                  "cat": "file-converter",
+                  "path": "subpags/software/apps/file-converter.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
                   ]
                 }
               ]
@@ -597,6 +660,15 @@
                     "mezcla",
                     "MIDI",
                     "música"
+                  ]
+                },
+                {
+                  "name": "SoundSwitch",
+                  "cat": "soundswitch",
+                  "path": "subpags/software/apps/soundswitch.html",
+                  "tags": [
+                    "software",
+                    "audio-música-y-producción-sonora"
                   ]
                 }
               ]
@@ -1131,6 +1203,78 @@
                     "Markdown",
                     "tareas",
                     "sincronización"
+                  ]
+                },
+                {
+                  "name": "ActivityWatch",
+                  "cat": "activitywatch",
+                  "path": "subpags/software/apps/activitywatch.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "Beeftext",
+                  "cat": "beeftext",
+                  "path": "subpags/software/apps/beeftext.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "CopyQ",
+                  "cat": "copyq",
+                  "path": "subpags/software/apps/copyq.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "espanso",
+                  "cat": "espanso",
+                  "path": "subpags/software/apps/espanso.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "Fluent Search",
+                  "cat": "fluent-search",
+                  "path": "subpags/software/apps/fluent-search.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "Keypirinha",
+                  "cat": "keypirinha",
+                  "path": "subpags/software/apps/keypirinha.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "Listary",
+                  "cat": "listary",
+                  "path": "subpags/software/apps/listary.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "Super Productivity",
+                  "cat": "super-productivity",
+                  "path": "subpags/software/apps/super-productivity.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
                   ]
                 }
               ]
