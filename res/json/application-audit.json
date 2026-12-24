@@ -3501,6 +3501,305 @@
       "licenseType": "proprietary",
       "pricingModel": "free",
       "licenseRepository": "https://hdd.by/"
+    },
+    {
+      "id": "activitywatch",
+      "name": "ActivityWatch",
+      "path": "subpags/software/apps/activitywatch.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://activitywatch.net/",
+        "https://github.com/ActivityWatch/activitywatch",
+        "https://docs.activitywatch.net/",
+        "https://github.com/ActivityWatch/activitywatch/blob/master/LICENSE.txt"
+      ],
+      "note": "MPL-2.0; datos locales; el mantenimiento depende de voluntarios.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/ActivityWatch/activitywatch",
+      "licenseSpdx": "MPL-2.0"
+    },
+    {
+      "id": "altsnap",
+      "name": "AltSnap",
+      "path": "subpags/software/apps/altsnap.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://github.com/RamonUnch/AltSnap",
+        "https://github.com/RamonUnch/AltSnap",
+        "https://github.com/RamonUnch/AltSnap/wiki",
+        "https://github.com/RamonUnch/AltSnap/blob/main/LICENSE"
+      ],
+      "note": "GPL-3.0; continuación mantenida de AltDrag.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/RamonUnch/AltSnap",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "auto-dark-mode",
+      "name": "Auto Dark Mode",
+      "path": "subpags/software/apps/auto-dark-mode.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://autodarkmode.org/",
+        "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode",
+        "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/wiki",
+        "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/blob/master/LICENSE"
+      ],
+      "note": "GPL-3.0; proyecto activo para Windows 10/11.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "beeftext",
+      "name": "Beeftext",
+      "path": "subpags/software/apps/beeftext.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://beeftext.org/",
+        "https://github.com/xmichelo/Beeftext",
+        "https://github.com/xmichelo/Beeftext/wiki",
+        "https://github.com/xmichelo/Beeftext/blob/master/LICENSE"
+      ],
+      "note": "MIT; proyecto en modo mantenimiento desde 2023.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/xmichelo/Beeftext",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "copyq",
+      "name": "CopyQ",
+      "path": "subpags/software/apps/copyq.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://hluk.github.io/CopyQ/",
+        "https://github.com/hluk/CopyQ",
+        "https://copyq.readthedocs.io/",
+        "https://github.com/hluk/CopyQ/blob/master/LICENSE"
+      ],
+      "note": "GPL-3.0; el historial puede contener datos sensibles.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/hluk/CopyQ",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "espanso",
+      "name": "espanso",
+      "path": "subpags/software/apps/espanso.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://espanso.org/",
+        "https://github.com/espanso/espanso",
+        "https://espanso.org/docs/",
+        "https://github.com/espanso/espanso/blob/dev/LICENSE"
+      ],
+      "note": "GPL-3.0; multiplataforma y local-first.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/espanso/espanso",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "file-converter",
+      "name": "File Converter",
+      "path": "subpags/software/apps/file-converter.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://file-converter.io/",
+        "https://github.com/Tichau/FileConverter",
+        "https://github.com/Tichau/FileConverter/wiki",
+        "https://github.com/Tichau/FileConverter/blob/integration/LICENSE"
+      ],
+      "note": "GPL-3.0; formatos dependen de backends y codecs incluidos.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/Tichau/FileConverter",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "fluent-search",
+      "name": "Fluent Search",
+      "path": "subpags/software/apps/fluent-search.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://fluentsearch.net/",
+        "https://github.com/adirh3/Fluent-Search",
+        "https://fluentsearch.net/docs/Installation",
+        "https://fluentsearch.net/"
+      ],
+      "note": "Freeware propietario; el repositorio público se utiliza para incidencias y releases, sin licencia de código abierto.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/adirh3/Fluent-Search"
+    },
+    {
+      "id": "glazewm",
+      "name": "GlazeWM",
+      "path": "subpags/software/apps/glazewm.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://github.com/glzr-io/glazewm",
+        "https://github.com/glzr-io/glazewm",
+        "https://github.com/glzr-io/glazewm",
+        "https://github.com/glzr-io/glazewm/blob/main/LICENSE"
+      ],
+      "note": "GPL-3.0; gestor de ventanas tiling para Windows/macOS.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/glzr-io/glazewm",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "keypirinha",
+      "name": "Keypirinha",
+      "path": "subpags/software/apps/keypirinha.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://keypirinha.com/",
+        "https://keypirinha.com/",
+        "https://keypirinha.com/index.html",
+        "https://keypirinha.com/license.html"
+      ],
+      "note": "Freeware propietario; licencia personalizada restringe redistribución binaria y el proyecto tiene mantenimiento muy reducido.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": "https://keypirinha.com/"
+    },
+    {
+      "id": "lightbulb",
+      "name": "LightBulb",
+      "path": "subpags/software/apps/lightbulb.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://github.com/Tyrrrz/LightBulb",
+        "https://github.com/Tyrrrz/LightBulb",
+        "https://github.com/Tyrrrz/LightBulb/wiki",
+        "https://github.com/Tyrrrz/LightBulb/blob/prime/LICENSE"
+      ],
+      "note": "MIT en código; README incluye Terms of Use adicionales que deben revisarse.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/Tyrrrz/LightBulb",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "listary",
+      "name": "Listary",
+      "path": "subpags/software/apps/listary.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.listary.com/",
+        "https://www.listary.com/",
+        "https://www.listary.com/help",
+        "https://www.listary.com/pro"
+      ],
+      "note": "Freeware personal; Pro de pago y licencia comercial.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://www.listary.com/"
+    },
+    {
+      "id": "super-productivity",
+      "name": "Super Productivity",
+      "path": "subpags/software/apps/super-productivity.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://super-productivity.com/",
+        "https://github.com/super-productivity/super-productivity",
+        "https://super-productivity.com/help",
+        "https://github.com/super-productivity/super-productivity/blob/master/LICENSE"
+      ],
+      "note": "MIT; aplicación offline-first y gratuita.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/super-productivity/super-productivity",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "soundswitch",
+      "name": "SoundSwitch",
+      "path": "subpags/software/apps/soundswitch.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://soundswitch.aaflalo.me/",
+        "https://github.com/Belphemur/SoundSwitch",
+        "https://github.com/Belphemur/SoundSwitch/wiki",
+        "https://github.com/Belphemur/SoundSwitch/blob/dev/LICENSE"
+      ],
+      "note": "GPLv3+; utilidad de Windows para cambiar dispositivos de audio, no el producto DJ homónimo.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/Belphemur/SoundSwitch",
+      "licenseSpdx": "GPL-3.0-or-later"
+    },
+    {
+      "id": "x-mouse-button-control",
+      "name": "X-Mouse Button Control",
+      "path": "subpags/software/apps/x-mouse-button-control.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.highrez.co.uk/downloads/XMouseButtonControl.htm",
+        "https://www.highrez.co.uk/downloads/XMouseButtonControl.htm",
+        "https://www.highrez.co.uk/downloads/XMouseButtonControl.htm",
+        "https://www.xmousebuttoncontrol.com/terms-and-conditions"
+      ],
+      "note": "Freeware propietario para uso personal y no comercial.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": "https://www.highrez.co.uk/downloads/XMouseButtonControl.htm"
+    },
+    {
+      "id": "f-lux",
+      "name": "f.lux",
+      "path": "subpags/software/apps/f-lux.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://justgetflux.com/",
+        "https://justgetflux.com/",
+        "https://justgetflux.com/faq.html",
+        "https://justgetflux.com/eula.html"
+      ],
+      "note": "Freeware personal; despliegues corporativos gestionados requieren licencia corporativa.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://justgetflux.com/"
     }
   ],
   "excluded": [
