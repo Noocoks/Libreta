@@ -441,7 +441,7 @@ top.prepend(image);
         var link = card.querySelector(".library-card-link");
         if (!title || !link || card.querySelector(".library-card-logo")) return;
         var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\.html?$/i, "");
-        var aliases = { "7-zip":"7zip", "apache-netbeans":"apachenetbeanside", "davinci-resolve":"davinciresolve", "dbeaver-community":"dbeaver", "docker-desktop":"docker", "epic-games-store":"epicgames", "heroic-games-launcher":"heroic", "kde-connect":"kdeconnect", "obs-studio":"obsstudio" };
+        var aliases = { "7-zip":"7zip", "apache-netbeans":"apachenetbeanside", "davinci-resolve":"davinciresolve", "dbeaver-community":"dbeaver", "docker-desktop":"docker", "epic-games-store":"epicgames", "heroic-games-launcher":"heroic", "kde-connect":"kdeconnect", "obs-studio":"obsstudio", "homepage-dashboard":"homepage" };
         var asset = aliases[slug] || slug;
         var extensions = ["svg", "png", "ico", "webp", "gif"];
         var image = document.createElement("img");
