@@ -107,6 +107,15 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `tenacity.svg` | [Tenacity — logotipo PNG oficial, conservado dentro de un contenedor SVG](https://codeberg.org/tenacityteam/tenacity/src/branch/main/images/TenacityLogo.png) |
 | `natron.svg` | [Natron — icono SVG oficial del proyecto](https://github.com/NatronGitHub/Natron/blob/RB-2.6/Gui/Resources/Images/natronIcon.svg) |
 
+| `zotero.svg` | [Zotero — icono simbólico oficial del proyecto](https://github.com/zotero/zotero/blob/main/app/linux/icons/symbolic.svg) |
+| `logseq.svg` | [Logseq — icono PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/logseq/logseq/blob/master/resources/icon.png) |
+| `drawio-desktop.svg` | [draw.io Desktop — icono SVG oficial](https://github.com/jgraph/drawio-desktop/blob/dev/build/icon.svg) |
+| `freeplane.svg` | [Freeplane — icono PNG oficial de 256 px, conservado dentro de un contenedor SVG](https://github.com/freeplane/freeplane/blob/1.13.x/freeplane/src/editor/resources/images/Freeplane_frame_icon_256x256.png) |
+| `element-desktop.svg` | [Element Desktop — logotipo del proyecto Element Web/desktop](https://github.com/element-hq/element-web/blob/develop/apps/web/res/img/element-desktop-logo.svg) |
+| `jitsi-meet.svg` | [Jitsi Meet — favicon SVG oficial](https://github.com/jitsi/jitsi-meet/blob/master/images/favicon.svg) |
+| `stirling-pdf.svg` | [Stirling-PDF — favicon SVG oficial](https://github.com/Stirling-Tools/Stirling-PDF/blob/main/app/core/src/main/resources/static/favicon.svg) |
+| `ocrmypdf.svg` | [OCRmyPDF — logotipo SVG oficial](https://github.com/ocrmypdf/OCRmyPDF/blob/main/docs/images/logo.svg) |
+
 Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
 
 ## Iconos de aplicaciones de Papirus
