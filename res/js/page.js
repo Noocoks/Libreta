@@ -1371,9 +1371,17 @@ document.addEventListener("DOMContentLoaded", function () {
         "docker-desktop": "docker",
         "epic-games-store": "epicgames",
         "heroic-games-launcher": "heroic",
+        "homepage-dashboard": "homepage",
         "kde-connect": "kdeconnect",
+        "msi-afterburner": "msi",
+        "notepad": "notepadplusplus",
+        "nvidia-profile-inspector": "nvidia",
         "obs-studio": "obsstudio",
-        "visual-studio-code": "visual-studio-code"
+        "proton-vpn": "protonvpn",
+        "ubisoft-connect": "ubisoft",
+        "visual-studio-code": "visual-studio-code",
+        "vlc": "vlcmediaplayer",
+        "winutil-chris-titus-tech": "winutil"
     };
     var asset = aliases[slug] || slug;
     var extensions = ["svg", "png", "ico", "webp", "gif"];
@@ -1404,7 +1412,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var heading = card.querySelector("h3");
         if (!link || !heading || card.querySelector(".category-app-logo")) return;
         var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\.html?$/i, "");
-        var aliases = { "7-zip":"7zip", "apache-netbeans":"apachenetbeanside", "davinci-resolve":"davinciresolve", "dbeaver-community":"dbeaver", "docker-desktop":"docker", "epic-games-store":"epicgames", "heroic-games-launcher":"heroic", "kde-connect":"kdeconnect", "obs-studio":"obsstudio" };
+        var aliases = { "7-zip":"7zip", "apache-netbeans":"apachenetbeanside", "davinci-resolve":"davinciresolve", "dbeaver-community":"dbeaver", "docker-desktop":"docker", "epic-games-store":"epicgames", "heroic-games-launcher":"heroic", "homepage-dashboard":"homepage", "kde-connect":"kdeconnect", "msi-afterburner":"msi", "notepad":"notepadplusplus", "nvidia-profile-inspector":"nvidia", "obs-studio":"obsstudio", "proton-vpn":"protonvpn", "ubisoft-connect":"ubisoft", "vlc":"vlcmediaplayer", "winutil-chris-titus-tech":"winutil" };
         var asset = aliases[slug] || slug;
         var extensions = ["svg", "png", "ico", "webp", "gif"];
         var image = document.createElement("img");
