@@ -1774,6 +1774,114 @@
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: BSD-3-Clause. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/httpie/cli. Documentación: https://httpie.io/docs/cli. BSD-3-Clause; la actividad reciente del repositorio CLI es reducida y conviene revisar mantenimiento antes de adoptarlo.",
       "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+    },
+    {
+      "id": "darktable",
+      "name": "darktable",
+      "category": "Fotografía y procesamiento RAW",
+      "purpose": "Flujo de trabajo fotográfico y revelador RAW no destructivo para catalogar negativos digitales y desarrollar imágenes.",
+      "officialSource": "https://www.darktable.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/darktable-org/darktable. Documentación: https://docs.darktable.org/. GNU GPLv3 o posterior; revelado RAW no destructivo.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
+    },
+    {
+      "id": "rawtherapee",
+      "name": "RawTherapee",
+      "category": "Fotografía y procesamiento RAW",
+      "purpose": "Procesador RAW multiplataforma con controles avanzados de demosaicing, color, detalle y revelado no destructivo.",
+      "officialSource": "https://rawtherapee.com/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/RawTherapee/RawTherapee. Documentación: https://rawpedia.rawtherapee.com/. GNU GPLv3; la versión 5.13 fue publicada el 26 de julio de 2026.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
+    },
+    {
+      "id": "digikam",
+      "name": "digiKam",
+      "category": "Fotografía y procesamiento RAW",
+      "purpose": "Gestor de activos fotográficos para importar, catalogar, buscar, etiquetar y procesar colecciones de imágenes.",
+      "officialSource": "https://www.digikam.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://invent.kde.org/graphics/digikam. Documentación: https://docs.digikam.org/. Proyecto KDE activo; el espejo de GitHub está archivado y no es el repositorio de desarrollo vigente.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
+    },
+    {
+      "id": "scribus",
+      "name": "Scribus",
+      "category": "Diseño gráfico, maquetación y tipografía",
+      "purpose": "Aplicación de autoedición y maquetación profesional para crear documentos multipágina y PDF listos para impresión.",
+      "officialSource": "https://www.scribus.net/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/scribusproject/scribus. Documentación: https://wiki.scribus.net/canvas/Main_Page. GPLv2 o posterior; el repositorio de GitHub es un espejo comunitario del SVN oficial.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
+    },
+    {
+      "id": "penpot",
+      "name": "Penpot",
+      "category": "Diseño gráfico, maquetación y tipografía",
+      "purpose": "Plataforma abierta de diseño de interfaces y prototipado colaborativo basada en estándares web.",
+      "officialSource": "https://penpot.app/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MPL-2.0. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/penpot/penpot. Documentación: https://help.penpot.app/. MPL-2.0; la plataforma cloud y servicios Enterprise pueden tener planes comerciales, mientras que self-hosting está disponible.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
+    },
+    {
+      "id": "fontforge",
+      "name": "FontForge",
+      "category": "Diseño gráfico, maquetación y tipografía",
+      "purpose": "Editor libre de tipografías para crear y modificar fuentes, editar glifos y generar archivos tipográficos.",
+      "officialSource": "https://fontforge.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/fontforge/fontforge. Documentación: https://fontforge.org/docs/. GPLv3 o posterior para el conjunto, con gran parte del código heredado bajo BSD revisada y componentes con licencias propias.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
     }
   ]
 }
