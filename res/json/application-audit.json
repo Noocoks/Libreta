@@ -3259,6 +3259,156 @@
       "pricingModel": "free",
       "licenseSpdx": "GPL-2.0-or-later",
       "licenseRepository": "https://codeberg.org/tenacityteam/tenacity"
+    },
+    {
+      "id": "zotero",
+      "name": "Zotero",
+      "path": "subpags/software/apps/zotero.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.zotero.org/",
+        "https://github.com/zotero/zotero",
+        "https://www.zotero.org/support/",
+        "https://www.zotero.org/support/licensing"
+      ],
+      "note": "Código fuente AGPLv3; almacenamiento remoto adicional de pago.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/zotero/zotero",
+      "licenseSpdx": "AGPL-3.0-only"
+    },
+    {
+      "id": "logseq",
+      "name": "Logseq",
+      "path": "subpags/software/apps/logseq.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.logseq.org/",
+        "https://github.com/logseq/logseq",
+        "https://docs.logseq.com/",
+        "https://github.com/logseq/logseq/blob/master/LICENSE"
+      ],
+      "note": "Aplicación gratuita y local-first; sincronización oficial y servicios adicionales pueden ser opcionales y de pago.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/logseq/logseq",
+      "licenseSpdx": "AGPL-3.0-only"
+    },
+    {
+      "id": "drawio-desktop",
+      "name": "draw.io Desktop (diagrams.net)",
+      "path": "subpags/software/apps/drawio-desktop.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.diagrams.net/",
+        "https://github.com/jgraph/drawio-desktop",
+        "https://www.drawio.com/doc/",
+        "https://github.com/jgraph/drawio-desktop/blob/dev/LICENSE"
+      ],
+      "note": "El empaquetado Desktop declara GPL-3.0; la aplicación web y sus componentes pueden tener condiciones distintas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/jgraph/drawio-desktop",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "freeplane",
+      "name": "Freeplane",
+      "path": "subpags/software/apps/freeplane.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.freeplane.org/",
+        "https://github.com/freeplane/freeplane",
+        "https://docs.freeplane.org/",
+        "https://github.com/freeplane/freeplane"
+      ],
+      "note": "El repositorio oficial declara GPL-2.0. Aplicación multiplataforma escrita en Java.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/freeplane/freeplane",
+      "licenseSpdx": "GPL-2.0-only"
+    },
+    {
+      "id": "element-desktop",
+      "name": "Element Desktop",
+      "path": "subpags/software/apps/element-desktop.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://element.io/en/download",
+        "https://github.com/element-hq/element-web",
+        "https://web-docs.element.dev/",
+        "https://github.com/element-hq/element-desktop"
+      ],
+      "note": "El repositorio histórico element-desktop fue archivado, pero la aplicación sigue disponible y el wrapper de escritorio se mantiene en el monorepo element-web. Multilicencia AGPLv3+/GPLv3+/comercial.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/element-hq/element-web"
+    },
+    {
+      "id": "jitsi-meet",
+      "name": "Jitsi Meet",
+      "path": "subpags/software/apps/jitsi-meet.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://jitsi.org/",
+        "https://github.com/jitsi/jitsi-meet",
+        "https://jitsi.github.io/handbook/",
+        "https://github.com/jitsi/jitsi-meet/blob/master/LICENSE"
+      ],
+      "note": "Apache-2.0; la edición autoalojada es abierta y los servicios gestionados JaaS pueden tener coste.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/jitsi/jitsi-meet",
+      "licenseSpdx": "Apache-2.0"
+    },
+    {
+      "id": "stirling-pdf",
+      "name": "Stirling-PDF",
+      "path": "subpags/software/apps/stirling-pdf.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.stirling.com/",
+        "https://github.com/Stirling-Tools/Stirling-PDF",
+        "https://docs.stirlingpdf.com/",
+        "https://www.stirling.com/open-core"
+      ],
+      "note": "Open-core: núcleo MIT y módulos seleccionados bajo Stirling PDF User License; self-hosted gratuito con planes Team/Enterprise.",
+      "licenseStatus": "verified",
+      "licenseType": "source-available",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/Stirling-Tools/Stirling-PDF"
+    },
+    {
+      "id": "ocrmypdf",
+      "name": "OCRmyPDF",
+      "path": "subpags/software/apps/ocrmypdf.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://ocrmypdf.readthedocs.io/",
+        "https://github.com/ocrmypdf/OCRmyPDF",
+        "https://ocrmypdf.readthedocs.io/",
+        "https://github.com/ocrmypdf/OCRmyPDF/blob/main/LICENSE"
+      ],
+      "note": "MPL-2.0 para el núcleo; componentes auxiliares y documentación pueden tener licencias distintas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/ocrmypdf/OCRmyPDF",
+      "licenseSpdx": "MPL-2.0"
     }
   ],
   "excluded": [
