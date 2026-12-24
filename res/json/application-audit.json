@@ -2993,6 +2993,120 @@
       "pricingModel": "free",
       "licenseRepository": "https://github.com/httpie/cli",
       "licenseSpdx": "BSD-3-Clause"
+    },
+    {
+      "id": "darktable",
+      "name": "darktable",
+      "path": "subpags/software/apps/darktable.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.darktable.org/",
+        "https://github.com/darktable-org/darktable",
+        "https://docs.darktable.org/",
+        "https://github.com/darktable-org/darktable/blob/master/COPYING"
+      ],
+      "note": "GNU GPLv3 o posterior; revelado RAW no destructivo.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/darktable-org/darktable"
+    },
+    {
+      "id": "rawtherapee",
+      "name": "RawTherapee",
+      "path": "subpags/software/apps/rawtherapee.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://rawtherapee.com/",
+        "https://github.com/RawTherapee/RawTherapee",
+        "https://rawpedia.rawtherapee.com/",
+        "https://github.com/RawTherapee/RawTherapee/blob/dev/LICENSE"
+      ],
+      "note": "GNU GPLv3; la versión 5.13 fue publicada el 26 de julio de 2026.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/RawTherapee/RawTherapee"
+    },
+    {
+      "id": "digikam",
+      "name": "digiKam",
+      "path": "subpags/software/apps/digikam.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.digikam.org/",
+        "https://invent.kde.org/graphics/digikam",
+        "https://docs.digikam.org/",
+        "https://invent.kde.org/graphics/digikam"
+      ],
+      "note": "Proyecto KDE activo; el espejo de GitHub está archivado y no es el repositorio de desarrollo vigente.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": "https://invent.kde.org/graphics/digikam"
+    },
+    {
+      "id": "scribus",
+      "name": "Scribus",
+      "path": "subpags/software/apps/scribus.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.scribus.net/",
+        "https://github.com/scribusproject/scribus",
+        "https://wiki.scribus.net/canvas/Main_Page",
+        "https://github.com/scribusproject/scribus"
+      ],
+      "note": "GPLv2 o posterior; el repositorio de GitHub es un espejo comunitario del SVN oficial.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": "https://github.com/scribusproject/scribus"
+    },
+    {
+      "id": "penpot",
+      "name": "Penpot",
+      "path": "subpags/software/apps/penpot.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://penpot.app/",
+        "https://github.com/penpot/penpot",
+        "https://help.penpot.app/",
+        "https://github.com/penpot/penpot/blob/develop/LICENSE"
+      ],
+      "note": "MPL-2.0; la plataforma cloud y servicios Enterprise pueden tener planes comerciales, mientras que self-hosting está disponible.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "MPL-2.0",
+      "licenseRepository": "https://github.com/penpot/penpot"
+    },
+    {
+      "id": "fontforge",
+      "name": "FontForge",
+      "path": "subpags/software/apps/fontforge.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://fontforge.org/",
+        "https://github.com/fontforge/fontforge",
+        "https://fontforge.org/docs/",
+        "https://github.com/fontforge/fontforge/blob/master/LICENSE"
+      ],
+      "note": "GPLv3 o posterior para el conjunto, con gran parte del código heredado bajo BSD revisada y componentes con licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/fontforge/fontforge"
     }
   ],
   "excluded": [
