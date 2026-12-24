@@ -51,6 +51,7 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `openrgb.ico` | [OpenRGB](https://github.com/CalcProgrammer1/OpenRGB/blob/master/qt/OpenRGB.ico) |
 | `littlebigmouse.ico` | [LittleBigMouse](https://github.com/mgth/LittleBigMouse/blob/master/LittleBigMouse.Ui/LittleBigMouse.Ui.Avalonia/Assets/lbm-logo.ico) |
 | `crystaldiskinfo.ico` | [CrystalDiskInfo](https://github.com/hiyohiyo/CrystalDiskInfo/blob/master/resA/DiskInfo.ico) |
+| `portmaster.svg` | [Safing Portmaster](https://github.com/safing/portmaster/blob/development/assets/data/icons/pm_light_contrast.svg) |
 
 | `adguard-home.svg` | [AdGuard Home — favicon vectorial oficial del repositorio](https://github.com/AdguardTeam/AdGuardHome/blob/master/client_v2/public/assets/favicon.svg) |
 | `nginx-proxy-manager.svg` | [Nginx Proxy Manager — marca oficial del frontend](https://github.com/NginxProxyManager/nginx-proxy-manager/blob/develop/frontend/public/images/logo-no-text.svg) |
@@ -68,10 +69,6 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `dozzle.svg` | [Dozzle — logotipo SVG oficial](https://github.com/amir20/dozzle/blob/main/assets/logo.svg) |
 | `scrutiny.svg` | [Scrutiny — logotipo SVG oficial del frontend](https://github.com/AnalogJ/scrutiny/blob/master/webapp/frontend/src/assets/images/logo/scrutiny-logo-dark.svg) |
 
-| `technitium-dns-server.svg` | [Technitium DNS Server — logo PNG del panel web oficial, conservado dentro de un contenedor SVG](https://github.com/TechnitiumSoftware/DnsServer/blob/master/DnsServerCore/www/img/logo.png) |
-| `dashy.svg` | [Dashy — logo PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/Lissy93/dashy/blob/master/public/web-icons/dashy-logo.png) |
-| `dozzle.svg` | [Dozzle — logotipo SVG oficial](https://github.com/amir20/dozzle/blob/main/assets/logo.svg) |
-| `scrutiny.svg` | [Scrutiny — logotipo SVG oficial del frontend](https://github.com/AnalogJ/scrutiny/blob/master/webapp/frontend/src/assets/images/logo/scrutiny-logo-dark.svg) |
 | `immich.svg` | [Immich — logotipo SVG oficial del repositorio](https://github.com/immich-app/immich/blob/main/design/immich-logo.svg) |
 | `paperless-ngx.svg` | [Paperless-ngx — logotipo SVG oficial de la documentación](https://github.com/paperless-ngx/paperless-ngx/blob/dev/docs/assets/logo_full_white.svg) |
 | `vaultwarden.svg` | [Vaultwarden — logotipo SVG oficial del proyecto](https://github.com/dani-garcia/vaultwarden/blob/main/resources/vaultwarden-logo-auto.svg) |
@@ -119,7 +116,6 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `crystaldiskmark.svg` | [CrystalDiskMark — icono oficial del repositorio](https://github.com/hiyohiyo/CrystalDiskMark/blob/master/res/DiskMark.ico) · contenedor SVG con el icono original |
 | `open-hardware-monitor.svg` | [Open Hardware Monitor — icono oficial del repositorio](https://github.com/openhardwaremonitor/openhardwaremonitor/blob/master/Resources/icon.ico) · contenedor SVG con el icono original |
 
-**Logotipos pendientes de verificación local: 14.** No se han creado sustitutos. No se han añadido sustitutos ni recursos de terceros no verificados como marca original.
 
 | `altsnap.svg` | [AltSnap — icono ICO oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/RamonUnch/AltSnap/blob/main/media/icon.ico) |
 | `auto-dark-mode.svg` | [Auto Dark Mode — icono ICO oficial de la aplicación, conservado dentro de un contenedor SVG](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/blob/master/AutoDarkModeIcon.ico) |
@@ -132,7 +128,6 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `super-productivity.svg` | [Super Productivity — icono PNG oficial, conservado dentro de un contenedor SVG](https://github.com/super-productivity/super-productivity/blob/master/android/app/src/main/ic_launcher-playstore.png) |
 | `soundswitch.svg` | [SoundSwitch — icono ICO oficial, conservado dentro de un contenedor SVG](https://github.com/Belphemur/SoundSwitch/blob/dev/SoundSwitch/Resources/Switch-Logo.ico) |
 
-**Logotipos pendientes de recurso local original: 14.** No se han creado sustitutos.lux. No se han creado sustitutos. No se han creado sustitutos.
 
 | `activitywatch.svg` | [ActivityWatch — logotipo PNG oficial del sitio del proyecto, conservado dentro de un contenedor SVG](https://github.com/ActivityWatch/activitywatch.github.io/blob/master/img/logo.png) |
 
@@ -236,6 +231,26 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 | `heretic.png` | [Heretic — logotipo oficial publicado en el sitio del proyecto](https://github.com/p-e-w/heretic-website/blob/master/public/logo.png) |
 | `veracrypt.svg` | [VeraCrypt — icono oficial del repositorio](https://github.com/veracrypt/VeraCrypt/blob/master/src/Resources/Icons/VeraCrypt.svg) |
 
+## Logotipos pendientes de recurso local original
+
+Los siguientes programas todavía no tienen en este repositorio un recurso local cuya procedencia original se haya podido verificar. Se mantiene el fallback de la ficha y no se usan iconos genéricos ni sustitutos:
+
+- HWiNFO
+- GPU-Z
+- Victoria
+- Fluent Search
+- Keypirinha
+- Listary
+- X-Mouse Button Control
+- f.lux
+- Mp3tag
+- MusicBee
+- PDF24 Creator
+- PeaZip
+- WizFile
+- XnView MP
+
+
 ## Criterios de mantenimiento
 
 - No redibujar ni deformar las marcas.
@@ -243,8 +258,6 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 - Mantener la relación de aspecto con `object-fit: contain`.
 - Si no existe un recurso fiable o no se puede comprobar su procedencia, conservar el fallback tipográfico de la tarjeta.
 - Los SVG se validan para rechazar scripts, elementos activos y referencias externas. PNG, ICO y GIF se validan por firma y tamaño.
-
-| `portmaster.svg` | [Safing Portmaster](https://github.com/safing/portmaster/blob/development/assets/data/icons/pm_light_contrast.svg) |
 
 
 El icono `vivaldi.svg` procede de [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/vivaldi.svg), distribuido bajo CC0 1.0. Reproduce el identificador gráfico de la marca; no implica que el navegador sea software libre ni que Libreta adquiera derechos sobre la marca Vivaldi.
