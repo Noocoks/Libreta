@@ -98,6 +98,15 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `penpot.svg` | [Penpot — logotipo SVG oficial](https://github.com/penpot/penpot/blob/develop/frontend/resources/images/assets/penpot-logo.svg) |
 | `fontforge.svg` | [FontForge — icono SVG del proyecto](https://github.com/fontforge/fontforge/blob/master/desktop/icons-older/fontforge.svg) |
 
+| `shotcut.svg` | [Shotcut — logotipo SVG oficial](https://github.com/mltframework/shotcut/blob/master/icons/shotcut-logo-64.svg) |
+| `openshot.svg` | [OpenShot — icono PNG oficial de 256 px, conservado dentro de un contenedor SVG](https://github.com/OpenShot/openshot-qt/blob/develop/xdg/icon/256/openshot-qt.png) |
+| `mpv.svg` | [mpv — icono PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/mpv-player/mpv/blob/master/etc/mpv-icon-8bit-128x128.png) |
+| `ardour.svg` | [Ardour — icono PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/Ardour/ardour/blob/master/gtk2_ardour/icons/ardour-app-icon_osx.png) |
+| `lmms.svg` | [LMMS — icono PNG oficial de 256 px, conservado dentro de un contenedor SVG](https://github.com/LMMS/lmms/blob/master/cmake/linux/icons/256x256/apps/lmms.png) |
+| `musescore-studio.svg` | [MuseScore Studio — icono SVG oficial](https://github.com/musescore/MuseScore/blob/main/share/icons/AppIcon/AppIcon.icon/Assets/1x1%20Colour.svg) |
+| `tenacity.svg` | [Tenacity — logotipo PNG oficial, conservado dentro de un contenedor SVG](https://codeberg.org/tenacityteam/tenacity/src/branch/main/images/TenacityLogo.png) |
+| `natron.svg` | [Natron — icono SVG oficial del proyecto](https://github.com/NatronGitHub/Natron/blob/RB-2.6/Gui/Resources/Images/natronIcon.svg) |
+
 Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
 
 ## Iconos de aplicaciones de Papirus
