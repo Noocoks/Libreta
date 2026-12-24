@@ -1295,6 +1295,263 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "Servidores, infraestructura y homelab",
+              "cat": "servidores-infraestructura-y-homelab",
+              "path": "subpags/software/categories/servidores-infraestructura-y-homelab/index.html",
+              "tags": [
+                "servidores",
+                "infraestructura",
+                "homelab",
+                "dns",
+                "contenedores",
+                "monitorizacion"
+              ],
+              "children": [
+                {
+                  "name": "AdGuard Home",
+                  "cat": "adguard-home",
+                  "path": "subpags/software/apps/adguard-home.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Pi-hole",
+                  "cat": "pi-hole",
+                  "path": "subpags/software/apps/pi-hole.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Technitium DNS Server",
+                  "cat": "technitium-dns-server",
+                  "path": "subpags/software/apps/technitium-dns-server.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Unbound",
+                  "cat": "unbound",
+                  "path": "subpags/software/apps/unbound.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Nginx Proxy Manager",
+                  "cat": "nginx-proxy-manager",
+                  "path": "subpags/software/apps/nginx-proxy-manager.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Caddy",
+                  "cat": "caddy",
+                  "path": "subpags/software/apps/caddy.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Traefik Proxy",
+                  "cat": "traefik",
+                  "path": "subpags/software/apps/traefik.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Dockge",
+                  "cat": "dockge",
+                  "path": "subpags/software/apps/dockge.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Portainer Community Edition",
+                  "cat": "portainer-ce",
+                  "path": "subpags/software/apps/portainer-ce.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Uptime Kuma",
+                  "cat": "uptime-kuma",
+                  "path": "subpags/software/apps/uptime-kuma.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Beszel",
+                  "cat": "beszel",
+                  "path": "subpags/software/apps/beszel.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Scrutiny",
+                  "cat": "scrutiny",
+                  "path": "subpags/software/apps/scrutiny.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Dozzle",
+                  "cat": "dozzle",
+                  "path": "subpags/software/apps/dozzle.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Homepage",
+                  "cat": "homepage-dashboard",
+                  "path": "subpags/software/apps/homepage-dashboard.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Homarr",
+                  "cat": "homarr",
+                  "path": "subpags/software/apps/homarr.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Dashy",
+                  "cat": "dashy",
+                  "path": "subpags/software/apps/dashy.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Netdata",
+                  "cat": "netdata",
+                  "path": "subpags/software/apps/netdata.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Glances",
+                  "cat": "glances",
+                  "path": "subpags/software/apps/glances.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Proxmox Virtual Environment",
+                  "cat": "proxmox-ve",
+                  "path": "subpags/software/apps/proxmox-ve.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "CasaOS",
+                  "cat": "casaos",
+                  "path": "subpags/software/apps/casaos.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Grafana",
+                  "cat": "grafana",
+                  "path": "subpags/software/apps/grafana.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Prometheus",
+                  "cat": "prometheus",
+                  "path": "subpags/software/apps/prometheus.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                }
+              ]
             }
           ]
         }
