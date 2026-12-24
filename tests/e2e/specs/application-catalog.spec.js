@@ -19,7 +19,9 @@ test.describe("Biblioteca de aplicaciones", () => {
         }
         const category = page.locator("#library-category-8 details");
         await category.locator("summary").click();
-        const blenderCard = page.locator("[data-app-card]").filter({ has: page.locator('a[href="./blender.html"]') });
+        const blenderLink = page.locator('a.library-card-link[href="./blender.html"]');
+        const blenderCard = blenderLink.locator("xpath=ancestor::article[@data-app-card]");
+        await expect(blenderCard).toHaveCount(1);
         const logo = blenderCard.locator("img.library-card-logo");
         await expect(logo).toBeVisible();
         await expect(logo).toHaveAttribute("src", "/Libreta/images/apps/blender.svg");
