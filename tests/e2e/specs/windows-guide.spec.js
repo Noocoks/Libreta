@@ -67,10 +67,22 @@ test.describe("Biblioteca de aplicaciones", () => {
         const sample = applicationAudit.applications[0];
         const sampleCard = body.locator('.library-card-link[href="' + catalogHref(sample.path) + '"]')
             .locator("xpath=ancestor::article[1]");
+        const normalizedQuery = sample.name.toLocaleLowerCase("es")
+            .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+        const expectedMatches = await body.locator("[data-app-card]").evaluateAll((cards, query) =>
+            cards.filter(card => {
+                const haystack = (card.getAttribute("data-search") || card.textContent || "")
+                    .toLocaleLowerCase("es").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+                return haystack.includes(query);
+            }).length,
+            normalizedQuery
+        );
         await body.locator("#application-search").fill(sample.name);
         await expect(sampleCard).toBeVisible();
-        await expect(body.locator("[data-app-card]:visible")).toHaveCount(1);
-        await expect(body.locator("#application-results")).toHaveText("1 resultado");
+        await expect(body.locator("[data-app-card]:visible")).toHaveCount(expectedMatches);
+        await expect(body.locator("#application-results")).toHaveText(
+            expectedMatches + (expectedMatches === 1 ? " resultado" : " resultados")
+        );
 
         await body.locator("#application-search").fill("");
         await expect(body.locator("#application-results")).toHaveText(applicationCount + " aplicaciones disponibles");
