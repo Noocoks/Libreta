@@ -4,9 +4,9 @@
 
 Esta PR agrupa la ampliación aprobada el 19 de diciembre de 2026. La implementación se realizará por tandas en esta misma rama y no modifica `master` directamente.
 
-- **Biblioteca general:** las 71 propuestas nuevas del informe, más las 45 candidatas que ya estaban registradas como `pending-research`.
+- **Biblioteca general:** las 71 propuestas nuevas del informe, más las 45 candidatas que ya estaban registradas como `pending-research` (116 propuestas en total). Ink/Stitch y Krita AI Diffusion se contabilizan como extensiones, por lo que se incorporan 114 aplicaciones nuevas.
 - **Ciberseguridad:** las 13 herramientas se documentan dentro de la zona de Ciberseguridad que ya existe, integrándolas en sus temas y páginas actuales. No se incorporan a la Biblioteca general ni se crea una biblioteca paralela de herramientas.
-- **Ya catalogadas/documentadas:** IrfanView, Sculta, SumatraPDF y Vivaldi no se duplican. Notepad++ tampoco se vuelve a crear. Nmap ya cuenta con documentación en el apartado de escaneo de redes; se ampliará esa documentación si hace falta, sin duplicar su ficha.
+- **Ya catalogadas/documentadas:** IrfanView, Sculta, SumatraPDF y Vivaldi no se duplican. Notepad++ tampoco se vuelve a crear. Nmap ya cuenta con documentación en el apartado de escaneo de redes; se conserva y se integra en el tema sin duplicar su ficha. Wireshark y las otras once herramientas nuevas se incorporan dentro de las páginas actuales de Ciberseguridad.
 - **Extensiones:** Ink/Stitch y Krita AI Diffusion se documentan como extensiones de sus aplicaciones anfitrionas, no como aplicaciones autónomas.
 - **Alternativas solapadas:** se documentan individualmente cuando el usuario ha aprobado el conjunto, pero sus fichas deben explicar el caso de uso diferencial y enlazar alternativas.
 
@@ -29,7 +29,7 @@ Esta PR agrupa la ampliación aprobada el 19 de diciembre de 2026. La implementa
 - Fuentes oficiales enlazadas y fecha de revisión.
 - Categoría y árbol de navegación coherentes con la zona donde se documenta.
 - Registro de auditoría e inventario sincronizados para las aplicaciones de la Biblioteca general. Las herramientas de Ciberseguridad permanecen fuera de ese inventario.
-- Logo local únicamente cuando se pueda verificar que es el recurso oficial/original o un recurso publicado por el propio proyecto. No se crearán sustitutos tipográficos para cubrir huecos.
+- Logotipo o icono local únicamente cuando su procedencia y licencia estén documentadas. Se priorizan recursos oficiales/originales; los iconos de conjuntos comunitarios se identifican como tales y se conserva su licencia. No se crearán sustitutos tipográficos para cubrir huecos.
 - Pruebas de catálogo, inventario, licencias, recursos, navegación y E2E sin reducir cobertura.
 
 ## Criterios de calidad
@@ -42,6 +42,15 @@ Esta PR agrupa la ampliación aprobada el 19 de diciembre de 2026. La implementa
 - Las licencias mixtas o con componentes de terceros se describen con sus excepciones; el SPDX principal no sustituye los avisos por componente.
 - No fusionar esta PR sin aprobación expresa del usuario.
 
-## Seguimiento
+## Estado de implementación
 
-Este documento define el alcance y el orden de trabajo. Las fichas y los cambios de catálogo se añadirán a esta rama en commits pequeños, ejecutando las validaciones correspondientes después de cada tanda.
+- **Biblioteca general:** 114 aplicaciones nuevas incorporadas. El catálogo queda en **230 aplicaciones y 28 categorías**.
+- **Candidatas:** 118 registros en el registro de selección: 114 aprobadas e implementadas y 4 marcadas como ya catalogadas.
+- **Extensiones:** Ink/Stitch y Krita AI Diffusion documentadas como extensiones de Inkscape y Krita.
+- **Ciberseguridad:** 13 herramientas cubiertas dentro de los temas existentes. Nmap se conserva como documentación previa; las otras doce herramientas se añaden o amplían en sus áreas correspondientes.
+- **Auditoría e inventario:** 230 registros verificados en auditoría y 230 entradas en el inventario, sincronizados con las 230 fichas del catálogo.
+- **Logotipos:** 216 recursos locales asociados a las aplicaciones. Quedan 14 sin recurso local original verificable; se documentan en `images/apps/README.md` y no se sustituyen por iconos inventados.
+
+## Validación final
+
+La validación de calidad, seguridad y E2E debe completarse sobre el último commit de esta rama. Las ejecuciones canceladas de commits intermedios no cuentan como resultado válido. No se reducirá cobertura ni se fusionará la PR sin aprobación expresa.
