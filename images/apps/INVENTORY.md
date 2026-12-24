@@ -2,6 +2,145 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **139 aplicaciones**.
+Total registrado: **138 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
+| --- | --- |
+| 7-Zip | 7-zip |
+| AdGuard Home | adguard-home |
+| Apache NetBeans | apache-netbeans |
+| Audacity | audacity |
+| AutoHotkey | autohotkey |
+| Autoruns | autoruns |
+| Beszel | beszel |
+| Bitwarden | bitwarden |
+| Blender | blender |
+| Brave | brave |
+| Bulk Crap Uninstaller | bulk-crap-uninstaller |
+| Bulk Rename Utility | bulk-rename-utility |
+| Buzz | buzz |
+| Caddy | caddy |
+| CapFrameX | capframex |
+| CasaOS | casaos |
+| CPU-Z | cpu-z |
+| CrapFixer | crapfixer |
+| CrystalDiskInfo | crystaldiskinfo |
+| CurseForge | curseforge |
+| Dashy | dashy |
+| DaVinci Resolve | davinci-resolve |
+| DBeaver Community | dbeaver-community |
+| DeepL | deepl |
+| Display Driver Uninstaller (DDU) | display-driver-uninstaller-ddu |
+| Ditto | ditto |
+| Docker Desktop | docker-desktop |
+| Dockge | dockge |
+| Dozzle | dozzle |
+| DroidCam | droidcam |
+| EarTrumpet | eartrumpet |
+| Epic Games Store | epic-games-store |
+| Everything | everything |
+| Fan Control | fan-control |
+| Files | files |
+| Firefox | firefox |
+| Flow Launcher | flow-launcher |
+| FluentFlyout | fluentflyout |
+| FreeCAD | freecad |
+| FreeFileSync | freefilesync |
+| Geek Uninstaller | geek-uninstaller |
+| GIMP | gimp |
+| Glances | glances |
+| Grafana | grafana |
+| HandBrake | handbrake |
+| Heretic | heretic |
+| Heroic Games Launcher | heroic-games-launcher |
+| Homarr | homarr |
+| Homepage | homepage-dashboard |
+| Inkscape | inkscape |
+| IrfanView | irfanview |
+| Java (JDK) | java-jdk |
+| JDownloader | jdownloader |
+| Joplin | joplin |
+| KDE Connect | kde-connect |
+| Kdenlive | kdenlive |
+| KeePassXC | keepassxc |
+| Krita | krita |
+| LibreOffice | libreoffice |
+| LibreWolf | librewolf |
+| Lightshot | lightshot |
+| LittleBigMouse | littlebigmouse |
+| Lively Wallpaper | lively-wallpaper |
+| LocalSend | localsend |
+| LosslessCut | losslesscut |
+| Magpie | magpie |
+| Mixxx | mixxx |
+| MPC-HC | mpc-hc |
+| MSI Afterburner | msi-afterburner |
+| Netdata | netdata |
+| NeuralAgent | neuralagent |
+| Nginx Proxy Manager | nginx-proxy-manager |
+| Nilesoft Shell | nilesoft-shell |
+| Notepad++ | notepad |
+| NVIDIA Profile Inspector | nvidia-profile-inspector |
+| O&O ShutUp10++ | o-o-shutup10 |
+| OBS Studio | obs-studio |
+| Obsidian | obsidian |
+| OpenRGB | openrgb |
+| PDFgear | pdfgear |
+| Peace | peace |
+| Pi-hole | pi-hole |
+| Playnite | playnite |
+| Portainer Community Edition | portainer-ce |
+| Portmaster | portmaster |
+| PowerToys | powertoys |
+| Process Explorer (Procexp) | process-explorer-procexp |
+| Prometheus | prometheus |
+| Proton VPN | proton-vpn |
+| Proxmox Virtual Environment | proxmox-ve |
+| qBittorrent | qbittorrent |
+| QuickLook | quicklook |
+| qView | qview |
+| Rainmeter | rainmeter |
+| RAMMap | rammap |
+| Recuva | recuva |
+| Responsively App | responsively-app |
+| Revo Uninstaller | revo-uninstaller |
+| Rufus | rufus |
+| RustDesk | rustdesk |
+| scrcpy | scrcpy |
+| ScreenToGif | screentogif |
+| Scrutiny | scrutiny |
+| Sculta | sculta |
+| Seelen UI | seelen-ui |
+| ShareX | sharex |
+| Spicetify | spicetify |
+| Steam | steam |
+| SumatraPDF | sumatrapdf |
+| Sunshine | sunshine |
+| Syncthing | syncthing |
+| System Informer | system-informer |
+| Tailscale | tailscale |
+| Technitium DNS Server | technitium-dns-server |
+| Text Grab | text-grab |
+| Traefik Proxy | traefik |
+| TranslucentTB | translucenttb |
+| Twinkle Tray | twinkle-tray |
+| Ubisoft Connect | ubisoft-connect |
+| Unbound | unbound |
+| UniGetUI | unigetui |
+| Upscayl | upscayl |
+| Uptime Kuma | uptime-kuma |
+| Ventoy | ventoy |
+| VeraCrypt | veracrypt |
+| Visual Studio Code | visual-studio-code |
+| Vivaldi | vivaldi |
+| VLC | vlc |
+| VoiceMeeter | voicemeeter |
+| VSCodium | vscodium |
+| Vysor | vysor |
+| Winamp | winamp |
+| Windhawk | windhawk |
+| WinSCP | winscp |
+| Winstep Nexus Dock | winstep-nexus-dock |
+| Wintoys | wintoys |
+| WinUtil (Chris Titus Tech) | winutil-chris-titus-tech |
+| WizTree | wiztree |
