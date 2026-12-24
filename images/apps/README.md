@@ -119,7 +119,7 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `crystaldiskmark.svg` | [CrystalDiskMark — icono oficial del repositorio](https://github.com/hiyohiyo/CrystalDiskMark/blob/master/res/DiskMark.ico) · contenedor SVG con el icono original |
 | `open-hardware-monitor.svg` | [Open Hardware Monitor — icono oficial del repositorio](https://github.com/openhardwaremonitor/openhardwaremonitor/blob/master/Resources/icon.ico) · contenedor SVG con el icono original |
 
-**Logotipos pendientes de verificación local:** HWiNFO, GPU-Z y Victoria. No se han añadido sustitutos ni recursos de terceros no verificados como marca original.
+**Logotipos pendientes de verificación local: 14.** No se han creado sustitutos. No se han añadido sustitutos ni recursos de terceros no verificados como marca original.
 
 | `altsnap.svg` | [AltSnap — icono ICO oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/RamonUnch/AltSnap/blob/main/media/icon.ico) |
 | `auto-dark-mode.svg` | [Auto Dark Mode — icono ICO oficial de la aplicación, conservado dentro de un contenedor SVG](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/blob/master/AutoDarkModeIcon.ico) |
@@ -132,9 +132,55 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `super-productivity.svg` | [Super Productivity — icono PNG oficial, conservado dentro de un contenedor SVG](https://github.com/super-productivity/super-productivity/blob/master/android/app/src/main/ic_launcher-playstore.png) |
 | `soundswitch.svg` | [SoundSwitch — icono ICO oficial, conservado dentro de un contenedor SVG](https://github.com/Belphemur/SoundSwitch/blob/dev/SoundSwitch/Resources/Switch-Logo.ico) |
 
-**Logotipos pendientes de recurso local original:** HWiNFO, GPU-Z, Victoria, Fluent Search, Keypirinha, Listary, X-Mouse Button Control y f.lux. No se han creado sustitutos. No se han creado sustitutos.
+**Logotipos pendientes de recurso local original: 14.** No se han creado sustitutos.lux. No se han creado sustitutos. No se han creado sustitutos.
 
 | `activitywatch.svg` | [ActivityWatch — logotipo PNG oficial del sitio del proyecto, conservado dentro de un contenedor SVG](https://github.com/ActivityWatch/activitywatch.github.io/blob/master/img/logo.png) |
+
+| `avidemux.svg` | [Avidemux — icono oficial del repositorio](https://github.com/mean00/avidemux2/blob/master/appImage/avidemux.png) · contenedor SVG con imagen original |
+
+| `balenaetcher.svg` | [balenaEtcher — logotipo SVG oficial](https://github.com/balena-io/etcher/blob/master/lib/gui/assets/etcher-logo-light.svg) |
+
+| `caesium-image-compressor.svg` | [Caesium Image Compressor — logotipo PNG oficial](https://github.com/Lymphatus/caesium-image-compressor/blob/main/resources/icons/logo.png) · contenedor SVG con imagen original |
+
+| `calibre.svg` | [Calibre — logotipo SVG oficial](https://github.com/kovidgoyal/calibre/blob/master/imgsrc/calibre.svg) |
+
+| `czkawka.svg` | [Czkawka — icono SVG incluido en el repositorio del proyecto](https://github.com/qarmin/czkawka/blob/master/cedinia/assets/icons/nav_logo.svg) |
+
+| `dupeguru.svg` | [dupeGuru — logotipo PNG oficial del repositorio](https://github.com/arsenetar/dupeguru/blob/master/images/dgpe_logo_128.png) · contenedor SVG |
+
+| `duplicati.svg` | [Duplicati — icono SVG oficial](https://github.com/duplicati/duplicati/blob/master/Assets/application%20icon/application_icon.svg) |
+
+| `flameshot.svg` | [Flameshot — icono PNG oficial del proyecto](https://github.com/flameshot-org/flameshot/blob/master/data/img/app/flameshot.png) · contenedor SVG |
+
+| `floorp.svg` | [Floorp — marca vectorial de Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/floorp.svg) |
+
+| `foobar2000.svg` | [foobar2000 — marca vectorial de Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/foobar2000.svg) |
+
+| `greenshot.svg` | [Greenshot — icono ICO oficial del proyecto](https://github.com/greenshot/greenshot/blob/main/src/Greenshot.Base/Resources/GreenshotResources/Greenshot.Icon.ico) · contenedor SVG |
+
+| `imageglass.svg` | [ImageGlass — icono ICO oficial de 256 px](https://github.com/d2phap/ImageGlass/blob/develop/source/ImageGlass.Lib/Assets/icon256.ico) · contenedor SVG |
+
+| `kopia.svg` | [Kopia — icono SVG oficial](https://github.com/kopia/kopia/blob/master/icons/kopia-app-1024.svg) |
+
+| `musicbrainz-picard.svg` | [MusicBrainz Picard — icono PNG oficial del repositorio](https://github.com/metabrainz/picard/blob/master/resources/images/512x512/macos_icon.png) · contenedor SVG |
+
+| `nanazip.svg` | [NanaZip — icono PNG oficial del proyecto](https://github.com/M2Team/NanaZip/blob/main/Assets/PackageAssets/Square150x150Logo.scale-100.png) · contenedor SVG; logo original sin alterar |
+
+| `naps2.svg` | [NAPS2 — icono original extraído del paquete ICNS oficial](https://github.com/cyanfish/naps2/blob/master/NAPS2.App.Mac/Icon.icns) · contenedor SVG con PNG embebido |
+
+| `nvda.svg` | [NVDA — logotipo SVG oficial](https://github.com/nvaccess/nvda/blob/master/source/images/nvda.svg) |
+
+| `pdfsam-basic.svg` | [PDFsam Basic — icono SVG oficial](https://github.com/torakiki/pdfsam/blob/master/pdfsam-basic/src/deb/icon.svg) |
+
+| `shutter-encoder.svg` | [Shutter Encoder — logotipo PNG oficial](https://github.com/paulpacifico/shutter-encoder/blob/master/logo.png) · contenedor SVG |
+
+| `subtitle-edit.svg` | [Subtitle Edit — logotipo SVG del repositorio oficial](https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/assets/images/logo.svg) |
+
+| `thunderbird.svg` | [Thunderbird — marca vectorial de Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/thunderbird.svg) |
+
+| `windirstat.svg` | [WinDirStat — logotipo SVG oficial](https://github.com/windirstat/windirstat/blob/master/windirstat/logos/logo_color.svg) |
+
+| `winmerge.svg` | [WinMerge — logotipo PNG oficial](https://github.com/WinMerge/winmerge/blob/master/Docs/Logos/WinMerge_logo_24bit.png) · contenedor SVG |
 
 Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
 
