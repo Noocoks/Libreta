@@ -24,7 +24,7 @@ Una base de conocimiento técnica, modular y en evolución continua. Libreta re�
   <img src="https://img.shields.io/badge/STATUS-ACTIVE-0D1117?style=flat-square&labelColor=790018" alt="Estado activo"/>
   <img src="https://img.shields.io/badge/STACK-HTML%20·%20CSS%20·%20JS-0D1117?style=flat-square&labelColor=790018" alt="Stack tecnológico"/>
   <img src="https://img.shields.io/badge/APPLICATIONS-230-0D1117?style=flat-square&labelColor=790018" alt="230 aplicaciones"/>
-  <img src="https://img.shields.io/badge/CATEGORIES-16-0D1117?style=flat-square&labelColor=790018" alt="16 categorías"/>
+  <img src="https://img.shields.io/badge/CATEGORIES-28-0D1117?style=flat-square&labelColor=790018" alt="28 categorías"/>
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_files&label=SOURCE%20FILES&style=flat-square&labelColor=790018&color=0D1117" alt="Archivos contabilizados"/>
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_lines&label=NONEMPTY%20LINES&style=flat-square&labelColor=790018&color=0D1117" alt="Líneas no vacías"/>
 </p>
@@ -149,7 +149,7 @@ No se equipara «gratis» con «código abierto». También se distinguen el pro
 
 ### Registro de candidatas
 
-Las nuevas incorporaciones pasan por un registro de investigación antes de convertirse en fichas. Actualmente contiene **48 candidatas**, todavía sujetas a revisión.
+Las nuevas incorporaciones pasan por un registro de investigación antes de convertirse en fichas. Actualmente contiene **118 entradas**: 114 aplicaciones implementadas y 4 candidatas ya catalogadas.
 
 La evaluación pondera:
 
@@ -175,7 +175,7 @@ El esquema de auditoría de licencias está en su **versión 3**. Separa concept
 - **licenseRepository:** repositorio principal utilizado como referencia.
 - **pricingModel:** modelo económico (gratuito, freemium, de pago, suscripción, prueba o desconocido).
 
-**Estado registrado a 19 de diciembre de 2026:** las 116 aplicaciones del inventario tienen sus metadatos de licencia verificados; no quedan registros de licencia pendientes. La clasificación distingue software de código abierto y propietario, así como modalidades gratuitas y freemium. La verificación de licencia es independiente de la revisión editorial de cada ficha: el registro identifica qué se ha comprobado y enlaza las fuentes que respaldan la clasificación.
+**Estado registrado a 24 de diciembre de 2026:** las 230 aplicaciones del inventario tienen sus metadatos de licencia verificados; no quedan registros de licencia pendientes. La clasificación distingue software de código abierto y propietario, así como modalidades gratuitas y freemium. La verificación de licencia es independiente de la revisión editorial de cada ficha: el registro identifica qué se ha comprobado y enlaza las fuentes que respaldan la clasificación.
 
 ### Plantilla y validación
 
