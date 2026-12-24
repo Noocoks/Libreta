@@ -23,6 +23,7 @@ test.describe("Biblioteca de aplicaciones", () => {
         const blenderCard = blenderLink.locator("xpath=ancestor::article[@data-app-card]");
         await expect(blenderCard).toHaveCount(1);
         const logo = blenderCard.locator("img.library-card-logo");
+        await expect(logo).toHaveCount(1);
         await expect(logo).toBeVisible();
         await logo.scrollIntoViewIfNeeded();
         await expect(logo).toHaveAttribute("src", "/Libreta/images/apps/blender.svg");
