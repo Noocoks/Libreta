@@ -2,6 +2,8 @@
 """Audita integridad del catálogo, rutas de fichas y logotipos SVG locales."""
 from __future__ import annotations
 
+import base64
+import binascii
 import json
 import re
 from datetime import date
@@ -82,12 +84,12 @@ SVG_URL_FUNCTION = re.compile(r"url\(\s*(.*?)\s*\)", re.IGNORECASE)
 # WITH > AND > OR, además de paréntesis para agrupar.
 SUPPORTED_SPDX_LICENSE_IDS = {
     "0BSD", "AGPL-3.0-only", "AGPL-3.0-or-later", "Apache-2.0",
-    "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0", "CC0-1.0", "CC-BY-4.0",
+    "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0", "CC0-1.0", "CC-BY-4.0", "CC-BY-ND-4.0",
     "CDDL-1.0", "EPL-2.0", "EUPL-1.2", "GFDL-1.3-only",
     "GFDL-1.3-or-later", "GPL-2.0-only", "GPL-2.0-or-later",
     "GPL-3.0", "GPL-3.0-only", "GPL-3.0-or-later", "ISC", "LGPL-2.1-only",
     "LGPL-2.1-or-later", "LGPL-3.0-only", "LGPL-3.0-or-later",
-    "MIT", "MS-PL", "MPL-2.0", "Unlicense", "Zlib",
+    "MIT", "MS-PL", "MPL-2.0", "PostgreSQL", "Unlicense", "Zlib",
 }
 SUPPORTED_SPDX_EXCEPTION_IDS = {"Classpath-exception-2.0", "LLVM-exception", "OpenSSL-exception"}
 SPDX_TOKEN = re.compile(r"[A-Za-z0-9.+-]+|[()]")
@@ -246,7 +248,23 @@ def validate_svg_file(svg_path: Path, root: Path = ROOT) -> list[str]:
                     value,
                     re.IGNORECASE,
                 )
-                if not embedded_image or len(value) > 350_000:
+                embedded_icon = re.fullmatch(
+                    r"data:image/x-icon;base64,([A-Za-z0-9+/]+={0,2})",
+                    value,
+                    re.IGNORECASE,
+                )
+                if embedded_image:
+                    if len(value) > 350_000:
+                        errors.append(f"Imagen SVG incrustada demasiado grande en {relative}.")
+                elif embedded_icon:
+                    try:
+                        icon_bytes = base64.b64decode(embedded_icon.group(1), validate=True)
+                    except (ValueError, binascii.Error):
+                        errors.append(f"ICO incrustado no válido en {relative}.")
+                    else:
+                        if not icon_bytes.startswith(b"\x00\x00\x01\x00") or len(value) > MAX_SVG_BYTES:
+                            errors.append(f"ICO incrustado no válido o demasiado grande en {relative}.")
+                else:
                     errors.append(f"Referencia externa SVG no permitida en {relative}: {value[:100]!r}.")
             for match in SVG_URL_FUNCTION.finditer(value or ""):
                 target = match.group(1).strip().strip("\'\"")
@@ -261,6 +279,7 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
         tree = json.loads((root / "res/json/library-tree.json").read_text(encoding="utf-8"))
         catalog_text = (root / CATALOG).read_text(encoding="utf-8")
         library_js = (root / "res/js/application-library.js").read_text(encoding="utf-8")
+        page_js = (root / "res/js/page.js").read_text(encoding="utf-8")
         icon_readme = (root / "images/apps/README.md").read_text(encoding="utf-8")
         audit = json.loads((root / "res/json/application-audit.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
@@ -331,14 +350,28 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
                 f"árbol {expected_cards}, portada {actual_cards}."
             )
         declared = re.search(
-            r'<strong>(\d+)</strong>\s+(?:aplicación|aplicaciones)\s+catalogadas?',
+            r'<strong>(\d+|—)</strong>\s+(?:aplicación|aplicaciones)\s+catalogadas?',
             category_html,
         )
-        if not declared or int(declared.group(1)) != expected_cards:
+        if not declared:
             errors.append(f"Recuento editorial incorrecto o ausente en {category_path}.")
-        detail_count = re.search(r'<p>\s*(\d+)\s+fichas? disponibles?', category_html)
-        if not detail_count or int(detail_count.group(1)) != expected_cards:
+        elif declared.group(1).isdigit() and int(declared.group(1)) != expected_cards:
+            errors.append(f"Recuento editorial desincronizado en {category_path}.")
+        elif declared.group(1) == "—" and (
+            "res/js/page.js" not in category_html
+            or 'querySelector(".category-meta strong")' not in page_js
+        ):
+            errors.append(f"Recuento editorial dinámico sin controlador en {category_path}.")
+        detail_count = re.search(r'<p>\s*(\d+|—)\s+fichas? disponibles?', category_html)
+        if not detail_count:
             errors.append(f"Recuento de fichas desincronizado en {category_path}.")
+        elif detail_count.group(1).isdigit() and int(detail_count.group(1)) != expected_cards:
+            errors.append(f"Recuento de fichas incorrecto en {category_path}.")
+        elif detail_count.group(1) == "—" and (
+            "res/js/page.js" not in category_html
+            or 'querySelector(".category-apps-heading p")' not in page_js
+        ):
+            errors.append(f"Recuento de fichas dinámico sin controlador en {category_path}.")
 
     if not isinstance(audit, dict):
         errors.append("application-audit.json debe contener un objeto JSON.")
@@ -498,16 +531,24 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
 
     count_pattern = re.compile(
         r'<section class="library-category" id="library-category-(\d+)"[^>]*>.*?'
-        r'<span class="library-category-count">(\d+) aplicaciones</span>',
+        r'<span class="library-category-count">(\d+|—)</span>',
         re.S,
+    )
+    dynamic_library_counts = (
+        'category.querySelector(".library-category-count")' in library_js
+        and "categoryCount.textContent = count +" in library_js
     )
     for category_id, declared_count in count_pattern.findall(catalog_text):
         actual_count = parser.category_counts.get("library-category-" + category_id, 0)
-        if actual_count != int(declared_count):
+        if declared_count.isdigit() and actual_count != int(declared_count):
             errors.append(
                 f"Recuento incorrecto en la categoría {category_id}: "
                 f"declara {declared_count}, contiene {actual_count} tarjetas."
             )
+        elif declared_count == "—" and not dynamic_library_counts:
+            errors.append(f"Recuento dinámico sin controlador en la categoría {category_id}.")
+    if len(count_pattern.findall(catalog_text)) != len(parser.category_counts):
+        errors.append("El catálogo debe mostrar un contador por cada categoría.")
 
     match = ICON_MAP.search(library_js)
     extension_match = ICON_EXTENSIONS.search(library_js)
