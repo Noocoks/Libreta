@@ -91,6 +91,13 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `windows-terminal.svg` | [Windows Terminal — icono PNG oficial de la aplicación, conservado dentro de un contenedor SVG](https://github.com/microsoft/terminal/blob/main/res/terminal/images-Can/Square150x150Logo.scale-400.png) |
 | `powershell-7.svg` | [PowerShell — icono PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/PowerShell/PowerShell/blob/master/assets/StoreLogo.png) |
 
+| `darktable.svg` | [darktable — icono vectorial oficial del proyecto](https://github.com/darktable-org/darktable/blob/master/data/pixmaps/scalable/darktable_macos_icon.svg) |
+| `rawtherapee.svg` | [RawTherapee — icono SVG oficial](https://github.com/RawTherapee/RawTherapee/blob/dev/rtdata/icons/hicolor/scalable/apps/rawtherapee.svg) |
+| `digikam.svg` | [digiKam — icono PNG oficial del proyecto KDE, conservado dentro de un contenedor SVG](https://github.com/KDE/digikam/blob/master/core/data/icons/apps/128-apps-digikam.png) |
+| `scribus.svg` | [Scribus — icono SVG oficial del proyecto](https://github.com/scribusproject/scribus/blob/master/OSX-package/inputs/scribus-icon2.svg) |
+| `penpot.svg` | [Penpot — logotipo SVG oficial](https://github.com/penpot/penpot/blob/develop/frontend/resources/images/assets/penpot-logo.svg) |
+| `fontforge.svg` | [FontForge — icono SVG del proyecto](https://github.com/fontforge/fontforge/blob/master/desktop/icons-older/fontforge.svg) |
+
 Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
 
 ## Iconos de aplicaciones de Papirus
