@@ -1801,6 +1801,92 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "Fotografía y procesamiento RAW",
+              "cat": "fotografia-procesamiento-raw",
+              "path": "subpags/software/categories/fotografia-procesamiento-raw/index.html",
+              "tags": [
+                "fotografia",
+                "raw",
+                "procesamiento",
+                "metadatos"
+              ],
+              "children": [
+                {
+                  "name": "darktable",
+                  "cat": "darktable",
+                  "path": "subpags/software/apps/darktable.html",
+                  "tags": [
+                    "software",
+                    "fotografia",
+                    "raw"
+                  ]
+                },
+                {
+                  "name": "RawTherapee",
+                  "cat": "rawtherapee",
+                  "path": "subpags/software/apps/rawtherapee.html",
+                  "tags": [
+                    "software",
+                    "fotografia",
+                    "raw"
+                  ]
+                },
+                {
+                  "name": "digiKam",
+                  "cat": "digikam",
+                  "path": "subpags/software/apps/digikam.html",
+                  "tags": [
+                    "software",
+                    "fotografia",
+                    "raw"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Diseño gráfico, maquetación y tipografía",
+              "cat": "diseno-maquetacion-tipografia",
+              "path": "subpags/software/categories/diseno-maquetacion-tipografia/index.html",
+              "tags": [
+                "diseno",
+                "maquetacion",
+                "tipografia",
+                "ui-ux"
+              ],
+              "children": [
+                {
+                  "name": "Scribus",
+                  "cat": "scribus",
+                  "path": "subpags/software/apps/scribus.html",
+                  "tags": [
+                    "software",
+                    "diseno",
+                    "tipografia"
+                  ]
+                },
+                {
+                  "name": "Penpot",
+                  "cat": "penpot",
+                  "path": "subpags/software/apps/penpot.html",
+                  "tags": [
+                    "software",
+                    "diseno",
+                    "tipografia"
+                  ]
+                },
+                {
+                  "name": "FontForge",
+                  "cat": "fontforge",
+                  "path": "subpags/software/apps/fontforge.html",
+                  "tags": [
+                    "software",
+                    "diseno",
+                    "tipografia"
+                  ]
+                }
+              ]
             }
           ]
         }
