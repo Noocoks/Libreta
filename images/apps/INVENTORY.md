@@ -2,7 +2,7 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **146 aplicaciones**.
+Total registrado: **158 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
 | --- | --- |
@@ -17,6 +17,7 @@ Total registrado: **146 aplicaciones**.
 | Bitwarden | bitwarden |
 | Blender | blender |
 | Brave | brave |
+| Bruno | bruno |
 | Bulk Crap Uninstaller | bulk-crap-uninstaller |
 | Bulk Rename Utility | bulk-rename-utility |
 | Buzz | buzz |
@@ -29,8 +30,10 @@ Total registrado: **146 aplicaciones**.
 | CurseForge | curseforge |
 | Dashy | dashy |
 | DaVinci Resolve | davinci-resolve |
+| DB Browser for SQLite | db-browser-for-sqlite |
 | DBeaver Community | dbeaver-community |
 | DeepL | deepl |
+| DevToys | devtoys |
 | Display Driver Uninstaller (DDU) | display-driver-uninstaller-ddu |
 | Ditto | ditto |
 | Docker Desktop | docker-desktop |
@@ -50,6 +53,7 @@ Total registrado: **146 aplicaciones**.
 | FreshRSS | freshrss |
 | Geek Uninstaller | geek-uninstaller |
 | GIMP | gimp |
+| GitHub Desktop | github-desktop |
 | Glances | glances |
 | Grafana | grafana |
 | HandBrake | handbrake |
@@ -57,8 +61,10 @@ Total registrado: **146 aplicaciones**.
 | Heroic Games Launcher | heroic-games-launcher |
 | Homarr | homarr |
 | Homepage | homepage-dashboard |
+| HTTPie | httpie |
 | Immich | immich |
 | Inkscape | inkscape |
+| Insomnia | insomnia |
 | IrfanView | irfanview |
 | Java (JDK) | java-jdk |
 | JDownloader | jdownloader |
@@ -68,6 +74,7 @@ Total registrado: **146 aplicaciones**.
 | Kdenlive | kdenlive |
 | KeePassXC | keepassxc |
 | Krita | krita |
+| Letos | letos |
 | LibreOffice | libreoffice |
 | LibreWolf | librewolf |
 | Lightshot | lightshot |
@@ -76,8 +83,10 @@ Total registrado: **146 aplicaciones**.
 | LocalSend | localsend |
 | LosslessCut | losslesscut |
 | Magpie | magpie |
+| Meld | meld |
 | Mixxx | mixxx |
 | MPC-HC | mpc-hc |
+| MQTT Explorer | mqtt-explorer |
 | MSI Afterburner | msi-afterburner |
 | Navidrome | navidrome |
 | Netdata | netdata |
@@ -94,10 +103,12 @@ Total registrado: **146 aplicaciones**.
 | Paperless-ngx | paperless-ngx |
 | PDFgear | pdfgear |
 | Peace | peace |
+| pgAdmin 4 | pgadmin-4 |
 | Pi-hole | pi-hole |
 | Playnite | playnite |
 | Portainer Community Edition | portainer-ce |
 | Portmaster | portmaster |
+| PowerShell 7 | powershell-7 |
 | PowerToys | powertoys |
 | Process Explorer (Procexp) | process-explorer-procexp |
 | Prometheus | prometheus |
@@ -147,6 +158,7 @@ Total registrado: **146 aplicaciones**.
 | Vysor | vysor |
 | Winamp | winamp |
 | Windhawk | windhawk |
+| Windows Terminal | windows-terminal |
 | WinSCP | winscp |
 | Winstep Nexus Dock | winstep-nexus-dock |
 | Wintoys | wintoys |
