@@ -654,10 +654,7 @@ var iconExtensions={
         if (control) control.addEventListener("change", filter);
     });
     filter();
-})();
 /* Logotipos vectoriales de marca disponibles localmente. */
-(function(){
-"use strict";
 var cards = Array.prototype.slice.call(document.querySelectorAll("[data-app-card]"));
 
 document.querySelectorAll("[data-app-card]").forEach(function(card){
@@ -668,7 +665,7 @@ var file=(link.getAttribute("href")||"").split("/").pop().replace(/\.html$/,"");
 var icon=icons[file];
 if(!icon)return;
 var image=document.createElement("img");
-image.className="library-app-logo";
+image.className="library-card-logo";
 image.src="/Libreta/images/apps/"+icon+"."+(iconExtensions[file]||"svg");
 image.alt="";
 image.setAttribute("aria-hidden","true");
