@@ -4,7 +4,7 @@ Los recursos se almacenan localmente para evitar dependencias de CDNs, evitar pe
 
 ## Simple Icons
 
-La mayoría de los glifos vectoriales de marca proceden de [Simple Icons](https://github.com/simple-icons/simple-icons), distribuido bajo **CC0 1.0**. Se usan sin alterar su geometría. En la ampliación se utilizan también `pi-hole.svg`, `caddy.svg`, `portainer-ce.svg`, `homepage.svg`, `netdata.svg`, `proxmox-ve.svg`, `jellyfin.svg`, `nextcloud.svg` y `audiobookshelf.svg`, `bruno.svg` y `insomnia.svg`. En esta ampliación se incorporan Files, Rainmeter, LibreWolf, ShareX, DaVinci Resolve, VLC, DeepL, Apache NetBeans, Notepad++, NVIDIA (marca del fabricante para identificar NVIDIA Profile Inspector) y Vivaldi.
+La mayoría de los glifos vectoriales de marca proceden de [Simple Icons](https://github.com/simple-icons/simple-icons), distribuido bajo **CC0 1.0**. Se usan sin alterar su geometría. En la ampliación se utilizan también `pi-hole.svg`, `caddy.svg`, `portainer-ce.svg`, `homepage.svg`, `netdata.svg`, `proxmox-ve.svg`, `jellyfin.svg`, `nextcloud.svg` y `audiobookshelf.svg`, `bruno.svg` y `insomnia.svg`. En esta ampliación se incorporan Files, Rainmeter, LibreWolf, ShareX, DaVinci Resolve, VLC, DeepL, Apache NetBeans, Notepad++, NVIDIA (marca del fabricante para identificar NVIDIA Profile Inspector) y Vivaldi, Floorp, foobar2000 y Thunderbird.
 
 ## Recursos oficiales de los proyectos
 
