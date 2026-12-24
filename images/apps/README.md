@@ -52,6 +52,17 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `littlebigmouse.ico` | [LittleBigMouse](https://github.com/mgth/LittleBigMouse/blob/master/LittleBigMouse.Ui/LittleBigMouse.Ui.Avalonia/Assets/lbm-logo.ico) |
 | `crystaldiskinfo.ico` | [CrystalDiskInfo](https://github.com/hiyohiyo/CrystalDiskInfo/blob/master/resA/DiskInfo.ico) |
 
+| `adguard-home.svg` | [AdGuard Home — favicon vectorial oficial del repositorio](https://github.com/AdguardTeam/AdGuardHome/blob/master/client_v2/public/assets/favicon.svg) |
+| `nginx-proxy-manager.svg` | [Nginx Proxy Manager — marca oficial del frontend](https://github.com/NginxProxyManager/nginx-proxy-manager/blob/develop/frontend/public/images/logo-no-text.svg) |
+| `traefik.svg` | [Traefik Proxy — logotipo vertical oficial de documentación](https://github.com/traefik/traefik/blob/master/docs/content/assets/img/traefikproxy-vertical-logo-color.svg) |
+| `dockge.svg` | [Dockge — icono oficial de la aplicación](https://github.com/louislam/dockge/blob/master/frontend/public/icon.svg) |
+| `uptime-kuma.svg` | [Uptime Kuma — icono oficial de la aplicación](https://github.com/louislam/uptime-kuma/blob/master/public/icon.svg) |
+| `beszel.svg` | [Beszel — icono oficial de la interfaz](https://github.com/henrygd/beszel/blob/main/internal/site/public/static/icon.svg) |
+| `homarr.svg` | [Homarr — logotipo oficial del frontend](https://github.com/homarr-labs/homarr/blob/dev/apps/nextjs/public/logo/homarr.svg) |
+| `glances.svg` | [Glances — logotipo vectorial oficial de la documentación](https://github.com/nicolargo/glances/blob/develop/docs/_static/Glances%20Logo.svg) |
+| `prometheus.svg` | [Prometheus — logotipo vectorial oficial](https://github.com/prometheus/prometheus/blob/main/documentation/images/prometheus-logo.svg) |
+| `grafana.svg` | [Grafana — icono vectorial del proyecto oficial](https://github.com/grafana/grafana/blob/main/packages/grafana-ui/src/components/PageLoader/grafana_icon.svg) |
+
 Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
 
 ## Iconos de aplicaciones de Papirus
