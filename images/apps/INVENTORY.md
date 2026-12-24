@@ -2,13 +2,14 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **164 aplicaciones**.
+Total registrado: **172 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
 | --- | --- |
 | 7-Zip | 7-zip |
 | AdGuard Home | adguard-home |
 | Apache NetBeans | apache-netbeans |
+| Ardour | ardour |
 | Audacity | audacity |
 | Audiobookshelf | audiobookshelf |
 | AutoHotkey | autohotkey |
@@ -83,14 +84,18 @@ Total registrado: **164 aplicaciones**.
 | Lightshot | lightshot |
 | LittleBigMouse | littlebigmouse |
 | Lively Wallpaper | lively-wallpaper |
+| LMMS | lmms |
 | LocalSend | localsend |
 | LosslessCut | losslesscut |
 | Magpie | magpie |
 | Meld | meld |
 | Mixxx | mixxx |
 | MPC-HC | mpc-hc |
+| mpv | mpv |
 | MQTT Explorer | mqtt-explorer |
 | MSI Afterburner | msi-afterburner |
+| MuseScore Studio | musescore-studio |
+| Natron | natron |
 | Navidrome | navidrome |
 | Netdata | netdata |
 | NeuralAgent | neuralagent |
@@ -103,6 +108,7 @@ Total registrado: **164 aplicaciones**.
 | OBS Studio | obs-studio |
 | Obsidian | obsidian |
 | OpenRGB | openrgb |
+| OpenShot | openshot |
 | Paperless-ngx | paperless-ngx |
 | PDFgear | pdfgear |
 | Peace | peace |
@@ -136,6 +142,7 @@ Total registrado: **164 aplicaciones**.
 | Sculta | sculta |
 | Seelen UI | seelen-ui |
 | ShareX | sharex |
+| Shotcut | shotcut |
 | Spicetify | spicetify |
 | Steam | steam |
 | SumatraPDF | sumatrapdf |
@@ -144,6 +151,7 @@ Total registrado: **164 aplicaciones**.
 | System Informer | system-informer |
 | Tailscale | tailscale |
 | Technitium DNS Server | technitium-dns-server |
+| Tenacity | tenacity |
 | Text Grab | text-grab |
 | Traefik Proxy | traefik |
 | TranslucentTB | translucenttb |
