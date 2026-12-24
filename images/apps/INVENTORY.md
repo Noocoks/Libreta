@@ -2,7 +2,7 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **138 aplicaciones**.
+Total registrado: **146 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
 | --- | --- |
@@ -10,6 +10,7 @@ Total registrado: **138 aplicaciones**.
 | AdGuard Home | adguard-home |
 | Apache NetBeans | apache-netbeans |
 | Audacity | audacity |
+| Audiobookshelf | audiobookshelf |
 | AutoHotkey | autohotkey |
 | Autoruns | autoruns |
 | Beszel | beszel |
@@ -46,6 +47,7 @@ Total registrado: **138 aplicaciones**.
 | FluentFlyout | fluentflyout |
 | FreeCAD | freecad |
 | FreeFileSync | freefilesync |
+| FreshRSS | freshrss |
 | Geek Uninstaller | geek-uninstaller |
 | GIMP | gimp |
 | Glances | glances |
@@ -55,10 +57,12 @@ Total registrado: **138 aplicaciones**.
 | Heroic Games Launcher | heroic-games-launcher |
 | Homarr | homarr |
 | Homepage | homepage-dashboard |
+| Immich | immich |
 | Inkscape | inkscape |
 | IrfanView | irfanview |
 | Java (JDK) | java-jdk |
 | JDownloader | jdownloader |
+| Jellyfin | jellyfin |
 | Joplin | joplin |
 | KDE Connect | kde-connect |
 | Kdenlive | kdenlive |
@@ -75,8 +79,10 @@ Total registrado: **138 aplicaciones**.
 | Mixxx | mixxx |
 | MPC-HC | mpc-hc |
 | MSI Afterburner | msi-afterburner |
+| Navidrome | navidrome |
 | Netdata | netdata |
 | NeuralAgent | neuralagent |
+| Nextcloud | nextcloud |
 | Nginx Proxy Manager | nginx-proxy-manager |
 | Nilesoft Shell | nilesoft-shell |
 | Notepad++ | notepad |
@@ -85,6 +91,7 @@ Total registrado: **138 aplicaciones**.
 | OBS Studio | obs-studio |
 | Obsidian | obsidian |
 | OpenRGB | openrgb |
+| Paperless-ngx | paperless-ngx |
 | PDFgear | pdfgear |
 | Peace | peace |
 | Pi-hole | pi-hole |
@@ -129,6 +136,7 @@ Total registrado: **138 aplicaciones**.
 | UniGetUI | unigetui |
 | Upscayl | upscayl |
 | Uptime Kuma | uptime-kuma |
+| Vaultwarden | vaultwarden |
 | Ventoy | ventoy |
 | VeraCrypt | veracrypt |
 | Visual Studio Code | visual-studio-code |
