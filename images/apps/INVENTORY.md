@@ -2,7 +2,7 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **201 aplicaciones**.
+Total registrado: **230 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
 | --- | --- |
@@ -17,6 +17,8 @@ Total registrado: **201 aplicaciones**.
 | Auto Dark Mode | auto-dark-mode |
 | AutoHotkey | autohotkey |
 | Autoruns | autoruns |
+| Avidemux | avidemux |
+| balenaEtcher | balenaetcher |
 | Beeftext | beeftext |
 | Beszel | beszel |
 | Bitwarden | bitwarden |
@@ -27,6 +29,8 @@ Total registrado: **201 aplicaciones**.
 | Bulk Rename Utility | bulk-rename-utility |
 | Buzz | buzz |
 | Caddy | caddy |
+| Caesium Image Compressor | caesium-image-compressor |
+| Calibre | calibre |
 | CapFrameX | capframex |
 | CasaOS | casaos |
 | CopyQ | copyq |
@@ -35,6 +39,7 @@ Total registrado: **201 aplicaciones**.
 | CrystalDiskInfo | crystaldiskinfo |
 | CrystalDiskMark | crystaldiskmark |
 | CurseForge | curseforge |
+| Czkawka | czkawka |
 | darktable | darktable |
 | Dashy | dashy |
 | DaVinci Resolve | davinci-resolve |
@@ -50,6 +55,8 @@ Total registrado: **201 aplicaciones**.
 | Dozzle | dozzle |
 | draw.io Desktop (diagrams.net) | drawio-desktop |
 | DroidCam | droidcam |
+| dupeGuru | dupeguru |
+| Duplicati | duplicati |
 | EarTrumpet | eartrumpet |
 | Element Desktop | element-desktop |
 | Epic Games Store | epic-games-store |
@@ -60,10 +67,13 @@ Total registrado: **201 aplicaciones**.
 | File Converter | file-converter |
 | Files | files |
 | Firefox | firefox |
+| Flameshot | flameshot |
+| Floorp | floorp |
 | Flow Launcher | flow-launcher |
 | Fluent Search | fluent-search |
 | FluentFlyout | fluentflyout |
 | FontForge | fontforge |
+| foobar2000 | foobar2000 |
 | FreeCAD | freecad |
 | FreeFileSync | freefilesync |
 | Freeplane | freeplane |
@@ -75,6 +85,7 @@ Total registrado: **201 aplicaciones**.
 | GlazeWM | glazewm |
 | GPU-Z | gpu-z |
 | Grafana | grafana |
+| Greenshot | greenshot |
 | HandBrake | handbrake |
 | Heretic | heretic |
 | Heroic Games Launcher | heroic-games-launcher |
@@ -82,6 +93,7 @@ Total registrado: **201 aplicaciones**.
 | Homepage | homepage-dashboard |
 | HTTPie | httpie |
 | HWiNFO | hwinfo |
+| ImageGlass | imageglass |
 | Immich | immich |
 | Inkscape | inkscape |
 | Insomnia | insomnia |
@@ -95,6 +107,7 @@ Total registrado: **201 aplicaciones**.
 | Kdenlive | kdenlive |
 | KeePassXC | keepassxc |
 | Keypirinha | keypirinha |
+| Kopia | kopia |
 | Krita | krita |
 | Letos | letos |
 | LibreOffice | libreoffice |
@@ -111,11 +124,16 @@ Total registrado: **201 aplicaciones**.
 | Magpie | magpie |
 | Meld | meld |
 | Mixxx | mixxx |
+| Mp3tag | mp3tag |
 | MPC-HC | mpc-hc |
 | mpv | mpv |
 | MQTT Explorer | mqtt-explorer |
 | MSI Afterburner | msi-afterburner |
 | MuseScore Studio | musescore-studio |
+| MusicBee | musicbee |
+| MusicBrainz Picard | musicbrainz-picard |
+| NanaZip | nanazip |
+| NAPS2 | naps2 |
 | Natron | natron |
 | Navidrome | navidrome |
 | Netdata | netdata |
@@ -124,6 +142,7 @@ Total registrado: **201 aplicaciones**.
 | Nginx Proxy Manager | nginx-proxy-manager |
 | Nilesoft Shell | nilesoft-shell |
 | Notepad++ | notepad |
+| NVDA | nvda |
 | NVIDIA Profile Inspector | nvidia-profile-inspector |
 | O&O ShutUp10++ | o-o-shutup10 |
 | OBS Studio | obs-studio |
@@ -133,8 +152,11 @@ Total registrado: **201 aplicaciones**.
 | OpenRGB | openrgb |
 | OpenShot | openshot |
 | Paperless-ngx | paperless-ngx |
+| PDF24 Creator | pdf24-creator |
 | PDFgear | pdfgear |
+| PDFsam Basic | pdfsam-basic |
 | Peace | peace |
+| PeaZip | peazip |
 | Penpot | penpot |
 | pgAdmin 4 | pgadmin-4 |
 | Pi-hole | pi-hole |
@@ -166,10 +188,12 @@ Total registrado: **201 aplicaciones**.
 | Seelen UI | seelen-ui |
 | ShareX | sharex |
 | Shotcut | shotcut |
+| Shutter Encoder | shutter-encoder |
 | SoundSwitch | soundswitch |
 | Spicetify | spicetify |
 | Steam | steam |
 | Stirling-PDF | stirling-pdf |
+| Subtitle Edit | subtitle-edit |
 | SumatraPDF | sumatrapdf |
 | Sunshine | sunshine |
 | Super Productivity | super-productivity |
@@ -179,6 +203,7 @@ Total registrado: **201 aplicaciones**.
 | Technitium DNS Server | technitium-dns-server |
 | Tenacity | tenacity |
 | Text Grab | text-grab |
+| Thunderbird | thunderbird |
 | Traefik Proxy | traefik |
 | TranslucentTB | translucenttb |
 | Twinkle Tray | twinkle-tray |
@@ -199,11 +224,15 @@ Total registrado: **201 aplicaciones**.
 | Vysor | vysor |
 | Winamp | winamp |
 | Windhawk | windhawk |
+| WinDirStat | windirstat |
 | Windows Terminal | windows-terminal |
+| WinMerge | winmerge |
 | WinSCP | winscp |
 | Winstep Nexus Dock | winstep-nexus-dock |
 | Wintoys | wintoys |
 | WinUtil (Chris Titus Tech) | winutil-chris-titus-tech |
+| WizFile | wizfile |
 | WizTree | wiztree |
 | X-Mouse Button Control | x-mouse-button-control |
+| XnView MP | xnview-mp |
 | Zotero | zotero |
