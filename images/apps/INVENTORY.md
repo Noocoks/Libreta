@@ -2,7 +2,7 @@
 
 Lista alfabética de referencia de la Biblioteca. Debe existir exactamente una entrada por cada tarjeta real de `subpags/software/apps/index.html`. La columna de icono es informativa y puede quedar pendiente; no condiciona la inclusión de una aplicación.
 
-Total registrado: **158 aplicaciones**.
+Total registrado: **164 aplicaciones**.
 
 | Aplicación | Identificador de ficha |
 | --- | --- |
@@ -28,12 +28,14 @@ Total registrado: **158 aplicaciones**.
 | CrapFixer | crapfixer |
 | CrystalDiskInfo | crystaldiskinfo |
 | CurseForge | curseforge |
+| darktable | darktable |
 | Dashy | dashy |
 | DaVinci Resolve | davinci-resolve |
 | DB Browser for SQLite | db-browser-for-sqlite |
 | DBeaver Community | dbeaver-community |
 | DeepL | deepl |
 | DevToys | devtoys |
+| digiKam | digikam |
 | Display Driver Uninstaller (DDU) | display-driver-uninstaller-ddu |
 | Ditto | ditto |
 | Docker Desktop | docker-desktop |
@@ -48,6 +50,7 @@ Total registrado: **158 aplicaciones**.
 | Firefox | firefox |
 | Flow Launcher | flow-launcher |
 | FluentFlyout | fluentflyout |
+| FontForge | fontforge |
 | FreeCAD | freecad |
 | FreeFileSync | freefilesync |
 | FreshRSS | freshrss |
@@ -103,6 +106,7 @@ Total registrado: **158 aplicaciones**.
 | Paperless-ngx | paperless-ngx |
 | PDFgear | pdfgear |
 | Peace | peace |
+| Penpot | penpot |
 | pgAdmin 4 | pgadmin-4 |
 | Pi-hole | pi-hole |
 | Playnite | playnite |
@@ -119,6 +123,7 @@ Total registrado: **158 aplicaciones**.
 | qView | qview |
 | Rainmeter | rainmeter |
 | RAMMap | rammap |
+| RawTherapee | rawtherapee |
 | Recuva | recuva |
 | Responsively App | responsively-app |
 | Revo Uninstaller | revo-uninstaller |
@@ -126,6 +131,7 @@ Total registrado: **158 aplicaciones**.
 | RustDesk | rustdesk |
 | scrcpy | scrcpy |
 | ScreenToGif | screentogif |
+| Scribus | scribus |
 | Scrutiny | scrutiny |
 | Sculta | sculta |
 | Seelen UI | seelen-ui |
