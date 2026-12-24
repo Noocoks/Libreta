@@ -1430,3 +1430,23 @@ document.addEventListener("DOMContentLoaded", function () {
         image.src = "/Libreta/images/apps/" + asset + "." + extensions[iconIndex];
     });
 });
+
+
+/* Recuento automático de fichas en páginas de categoría. */
+document.addEventListener("DOMContentLoaded", function () {
+    var category = document.querySelector("main.application-detail.category-landing");
+    if (!category) return;
+    var cards = Array.prototype.slice.call(category.querySelectorAll(".category-app-card"));
+    var count = cards.length;
+    var metaCount = category.querySelector(".category-meta strong");
+    if (metaCount) metaCount.textContent = String(count);
+    var summary = category.querySelector(".category-apps-heading p");
+    if (summary) {
+        summary.textContent = count + (count === 1 ? " ficha disponible" : " fichas disponibles") +
+            " · selecciona una para consultar sus detalles";
+    }
+    cards.forEach(function (card, index) {
+        var number = card.querySelector(".category-app-number");
+        if (number) number.textContent = "APLICACIÓN " + String(index + 1).padStart(2, "0");
+    });
+});
