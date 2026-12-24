@@ -350,7 +350,7 @@ def validate_catalog(root: Path = ROOT) -> list[str]:
                 f"árbol {expected_cards}, portada {actual_cards}."
             )
         declared = re.search(
-            r'<strong>(\d+|—)</strong>\s+(?:aplicación|aplicaciones)\s+catalogadas?',
+            r'<strong>(\d+|—)</strong>\s+(?:aplicación|aplicaciones|extensión|extensiones)\s+catalogadas?',
             category_html,
         )
         if not declared:
