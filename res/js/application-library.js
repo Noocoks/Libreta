@@ -12,6 +12,10 @@
     var pricingFilter = document.getElementById("application-filter-pricing");
     var profileFilter = document.getElementById("application-filter-profile");
     var portableFilter = document.getElementById("application-filter-portable");
+    var applicationStat = document.querySelector('[data-library-stat="applications"]');
+    var categoryStat = document.querySelector('[data-library-stat="categories"]');
+    if (applicationStat) applicationStat.textContent = String(cards.length);
+    if (categoryStat) categoryStat.textContent = String(categories.length);
     if (!input || !result) return;
 
     var metadata = new Map();
@@ -341,6 +345,8 @@
                 if (matches) { visible++; count++; }
             });
             category.hidden = count === 0;
+            var categoryCount = category.querySelector(".library-category-count");
+            if (categoryCount) categoryCount.textContent = count + (count === 1 ? " aplicación" : " aplicaciones");
             var details = category.querySelector("details");
             if (details) details.open = Boolean(query || categoryValue || needsMetadata);
         });
