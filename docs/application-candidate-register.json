@@ -1882,6 +1882,150 @@
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/fontforge/fontforge. Documentación: https://fontforge.org/docs/. GPLv3 o posterior para el conjunto, con gran parte del código heredado bajo BSD revisada y componentes con licencias propias.",
       "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
+    },
+    {
+      "id": "shotcut",
+      "name": "Shotcut",
+      "category": "Vídeo y composición",
+      "purpose": "Editor de vídeo no lineal y multiplataforma basado en MLT, con edición por pistas, filtros, keyframes y exportación.",
+      "officialSource": "https://shotcut.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/mltframework/shotcut. Documentación: https://shotcut.org/howtos/. GPLv3; dependencias multimedia tienen licencias propias.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+    },
+    {
+      "id": "openshot",
+      "name": "OpenShot",
+      "category": "Vídeo y composición",
+      "purpose": "Editor de vídeo libre para montar clips, añadir títulos, transiciones y animaciones mediante una línea de tiempo visual.",
+      "officialSource": "https://www.openshot.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/OpenShot/openshot-qt. Documentación: https://www.openshot.org/static/files/user-guide/introduction.html. Editor GPLv3+; libopenshot es LGPLv3 o comercial.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+    },
+    {
+      "id": "mpv",
+      "name": "mpv",
+      "category": "Vídeo y composición",
+      "purpose": "Reproductor multimedia libre y ligero con motor avanzado, renderizado por GPU y configuración extensible.",
+      "officialSource": "https://mpv.io/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later OR LGPL-2.1-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/mpv-player/mpv. Documentación: https://mpv.io/manual/stable/. La licencia depende del modo de compilación; binarios de terceros pueden variar.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+    },
+    {
+      "id": "natron",
+      "name": "Natron",
+      "category": "Vídeo y composición",
+      "purpose": "Compositor de vídeo y efectos visuales basado en nodos para composición, rotoscopia, keying y postproducción.",
+      "officialSource": "https://natrongithub.github.io/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/NatronGitHub/Natron. Documentación: https://natron.readthedocs.io/. Los paquetes binarios pueden incluir componentes GPLv3, LGPL y Apache además del código principal.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+    },
+    {
+      "id": "ardour",
+      "name": "Ardour",
+      "category": "Audio y producción musical",
+      "purpose": "Estación de trabajo de audio digital para grabar, editar, mezclar y producir audio y MIDI en proyectos multipista.",
+      "officialSource": "https://ardour.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 4,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/Ardour/ardour. Documentación: https://manual.ardour.org/. El código fuente es libre; builds oficiales listas para ejecutar y soporte se ofrecen mediante pago o aportación.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+    },
+    {
+      "id": "lmms",
+      "name": "LMMS",
+      "category": "Audio y producción musical",
+      "purpose": "Estación de trabajo de audio digital multiplataforma centrada en composición, secuenciación y producción musical electrónica.",
+      "officialSource": "https://lmms.io/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/LMMS/lmms. Documentación: https://docs.lmms.io/. GPLv2; orientado a composición por patrones y no a grabación multipista de audio en vivo.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+    },
+    {
+      "id": "musescore-studio",
+      "name": "MuseScore Studio",
+      "category": "Audio y producción musical",
+      "purpose": "Editor de partituras y notación musical para componer, arreglar, reproducir e imprimir música.",
+      "officialSource": "https://musescore.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/musescore/MuseScore. Documentación: https://musescore.org/en/handbook. MuseScore Studio es GPLv3 y gratuito; MuseScore.com y bibliotecas de sonido son servicios o recursos separados.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+    },
+    {
+      "id": "tenacity",
+      "name": "Tenacity",
+      "category": "Audio y producción musical",
+      "purpose": "Editor y grabador de audio multipista, derivado de Audacity, orientado a edición, limpieza y procesamiento de sonido.",
+      "officialSource": "https://tenacityaudio.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 3.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 3.5
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://codeberg.org/tenacityteam/tenacity. Documentación: https://codeberg.org/tenacityteam/tenacity. Fork de Audacity; desarrollo en Codeberg, GitHub es espejo de solo lectura.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
     }
   ]
 }
