@@ -74,4 +74,38 @@ test.describe("Biblioteca de aplicaciones", () => {
         await expect(portmasterCard).toBeVisible();
     });
 
+    test("los totales del catálogo y de cada categoría se calculan desde las fichas reales", async ({ page }) => {
+        await page.goto("subpags/software/apps/index.html");
+        const cards = page.locator("[data-app-card]");
+        const total = await cards.count();
+        const categories = page.locator("[data-library-category]");
+        const categoryTotal = await categories.count();
+
+        await expect(page.locator('[data-library-stat="applications"]')).toHaveText(String(total));
+        await expect(page.locator('[data-library-stat="categories"]')).toHaveText(String(categoryTotal));
+
+        for (let index = 0; index < categoryTotal; index++) {
+            const section = categories.nth(index);
+            const count = await section.locator("[data-app-card]").count();
+            await expect(section.locator(".library-category-count")).toHaveText(
+                count + (count === 1 ? " aplicación" : " aplicaciones")
+            );
+        }
+
+        for (const category of applicationCategories) {
+            await page.goto(category.path);
+            const count = await page.locator(".category-app-card").count();
+            await expect(page.locator(".category-meta strong")).toHaveText(String(count));
+            const summary = count === 1 ? "1 ficha disponible" : count + " fichas disponibles";
+            await expect(page.locator(".category-apps-heading p")).toHaveText(
+                summary + " · selecciona una para consultar sus detalles"
+            );
+            const labels = await page.locator(".category-app-number").allTextContents();
+            expect(labels).toEqual(Array.from(
+                { length: count },
+                (_, index) => "APLICACIÓN " + String(index + 1).padStart(2, "0")
+            ));
+        }
+    });
+
 });
