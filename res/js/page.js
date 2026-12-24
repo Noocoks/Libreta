@@ -50,6 +50,22 @@ if (document.readyState === "loading") {
     normalizeIndexLinks();
 }
 
+
+function loadApplicationDetailLibrary() {
+    if (!document.querySelector(".application-detail-hero")) return;
+    if (document.querySelector('script[data-application-detail-library]')) return;
+    var script = document.createElement("script");
+    script.src = "/Libreta/res/js/application-library.js";
+    script.async = true;
+    script.setAttribute("data-application-detail-library", "true");
+    document.head.appendChild(script);
+}
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadApplicationDetailLibrary, { once: true });
+} else {
+    loadApplicationDetailLibrary();
+}
+
 function removeLocalBreadcrumbs() {
     document.querySelectorAll(".application-breadcrumb").forEach(function (item) { item.remove(); });
 }
