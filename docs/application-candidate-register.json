@@ -1414,6 +1414,150 @@
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: Apache-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/prometheus/prometheus. Documentación: https://prometheus.io/docs/introduction/overview/. El proyecto oficial declara Apache-2.0. Alertmanager y exportadores son componentes relacionados con sus propios repositorios.",
       "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+    },
+    {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "category": "Servicios autoalojados y nube privada",
+      "purpose": "Servidor multimedia libre para organizar y transmitir películas, series, música y otros contenidos propios.",
+      "officialSource": "https://jellyfin.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/jellyfin/jellyfin. Documentación: https://jellyfin.org/docs/. El proyecto no tiene licencias premium ni funciones de pago; la edición del servidor es software libre.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+    },
+    {
+      "id": "immich",
+      "name": "Immich",
+      "category": "Servicios autoalojados y nube privada",
+      "purpose": "Plataforma autoalojada de copia, organización y visualización de fotografías y vídeos personales.",
+      "officialSource": "https://immich.app/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: AGPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/immich-app/immich. Documentación: https://immich.app/docs/overview/introduction. El repositorio declara AGPL-3.0. El proyecto recomienda mantener una estrategia de copias 3-2-1; no debe ser la única copia.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+    },
+    {
+      "id": "paperless-ngx",
+      "name": "Paperless-ngx",
+      "category": "Servicios autoalojados y nube privada",
+      "purpose": "Sistema de gestión documental autoalojado que digitaliza, clasifica y permite buscar documentos mediante OCR.",
+      "officialSource": "https://docs.paperless-ngx.com/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/paperless-ngx/paperless-ngx. Documentación: https://docs.paperless-ngx.com/. El repositorio declara GPL-3.0. Protege especialmente documentos personales y financieros.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "category": "Servicios autoalojados y nube privada",
+      "purpose": "Plataforma de nube privada y colaboración para sincronizar archivos y ampliar el servidor con aplicaciones.",
+      "officialSource": "https://nextcloud.com/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: AGPL-3.0. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/nextcloud/server. Documentación: https://docs.nextcloud.com/server/latest/admin_manual/. El servidor comunitario es AGPL-3.0; soporte y servicios gestionados pueden tener coste.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+    },
+    {
+      "id": "vaultwarden",
+      "name": "Vaultwarden",
+      "category": "Servicios autoalojados y nube privada",
+      "purpose": "Implementación de servidor compatible con la API de Bitwarden, escrita en Rust y diseñada para despliegues ligeros.",
+      "officialSource": "https://github.com/dani-garcia/vaultwarden",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4,
+        "privacy": 3.5,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: AGPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/dani-garcia/vaultwarden. Documentación: https://github.com/dani-garcia/vaultwarden/wiki. Implementación comunitaria no oficial, independiente de Bitwarden; requiere especial cuidado con backups y exposición.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+    },
+    {
+      "id": "freshrss",
+      "name": "FreshRSS",
+      "category": "Servicios autoalojados y nube privada",
+      "purpose": "Agregador RSS y Atom autoalojado para reunir noticias, blogs y publicaciones en una interfaz personal.",
+      "officialSource": "https://freshrss.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: AGPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/FreshRSS/FreshRSS. Documentación: https://freshrss.github.io/FreshRSS/en/. El proyecto declara GNU AGPL-3.0. Las extensiones pueden tener licencias propias.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+    },
+    {
+      "id": "navidrome",
+      "name": "Navidrome",
+      "category": "Servicios autoalojados y nube privada",
+      "purpose": "Servidor de música autoalojado para organizar una colección de audio y reproducirla desde distintos dispositivos.",
+      "officialSource": "https://www.navidrome.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/navidrome/navidrome. Documentación: https://www.navidrome.org/docs/. El sitio oficial declara GNU GPL v3 y distribución gratuita.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+    },
+    {
+      "id": "audiobookshelf",
+      "name": "Audiobookshelf",
+      "category": "Servicios autoalojados y nube privada",
+      "purpose": "Servidor autoalojado de audiolibros y podcasts con seguimiento de progreso y sincronización entre dispositivos.",
+      "officialSource": "https://www.audiobookshelf.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/advplyr/audiobookshelf. Documentación: https://www.audiobookshelf.org/docs/. El repositorio oficial declara GPL-3.0; los clientes móviles pueden encontrarse en beta.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
     }
   ]
 }
