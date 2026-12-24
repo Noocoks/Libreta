@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-19",
+  "updated": "2026-12-24",
   "policy": "free-functional-tier",
   "applications": [
     {
@@ -2195,6 +2195,424 @@
       "licenseType": "proprietary",
       "pricingModel": "freemium",
       "licenseSource": "https://diskanalyzer.com/eula"
+    },
+    {
+      "id": "adguard-home",
+      "name": "AdGuard Home",
+      "path": "subpags/software/apps/adguard-home.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://adguard.com/adguard-home/overview.html",
+        "https://github.com/AdguardTeam/AdGuardHome",
+        "https://github.com/AdguardTeam/AdGuardHome/wiki",
+        "https://github.com/AdguardTeam/AdGuardHome/blob/master/LICENSE.txt"
+      ],
+      "note": "El repositorio oficial declara GPL-3.0. El servicio DNS básico es gratuito y autoalojado.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/AdguardTeam/AdGuardHome"
+    },
+    {
+      "id": "pi-hole",
+      "name": "Pi-hole",
+      "path": "subpags/software/apps/pi-hole.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://pi-hole.net/",
+        "https://github.com/pi-hole/pi-hole",
+        "https://docs.pi-hole.net/",
+        "https://github.com/pi-hole/pi-hole/blob/master/LICENSE"
+      ],
+      "note": "El núcleo actual declara EUPL-1.2, con excepciones históricas y componentes de terceros con licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "EUPL-1.2",
+      "licenseRepository": "https://github.com/pi-hole/pi-hole"
+    },
+    {
+      "id": "technitium-dns-server",
+      "name": "Technitium DNS Server",
+      "path": "subpags/software/apps/technitium-dns-server.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://technitium.com/dns/",
+        "https://github.com/TechnitiumSoftware/DnsServer",
+        "https://github.com/TechnitiumSoftware/DnsServer/wiki",
+        "https://github.com/TechnitiumSoftware/DnsServer/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara GPL-3.0. Comprueba los requisitos de runtime de la versión elegida.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/TechnitiumSoftware/DnsServer"
+    },
+    {
+      "id": "unbound",
+      "name": "Unbound",
+      "path": "subpags/software/apps/unbound.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://nlnetlabs.nl/projects/unbound/about/",
+        "https://github.com/NLnetLabs/unbound",
+        "https://unbound.docs.nlnetlabs.nl/en/latest/",
+        "https://github.com/NLnetLabs/unbound/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara BSD-3-Clause. Las dependencias opcionales mantienen sus propias licencias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "BSD-3-Clause",
+      "licenseRepository": "https://github.com/NLnetLabs/unbound"
+    },
+    {
+      "id": "nginx-proxy-manager",
+      "name": "Nginx Proxy Manager",
+      "path": "subpags/software/apps/nginx-proxy-manager.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://nginxproxymanager.com/",
+        "https://github.com/NginxProxyManager/nginx-proxy-manager",
+        "https://nginxproxymanager.com/guide/",
+        "https://github.com/NginxProxyManager/nginx-proxy-manager/blob/develop/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. La interfaz no sustituye la protección de los servicios publicados.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/NginxProxyManager/nginx-proxy-manager"
+    },
+    {
+      "id": "caddy",
+      "name": "Caddy",
+      "path": "subpags/software/apps/caddy.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://caddyserver.com/",
+        "https://github.com/caddyserver/caddy",
+        "https://caddyserver.com/docs/",
+        "https://github.com/caddyserver/caddy/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara Apache-2.0. Los módulos externos pueden tener licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/caddyserver/caddy"
+    },
+    {
+      "id": "traefik",
+      "name": "Traefik Proxy",
+      "path": "subpags/software/apps/traefik.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://traefik.io/traefik/",
+        "https://github.com/traefik/traefik",
+        "https://doc.traefik.io/traefik/",
+        "https://github.com/traefik/traefik/blob/master/LICENSE"
+      ],
+      "note": "El repositorio de Traefik Proxy declara MIT. No confundir la edición comunitaria con productos comerciales.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/traefik/traefik"
+    },
+    {
+      "id": "dockge",
+      "name": "Dockge",
+      "path": "subpags/software/apps/dockge.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://dockge.kuma.pet/",
+        "https://github.com/louislam/dockge",
+        "https://github.com/louislam/dockge",
+        "https://github.com/louislam/dockge/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. Montar el socket Docker concede privilegios elevados sobre el host.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/louislam/dockge"
+    },
+    {
+      "id": "portainer-ce",
+      "name": "Portainer Community Edition",
+      "path": "subpags/software/apps/portainer-ce.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.portainer.io/",
+        "https://github.com/portainer/portainer",
+        "https://docs.portainer.io/",
+        "https://github.com/portainer/portainer/blob/develop/LICENSE"
+      ],
+      "note": "La API del repositorio oficial identifica Zlib. Portainer CE es gratuito para homelab y aprendizaje; Business Edition es distinto.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Zlib",
+      "licenseRepository": "https://github.com/portainer/portainer"
+    },
+    {
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "path": "subpags/software/apps/uptime-kuma.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://uptime.kuma.pet/",
+        "https://github.com/louislam/uptime-kuma",
+        "https://github.com/louislam/uptime-kuma/wiki",
+        "https://github.com/louislam/uptime-kuma/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. La monitorización desde una sola ubicación no garantiza disponibilidad global.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/louislam/uptime-kuma"
+    },
+    {
+      "id": "beszel",
+      "name": "Beszel",
+      "path": "subpags/software/apps/beszel.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://beszel.dev/",
+        "https://github.com/henrygd/beszel",
+        "https://beszel.dev/guide/introduction",
+        "https://github.com/henrygd/beszel/blob/main/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. No sustituye una plataforma completa de logs, trazas o APM.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/henrygd/beszel"
+    },
+    {
+      "id": "scrutiny",
+      "name": "Scrutiny",
+      "path": "subpags/software/apps/scrutiny.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://github.com/AnalogJ/scrutiny",
+        "https://github.com/AnalogJ/scrutiny",
+        "https://github.com/AnalogJ/scrutiny#readme",
+        "https://github.com/AnalogJ/scrutiny/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. S.M.A.R.T. no predice todos los fallos y no sustituye las copias de seguridad.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/AnalogJ/scrutiny"
+    },
+    {
+      "id": "dozzle",
+      "name": "Dozzle",
+      "path": "subpags/software/apps/dozzle.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://dozzle.dev/",
+        "https://github.com/amir20/dozzle",
+        "https://dozzle.dev/guide/",
+        "https://github.com/amir20/dozzle/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. No es un sistema de retención o análisis de logs a largo plazo.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/amir20/dozzle"
+    },
+    {
+      "id": "homepage-dashboard",
+      "name": "Homepage",
+      "path": "subpags/software/apps/homepage-dashboard.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://gethomepage.dev/",
+        "https://github.com/gethomepage/homepage",
+        "https://gethomepage.dev/",
+        "https://github.com/gethomepage/homepage/blob/main/LICENSE"
+      ],
+      "note": "El repositorio oficial declara GPL-3.0. Las integraciones consumen APIs de servicios independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/gethomepage/homepage"
+    },
+    {
+      "id": "homarr",
+      "name": "Homarr",
+      "path": "subpags/software/apps/homarr.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://homarr.dev/",
+        "https://github.com/homarr-labs/homarr",
+        "https://homarr.dev/docs/",
+        "https://homarr.dev/docs/community/license/"
+      ],
+      "note": "La documentación oficial declara Apache-2.0. Los servicios conectados mantienen sus propias condiciones.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/homarr-labs/homarr"
+    },
+    {
+      "id": "dashy",
+      "name": "Dashy",
+      "path": "subpags/software/apps/dashy.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://dashy.to/",
+        "https://github.com/Lissy93/dashy",
+        "https://dashy.to/docs",
+        "https://github.com/Lissy93/dashy/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. Es un dashboard, no un sistema de monitorización.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/Lissy93/dashy"
+    },
+    {
+      "id": "netdata",
+      "name": "Netdata",
+      "path": "subpags/software/apps/netdata.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.netdata.cloud/",
+        "https://github.com/netdata/netdata",
+        "https://learn.netdata.cloud/",
+        "https://github.com/netdata/netdata/blob/master/LICENSE"
+      ],
+      "note": "El agente principal es GPLv3+; la UI y Netdata Cloud tienen condiciones separadas y Cloud ofrece niveles gratuitos y de pago.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/netdata/netdata"
+    },
+    {
+      "id": "glances",
+      "name": "Glances",
+      "path": "subpags/software/apps/glances.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://nicolargo.github.io/glances/",
+        "https://github.com/nicolargo/glances",
+        "https://glances.readthedocs.io/en/latest/",
+        "https://github.com/nicolargo/glances/blob/develop/COPYING"
+      ],
+      "note": "El proyecto publica LGPL-3.0-only en COPYING; plugins y dependencias pueden añadir licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "LGPL-3.0-only",
+      "licenseRepository": "https://github.com/nicolargo/glances"
+    },
+    {
+      "id": "proxmox-ve",
+      "name": "Proxmox Virtual Environment",
+      "path": "subpags/software/apps/proxmox-ve.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.proxmox.com/en/products/proxmox-virtual-environment/overview",
+        "https://git.proxmox.com/",
+        "https://pve.proxmox.com/pve-docs/",
+        "https://www.proxmox.com/en/products/proxmox-virtual-environment/get-started"
+      ],
+      "note": "El código fuente se publica bajo AGPLv3. El uso básico es gratuito; soporte y repositorio Enterprise requieren suscripción.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "AGPL-3.0",
+      "licenseRepository": "https://git.proxmox.com/"
+    },
+    {
+      "id": "casaos",
+      "name": "CasaOS",
+      "path": "subpags/software/apps/casaos.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://casaos.zimaspace.com/",
+        "https://github.com/IceWhaleTech/CasaOS",
+        "https://wiki.casaos.io/",
+        "https://github.com/IceWhaleTech/CasaOS"
+      ],
+      "note": "El repositorio oficial declara Apache-2.0. Las aplicaciones instaladas mantienen sus propias licencias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/IceWhaleTech/CasaOS"
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "path": "subpags/software/apps/grafana.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://grafana.com/oss/grafana/",
+        "https://github.com/grafana/grafana",
+        "https://grafana.com/docs/grafana/latest/",
+        "https://github.com/grafana/grafana/blob/main/LICENSE"
+      ],
+      "note": "El repositorio oficial declara AGPL-3.0 para Grafana OSS. Enterprise y Cloud son ofertas separadas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0",
+      "licenseRepository": "https://github.com/grafana/grafana"
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "path": "subpags/software/apps/prometheus.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://prometheus.io/",
+        "https://github.com/prometheus/prometheus",
+        "https://prometheus.io/docs/introduction/overview/",
+        "https://github.com/prometheus/prometheus/blob/main/LICENSE"
+      ],
+      "note": "El proyecto oficial declara Apache-2.0. Alertmanager y exportadores son componentes relacionados con sus propios repositorios.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/prometheus/prometheus"
     }
   ],
   "excluded": [
