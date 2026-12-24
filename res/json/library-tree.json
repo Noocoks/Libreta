@@ -2117,6 +2117,69 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "Monitorización y diagnóstico de hardware",
+              "cat": "monitorizacion-diagnostico-hardware",
+              "path": "subpags/software/categories/monitorizacion-diagnostico-hardware/index.html",
+              "tags": [
+                "hardware",
+                "sensores",
+                "smart",
+                "diagnostico"
+              ],
+              "children": [
+                {
+                  "name": "HWiNFO",
+                  "cat": "hwinfo",
+                  "path": "subpags/software/apps/hwinfo.html",
+                  "tags": [
+                    "software",
+                    "hardware",
+                    "diagnostico"
+                  ]
+                },
+                {
+                  "name": "GPU-Z",
+                  "cat": "gpu-z",
+                  "path": "subpags/software/apps/gpu-z.html",
+                  "tags": [
+                    "software",
+                    "hardware",
+                    "diagnostico"
+                  ]
+                },
+                {
+                  "name": "CrystalDiskMark",
+                  "cat": "crystaldiskmark",
+                  "path": "subpags/software/apps/crystaldiskmark.html",
+                  "tags": [
+                    "software",
+                    "hardware",
+                    "diagnostico"
+                  ]
+                },
+                {
+                  "name": "Open Hardware Monitor",
+                  "cat": "open-hardware-monitor",
+                  "path": "subpags/software/apps/open-hardware-monitor.html",
+                  "tags": [
+                    "software",
+                    "hardware",
+                    "diagnostico"
+                  ]
+                },
+                {
+                  "name": "Victoria",
+                  "cat": "victoria",
+                  "path": "subpags/software/apps/victoria.html",
+                  "tags": [
+                    "software",
+                    "hardware",
+                    "diagnostico"
+                  ]
+                }
+              ]
             }
           ]
         }
