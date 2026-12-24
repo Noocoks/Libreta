@@ -106,6 +106,18 @@ test.describe("Biblioteca de aplicaciones", () => {
                 (_, index) => "APLICACIÓN " + String(index + 1).padStart(2, "0")
             ));
         }
+
+        await page.goto("subpags/software/extensions/index.html");
+        const extensionCount = await page.locator(".category-app-card").count();
+        await expect(page.locator(".category-meta strong")).toHaveText(String(extensionCount));
+        await expect(page.locator(".category-meta")).toContainText(
+            extensionCount + " extensiones catalogadas"
+        );
+        await expect(page.locator(".category-apps-heading p")).toHaveText(
+            extensionCount + " fichas disponibles · selecciona una para consultar sus detalles"
+        );
+        const extensionLabels = await page.locator(".category-app-number").allTextContents();
+        expect(extensionLabels).toEqual(["EXTENSIÓN 01", "EXTENSIÓN 02"]);
     });
 
 });
