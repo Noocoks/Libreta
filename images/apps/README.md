@@ -132,7 +132,9 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `super-productivity.svg` | [Super Productivity — icono PNG oficial, conservado dentro de un contenedor SVG](https://github.com/super-productivity/super-productivity/blob/master/android/app/src/main/ic_launcher-playstore.png) |
 | `soundswitch.svg` | [SoundSwitch — icono ICO oficial, conservado dentro de un contenedor SVG](https://github.com/Belphemur/SoundSwitch/blob/dev/SoundSwitch/Resources/Switch-Logo.ico) |
 
-**Logotipos pendientes de recurso local original:** ActivityWatch, Fluent Search, Keypirinha, Listary, X-Mouse Button Control y f.lux. No se han creado sustitutos.
+**Logotipos pendientes de recurso local original:** HWiNFO, GPU-Z, Victoria, Fluent Search, Keypirinha, Listary, X-Mouse Button Control y f.lux. No se han creado sustitutos. No se han creado sustitutos.
+
+| `activitywatch.svg` | [ActivityWatch — logotipo PNG oficial del sitio del proyecto, conservado dentro de un contenedor SVG](https://github.com/ActivityWatch/activitywatch.github.io/blob/master/img/logo.png) |
 
 Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
 
