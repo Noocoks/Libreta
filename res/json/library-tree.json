@@ -1552,6 +1552,108 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "Servicios autoalojados y nube privada",
+              "cat": "servicios-autoalojados-y-nube-privada",
+              "path": "subpags/software/categories/servicios-autoalojados-y-nube-privada/index.html",
+              "tags": [
+                "autoalojado",
+                "nube-privada",
+                "servidores",
+                "multimedia",
+                "documentos"
+              ],
+              "children": [
+                {
+                  "name": "Jellyfin",
+                  "cat": "jellyfin",
+                  "path": "subpags/software/apps/jellyfin.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "Immich",
+                  "cat": "immich",
+                  "path": "subpags/software/apps/immich.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "Paperless-ngx",
+                  "cat": "paperless-ngx",
+                  "path": "subpags/software/apps/paperless-ngx.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "Nextcloud",
+                  "cat": "nextcloud",
+                  "path": "subpags/software/apps/nextcloud.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "Vaultwarden",
+                  "cat": "vaultwarden",
+                  "path": "subpags/software/apps/vaultwarden.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "FreshRSS",
+                  "cat": "freshrss",
+                  "path": "subpags/software/apps/freshrss.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "Navidrome",
+                  "cat": "navidrome",
+                  "path": "subpags/software/apps/navidrome.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "Audiobookshelf",
+                  "cat": "audiobookshelf",
+                  "path": "subpags/software/apps/audiobookshelf.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                }
+              ]
             }
           ]
         }
