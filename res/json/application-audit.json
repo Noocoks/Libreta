@@ -2613,6 +2613,158 @@
       "pricingModel": "free",
       "licenseSpdx": "Apache-2.0",
       "licenseRepository": "https://github.com/prometheus/prometheus"
+    },
+    {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "path": "subpags/software/apps/jellyfin.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://jellyfin.org/",
+        "https://github.com/jellyfin/jellyfin",
+        "https://jellyfin.org/docs/",
+        "https://github.com/jellyfin/jellyfin/blob/master/LICENSE"
+      ],
+      "note": "El proyecto no tiene licencias premium ni funciones de pago; la edición del servidor es software libre.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0",
+      "licenseRepository": "https://github.com/jellyfin/jellyfin"
+    },
+    {
+      "id": "immich",
+      "name": "Immich",
+      "path": "subpags/software/apps/immich.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://immich.app/",
+        "https://github.com/immich-app/immich",
+        "https://immich.app/docs/overview/introduction",
+        "https://github.com/immich-app/immich/blob/main/LICENSE"
+      ],
+      "note": "El repositorio declara AGPL-3.0. El proyecto recomienda mantener una estrategia de copias 3-2-1; no debe ser la única copia.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0",
+      "licenseRepository": "https://github.com/immich-app/immich"
+    },
+    {
+      "id": "paperless-ngx",
+      "name": "Paperless-ngx",
+      "path": "subpags/software/apps/paperless-ngx.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://docs.paperless-ngx.com/",
+        "https://github.com/paperless-ngx/paperless-ngx",
+        "https://docs.paperless-ngx.com/",
+        "https://github.com/paperless-ngx/paperless-ngx/blob/dev/LICENSE"
+      ],
+      "note": "El repositorio declara GPL-3.0. Protege especialmente documentos personales y financieros.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/paperless-ngx/paperless-ngx"
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "path": "subpags/software/apps/nextcloud.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://nextcloud.com/",
+        "https://github.com/nextcloud/server",
+        "https://docs.nextcloud.com/server/latest/admin_manual/",
+        "https://github.com/nextcloud/server/blob/master/COPYING"
+      ],
+      "note": "El servidor comunitario es AGPL-3.0; soporte y servicios gestionados pueden tener coste.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "AGPL-3.0",
+      "licenseRepository": "https://github.com/nextcloud/server"
+    },
+    {
+      "id": "vaultwarden",
+      "name": "Vaultwarden",
+      "path": "subpags/software/apps/vaultwarden.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://github.com/dani-garcia/vaultwarden",
+        "https://github.com/dani-garcia/vaultwarden",
+        "https://github.com/dani-garcia/vaultwarden/wiki",
+        "https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE"
+      ],
+      "note": "Implementación comunitaria no oficial, independiente de Bitwarden; requiere especial cuidado con backups y exposición.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0",
+      "licenseRepository": "https://github.com/dani-garcia/vaultwarden"
+    },
+    {
+      "id": "freshrss",
+      "name": "FreshRSS",
+      "path": "subpags/software/apps/freshrss.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://freshrss.org/",
+        "https://github.com/FreshRSS/FreshRSS",
+        "https://freshrss.github.io/FreshRSS/en/",
+        "https://github.com/FreshRSS/FreshRSS/blob/edge/LICENSE.txt"
+      ],
+      "note": "El proyecto declara GNU AGPL-3.0. Las extensiones pueden tener licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0",
+      "licenseRepository": "https://github.com/FreshRSS/FreshRSS"
+    },
+    {
+      "id": "navidrome",
+      "name": "Navidrome",
+      "path": "subpags/software/apps/navidrome.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.navidrome.org/",
+        "https://github.com/navidrome/navidrome",
+        "https://www.navidrome.org/docs/",
+        "https://github.com/navidrome/navidrome/blob/master/LICENSE"
+      ],
+      "note": "El sitio oficial declara GNU GPL v3 y distribución gratuita.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/navidrome/navidrome"
+    },
+    {
+      "id": "audiobookshelf",
+      "name": "Audiobookshelf",
+      "path": "subpags/software/apps/audiobookshelf.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.audiobookshelf.org/",
+        "https://github.com/advplyr/audiobookshelf",
+        "https://www.audiobookshelf.org/docs/",
+        "https://github.com/advplyr/audiobookshelf/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara GPL-3.0; los clientes móviles pueden encontrarse en beta.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/advplyr/audiobookshelf"
     }
   ],
   "excluded": [
