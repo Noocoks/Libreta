@@ -202,23 +202,7 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 
 ## Logotipos pendientes de recurso local original
 
-Los siguientes programas todavía no tienen en este repositorio un recurso local cuya procedencia original se haya podido verificar. Se mantiene el fallback de la ficha y no se usan iconos genéricos ni sustitutos:
-
-- HWiNFO
-- GPU-Z
-- Victoria
-- Fluent Search
-- Keypirinha
-- Listary
-- X-Mouse Button Control
-- f.lux
-- Mp3tag
-- MusicBee
-- PDF24 Creator
-- PeaZip
-- WizFile
-- XnView MP
-
+**14 aplicaciones** siguen sin un recurso local original cuya procedencia se haya podido verificar. No se han creado sustitutos.
 
 ## Criterios de mantenimiento
 
