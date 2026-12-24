@@ -1455,7 +1455,12 @@ document.addEventListener("DOMContentLoaded", function () {
     var cards = Array.prototype.slice.call(category.querySelectorAll(".category-app-card"));
     var count = cards.length;
     var metaCount = category.querySelector(".category-meta strong");
-    if (metaCount) metaCount.textContent = String(count);
+    if (metaCount) {
+        metaCount.textContent = String(count);
+        if (metaCount.nextSibling && metaCount.nextSibling.nodeType === 3) {
+            metaCount.nextSibling.nodeValue = count === 1 ? " aplicación catalogada" : " aplicaciones catalogadas";
+        }
+    }
     var summary = category.querySelector(".category-apps-heading p");
     if (summary) {
         summary.textContent = count + (count === 1 ? " ficha disponible" : " fichas disponibles") +
