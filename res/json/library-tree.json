@@ -2600,6 +2600,38 @@
               ]
             }
           ]
+        },
+        {
+          "name": "Extensiones",
+          "cat": "extensions",
+          "path": "subpags/software/extensions/index.html",
+          "tags": [
+            "extensiones",
+            "complementos",
+            "software"
+          ],
+          "children": [
+            {
+              "name": "Ink/Stitch",
+              "cat": "inkstitch",
+              "path": "subpags/software/extensions/inkstitch.html",
+              "tags": [
+                "extension",
+                "inkscape",
+                "bordado"
+              ]
+            },
+            {
+              "name": "Krita AI Diffusion",
+              "cat": "krita-ai-diffusion",
+              "path": "subpags/software/extensions/krita-ai-diffusion.html",
+              "tags": [
+                "extension",
+                "krita",
+                "difusion"
+              ]
+            }
+          ]
         }
       ]
     }
