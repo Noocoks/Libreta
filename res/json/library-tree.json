@@ -295,6 +295,24 @@
                     "privacidad",
                     "administracion-y-mantenimiento-del-sistema"
                   ]
+                },
+                {
+                  "name": "Duplicati",
+                  "cat": "duplicati",
+                  "path": "subpags/software/apps/duplicati.html",
+                  "tags": [
+                    "software",
+                    "administración-y-mantenimiento-del-sistema"
+                  ]
+                },
+                {
+                  "name": "Kopia",
+                  "cat": "kopia",
+                  "path": "subpags/software/apps/kopia.html",
+                  "tags": [
+                    "software",
+                    "administración-y-mantenimiento-del-sistema"
+                  ]
                 }
               ]
             },
@@ -392,6 +410,60 @@
                   "name": "File Converter",
                   "cat": "file-converter",
                   "path": "subpags/software/apps/file-converter.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
+                  ]
+                },
+                {
+                  "name": "Czkawka",
+                  "cat": "czkawka",
+                  "path": "subpags/software/apps/czkawka.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
+                  ]
+                },
+                {
+                  "name": "dupeGuru",
+                  "cat": "dupeguru",
+                  "path": "subpags/software/apps/dupeguru.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
+                  ]
+                },
+                {
+                  "name": "NanaZip",
+                  "cat": "nanazip",
+                  "path": "subpags/software/apps/nanazip.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
+                  ]
+                },
+                {
+                  "name": "PeaZip",
+                  "cat": "peazip",
+                  "path": "subpags/software/apps/peazip.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
+                  ]
+                },
+                {
+                  "name": "WinDirStat",
+                  "cat": "windirstat",
+                  "path": "subpags/software/apps/windirstat.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
+                  ]
+                },
+                {
+                  "name": "WizFile",
+                  "cat": "wizfile",
+                  "path": "subpags/software/apps/wizfile.html",
                   "tags": [
                     "software",
                     "archivos-compresión-y-gestión-documental"
@@ -584,6 +656,15 @@
                     "pestañas",
                     "privacidad"
                   ]
+                },
+                {
+                  "name": "Floorp",
+                  "cat": "floorp",
+                  "path": "subpags/software/apps/floorp.html",
+                  "tags": [
+                    "software",
+                    "navegación-privacidad-y-credenciales"
+                  ]
                 }
               ]
             },
@@ -670,6 +751,42 @@
                     "software",
                     "audio-música-y-producción-sonora"
                   ]
+                },
+                {
+                  "name": "foobar2000",
+                  "cat": "foobar2000",
+                  "path": "subpags/software/apps/foobar2000.html",
+                  "tags": [
+                    "software",
+                    "audio-música-y-producción-sonora"
+                  ]
+                },
+                {
+                  "name": "Mp3tag",
+                  "cat": "mp3tag",
+                  "path": "subpags/software/apps/mp3tag.html",
+                  "tags": [
+                    "software",
+                    "audio-música-y-producción-sonora"
+                  ]
+                },
+                {
+                  "name": "MusicBee",
+                  "cat": "musicbee",
+                  "path": "subpags/software/apps/musicbee.html",
+                  "tags": [
+                    "software",
+                    "audio-música-y-producción-sonora"
+                  ]
+                },
+                {
+                  "name": "MusicBrainz Picard",
+                  "cat": "musicbrainz-picard",
+                  "path": "subpags/software/apps/musicbrainz-picard.html",
+                  "tags": [
+                    "software",
+                    "audio-música-y-producción-sonora"
+                  ]
                 }
               ]
             },
@@ -734,6 +851,24 @@
                   "tags": [
                     "software",
                     "redes-transferencia-y-acceso-remoto"
+                  ]
+                },
+                {
+                  "name": "Flameshot",
+                  "cat": "flameshot",
+                  "path": "subpags/software/apps/flameshot.html",
+                  "tags": [
+                    "software",
+                    "captura-streaming-y-comunicación-audiovisual"
+                  ]
+                },
+                {
+                  "name": "Greenshot",
+                  "cat": "greenshot",
+                  "path": "subpags/software/apps/greenshot.html",
+                  "tags": [
+                    "software",
+                    "captura-streaming-y-comunicación-audiovisual"
                   ]
                 }
               ]
@@ -843,6 +978,15 @@
                     "agentes de IA",
                     "diseño-ilustracion-y-creacion-visual"
                   ]
+                },
+                {
+                  "name": "Caesium Image Compressor",
+                  "cat": "caesium-image-compressor",
+                  "path": "subpags/software/apps/caesium-image-compressor.html",
+                  "tags": [
+                    "software",
+                    "diseño-ilustración-y-creación-visual"
+                  ]
                 }
               ]
             },
@@ -913,6 +1057,33 @@
                     "reproductor",
                     "subtítulos"
                   ]
+                },
+                {
+                  "name": "Avidemux",
+                  "cat": "avidemux",
+                  "path": "subpags/software/apps/avidemux.html",
+                  "tags": [
+                    "software",
+                    "vídeo-edición-y-posproducción"
+                  ]
+                },
+                {
+                  "name": "Shutter Encoder",
+                  "cat": "shutter-encoder",
+                  "path": "subpags/software/apps/shutter-encoder.html",
+                  "tags": [
+                    "software",
+                    "vídeo-edición-y-posproducción"
+                  ]
+                },
+                {
+                  "name": "Subtitle Edit",
+                  "cat": "subtitle-edit",
+                  "path": "subpags/software/apps/subtitle-edit.html",
+                  "tags": [
+                    "software",
+                    "vídeo-edición-y-posproducción"
+                  ]
                 }
               ]
             },
@@ -959,6 +1130,15 @@
                   "tags": [
                     "software",
                     "descargas-y-medios-de-instalacion"
+                  ]
+                },
+                {
+                  "name": "balenaEtcher",
+                  "cat": "balenaetcher",
+                  "path": "subpags/software/apps/balenaetcher.html",
+                  "tags": [
+                    "software",
+                    "descargas-y-medios-de-instalación"
                   ]
                 }
               ]
@@ -1404,6 +1584,15 @@
                     "VS Code",
                     "desarrollo"
                   ]
+                },
+                {
+                  "name": "WinMerge",
+                  "cat": "winmerge",
+                  "path": "subpags/software/apps/winmerge.html",
+                  "tags": [
+                    "software",
+                    "desarrollo-y-herramientas-para-programadores"
+                  ]
                 }
               ]
             },
@@ -1435,6 +1624,42 @@
                     "epub",
                     "documentos",
                     "lector",
+                    "documentos-y-pdf"
+                  ]
+                },
+                {
+                  "name": "Calibre",
+                  "cat": "calibre",
+                  "path": "subpags/software/apps/calibre.html",
+                  "tags": [
+                    "software",
+                    "documentos-y-pdf"
+                  ]
+                },
+                {
+                  "name": "NAPS2",
+                  "cat": "naps2",
+                  "path": "subpags/software/apps/naps2.html",
+                  "tags": [
+                    "software",
+                    "documentos-y-pdf"
+                  ]
+                },
+                {
+                  "name": "PDF24 Creator",
+                  "cat": "pdf24-creator",
+                  "path": "subpags/software/apps/pdf24-creator.html",
+                  "tags": [
+                    "software",
+                    "documentos-y-pdf"
+                  ]
+                },
+                {
+                  "name": "PDFsam Basic",
+                  "cat": "pdfsam-basic",
+                  "path": "subpags/software/apps/pdfsam-basic.html",
+                  "tags": [
+                    "software",
                     "documentos-y-pdf"
                   ]
                 }
@@ -1986,6 +2211,24 @@
                     "fotografia",
                     "raw"
                   ]
+                },
+                {
+                  "name": "ImageGlass",
+                  "cat": "imageglass",
+                  "path": "subpags/software/apps/imageglass.html",
+                  "tags": [
+                    "software",
+                    "fotografía-y-procesamiento-raw"
+                  ]
+                },
+                {
+                  "name": "XnView MP",
+                  "cat": "xnview-mp",
+                  "path": "subpags/software/apps/xnview-mp.html",
+                  "tags": [
+                    "software",
+                    "fotografía-y-procesamiento-raw"
+                  ]
                 }
               ]
             },
@@ -2214,6 +2457,15 @@
                     "Matrix",
                     "videollamadas"
                   ]
+                },
+                {
+                  "name": "Thunderbird",
+                  "cat": "thunderbird",
+                  "path": "subpags/software/apps/thunderbird.html",
+                  "tags": [
+                    "software",
+                    "comunicación-y-colaboración"
+                  ]
                 }
               ]
             },
@@ -2321,6 +2573,28 @@
                     "software",
                     "hardware",
                     "diagnostico"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Accesibilidad y tecnologías de asistencia",
+              "cat": "accesibilidad-tecnologias-asistencia",
+              "path": "subpags/software/categories/accesibilidad-tecnologias-asistencia/index.html",
+              "tags": [
+                "accesibilidad",
+                "lectores-de-pantalla",
+                "asistencia"
+              ],
+              "children": [
+                {
+                  "name": "NVDA",
+                  "cat": "nvda",
+                  "path": "subpags/software/apps/nvda.html",
+                  "tags": [
+                    "accesibilidad",
+                    "lector-de-pantalla",
+                    "windows"
                   ]
                 }
               ]
