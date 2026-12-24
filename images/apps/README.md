@@ -4,7 +4,7 @@ Los recursos se almacenan localmente para evitar dependencias de CDNs, evitar pe
 
 ## Simple Icons
 
-La mayoría de los glifos vectoriales de marca proceden de [Simple Icons](https://github.com/simple-icons/simple-icons), distribuido bajo **CC0 1.0**. Se usan sin alterar su geometría. En esta ampliación se incorporan Files, Rainmeter, LibreWolf, ShareX, DaVinci Resolve, VLC, DeepL, Apache NetBeans, Notepad++, NVIDIA (marca del fabricante para identificar NVIDIA Profile Inspector) y Vivaldi.
+La mayoría de los glifos vectoriales de marca proceden de [Simple Icons](https://github.com/simple-icons/simple-icons), distribuido bajo **CC0 1.0**. Se usan sin alterar su geometría. En la ampliación de infraestructura se utilizan también `pi-hole.svg`, `caddy.svg`, `portainer-ce.svg`, `homepage.svg`, `netdata.svg` y `proxmox-ve.svg`. En esta ampliación se incorporan Files, Rainmeter, LibreWolf, ShareX, DaVinci Resolve, VLC, DeepL, Apache NetBeans, Notepad++, NVIDIA (marca del fabricante para identificar NVIDIA Profile Inspector) y Vivaldi.
 
 ## Recursos oficiales de los proyectos
 
@@ -62,6 +62,11 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `glances.svg` | [Glances — logotipo vectorial oficial de la documentación](https://github.com/nicolargo/glances/blob/develop/docs/_static/Glances%20Logo.svg) |
 | `prometheus.svg` | [Prometheus — logotipo vectorial oficial](https://github.com/prometheus/prometheus/blob/main/documentation/images/prometheus-logo.svg) |
 | `grafana.svg` | [Grafana — icono vectorial del proyecto oficial](https://github.com/grafana/grafana/blob/main/packages/grafana-ui/src/components/PageLoader/grafana_icon.svg) |
+
+| `technitium-dns-server.svg` | [Technitium DNS Server — logo PNG del panel web oficial, conservado dentro de un contenedor SVG](https://github.com/TechnitiumSoftware/DnsServer/blob/master/DnsServerCore/www/img/logo.png) |
+| `dashy.svg` | [Dashy — logo PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/Lissy93/dashy/blob/master/public/web-icons/dashy-logo.png) |
+| `dozzle.svg` | [Dozzle — logotipo SVG oficial](https://github.com/amir20/dozzle/blob/main/assets/logo.svg) |
+| `scrutiny.svg` | [Scrutiny — logotipo SVG oficial del frontend](https://github.com/AnalogJ/scrutiny/blob/master/webapp/frontend/src/assets/images/logo/scrutiny-logo-dark.svg) |
 
 Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
 
