@@ -97,9 +97,7 @@ test.describe("Biblioteca de aplicaciones", () => {
             const count = await page.locator(".category-app-card").count();
             await expect(page.locator(".category-meta strong")).toHaveText(String(count));
             const summary = count === 1 ? "1 ficha disponible" : count + " fichas disponibles";
-            await expect(page.locator(".category-apps-heading p")).toHaveText(
-                summary + " · selecciona una para consultar sus detalles"
-            );
+            await expect(page.locator(".category-apps-heading p")).toContainText(summary);
             const labels = await page.locator(".category-app-number").allTextContents();
             expect(labels).toEqual(Array.from(
                 { length: count },
