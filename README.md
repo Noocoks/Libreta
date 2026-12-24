@@ -23,7 +23,7 @@ Una base de conocimiento técnica, modular y en evolución continua. Libreta re�
 <p>
   <img src="https://img.shields.io/badge/STATUS-ACTIVE-0D1117?style=flat-square&labelColor=790018" alt="Estado activo"/>
   <img src="https://img.shields.io/badge/STACK-HTML%20·%20CSS%20·%20JS-0D1117?style=flat-square&labelColor=790018" alt="Stack tecnológico"/>
-  <img src="https://img.shields.io/badge/APPLICATIONS-116-0D1117?style=flat-square&labelColor=790018" alt="116 aplicaciones"/>
+  <img src="https://img.shields.io/badge/APPLICATIONS-230-0D1117?style=flat-square&labelColor=790018" alt="230 aplicaciones"/>
   <img src="https://img.shields.io/badge/CATEGORIES-16-0D1117?style=flat-square&labelColor=790018" alt="16 categorías"/>
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_files&label=SOURCE%20FILES&style=flat-square&labelColor=790018&color=0D1117" alt="Archivos contabilizados"/>
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_lines&label=NONEMPTY%20LINES&style=flat-square&labelColor=790018&color=0D1117" alt="Líneas no vacías"/>
@@ -118,7 +118,7 @@ El árbol principal, el de la Biblioteca y el de Modding se mantienen como datos
 
 ## 03 / BIBLIOTECA DE APLICACIONES
 
-**116 aplicaciones · 16 categorías · 48 candidatas registradas**
+**230 aplicaciones · 28 categorías · 118 candidatas registradas**
 
 La Biblioteca es uno de los espacios que más ha crecido recientemente. No pretende limitarse a herramientas de ciberseguridad: reúne software general de Windows para productividad, desarrollo, creatividad, mantenimiento, personalización, comunicación, juegos y otros usos cotidianos.
 
