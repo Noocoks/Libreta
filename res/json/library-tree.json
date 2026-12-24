@@ -1654,6 +1654,153 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "Desarrollo, APIs y bases de datos",
+              "cat": "desarrollo-apis-bases-de-datos",
+              "path": "subpags/software/categories/desarrollo-apis-bases-de-datos/index.html",
+              "tags": [
+                "desarrollo",
+                "apis",
+                "bases-de-datos",
+                "git",
+                "terminal",
+                "automatizacion"
+              ],
+              "children": [
+                {
+                  "name": "Bruno",
+                  "cat": "bruno",
+                  "path": "subpags/software/apps/bruno.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "DB Browser for SQLite",
+                  "cat": "db-browser-for-sqlite",
+                  "path": "subpags/software/apps/db-browser-for-sqlite.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "Letos",
+                  "cat": "letos",
+                  "path": "subpags/software/apps/letos.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "pgAdmin 4",
+                  "cat": "pgadmin-4",
+                  "path": "subpags/software/apps/pgadmin-4.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "DevToys",
+                  "cat": "devtoys",
+                  "path": "subpags/software/apps/devtoys.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "MQTT Explorer",
+                  "cat": "mqtt-explorer",
+                  "path": "subpags/software/apps/mqtt-explorer.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "GitHub Desktop",
+                  "cat": "github-desktop",
+                  "path": "subpags/software/apps/github-desktop.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "Windows Terminal",
+                  "cat": "windows-terminal",
+                  "path": "subpags/software/apps/windows-terminal.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "PowerShell 7",
+                  "cat": "powershell-7",
+                  "path": "subpags/software/apps/powershell-7.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "Meld",
+                  "cat": "meld",
+                  "path": "subpags/software/apps/meld.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "Insomnia",
+                  "cat": "insomnia",
+                  "path": "subpags/software/apps/insomnia.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "HTTPie",
+                  "cat": "httpie",
+                  "path": "subpags/software/apps/httpie.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                }
+              ]
             }
           ]
         }
