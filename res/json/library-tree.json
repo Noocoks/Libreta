@@ -1887,6 +1887,112 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "Vídeo y composición",
+              "cat": "video-composicion",
+              "path": "subpags/software/categories/video-composicion/index.html",
+              "tags": [
+                "video",
+                "edicion",
+                "composicion",
+                "vfx"
+              ],
+              "children": [
+                {
+                  "name": "Shotcut",
+                  "cat": "shotcut",
+                  "path": "subpags/software/apps/shotcut.html",
+                  "tags": [
+                    "software",
+                    "video",
+                    "composicion"
+                  ]
+                },
+                {
+                  "name": "OpenShot",
+                  "cat": "openshot",
+                  "path": "subpags/software/apps/openshot.html",
+                  "tags": [
+                    "software",
+                    "video",
+                    "composicion"
+                  ]
+                },
+                {
+                  "name": "mpv",
+                  "cat": "mpv",
+                  "path": "subpags/software/apps/mpv.html",
+                  "tags": [
+                    "software",
+                    "video",
+                    "composicion"
+                  ]
+                },
+                {
+                  "name": "Natron",
+                  "cat": "natron",
+                  "path": "subpags/software/apps/natron.html",
+                  "tags": [
+                    "software",
+                    "video",
+                    "composicion"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Audio y producción musical",
+              "cat": "audio-produccion-musical",
+              "path": "subpags/software/categories/audio-produccion-musical/index.html",
+              "tags": [
+                "audio",
+                "musica",
+                "produccion",
+                "partituras"
+              ],
+              "children": [
+                {
+                  "name": "Ardour",
+                  "cat": "ardour",
+                  "path": "subpags/software/apps/ardour.html",
+                  "tags": [
+                    "software",
+                    "audio",
+                    "musica"
+                  ]
+                },
+                {
+                  "name": "LMMS",
+                  "cat": "lmms",
+                  "path": "subpags/software/apps/lmms.html",
+                  "tags": [
+                    "software",
+                    "audio",
+                    "musica"
+                  ]
+                },
+                {
+                  "name": "MuseScore Studio",
+                  "cat": "musescore-studio",
+                  "path": "subpags/software/apps/musescore-studio.html",
+                  "tags": [
+                    "software",
+                    "audio",
+                    "musica"
+                  ]
+                },
+                {
+                  "name": "Tenacity",
+                  "cat": "tenacity",
+                  "path": "subpags/software/apps/tenacity.html",
+                  "tags": [
+                    "software",
+                    "audio",
+                    "musica"
+                  ]
+                }
+              ]
             }
           ]
         }
