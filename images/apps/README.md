@@ -4,7 +4,7 @@ Los recursos se almacenan localmente para evitar dependencias de CDNs, evitar pe
 
 ## Simple Icons
 
-La mayoría de los glifos vectoriales de marca proceden de [Simple Icons](https://github.com/simple-icons/simple-icons), distribuido bajo **CC0 1.0**. Se usan sin alterar su geometría. En la ampliación de infraestructura se utilizan también `pi-hole.svg`, `caddy.svg`, `portainer-ce.svg`, `homepage.svg`, `netdata.svg` y `proxmox-ve.svg`. En esta ampliación se incorporan Files, Rainmeter, LibreWolf, ShareX, DaVinci Resolve, VLC, DeepL, Apache NetBeans, Notepad++, NVIDIA (marca del fabricante para identificar NVIDIA Profile Inspector) y Vivaldi.
+La mayoría de los glifos vectoriales de marca proceden de [Simple Icons](https://github.com/simple-icons/simple-icons), distribuido bajo **CC0 1.0**. Se usan sin alterar su geometría. En la ampliación se utilizan también `pi-hole.svg`, `caddy.svg`, `portainer-ce.svg`, `homepage.svg`, `netdata.svg`, `proxmox-ve.svg`, `jellyfin.svg`, `nextcloud.svg` y `audiobookshelf.svg`. En esta ampliación se incorporan Files, Rainmeter, LibreWolf, ShareX, DaVinci Resolve, VLC, DeepL, Apache NetBeans, Notepad++, NVIDIA (marca del fabricante para identificar NVIDIA Profile Inspector) y Vivaldi.
 
 ## Recursos oficiales de los proyectos
 
@@ -67,6 +67,18 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `dashy.svg` | [Dashy — logo PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/Lissy93/dashy/blob/master/public/web-icons/dashy-logo.png) |
 | `dozzle.svg` | [Dozzle — logotipo SVG oficial](https://github.com/amir20/dozzle/blob/main/assets/logo.svg) |
 | `scrutiny.svg` | [Scrutiny — logotipo SVG oficial del frontend](https://github.com/AnalogJ/scrutiny/blob/master/webapp/frontend/src/assets/images/logo/scrutiny-logo-dark.svg) |
+
+| `technitium-dns-server.svg` | [Technitium DNS Server — logo PNG del panel web oficial, conservado dentro de un contenedor SVG](https://github.com/TechnitiumSoftware/DnsServer/blob/master/DnsServerCore/www/img/logo.png) |
+| `dashy.svg` | [Dashy — logo PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/Lissy93/dashy/blob/master/public/web-icons/dashy-logo.png) |
+| `dozzle.svg` | [Dozzle — logotipo SVG oficial](https://github.com/amir20/dozzle/blob/main/assets/logo.svg) |
+| `scrutiny.svg` | [Scrutiny — logotipo SVG oficial del frontend](https://github.com/AnalogJ/scrutiny/blob/master/webapp/frontend/src/assets/images/logo/scrutiny-logo-dark.svg) |
+| `immich.svg` | [Immich — logotipo SVG oficial del repositorio](https://github.com/immich-app/immich/blob/main/design/immich-logo.svg) |
+| `paperless-ngx.svg` | [Paperless-ngx — logotipo SVG oficial de la documentación](https://github.com/paperless-ngx/paperless-ngx/blob/dev/docs/assets/logo_full_white.svg) |
+| `vaultwarden.svg` | [Vaultwarden — logotipo SVG oficial del proyecto](https://github.com/dani-garcia/vaultwarden/blob/main/resources/vaultwarden-logo-auto.svg) |
+| `freshrss.svg` | [FreshRSS — logotipo SVG oficial](https://github.com/FreshRSS/FreshRSS/blob/edge/docs/img/FreshRSS-logo.svg) |
+| `navidrome.svg` | [Navidrome — icono PNG oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/navidrome/navidrome/blob/master/resources/logo-192x192.png) |
+| `casaos.svg` | [CasaOS — icono de marca de selfh.st/icons](https://github.com/selfhst/icons/blob/main/svg/casaos.svg) · CC BY 4.0 |
+| `unbound.svg` | [Unbound — icono de marca de selfh.st/icons](https://github.com/selfhst/icons/blob/main/svg/unbound.svg) · CC BY 4.0 |
 
 Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
 
