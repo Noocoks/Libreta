@@ -20,7 +20,7 @@
       "category": "Productividad, organización y oficina",
       "purpose": "Seguimiento local y automático del uso del ordenador para analizar hábitos y tiempo.",
       "officialSource": "https://activitywatch.net/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4,
@@ -30,7 +30,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "MPL-2.0; datos locales; mantenimiento comunitario; sin servicio cloud obligatorio.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional.",
+      "matchedInventorySlug": "activitywatch"
     },
     {
       "id": "altsnap",
@@ -38,7 +39,7 @@
       "category": "Personalización y escritorio",
       "purpose": "Mover y redimensionar ventanas desde cualquier punto usando modificadores del teclado y ratón.",
       "officialSource": "https://github.com/RamonUnch/AltSnap",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -48,7 +49,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "GPL-3.0; continuación mantenida de AltDrag y orientada a Windows.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional.",
+      "matchedInventorySlug": "altsnap"
     },
     {
       "id": "auto-dark-mode",
@@ -56,7 +58,7 @@
       "category": "Personalización y escritorio",
       "purpose": "Programa el cambio entre tema claro y oscuro de Windows y puede sincronizar otros elementos visuales.",
       "officialSource": "https://autodarkmode.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -66,7 +68,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "GPL-3.0; proyecto activo y gratuito para Windows 10/11.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional.",
+      "matchedInventorySlug": "auto-dark-mode"
     },
     {
       "id": "avidemux",
@@ -74,7 +77,7 @@
       "category": "Vídeo, edición y posproducción",
       "purpose": "Editor de vídeo libre para cortes, filtros y codificación de clips.",
       "officialSource": "https://avidemux.sourceforge.net/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -84,7 +87,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-only. Modelo económico: free. Proyecto: https://github.com/mean00/avidemux2. Documentación: https://avidemux.sourceforge.net/doc/en/. GPLv2; editor técnico de cortes, filtros y codificación.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
+      "matchedInventorySlug": "avidemux"
     },
     {
       "id": "balenaetcher",
@@ -92,7 +96,7 @@
       "category": "Descargas y medios de instalación",
       "purpose": "Herramienta multiplataforma para grabar imágenes de sistemas operativos en memorias USB y tarjetas SD.",
       "officialSource": "https://etcher.balena.io/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -108,7 +112,8 @@
       "relatedCatalogSlugs": [
         "rufus",
         "ventoy"
-      ]
+      ],
+      "matchedInventorySlug": "balenaetcher"
     },
     {
       "id": "beeftext",
@@ -116,7 +121,7 @@
       "category": "Productividad, organización y oficina",
       "purpose": "Expansor de texto para sustituir abreviaturas por fragmentos reutilizables.",
       "officialSource": "https://beeftext.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 2.5,
@@ -128,7 +133,9 @@
       "reviewNotes": "MIT; modo mantenimiento desde 2023, sin nuevas funciones previstas.",
       "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional.",
       "overlapGroup": "text-expansion",
-      "overlapNotes": "Comparar con espanso; justificar si la sencillez en Windows compensa la menor portabilidad."
+      "overlapNotes": "Comparar con espanso; justificar si la sencillez en Windows compensa la menor portabilidad.",
+      "matchedInventorySlug": "beeftext",
+      "approvalOverride": "Aprobación expresa del usuario para implementar todas las candidatas generales del informe en PR #125; se conserva la puntuación original y se documenta la limitación de mantenimiento."
     },
     {
       "id": "caesium-image-compressor",
@@ -136,7 +143,7 @@
       "category": "Diseño, ilustración y creación visual",
       "purpose": "Compresor de imágenes por lotes que reduce el tamaño de fotografías y gráficos con control de calidad.",
       "officialSource": "https://saerasoft.com/caesium/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -146,7 +153,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only. Modelo económico: free. Proyecto: https://github.com/Lymphatus/caesium-image-compressor. Documentación: https://github.com/Lymphatus/caesium-image-compressor. GPLv3; v2.8.5 publicada en mayo de 2026 y desarrollo de v3.0 en marcha.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
+      "matchedInventorySlug": "caesium-image-compressor"
     },
     {
       "id": "calibre",
@@ -154,7 +162,7 @@
       "category": "Documentos y PDF",
       "purpose": "Gestor de bibliotecas de libros electrónicos para organizar, convertir, leer y sincronizar colecciones.",
       "officialSource": "https://calibre-ebook.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -164,7 +172,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-or-later. Modelo económico: free. Proyecto: https://github.com/kovidgoyal/calibre. Documentación: https://manual.calibre-ebook.com/. GPLv3+; plugins y recursos externos pueden tener licencias distintas.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
+      "matchedInventorySlug": "calibre"
     },
     {
       "id": "copyq",
@@ -172,7 +181,7 @@
       "category": "Productividad, organización y oficina",
       "purpose": "Gestor avanzado del portapapeles con historial, búsqueda, pestañas y automatización.",
       "officialSource": "https://hluk.github.io/CopyQ/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -187,7 +196,8 @@
       "overlapNotes": "Comparar con Ditto ya catalogado; detallar automatización, scripting y organización para justificar otra ficha.",
       "relatedCatalogSlugs": [
         "ditto"
-      ]
+      ],
+      "matchedInventorySlug": "copyq"
     },
     {
       "id": "czkawka",
@@ -195,7 +205,7 @@
       "category": "Archivos, compresión y gestión documental",
       "purpose": "Herramienta multiplataforma para localizar archivos duplicados, imágenes similares, archivos vacíos y otros elementos.",
       "officialSource": "https://github.com/qarmin/czkawka",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -207,7 +217,8 @@
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico: free. Proyecto: https://github.com/qarmin/czkawka. Documentación: https://github.com/qarmin/czkawka. MIT para código; iconos CC-BY-4.0 y archivos de prueba con licencias separadas.",
       "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
       "overlapGroup": "duplicate-file-detection",
-      "overlapNotes": "Alternativa a dupeGuru; comparar detección por contenido, similitud y tipos de archivo."
+      "overlapNotes": "Alternativa a dupeGuru; comparar detección por contenido, similitud y tipos de archivo.",
+      "matchedInventorySlug": "czkawka"
     },
     {
       "id": "dupeguru",
@@ -215,7 +226,7 @@
       "category": "Archivos, compresión y gestión documental",
       "purpose": "Buscador de archivos duplicados con modos especializados para archivos generales, música e imágenes.",
       "officialSource": "https://dupeguru.voltaicideas.net/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -227,7 +238,8 @@
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only. Modelo económico: free. Proyecto: https://github.com/arsenetar/dupeguru. Documentación: https://github.com/arsenetar/dupeguru/wiki. GPLv3; revisar grupos de duplicados antes de borrar.",
       "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
       "overlapGroup": "duplicate-file-detection",
-      "overlapNotes": "Alternativa a Czkawka; explicar si aporta un flujo o detección distinta."
+      "overlapNotes": "Alternativa a Czkawka; explicar si aporta un flujo o detección distinta.",
+      "matchedInventorySlug": "dupeguru"
     },
     {
       "id": "duplicati",
@@ -235,7 +247,7 @@
       "category": "Administración y mantenimiento del sistema",
       "purpose": "Sistema de copias de seguridad cifradas y deduplicadas para almacenamiento local, remoto o cloud.",
       "officialSource": "https://duplicati.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -247,7 +259,8 @@
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: freeware propietario/open-core. Modelo económico: freemium. Proyecto: https://github.com/duplicati/duplicati. Documentación: https://docs.duplicati.com/. MIT para el código principal; carpeta proprietary y ciertas funciones bajo licencia propia.",
       "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
       "overlapGroup": "backup-tools",
-      "overlapNotes": "Comparar con Kopia; documentar destinos, cifrado, deduplicación y facilidad de restauración."
+      "overlapNotes": "Comparar con Kopia; documentar destinos, cifrado, deduplicación y facilidad de restauración.",
+      "matchedInventorySlug": "duplicati"
     },
     {
       "id": "espanso",
@@ -255,7 +268,7 @@
       "category": "Productividad, organización y oficina",
       "purpose": "Expansor de texto multiplataforma con variables, formularios y scripts.",
       "officialSource": "https://espanso.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -267,7 +280,8 @@
       "reviewNotes": "GPL-3.0; multiplataforma, local-first y gratuito.",
       "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional.",
       "overlapGroup": "text-expansion",
-      "overlapNotes": "Comparar con Beeftext; explicar diferencias multiplataforma, configuración y privacidad."
+      "overlapNotes": "Comparar con Beeftext; explicar diferencias multiplataforma, configuración y privacidad.",
+      "matchedInventorySlug": "espanso"
     },
     {
       "id": "f-lux",
@@ -275,7 +289,7 @@
       "category": "Personalización y escritorio",
       "purpose": "Ajuste de temperatura de color de pantalla según horario y luz ambiental.",
       "officialSource": "https://justgetflux.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -287,7 +301,8 @@
       "reviewNotes": "Freeware propietario para uso personal; despliegues corporativos gestionados requieren licencia corporativa.",
       "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional.",
       "overlapGroup": "screen-color-temperature",
-      "overlapNotes": "Alternativa directa a LightBulb; comparar soporte, licencia, configuración y mantenimiento."
+      "overlapNotes": "Alternativa directa a LightBulb; comparar soporte, licencia, configuración y mantenimiento.",
+      "matchedInventorySlug": "f-lux"
     },
     {
       "id": "file-converter",
@@ -295,7 +310,7 @@
       "category": "Archivos, compresión y gestión documental",
       "purpose": "Conversión por lotes de archivos desde el menú contextual del Explorador de Windows.",
       "officialSource": "https://file-converter.io/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -305,7 +320,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "GPL-3.0; formatos dependen de backends y codecs incluidos.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional.",
+      "matchedInventorySlug": "file-converter"
     },
     {
       "id": "flameshot",
@@ -313,7 +329,7 @@
       "category": "Captura, streaming y comunicación audiovisual",
       "purpose": "Herramienta de captura de pantalla con anotaciones, formas, texto y acciones rápidas.",
       "officialSource": "https://flameshot.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -328,7 +344,8 @@
       "overlapNotes": "Comparar con Greenshot y ShareX ya catalogado; centrarse en flujo de anotación y plataformas.",
       "relatedCatalogSlugs": [
         "sharex"
-      ]
+      ],
+      "matchedInventorySlug": "flameshot"
     },
     {
       "id": "floorp",
@@ -336,7 +353,7 @@
       "category": "Navegación, privacidad y credenciales",
       "purpose": "Navegador web basado en Firefox con personalización de interfaz, espacios de trabajo y opciones de privacidad.",
       "officialSource": "https://floorp.app/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -348,7 +365,8 @@
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MPL-2.0. Modelo económico: free. Proyecto: https://github.com/Floorp-Projects/Floorp. Documentación: https://docs.floorp.app/. MPL-2.0; navegador derivado de Firefox y dependiente de upstream.",
       "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
       "overlapGroup": "web-browsers",
-      "overlapNotes": "Comparar con Vivaldi y los navegadores ya catalogados; diferenciar personalización y base tecnológica."
+      "overlapNotes": "Comparar con Vivaldi y los navegadores ya catalogados; diferenciar personalización y base tecnológica.",
+      "matchedInventorySlug": "floorp"
     },
     {
       "id": "fluent-search",
@@ -356,7 +374,7 @@
       "category": "Productividad, organización y oficina",
       "purpose": "Buscador y lanzador de escritorio para aplicaciones, archivos, ventanas y pestañas.",
       "officialSource": "https://fluentsearch.net/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4,
@@ -371,7 +389,8 @@
       "overlapNotes": "Comparar con Listary, Keypirinha y Flow Launcher ya catalogado; explicar el alcance de búsqueda.",
       "relatedCatalogSlugs": [
         "flow-launcher"
-      ]
+      ],
+      "matchedInventorySlug": "fluent-search"
     },
     {
       "id": "foobar2000",
@@ -379,7 +398,7 @@
       "category": "Audio, música y producción sonora",
       "purpose": "Reproductor de audio freeware avanzado con arquitectura modular y gestión de etiquetas.",
       "officialSource": "https://www.foobar2000.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -394,7 +413,8 @@
       "overlapNotes": "Comparar con MusicBee y Winamp ya catalogado; destacar ligereza y extensibilidad.",
       "relatedCatalogSlugs": [
         "winamp"
-      ]
+      ],
+      "matchedInventorySlug": "foobar2000"
     },
     {
       "id": "glazewm",
@@ -402,7 +422,7 @@
       "category": "Personalización y escritorio",
       "purpose": "Gestor de ventanas en mosaico configurable por teclado para Windows y macOS.",
       "officialSource": "https://github.com/glzr-io/glazewm",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -412,7 +432,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "GPL-3.0; tiling WM con configuración YAML.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional.",
+      "matchedInventorySlug": "glazewm"
     },
     {
       "id": "greenshot",
@@ -420,7 +441,7 @@
       "category": "Captura, streaming y comunicación audiovisual",
       "purpose": "Herramienta de captura de pantalla para Windows que permite anotar, resaltar y exportar imágenes.",
       "officialSource": "https://getgreenshot.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -435,7 +456,8 @@
       "overlapNotes": "Comparar con Flameshot y ShareX ya catalogado; justificar sencillez y flujo de captura.",
       "relatedCatalogSlugs": [
         "sharex"
-      ]
+      ],
+      "matchedInventorySlug": "greenshot"
     },
     {
       "id": "imageglass",
@@ -443,7 +465,7 @@
       "category": "Fotografía y procesamiento RAW",
       "purpose": "Visor de imágenes para Windows con soporte amplio de formatos y herramientas básicas.",
       "officialSource": "https://imageglass.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -455,7 +477,8 @@
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only. Modelo económico: freemium. Proyecto: https://github.com/d2phap/ImageGlass. Documentación: https://imageglass.org/docs/. Classic GPLv3 y gratuita; funciones Pro comerciales.",
       "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
       "overlapGroup": "image-viewers",
-      "overlapNotes": "Comparar con IrfanView y XnView MP; documentar rendimiento, formatos y funciones de organización."
+      "overlapNotes": "Comparar con IrfanView y XnView MP; documentar rendimiento, formatos y funciones de organización.",
+      "matchedInventorySlug": "imageglass"
     },
     {
       "id": "irfanview",
@@ -484,7 +507,7 @@
       "category": "Productividad, organización y oficina",
       "purpose": "Lanzador de teclado ligero y extensible para Windows.",
       "officialSource": "https://keypirinha.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 1.5,
@@ -499,7 +522,9 @@
       "overlapNotes": "Comparar con Fluent Search y Flow Launcher ya catalogado; justificar su enfoque de teclado y extensibilidad.",
       "relatedCatalogSlugs": [
         "flow-launcher"
-      ]
+      ],
+      "matchedInventorySlug": "keypirinha",
+      "approvalOverride": "Aprobación expresa del usuario para implementar todas las candidatas generales del informe en PR #125; se conserva la puntuación original y se documenta la limitación de mantenimiento."
     },
     {
       "id": "kopia",
@@ -507,7 +532,7 @@
       "category": "Administración y mantenimiento del sistema",
       "purpose": "Sistema de copias de seguridad cifradas, deduplicadas y verificables para almacenamiento local, NAS y servicios cloud.",
       "officialSource": "https://kopia.io/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -519,7 +544,8 @@
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: Apache-2.0. Modelo económico: free. Proyecto: https://github.com/kopia/kopia. Documentación: https://kopia.io/docs/. Apache-2.0; snapshots cifrados y deduplicados.",
       "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
       "overlapGroup": "backup-tools",
-      "overlapNotes": "Comparar con Duplicati; documentar repositorios, snapshots, deduplicación y restauración."
+      "overlapNotes": "Comparar con Duplicati; documentar repositorios, snapshots, deduplicación y restauración.",
+      "matchedInventorySlug": "kopia"
     },
     {
       "id": "lightbulb",
@@ -527,7 +553,7 @@
       "category": "Personalización y escritorio",
       "purpose": "Ajuste automático de gamma y temperatura de color de pantalla según horario.",
       "officialSource": "https://github.com/Tyrrrz/LightBulb",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -539,7 +565,8 @@
       "reviewNotes": "Código MIT; README incluye Terms of Use adicionales que deben revisarse por separado.",
       "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional.",
       "overlapGroup": "screen-color-temperature",
-      "overlapNotes": "Alternativa directa a f.lux; justificar diferencias reales y no presentar ambas como necesarias."
+      "overlapNotes": "Alternativa directa a f.lux; justificar diferencias reales y no presentar ambas como necesarias.",
+      "matchedInventorySlug": "lightbulb"
     },
     {
       "id": "listary",
@@ -547,7 +574,7 @@
       "category": "Productividad, organización y oficina",
       "purpose": "Buscador de archivos y lanzador para Windows integrado con el Explorador.",
       "officialSource": "https://www.listary.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -562,7 +589,8 @@
       "overlapNotes": "Comparar con Fluent Search, Keypirinha y Flow Launcher ya catalogado; centrarse en integración con Explorador y diálogos.",
       "relatedCatalogSlugs": [
         "flow-launcher"
-      ]
+      ],
+      "matchedInventorySlug": "listary"
     },
     {
       "id": "mp3tag",
@@ -570,7 +598,7 @@
       "category": "Audio, música y producción sonora",
       "purpose": "Editor de metadatos musicales para modificar etiquetas, renombrar archivos y gestionar carátulas por lotes.",
       "officialSource": "https://www.mp3tag.de/en/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -580,7 +608,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: freeware propietario/open-core. Modelo económico: freemium. Proyecto: https://www.mp3tag.de/en/. Documentación: https://docs.mp3tag.de/. Windows freeware con donaciones voluntarias; edición macOS de pago.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
+      "matchedInventorySlug": "mp3tag"
     },
     {
       "id": "musicbee",
@@ -588,7 +617,7 @@
       "category": "Audio, música y producción sonora",
       "purpose": "Reproductor y gestor de bibliotecas musicales para Windows con organización avanzada y plugins.",
       "officialSource": "https://www.getmusicbee.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -603,7 +632,8 @@
       "overlapNotes": "Comparar con foobar2000 y Winamp ya catalogado; destacar organización musical frente a extensibilidad.",
       "relatedCatalogSlugs": [
         "winamp"
-      ]
+      ],
+      "matchedInventorySlug": "musicbee"
     },
     {
       "id": "musicbrainz-picard",
@@ -611,7 +641,7 @@
       "category": "Audio, música y producción sonora",
       "purpose": "Etiquetador musical que identifica grabaciones mediante MusicBrainz y ayuda a completar metadatos.",
       "officialSource": "https://picard.musicbrainz.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -621,7 +651,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-only. Modelo económico: free. Proyecto: https://github.com/metabrainz/picard. Documentación: https://picard-docs.musicbrainz.org/. GPLv2; usa MusicBrainz y AcoustID para identificar música.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
+      "matchedInventorySlug": "musicbrainz-picard"
     },
     {
       "id": "nanazip",
@@ -629,7 +660,7 @@
       "category": "Archivos, compresión y gestión documental",
       "purpose": "Gestor de archivos comprimidos para Windows basado en 7-Zip, con integración moderna en el Explorador.",
       "officialSource": "https://github.com/M2Team/NanaZip",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -644,7 +675,8 @@
       "overlapNotes": "Basado en 7-Zip; justificar su valor por integración moderna con Windows frente a 7-Zip y PeaZip.",
       "relatedCatalogSlugs": [
         "7-zip"
-      ]
+      ],
+      "matchedInventorySlug": "nanazip"
     },
     {
       "id": "naps2",
@@ -652,7 +684,7 @@
       "category": "Documentos y PDF",
       "purpose": "Aplicación de escaneo de documentos que permite digitalizar, ordenar, aplicar OCR y exportar a PDF.",
       "officialSource": "https://www.naps2.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -662,7 +694,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico: free. Proyecto: https://github.com/cyanfish/naps2. Documentación: https://www.naps2.com/doc/. GPLv2+; OCR local mediante Tesseract.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
+      "matchedInventorySlug": "naps2"
     },
     {
       "id": "nvda",
@@ -670,7 +703,7 @@
       "category": "Accesibilidad y tecnologías de asistencia",
       "purpose": "Lector de pantalla libre para Windows que convierte información visual en voz y braille.",
       "officialSource": "https://www.nvaccess.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -680,7 +713,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: freeware propietario/open-core. Modelo económico: free. Proyecto: https://github.com/nvaccess/nvda. Documentación: https://www.nvaccess.org/documentation/. GPLv2+ con dos excepciones especiales descritas por el proyecto.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
+      "matchedInventorySlug": "nvda"
     },
     {
       "id": "pdf24-creator",
@@ -688,7 +722,7 @@
       "category": "Documentos y PDF",
       "purpose": "Suite gratuita de herramientas PDF para Windows que funciona localmente.",
       "officialSource": "https://tools.pdf24.org/en/creator",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -703,7 +737,8 @@
       "overlapNotes": "Comparar con PDFsam Basic y PDFgear ya catalogado; separar suite de utilidades y operaciones locales.",
       "relatedCatalogSlugs": [
         "pdfgear"
-      ]
+      ],
+      "matchedInventorySlug": "pdf24-creator"
     },
     {
       "id": "pdfsam-basic",
@@ -711,7 +746,7 @@
       "category": "Documentos y PDF",
       "purpose": "Aplicación libre y multiplataforma para dividir, unir, rotar, mezclar y extraer páginas de PDF.",
       "officialSource": "https://pdfsam.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -726,7 +761,8 @@
       "overlapNotes": "Comparar con PDF24 Creator y PDFgear ya catalogado; limitar la ficha a la edición Basic.",
       "relatedCatalogSlugs": [
         "pdfgear"
-      ]
+      ],
+      "matchedInventorySlug": "pdfsam-basic"
     },
     {
       "id": "peazip",
@@ -734,7 +770,7 @@
       "category": "Archivos, compresión y gestión documental",
       "purpose": "Gestor de archivos comprimidos libre para crear, abrir, cifrar y convertir archivos en numerosos formatos.",
       "officialSource": "https://peazip.github.io/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -749,7 +785,8 @@
       "overlapNotes": "Alternativa a 7-Zip y NanaZip; comparar formatos, cifrado e integración con Windows.",
       "relatedCatalogSlugs": [
         "7-zip"
-      ]
+      ],
+      "matchedInventorySlug": "peazip"
     },
     {
       "id": "sculta",
@@ -778,7 +815,7 @@
       "category": "Vídeo, edición y posproducción",
       "purpose": "Herramienta de conversión y procesamiento de vídeo, audio e imágenes basada principalmente en FFmpeg.",
       "officialSource": "https://www.shutterencoder.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -788,7 +825,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only. Modelo económico: free. Proyecto: https://github.com/paulpacifico/shutter-encoder. Documentación: https://www.shutterencoder.com/documentation.html. GPLv3; basado principalmente en FFmpeg y dependencias multimedia.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
+      "matchedInventorySlug": "shutter-encoder"
     },
     {
       "id": "soundswitch",
@@ -796,7 +834,7 @@
       "category": "Audio, música y producción sonora",
       "purpose": "Cambio rápido entre dispositivos de audio de entrada y salida mediante atajos.",
       "officialSource": "https://soundswitch.aaflalo.me/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -811,7 +849,8 @@
       "overlapNotes": "Comparar con EarTrumpet ya catalogado; centrarse en cambio rápido de dispositivos de entrada/salida.",
       "relatedCatalogSlugs": [
         "eartrumpet"
-      ]
+      ],
+      "matchedInventorySlug": "soundswitch"
     },
     {
       "id": "subtitle-edit",
@@ -819,7 +858,7 @@
       "category": "Vídeo, edición y posproducción",
       "purpose": "Editor de subtítulos para crear, sincronizar, traducir, convertir y revisar archivos de subtítulos.",
       "officialSource": "https://www.nikse.dk/subtitleedit",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -829,7 +868,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico: free. Proyecto: https://github.com/SubtitleEdit/subtitleedit. Documentación: https://github.com/SubtitleEdit/subtitleedit/wiki. MIT; motores OCR, reconocimiento y modelos externos tienen licencias propias.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
+      "matchedInventorySlug": "subtitle-edit"
     },
     {
       "id": "sumatrapdf",
@@ -861,7 +901,7 @@
       "category": "Productividad, organización y oficina",
       "purpose": "Gestor de tareas, planificador diario y registro de tiempo offline-first.",
       "officialSource": "https://super-productivity.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -871,7 +911,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "MIT; aplicación gratuita y offline-first, integraciones externas opcionales.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; se han comprobado licencia, modelo económico, mantenimiento y alcance funcional.",
+      "matchedInventorySlug": "super-productivity"
     },
     {
       "id": "thunderbird",
@@ -879,7 +920,7 @@
       "category": "Comunicación y colaboración",
       "purpose": "Cliente de correo electrónico libre y multiplataforma con calendarios, contactos, filtros y extensiones.",
       "officialSource": "https://www.thunderbird.net/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -889,7 +930,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MPL-2.0. Modelo económico: free. Proyecto: https://www.thunderbird.net/. Documentación: https://support.mozilla.org/products/thunderbird. MPL-2.0 para el código principal; dependencias y componentes con licencias propias.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
+      "matchedInventorySlug": "thunderbird"
     },
     {
       "id": "vivaldi",
@@ -918,7 +960,7 @@
       "category": "Archivos, compresión y gestión documental",
       "purpose": "Analizador de uso de disco para Windows con vista de árbol y treemap.",
       "officialSource": "https://windirstat.net/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -933,7 +975,8 @@
       "overlapNotes": "Comparar con WizTree ya catalogado; explicar diferencias de velocidad, visualización y licencia.",
       "relatedCatalogSlugs": [
         "wiztree"
-      ]
+      ],
+      "matchedInventorySlug": "windirstat"
     },
     {
       "id": "winmerge",
@@ -941,7 +984,7 @@
       "category": "Desarrollo y herramientas para programadores",
       "purpose": "Herramienta libre para comparar y combinar archivos y carpetas mediante una vista visual de diferencias.",
       "officialSource": "https://winmerge.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -951,7 +994,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-only. Modelo económico: free. Proyecto: https://github.com/WinMerge/winmerge. Documentación: https://manual.winmerge.org/. GPLv2; plugins y bibliotecas de terceros tienen licencias adicionales.",
-      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados."
+      "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
+      "matchedInventorySlug": "winmerge"
     },
     {
       "id": "wizfile",
@@ -959,7 +1003,7 @@
       "category": "Archivos, compresión y gestión documental",
       "purpose": "Buscador de archivos para Windows que indexa rápidamente el sistema de archivos NTFS.",
       "officialSource": "https://antibody-software.com/wizfile/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -974,7 +1018,8 @@
       "overlapNotes": "Comparar con Everything ya catalogado; documentar diferencias de indexación, consumo y búsqueda.",
       "relatedCatalogSlugs": [
         "everything"
-      ]
+      ],
+      "matchedInventorySlug": "wizfile"
     },
     {
       "id": "x-mouse-button-control",
@@ -982,7 +1027,7 @@
       "category": "Personalización y escritorio",
       "purpose": "Reasignación de botones del ratón con perfiles por aplicación y capas.",
       "officialSource": "https://www.highrez.co.uk/downloads/XMouseButtonControl.htm",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 3,
@@ -997,7 +1042,8 @@
       "overlapNotes": "Comparar con PowerToys ya catalogado; centrarse en reasignación avanzada por aplicación.",
       "relatedCatalogSlugs": [
         "powertoys"
-      ]
+      ],
+      "matchedInventorySlug": "x-mouse-button-control"
     },
     {
       "id": "xnview-mp",
@@ -1005,7 +1051,7 @@
       "category": "Fotografía y procesamiento RAW",
       "purpose": "Visor y gestor multiplataforma de imágenes con compatibilidad amplia y conversión por lotes.",
       "officialSource": "https://www.xnview.com/en/xnview-mp/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.2,
         "maintenance": 4.2,
@@ -1017,7 +1063,8 @@
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: freeware propietario/open-core. Modelo económico: freemium. Proyecto: https://www.xnview.com/en/xnview-mp/. Documentación: https://www.xnview.com/en/faq/. Freeware privado/educativo/no lucrativo; uso empresarial requiere licencia comercial.",
       "decisionReason": "Investigación completada y ficha incorporada a la Biblioteca; licencia, modelo económico, mantenimiento y alcance funcional revisados.",
       "overlapGroup": "image-viewers",
-      "overlapNotes": "Comparar con ImageGlass e IrfanView; justificar catalogación y gestión de colecciones."
+      "overlapNotes": "Comparar con ImageGlass e IrfanView; justificar catalogación y gestión de colecciones.",
+      "matchedInventorySlug": "xnview-mp"
     },
     {
       "id": "adguard-home",
@@ -1025,7 +1072,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Servidor DNS de red local para bloquear publicidad, rastreo y dominios maliciosos en todos los dispositivos que utilizan su resolución.",
       "officialSource": "https://adguard.com/adguard-home/overview.html",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1035,7 +1082,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/AdguardTeam/AdGuardHome. Documentación: https://github.com/AdguardTeam/AdGuardHome/wiki. El repositorio oficial declara GPL-3.0. El servicio DNS básico es gratuito y autoalojado.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "adguard-home"
     },
     {
       "id": "pi-hole",
@@ -1043,7 +1091,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Servidor DNS sinkhole para bloquear dominios no deseados en toda una red sin extensiones en cada dispositivo.",
       "officialSource": "https://pi-hole.net/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1053,7 +1101,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: EUPL-1.2. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/pi-hole/pi-hole. Documentación: https://docs.pi-hole.net/. El núcleo actual declara EUPL-1.2, con excepciones históricas y componentes de terceros con licencias propias.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "pi-hole"
     },
     {
       "id": "technitium-dns-server",
@@ -1061,7 +1110,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Servidor DNS autoritativo y recursivo autoalojable con consola web y soporte para protocolos DNS cifrados.",
       "officialSource": "https://technitium.com/dns/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1071,7 +1120,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/TechnitiumSoftware/DnsServer. Documentación: https://github.com/TechnitiumSoftware/DnsServer/wiki. El repositorio oficial declara GPL-3.0. Comprueba los requisitos de runtime de la versión elegida.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "technitium-dns-server"
     },
     {
       "id": "unbound",
@@ -1079,7 +1129,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Resolvedor DNS recursivo, validador DNSSEC y caché diseñado para ofrecer resolución controlada y eficiente.",
       "officialSource": "https://nlnetlabs.nl/projects/unbound/about/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1089,7 +1139,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: BSD-3-Clause. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/NLnetLabs/unbound. Documentación: https://unbound.docs.nlnetlabs.nl/en/latest/. El repositorio oficial declara BSD-3-Clause. Las dependencias opcionales mantienen sus propias licencias.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "unbound"
     },
     {
       "id": "nginx-proxy-manager",
@@ -1097,7 +1148,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Interfaz web para gestionar hosts de proxy inverso, certificados TLS y redirecciones sobre Nginx.",
       "officialSource": "https://nginxproxymanager.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1107,7 +1158,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/NginxProxyManager/nginx-proxy-manager. Documentación: https://nginxproxymanager.com/guide/. El repositorio oficial declara MIT. La interfaz no sustituye la protección de los servicios publicados.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "nginx-proxy-manager"
     },
     {
       "id": "caddy",
@@ -1115,7 +1167,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Servidor web y proxy inverso multiplataforma con HTTPS automático y configuración compacta.",
       "officialSource": "https://caddyserver.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1125,15 +1177,16 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: Apache-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/caddyserver/caddy. Documentación: https://caddyserver.com/docs/. El repositorio oficial declara Apache-2.0. Los módulos externos pueden tener licencias independientes.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "caddy"
     },
     {
-      "id": "traefik",
+      "id": "traefik-proxy",
       "name": "Traefik Proxy",
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Proxy inverso y balanceador de carga orientado a servicios dinámicos, contenedores y entornos cloud-native.",
       "officialSource": "https://traefik.io/traefik/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1143,7 +1196,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/traefik/traefik. Documentación: https://doc.traefik.io/traefik/. El repositorio de Traefik Proxy declara MIT. No confundir la edición comunitaria con productos comerciales.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "traefik"
     },
     {
       "id": "dockge",
@@ -1151,7 +1205,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Panel autoalojado para organizar y administrar proyectos Docker Compose mediante una interfaz web.",
       "officialSource": "https://dockge.kuma.pet/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1161,15 +1215,16 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/louislam/dockge. Documentación: https://github.com/louislam/dockge. El repositorio oficial declara MIT. Montar el socket Docker concede privilegios elevados sobre el host.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "dockge"
     },
     {
-      "id": "portainer-ce",
+      "id": "portainer-community-edition",
       "name": "Portainer Community Edition",
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Interfaz web para administrar entornos de contenedores Docker, Swarm, Podman y Kubernetes.",
       "officialSource": "https://www.portainer.io/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1179,7 +1234,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: Zlib. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/portainer/portainer. Documentación: https://docs.portainer.io/. La API del repositorio oficial identifica Zlib. Portainer CE es gratuito para homelab y aprendizaje; Business Edition es distinto.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "portainer-ce"
     },
     {
       "id": "uptime-kuma",
@@ -1187,7 +1243,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Herramienta autoalojada de monitorización de disponibilidad para servicios, páginas web y endpoints.",
       "officialSource": "https://uptime.kuma.pet/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1197,7 +1253,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/louislam/uptime-kuma. Documentación: https://github.com/louislam/uptime-kuma/wiki. El repositorio oficial declara MIT. La monitorización desde una sola ubicación no garantiza disponibilidad global.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "uptime-kuma"
     },
     {
       "id": "beszel",
@@ -1205,7 +1262,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Sistema ligero de monitorización de servidores con gráficos históricos, métricas de contenedores y alertas.",
       "officialSource": "https://beszel.dev/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1215,7 +1272,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/henrygd/beszel. Documentación: https://beszel.dev/guide/introduction. El repositorio oficial declara MIT. No sustituye una plataforma completa de logs, trazas o APM.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "beszel"
     },
     {
       "id": "scrutiny",
@@ -1223,7 +1281,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Panel de monitorización S.M.A.R.T. para unidades de almacenamiento, con histórico de atributos y tendencias de salud.",
       "officialSource": "https://github.com/AnalogJ/scrutiny",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1233,7 +1291,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/AnalogJ/scrutiny. Documentación: https://github.com/AnalogJ/scrutiny#readme. El repositorio oficial declara MIT. S.M.A.R.T. no predice todos los fallos y no sustituye las copias de seguridad.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "scrutiny"
     },
     {
       "id": "dozzle",
@@ -1241,7 +1300,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Visor web en tiempo real de los registros de contenedores Docker, Swarm y Kubernetes.",
       "officialSource": "https://dozzle.dev/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1251,15 +1310,16 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/amir20/dozzle. Documentación: https://dozzle.dev/guide/. El repositorio oficial declara MIT. No es un sistema de retención o análisis de logs a largo plazo.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "dozzle"
     },
     {
-      "id": "homepage-dashboard",
+      "id": "homepage",
       "name": "Homepage",
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Panel de inicio autoalojado para reunir accesos directos, estado de servicios e integraciones de homelab.",
       "officialSource": "https://gethomepage.dev/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1269,7 +1329,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/gethomepage/homepage. Documentación: https://gethomepage.dev/. El repositorio oficial declara GPL-3.0. Las integraciones consumen APIs de servicios independientes.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "homepage-dashboard"
     },
     {
       "id": "homarr",
@@ -1277,7 +1338,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Dashboard autoalojado para reunir aplicaciones, widgets, accesos directos e integraciones en una interfaz visual.",
       "officialSource": "https://homarr.dev/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1287,7 +1348,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: Apache-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/homarr-labs/homarr. Documentación: https://homarr.dev/docs/. La documentación oficial declara Apache-2.0. Los servicios conectados mantienen sus propias condiciones.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "homarr"
     },
     {
       "id": "dashy",
@@ -1295,7 +1357,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Dashboard personal autoalojado para reunir marcadores, widgets, comprobaciones de estado y accesos a servicios.",
       "officialSource": "https://dashy.to/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1305,7 +1367,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/Lissy93/dashy. Documentación: https://dashy.to/docs. El repositorio oficial declara MIT. Es un dashboard, no un sistema de monitorización.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "dashy"
     },
     {
       "id": "netdata",
@@ -1313,7 +1376,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Plataforma de observabilidad para recopilar y visualizar métricas de sistemas, aplicaciones, contenedores y servicios.",
       "officialSource": "https://www.netdata.cloud/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1323,7 +1386,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: GPL-3.0. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/netdata/netdata. Documentación: https://learn.netdata.cloud/. El agente principal es GPLv3+; la UI y Netdata Cloud tienen condiciones separadas y Cloud ofrece niveles gratuitos y de pago.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "netdata"
     },
     {
       "id": "glances",
@@ -1331,7 +1395,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Monitor de sistema multiplataforma que muestra el uso de CPU, memoria, almacenamiento, red y procesos.",
       "officialSource": "https://nicolargo.github.io/glances/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1341,15 +1405,16 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: LGPL-3.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/nicolargo/glances. Documentación: https://glances.readthedocs.io/en/latest/. El proyecto publica LGPL-3.0-only en COPYING; plugins y dependencias pueden añadir licencias propias.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "glances"
     },
     {
-      "id": "proxmox-ve",
+      "id": "proxmox-virtual-environment",
       "name": "Proxmox Virtual Environment",
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Plataforma de virtualización bare-metal basada en Debian con máquinas virtuales KVM y contenedores LXC.",
       "officialSource": "https://www.proxmox.com/en/products/proxmox-virtual-environment/overview",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1359,7 +1424,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: AGPL-3.0. Modelo económico de la edición catalogada: freemium. Repositorio: https://git.proxmox.com/. Documentación: https://pve.proxmox.com/pve-docs/. El código fuente se publica bajo AGPLv3. El uso básico es gratuito; soporte y repositorio Enterprise requieren suscripción.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "proxmox-ve"
     },
     {
       "id": "casaos",
@@ -1367,7 +1433,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Sistema de nube personal autoalojada con panel web para instalar y administrar aplicaciones en un servidor doméstico.",
       "officialSource": "https://casaos.zimaspace.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1377,7 +1443,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: Apache-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/IceWhaleTech/CasaOS. Documentación: https://wiki.casaos.io/. El repositorio oficial declara Apache-2.0. Las aplicaciones instaladas mantienen sus propias licencias.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "casaos"
     },
     {
       "id": "grafana",
@@ -1385,7 +1452,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Plataforma de visualización y exploración de métricas, logs y trazas procedentes de múltiples fuentes.",
       "officialSource": "https://grafana.com/oss/grafana/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1395,7 +1462,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: AGPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/grafana/grafana. Documentación: https://grafana.com/docs/grafana/latest/. El repositorio oficial declara AGPL-3.0 para Grafana OSS. Enterprise y Cloud son ofertas separadas.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "grafana"
     },
     {
       "id": "prometheus",
@@ -1403,7 +1471,7 @@
       "category": "Servidores, infraestructura y homelab",
       "purpose": "Sistema de monitorización y base de datos de series temporales que recopila métricas mediante scraping y PromQL.",
       "officialSource": "https://prometheus.io/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4.5,
@@ -1413,7 +1481,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Licencia y estado del repositorio contrastados con fuentes oficiales. Licencia: Apache-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/prometheus/prometheus. Documentación: https://prometheus.io/docs/introduction/overview/. El proyecto oficial declara Apache-2.0. Alertmanager y exportadores son componentes relacionados con sus propios repositorios.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un caso de uso de infraestructura, homelab o administración de servicios no cubierto por una ficha existente.",
+      "matchedInventorySlug": "prometheus"
     },
     {
       "id": "jellyfin",
@@ -1421,7 +1490,7 @@
       "category": "Servicios autoalojados y nube privada",
       "purpose": "Servidor multimedia libre para organizar y transmitir películas, series, música y otros contenidos propios.",
       "officialSource": "https://jellyfin.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4,
@@ -1431,7 +1500,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/jellyfin/jellyfin. Documentación: https://jellyfin.org/docs/. El proyecto no tiene licencias premium ni funciones de pago; la edición del servidor es software libre.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo.",
+      "matchedInventorySlug": "jellyfin"
     },
     {
       "id": "immich",
@@ -1439,7 +1509,7 @@
       "category": "Servicios autoalojados y nube privada",
       "purpose": "Plataforma autoalojada de copia, organización y visualización de fotografías y vídeos personales.",
       "officialSource": "https://immich.app/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4,
@@ -1449,7 +1519,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: AGPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/immich-app/immich. Documentación: https://immich.app/docs/overview/introduction. El repositorio declara AGPL-3.0. El proyecto recomienda mantener una estrategia de copias 3-2-1; no debe ser la única copia.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo.",
+      "matchedInventorySlug": "immich"
     },
     {
       "id": "paperless-ngx",
@@ -1457,7 +1528,7 @@
       "category": "Servicios autoalojados y nube privada",
       "purpose": "Sistema de gestión documental autoalojado que digitaliza, clasifica y permite buscar documentos mediante OCR.",
       "officialSource": "https://docs.paperless-ngx.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4,
@@ -1467,7 +1538,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/paperless-ngx/paperless-ngx. Documentación: https://docs.paperless-ngx.com/. El repositorio declara GPL-3.0. Protege especialmente documentos personales y financieros.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo.",
+      "matchedInventorySlug": "paperless-ngx"
     },
     {
       "id": "nextcloud",
@@ -1475,7 +1547,7 @@
       "category": "Servicios autoalojados y nube privada",
       "purpose": "Plataforma de nube privada y colaboración para sincronizar archivos y ampliar el servidor con aplicaciones.",
       "officialSource": "https://nextcloud.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4,
@@ -1485,7 +1557,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: AGPL-3.0. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/nextcloud/server. Documentación: https://docs.nextcloud.com/server/latest/admin_manual/. El servidor comunitario es AGPL-3.0; soporte y servicios gestionados pueden tener coste.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo.",
+      "matchedInventorySlug": "nextcloud"
     },
     {
       "id": "vaultwarden",
@@ -1493,7 +1566,7 @@
       "category": "Servicios autoalojados y nube privada",
       "purpose": "Implementación de servidor compatible con la API de Bitwarden, escrita en Rust y diseñada para despliegues ligeros.",
       "officialSource": "https://github.com/dani-garcia/vaultwarden",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4,
@@ -1503,7 +1576,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: AGPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/dani-garcia/vaultwarden. Documentación: https://github.com/dani-garcia/vaultwarden/wiki. Implementación comunitaria no oficial, independiente de Bitwarden; requiere especial cuidado con backups y exposición.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo.",
+      "matchedInventorySlug": "vaultwarden"
     },
     {
       "id": "freshrss",
@@ -1511,7 +1585,7 @@
       "category": "Servicios autoalojados y nube privada",
       "purpose": "Agregador RSS y Atom autoalojado para reunir noticias, blogs y publicaciones en una interfaz personal.",
       "officialSource": "https://freshrss.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4,
@@ -1521,7 +1595,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: AGPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/FreshRSS/FreshRSS. Documentación: https://freshrss.github.io/FreshRSS/en/. El proyecto declara GNU AGPL-3.0. Las extensiones pueden tener licencias propias.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo.",
+      "matchedInventorySlug": "freshrss"
     },
     {
       "id": "navidrome",
@@ -1529,7 +1604,7 @@
       "category": "Servicios autoalojados y nube privada",
       "purpose": "Servidor de música autoalojado para organizar una colección de audio y reproducirla desde distintos dispositivos.",
       "officialSource": "https://www.navidrome.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4,
@@ -1539,7 +1614,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/navidrome/navidrome. Documentación: https://www.navidrome.org/docs/. El sitio oficial declara GNU GPL v3 y distribución gratuita.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo.",
+      "matchedInventorySlug": "navidrome"
     },
     {
       "id": "audiobookshelf",
@@ -1547,7 +1623,7 @@
       "category": "Servicios autoalojados y nube privada",
       "purpose": "Servidor autoalojado de audiolibros y podcasts con seguimiento de progreso y sincronización entre dispositivos.",
       "officialSource": "https://www.audiobookshelf.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4,
@@ -1557,7 +1633,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/advplyr/audiobookshelf. Documentación: https://www.audiobookshelf.org/docs/. El repositorio oficial declara GPL-3.0; los clientes móviles pueden encontrarse en beta.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo.",
+      "matchedInventorySlug": "audiobookshelf"
     },
     {
       "id": "bruno",
@@ -1565,7 +1642,7 @@
       "category": "Desarrollo, APIs y bases de datos",
       "purpose": "Cliente de API offline-first para crear, organizar, probar y versionar peticiones en colecciones locales.",
       "officialSource": "https://www.usebruno.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -1575,7 +1652,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/usebruno/bruno. Documentación: https://docs.usebruno.com/. El cliente principal es MIT y offline-first; servicios de colaboración y cloud tienen condiciones comerciales separadas.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos.",
+      "matchedInventorySlug": "bruno"
     },
     {
       "id": "db-browser-for-sqlite",
@@ -1583,7 +1661,7 @@
       "category": "Desarrollo, APIs y bases de datos",
       "purpose": "Herramienta gráfica multiplataforma para crear, consultar, modificar e inspeccionar bases de datos SQLite y SQLCipher.",
       "officialSource": "https://sqlitebrowser.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -1593,7 +1671,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MPL-2.0 OR GPL-3.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/sqlitebrowser/sqlitebrowser. Documentación: https://github.com/sqlitebrowser/sqlitebrowser/wiki. Doble licencia MPL-2.0 o GPL-3.0-or-later; componentes de terceros mantienen avisos adicionales.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos.",
+      "matchedInventorySlug": "db-browser-for-sqlite"
     },
     {
       "id": "letos",
@@ -1601,7 +1680,7 @@
       "category": "Desarrollo, APIs y bases de datos",
       "purpose": "Gestor gráfico multiplataforma de bases de datos SQLite, anteriormente conocido como SQLiteStudio.",
       "officialSource": "https://letos.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -1611,7 +1690,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only WITH OpenSSL-exception. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/pawelsalawa/letos. Documentación: https://github.com/pawelsalawa/letos/wiki. GPLv3 con excepción de enlace OpenSSL. El proyecto fue SQLiteStudio y ahora se llama Letos.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos.",
+      "matchedInventorySlug": "letos"
     },
     {
       "id": "pgadmin-4",
@@ -1619,7 +1699,7 @@
       "category": "Desarrollo, APIs y bases de datos",
       "purpose": "Plataforma gráfica de administración y desarrollo para PostgreSQL, disponible como aplicación de escritorio o servicio web.",
       "officialSource": "https://www.pgadmin.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -1629,7 +1709,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: PostgreSQL. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/pgadmin-org/pgadmin4. Documentación: https://www.pgadmin.org/docs/pgadmin4/latest/. PostgreSQL License, una licencia permisiva aprobada por OSI.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos.",
+      "matchedInventorySlug": "pgadmin-4"
     },
     {
       "id": "devtoys",
@@ -1637,7 +1718,7 @@
       "category": "Desarrollo, APIs y bases de datos",
       "purpose": "Colección de utilidades locales para desarrolladores: conversores, codificadores, formateadores, generadores y comprobadores.",
       "officialSource": "https://devtoys.app/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -1647,7 +1728,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/DevToys-app/DevToys. Documentación: https://devtoys.app/docs/. MIT; aplicación gratuita, abierta y orientada a operaciones locales.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos.",
+      "matchedInventorySlug": "devtoys"
     },
     {
       "id": "mqtt-explorer",
@@ -1655,7 +1737,7 @@
       "category": "Desarrollo, APIs y bases de datos",
       "purpose": "Cliente gráfico para explorar brokers MQTT, visualizar jerarquías de topics y observar mensajes.",
       "officialSource": "https://mqtt-explorer.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 3.5,
         "maintenance": 3.5,
@@ -1665,7 +1747,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: CC-BY-ND-4.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/thomasnordquist/MQTT-Explorer. Documentación: https://mqtt-explorer.com/. El aviso usa CC BY-ND 4.0, no una licencia de software OSI; se clasifica como source-available.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos.",
+      "matchedInventorySlug": "mqtt-explorer"
     },
     {
       "id": "github-desktop",
@@ -1673,7 +1756,7 @@
       "category": "Desarrollo, APIs y bases de datos",
       "purpose": "Cliente gráfico de Git y GitHub para gestionar repositorios, revisar cambios y sincronizar ramas.",
       "officialSource": "https://desktop.github.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -1683,7 +1766,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/desktop/desktop. Documentación: https://docs.github.com/en/desktop. MIT; distribución oficial para Windows y macOS. Linux no tiene soporte oficial.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos.",
+      "matchedInventorySlug": "github-desktop"
     },
     {
       "id": "windows-terminal",
@@ -1691,7 +1775,7 @@
       "category": "Desarrollo, APIs y bases de datos",
       "purpose": "Terminal moderna para Windows que agrupa sesiones de PowerShell, CMD, WSL y otras shells.",
       "officialSource": "https://aka.ms/terminal",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -1701,7 +1785,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/microsoft/terminal. Documentación: https://learn.microsoft.com/en-us/windows/terminal/. MIT; requiere Windows 10 1903 o posterior.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos.",
+      "matchedInventorySlug": "windows-terminal"
     },
     {
       "id": "powershell-7",
@@ -1709,7 +1794,7 @@
       "category": "Desarrollo, APIs y bases de datos",
       "purpose": "Shell y lenguaje de automatización multiplataforma para administrar sistemas y crear scripts.",
       "officialSource": "https://learn.microsoft.com/en-us/powershell/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -1719,7 +1804,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/PowerShell/PowerShell. Documentación: https://learn.microsoft.com/en-us/powershell/. MIT; PowerShell 7 es multiplataforma y distinto de Windows PowerShell 5.1.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos.",
+      "matchedInventorySlug": "powershell-7"
     },
     {
       "id": "meld",
@@ -1727,7 +1813,7 @@
       "category": "Desarrollo, APIs y bases de datos",
       "purpose": "Herramienta gráfica de comparación y fusión para revisar diferencias entre archivos, directorios y ramas.",
       "officialSource": "https://meld.app/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -1737,7 +1823,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/GNOME/meld. Documentación: https://gnome.pages.gitlab.gnome.org/meld/. GPLv2 o posterior; el repositorio de GitHub es un espejo de solo lectura.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos.",
+      "matchedInventorySlug": "meld"
     },
     {
       "id": "insomnia",
@@ -1745,7 +1832,7 @@
       "category": "Desarrollo, APIs y bases de datos",
       "purpose": "Cliente API multiplataforma para diseñar, probar y depurar peticiones REST, GraphQL, WebSocket, SSE y gRPC.",
       "officialSource": "https://insomnia.rest/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -1755,7 +1842,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: Apache-2.0. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/Kong/insomnia. Documentación: https://docs.insomnia.rest/. Apache-2.0; opciones cloud y de equipo pueden depender de planes comerciales.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos.",
+      "matchedInventorySlug": "insomnia"
     },
     {
       "id": "httpie",
@@ -1763,7 +1851,7 @@
       "category": "Desarrollo, APIs y bases de datos",
       "purpose": "Cliente HTTP de línea de comandos que facilita enviar peticiones a APIs y visualizar respuestas.",
       "officialSource": "https://httpie.io/cli",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 3.5,
         "maintenance": 2.5,
@@ -1773,7 +1861,9 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: BSD-3-Clause. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/httpie/cli. Documentación: https://httpie.io/docs/cli. BSD-3-Clause; la actividad reciente del repositorio CLI es reducida y conviene revisar mantenimiento antes de adoptarlo.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos.",
+      "matchedInventorySlug": "httpie",
+      "approvalOverride": "Aprobación expresa del usuario para implementar todas las candidatas generales del informe en PR #125; se conserva la puntuación original y se documenta la limitación de mantenimiento."
     },
     {
       "id": "darktable",
@@ -1781,7 +1871,7 @@
       "category": "Fotografía y procesamiento RAW",
       "purpose": "Flujo de trabajo fotográfico y revelador RAW no destructivo para catalogar negativos digitales y desarrollar imágenes.",
       "officialSource": "https://www.darktable.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -1791,7 +1881,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/darktable-org/darktable. Documentación: https://docs.darktable.org/. GNU GPLv3 o posterior; revelado RAW no destructivo.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo.",
+      "matchedInventorySlug": "darktable"
     },
     {
       "id": "rawtherapee",
@@ -1799,7 +1890,7 @@
       "category": "Fotografía y procesamiento RAW",
       "purpose": "Procesador RAW multiplataforma con controles avanzados de demosaicing, color, detalle y revelado no destructivo.",
       "officialSource": "https://rawtherapee.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -1809,7 +1900,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/RawTherapee/RawTherapee. Documentación: https://rawpedia.rawtherapee.com/. GNU GPLv3; la versión 5.13 fue publicada el 26 de julio de 2026.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo.",
+      "matchedInventorySlug": "rawtherapee"
     },
     {
       "id": "digikam",
@@ -1817,7 +1909,7 @@
       "category": "Fotografía y procesamiento RAW",
       "purpose": "Gestor de activos fotográficos para importar, catalogar, buscar, etiquetar y procesar colecciones de imágenes.",
       "officialSource": "https://www.digikam.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -1827,7 +1919,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://invent.kde.org/graphics/digikam. Documentación: https://docs.digikam.org/. Proyecto KDE activo; el espejo de GitHub está archivado y no es el repositorio de desarrollo vigente.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo.",
+      "matchedInventorySlug": "digikam"
     },
     {
       "id": "scribus",
@@ -1835,7 +1928,7 @@
       "category": "Diseño gráfico, maquetación y tipografía",
       "purpose": "Aplicación de autoedición y maquetación profesional para crear documentos multipágina y PDF listos para impresión.",
       "officialSource": "https://www.scribus.net/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -1845,7 +1938,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/scribusproject/scribus. Documentación: https://wiki.scribus.net/canvas/Main_Page. GPLv2 o posterior; el repositorio de GitHub es un espejo comunitario del SVN oficial.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo.",
+      "matchedInventorySlug": "scribus"
     },
     {
       "id": "penpot",
@@ -1853,7 +1947,7 @@
       "category": "Diseño gráfico, maquetación y tipografía",
       "purpose": "Plataforma abierta de diseño de interfaces y prototipado colaborativo basada en estándares web.",
       "officialSource": "https://penpot.app/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -1863,7 +1957,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MPL-2.0. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/penpot/penpot. Documentación: https://help.penpot.app/. MPL-2.0; la plataforma cloud y servicios Enterprise pueden tener planes comerciales, mientras que self-hosting está disponible.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo.",
+      "matchedInventorySlug": "penpot"
     },
     {
       "id": "fontforge",
@@ -1871,7 +1966,7 @@
       "category": "Diseño gráfico, maquetación y tipografía",
       "purpose": "Editor libre de tipografías para crear y modificar fuentes, editar glifos y generar archivos tipográficos.",
       "officialSource": "https://fontforge.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -1881,7 +1976,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/fontforge/fontforge. Documentación: https://fontforge.org/docs/. GPLv3 o posterior para el conjunto, con gran parte del código heredado bajo BSD revisada y componentes con licencias propias.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre un flujo de fotografía, diseño editorial, UI/UX o tipografía no duplicado en el catálogo.",
+      "matchedInventorySlug": "fontforge"
     },
     {
       "id": "shotcut",
@@ -1889,7 +1985,7 @@
       "category": "Vídeo y composición",
       "purpose": "Editor de vídeo no lineal y multiplataforma basado en MLT, con edición por pistas, filtros, keyframes y exportación.",
       "officialSource": "https://shotcut.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -1899,7 +1995,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/mltframework/shotcut. Documentación: https://shotcut.org/howtos/. GPLv3; dependencias multimedia tienen licencias propias.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo.",
+      "matchedInventorySlug": "shotcut"
     },
     {
       "id": "openshot",
@@ -1907,7 +2004,7 @@
       "category": "Vídeo y composición",
       "purpose": "Editor de vídeo libre para montar clips, añadir títulos, transiciones y animaciones mediante una línea de tiempo visual.",
       "officialSource": "https://www.openshot.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -1917,7 +2014,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/OpenShot/openshot-qt. Documentación: https://www.openshot.org/static/files/user-guide/introduction.html. Editor GPLv3+; libopenshot es LGPLv3 o comercial.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo.",
+      "matchedInventorySlug": "openshot"
     },
     {
       "id": "mpv",
@@ -1925,7 +2023,7 @@
       "category": "Vídeo y composición",
       "purpose": "Reproductor multimedia libre y ligero con motor avanzado, renderizado por GPU y configuración extensible.",
       "officialSource": "https://mpv.io/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -1935,7 +2033,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later OR LGPL-2.1-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/mpv-player/mpv. Documentación: https://mpv.io/manual/stable/. La licencia depende del modo de compilación; binarios de terceros pueden variar.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo.",
+      "matchedInventorySlug": "mpv"
     },
     {
       "id": "natron",
@@ -1943,7 +2042,7 @@
       "category": "Vídeo y composición",
       "purpose": "Compositor de vídeo y efectos visuales basado en nodos para composición, rotoscopia, keying y postproducción.",
       "officialSource": "https://natrongithub.github.io/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -1953,7 +2052,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/NatronGitHub/Natron. Documentación: https://natron.readthedocs.io/. Los paquetes binarios pueden incluir componentes GPLv3, LGPL y Apache además del código principal.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo.",
+      "matchedInventorySlug": "natron"
     },
     {
       "id": "ardour",
@@ -1961,7 +2061,7 @@
       "category": "Audio y producción musical",
       "purpose": "Estación de trabajo de audio digital para grabar, editar, mezclar y producir audio y MIDI en proyectos multipista.",
       "officialSource": "https://ardour.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -1971,7 +2071,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/Ardour/ardour. Documentación: https://manual.ardour.org/. El código fuente es libre; builds oficiales listas para ejecutar y soporte se ofrecen mediante pago o aportación.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo.",
+      "matchedInventorySlug": "ardour"
     },
     {
       "id": "lmms",
@@ -1979,7 +2080,7 @@
       "category": "Audio y producción musical",
       "purpose": "Estación de trabajo de audio digital multiplataforma centrada en composición, secuenciación y producción musical electrónica.",
       "officialSource": "https://lmms.io/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -1989,7 +2090,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/LMMS/lmms. Documentación: https://docs.lmms.io/. GPLv2; orientado a composición por patrones y no a grabación multipista de audio en vivo.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo.",
+      "matchedInventorySlug": "lmms"
     },
     {
       "id": "musescore-studio",
@@ -1997,7 +2099,7 @@
       "category": "Audio y producción musical",
       "purpose": "Editor de partituras y notación musical para componer, arreglar, reproducir e imprimir música.",
       "officialSource": "https://musescore.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -2007,7 +2109,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/musescore/MuseScore. Documentación: https://musescore.org/en/handbook. MuseScore Studio es GPLv3 y gratuito; MuseScore.com y bibliotecas de sonido son servicios o recursos separados.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo.",
+      "matchedInventorySlug": "musescore-studio"
     },
     {
       "id": "tenacity",
@@ -2015,7 +2118,7 @@
       "category": "Audio y producción musical",
       "purpose": "Editor y grabador de audio multipista, derivado de Audacity, orientado a edición, limpieza y procesamiento de sonido.",
       "officialSource": "https://tenacityaudio.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 3.5,
@@ -2025,7 +2128,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://codeberg.org/tenacityteam/tenacity. Documentación: https://codeberg.org/tenacityteam/tenacity. Fork de Audacity; desarrollo en Codeberg, GitHub es espejo de solo lectura.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre edición, composición, reproducción o producción de audio/vídeo.",
+      "matchedInventorySlug": "tenacity"
     },
     {
       "id": "zotero",
@@ -2033,7 +2137,7 @@
       "category": "Investigación y organización del conocimiento",
       "purpose": "Gestor bibliográfico y de investigación para recopilar fuentes, organizar referencias, anotar documentos y generar citas.",
       "officialSource": "https://www.zotero.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -2043,7 +2147,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: AGPL-3.0-only. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/zotero/zotero. Documentación: https://www.zotero.org/support/. Código fuente AGPLv3; almacenamiento remoto adicional de pago.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada.",
+      "matchedInventorySlug": "zotero"
     },
     {
       "id": "logseq",
@@ -2051,7 +2156,7 @@
       "category": "Investigación y organización del conocimiento",
       "purpose": "Herramienta local-first de notas enlazadas y organización del conocimiento basada en bloques, páginas y grafos.",
       "officialSource": "https://www.logseq.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -2061,15 +2166,16 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: AGPL-3.0-only. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/logseq/logseq. Documentación: https://docs.logseq.com/. Aplicación gratuita y local-first; sincronización oficial y servicios adicionales pueden ser opcionales y de pago.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada.",
+      "matchedInventorySlug": "logseq"
     },
     {
-      "id": "drawio-desktop",
+      "id": "draw-io-desktop-diagrams-net",
       "name": "draw.io Desktop (diagrams.net)",
       "category": "Documentación, diagramación y PDF",
       "purpose": "Aplicación de escritorio para crear diagramas técnicos, flujos, redes, organigramas y esquemas sin depender del navegador.",
       "officialSource": "https://www.diagrams.net/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -2079,7 +2185,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/jgraph/drawio-desktop. Documentación: https://www.drawio.com/doc/. El empaquetado Desktop declara GPL-3.0; la aplicación web y sus componentes pueden tener condiciones distintas.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada.",
+      "matchedInventorySlug": "drawio-desktop"
     },
     {
       "id": "freeplane",
@@ -2087,7 +2194,7 @@
       "category": "Investigación y organización del conocimiento",
       "purpose": "Aplicación libre de mapas mentales para organizar ideas, conocimiento, proyectos y relaciones entre conceptos.",
       "officialSource": "https://www.freeplane.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -2097,7 +2204,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-only. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/freeplane/freeplane. Documentación: https://docs.freeplane.org/. El repositorio oficial declara GPL-2.0. Aplicación multiplataforma escrita en Java.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada.",
+      "matchedInventorySlug": "freeplane"
     },
     {
       "id": "element-desktop",
@@ -2105,7 +2213,7 @@
       "category": "Comunicación y colaboración",
       "purpose": "Cliente de escritorio para Matrix que permite mensajería cifrada, salas, espacios y colaboración federada.",
       "officialSource": "https://element.io/en/download",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4,
@@ -2115,7 +2223,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: multilicencia/open-core. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/element-hq/element-web. Documentación: https://web-docs.element.dev/. El repositorio histórico element-desktop fue archivado, pero la aplicación sigue disponible y el wrapper de escritorio se mantiene en el monorepo element-web. Multilicencia AGPLv3+/GPLv3+/comercial.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada.",
+      "matchedInventorySlug": "element-desktop"
     },
     {
       "id": "jitsi-meet",
@@ -2123,7 +2232,7 @@
       "category": "Comunicación y colaboración",
       "purpose": "Plataforma abierta de videoconferencia para reuniones desde navegador o despliegue autoalojado.",
       "officialSource": "https://jitsi.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -2133,7 +2242,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: Apache-2.0. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/jitsi/jitsi-meet. Documentación: https://jitsi.github.io/handbook/. Apache-2.0; la edición autoalojada es abierta y los servicios gestionados JaaS pueden tener coste.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada.",
+      "matchedInventorySlug": "jitsi-meet"
     },
     {
       "id": "stirling-pdf",
@@ -2141,7 +2251,7 @@
       "category": "Documentación, diagramación y PDF",
       "purpose": "Plataforma web y autoalojable para editar, convertir, combinar, dividir, firmar y procesar documentos PDF.",
       "officialSource": "https://www.stirling.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -2151,7 +2261,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: multilicencia/open-core. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/Stirling-Tools/Stirling-PDF. Documentación: https://docs.stirlingpdf.com/. Open-core: núcleo MIT y módulos seleccionados bajo Stirling PDF User License; self-hosted gratuito con planes Team/Enterprise.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada.",
+      "matchedInventorySlug": "stirling-pdf"
     },
     {
       "id": "ocrmypdf",
@@ -2159,7 +2270,7 @@
       "category": "Documentación, diagramación y PDF",
       "purpose": "Herramienta CLI que añade una capa de texto OCR a PDF escaneados para hacerlos buscables.",
       "officialSource": "https://ocrmypdf.readthedocs.io/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -2169,7 +2280,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MPL-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/ocrmypdf/OCRmyPDF. Documentación: https://ocrmypdf.readthedocs.io/. MPL-2.0 para el núcleo; componentes auxiliares y documentación pueden tener licencias distintas.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada.",
+      "matchedInventorySlug": "ocrmypdf"
     },
     {
       "id": "hwinfo",
@@ -2177,7 +2289,7 @@
       "category": "Monitorización y diagnóstico de hardware",
       "purpose": "Herramienta propietaria de información, inventario, monitorización y diagnóstico de hardware para Windows.",
       "officialSource": "https://www.hwinfo.com/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4,
@@ -2187,7 +2299,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: freeware propietario. Modelo económico: freemium. Proyecto: https://www.hwinfo.com/. Documentación: https://www.hwinfo.com/forum/. Freeware propietario para uso personal/no comercial; uso comercial requiere HWiNFO Pro.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento.",
+      "matchedInventorySlug": "hwinfo"
     },
     {
       "id": "gpu-z",
@@ -2195,7 +2308,7 @@
       "category": "Monitorización y diagnóstico de hardware",
       "purpose": "Utilidad freeware de TechPowerUp para identificar tarjetas gráficas y consultar sensores, frecuencias, memoria y características de la GPU.",
       "officialSource": "https://www.techpowerup.com/gpuz/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4.5,
         "maintenance": 4.5,
@@ -2205,7 +2318,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: freeware propietario. Modelo económico: free. Proyecto: https://www.techpowerup.com/gpuz/. Documentación: https://www.techpowerup.com/gpuz/. Freeware propietario, gratuito y sin código fuente; descarga oficial desde TechPowerUp.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento.",
+      "matchedInventorySlug": "gpu-z"
     },
     {
       "id": "crystaldiskmark",
@@ -2213,7 +2327,7 @@
       "category": "Monitorización y diagnóstico de hardware",
       "purpose": "Benchmark de almacenamiento para medir velocidades secuenciales y aleatorias de unidades HDD, SSD y otros dispositivos.",
       "officialSource": "https://crystalmark.info/en/software/crystaldiskmark/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 4,
@@ -2223,7 +2337,8 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico: free. Proyecto: https://github.com/hiyohiyo/CrystalDiskMark. Documentación: https://crystalmark.info/en/software/crystaldiskmark/. MIT; benchmarks de escritura producen desgaste y no deben ejecutarse repetidamente sin necesidad.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento.",
+      "matchedInventorySlug": "crystaldiskmark"
     },
     {
       "id": "open-hardware-monitor",
@@ -2231,7 +2346,7 @@
       "category": "Monitorización y diagnóstico de hardware",
       "purpose": "Monitor de hardware libre para leer temperaturas, voltajes, frecuencias, cargas y velocidades de ventiladores.",
       "officialSource": "https://openhardwaremonitor.org/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 1.5,
@@ -2241,7 +2356,9 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MPL-2.0. Modelo económico: free. Proyecto: https://github.com/openhardwaremonitor/openhardwaremonitor. Documentación: https://openhardwaremonitor.org/. MPL-2.0; mantenimiento original muy reducido. LibreHardwareMonitor es un fork independiente más activo.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento.",
+      "matchedInventorySlug": "open-hardware-monitor",
+      "approvalOverride": "Aprobación expresa del usuario para implementar todas las candidatas generales del informe en PR #125; se conserva la puntuación original y se documenta la limitación de mantenimiento."
     },
     {
       "id": "victoria",
@@ -2249,7 +2366,7 @@
       "category": "Monitorización y diagnóstico de hardware",
       "purpose": "Utilidad de diagnóstico de unidades de almacenamiento para consultar SMART y realizar pruebas de superficie en discos HDD y SSD.",
       "officialSource": "https://hdd.by/",
-      "status": "approved",
+      "status": "implemented",
       "scores": {
         "utility": 4,
         "maintenance": 2.5,
@@ -2259,7 +2376,9 @@
       },
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: freeware propietario. Modelo económico: free. Proyecto: https://hdd.by/. Documentación: https://hdd.by/. Freeware propietario; no se ha localizado una licencia SPDX pública ni condiciones completas de redistribución.",
-      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento."
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento.",
+      "matchedInventorySlug": "victoria",
+      "approvalOverride": "Aprobación expresa del usuario para implementar todas las candidatas generales del informe en PR #125; se conserva la puntuación original y se documenta la limitación de mantenimiento."
     }
   ]
 }
