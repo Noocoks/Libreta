@@ -45,7 +45,7 @@ Esta PR agrupa la ampliación aprobada el 19 de diciembre de 2026. La implementa
 ## Estado de implementación
 
 - **Biblioteca general:** 114 aplicaciones nuevas incorporadas. El catálogo queda en **230 aplicaciones y 28 categorías**.
-- **Candidatas:** 118 registros en el registro de selección: 114 aprobadas e implementadas y 4 marcadas como ya catalogadas.
+- **Candidatas:** 118 registros en el registro de selección: 114 implementadas y 4 ya catalogadas. Las cinco fichas cuya puntuación de mantenimiento queda bajo el umbral conservan su valoración original y documentan la aprobación expresa.
 - **Extensiones:** Ink/Stitch y Krita AI Diffusion documentadas como extensiones de Inkscape y Krita.
 - **Ciberseguridad:** 13 herramientas cubiertas dentro de los temas existentes. Nmap se conserva como documentación previa; las otras doce herramientas se añaden o amplían en sus áreas correspondientes.
 - **Auditoría e inventario:** 230 registros verificados en auditoría y 230 entradas en el inventario, sincronizados con las 230 fichas del catálogo.
