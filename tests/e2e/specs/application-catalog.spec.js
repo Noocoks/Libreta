@@ -24,6 +24,7 @@ test.describe("Biblioteca de aplicaciones", () => {
         await expect(blenderCard).toHaveCount(1);
         const logo = blenderCard.locator("img.library-card-logo");
         await expect(logo).toBeVisible();
+        await logo.scrollIntoViewIfNeeded();
         await expect(logo).toHaveAttribute("src", "/Libreta/images/apps/blender.svg");
         await expect.poll(() => logo.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
     });
