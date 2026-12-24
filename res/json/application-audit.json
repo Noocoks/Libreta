@@ -3409,6 +3409,98 @@
       "pricingModel": "free",
       "licenseRepository": "https://github.com/ocrmypdf/OCRmyPDF",
       "licenseSpdx": "MPL-2.0"
+    },
+    {
+      "id": "hwinfo",
+      "name": "HWiNFO",
+      "path": "subpags/software/apps/hwinfo.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.hwinfo.com/",
+        "https://www.hwinfo.com/",
+        "https://www.hwinfo.com/forum/",
+        "https://www.hwinfo.com/license/"
+      ],
+      "note": "Freeware propietario para uso personal/no comercial; uso comercial requiere HWiNFO Pro.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://www.hwinfo.com/"
+    },
+    {
+      "id": "gpu-z",
+      "name": "GPU-Z",
+      "path": "subpags/software/apps/gpu-z.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.techpowerup.com/gpuz/",
+        "https://www.techpowerup.com/gpuz/",
+        "https://www.techpowerup.com/gpuz/",
+        "https://www.techpowerup.com/download/techpowerup-gpu-z/"
+      ],
+      "note": "Freeware propietario, gratuito y sin código fuente; descarga oficial desde TechPowerUp.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": "https://www.techpowerup.com/gpuz/"
+    },
+    {
+      "id": "crystaldiskmark",
+      "name": "CrystalDiskMark",
+      "path": "subpags/software/apps/crystaldiskmark.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://crystalmark.info/en/software/crystaldiskmark/",
+        "https://github.com/hiyohiyo/CrystalDiskMark",
+        "https://crystalmark.info/en/software/crystaldiskmark/",
+        "https://github.com/hiyohiyo/CrystalDiskMark/blob/master/LICENSE"
+      ],
+      "note": "MIT; benchmarks de escritura producen desgaste y no deben ejecutarse repetidamente sin necesidad.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/hiyohiyo/CrystalDiskMark",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "open-hardware-monitor",
+      "name": "Open Hardware Monitor",
+      "path": "subpags/software/apps/open-hardware-monitor.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://openhardwaremonitor.org/",
+        "https://github.com/openhardwaremonitor/openhardwaremonitor",
+        "https://openhardwaremonitor.org/",
+        "https://github.com/openhardwaremonitor/openhardwaremonitor"
+      ],
+      "note": "MPL-2.0; mantenimiento original muy reducido. LibreHardwareMonitor es un fork independiente más activo.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/openhardwaremonitor/openhardwaremonitor",
+      "licenseSpdx": "MPL-2.0"
+    },
+    {
+      "id": "victoria",
+      "name": "Victoria",
+      "path": "subpags/software/apps/victoria.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://hdd.by/",
+        "https://hdd.by/",
+        "https://hdd.by/",
+        "https://hdd.by/"
+      ],
+      "note": "Freeware propietario; no se ha localizado una licencia SPDX pública ni condiciones completas de redistribución.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": "https://hdd.by/"
     }
   ],
   "excluded": [
