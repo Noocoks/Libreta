@@ -3107,6 +3107,158 @@
       "pricingModel": "free",
       "licenseSpdx": "GPL-3.0-or-later",
       "licenseRepository": "https://github.com/fontforge/fontforge"
+    },
+    {
+      "id": "shotcut",
+      "name": "Shotcut",
+      "path": "subpags/software/apps/shotcut.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://shotcut.org/",
+        "https://github.com/mltframework/shotcut",
+        "https://shotcut.org/howtos/",
+        "https://github.com/mltframework/shotcut/blob/master/COPYING"
+      ],
+      "note": "GPLv3; dependencias multimedia tienen licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/mltframework/shotcut"
+    },
+    {
+      "id": "openshot",
+      "name": "OpenShot",
+      "path": "subpags/software/apps/openshot.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.openshot.org/",
+        "https://github.com/OpenShot/openshot-qt",
+        "https://www.openshot.org/static/files/user-guide/introduction.html",
+        "https://www.openshot.org/es/about/"
+      ],
+      "note": "Editor GPLv3+; libopenshot es LGPLv3 o comercial.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/OpenShot/openshot-qt"
+    },
+    {
+      "id": "mpv",
+      "name": "mpv",
+      "path": "subpags/software/apps/mpv.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://mpv.io/",
+        "https://github.com/mpv-player/mpv",
+        "https://mpv.io/manual/stable/",
+        "https://github.com/mpv-player/mpv/blob/master/Copyright"
+      ],
+      "note": "La licencia depende del modo de compilación; binarios de terceros pueden variar.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later OR LGPL-2.1-or-later",
+      "licenseRepository": "https://github.com/mpv-player/mpv"
+    },
+    {
+      "id": "natron",
+      "name": "Natron",
+      "path": "subpags/software/apps/natron.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://natrongithub.github.io/",
+        "https://github.com/NatronGitHub/Natron",
+        "https://natron.readthedocs.io/",
+        "https://github.com/NatronGitHub/Natron"
+      ],
+      "note": "Los paquetes binarios pueden incluir componentes GPLv3, LGPL y Apache además del código principal.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": "https://github.com/NatronGitHub/Natron"
+    },
+    {
+      "id": "ardour",
+      "name": "Ardour",
+      "path": "subpags/software/apps/ardour.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://ardour.org/",
+        "https://github.com/Ardour/ardour",
+        "https://manual.ardour.org/",
+        "https://ardour.org/copying.html"
+      ],
+      "note": "El código fuente es libre; builds oficiales listas para ejecutar y soporte se ofrecen mediante pago o aportación.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": "https://github.com/Ardour/ardour"
+    },
+    {
+      "id": "lmms",
+      "name": "LMMS",
+      "path": "subpags/software/apps/lmms.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://lmms.io/",
+        "https://github.com/LMMS/lmms",
+        "https://docs.lmms.io/",
+        "https://github.com/LMMS/lmms/blob/master/LICENSE.txt"
+      ],
+      "note": "GPLv2; orientado a composición por patrones y no a grabación multipista de audio en vivo.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-only",
+      "licenseRepository": "https://github.com/LMMS/lmms"
+    },
+    {
+      "id": "musescore-studio",
+      "name": "MuseScore Studio",
+      "path": "subpags/software/apps/musescore-studio.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://musescore.org/",
+        "https://github.com/musescore/MuseScore",
+        "https://musescore.org/en/handbook",
+        "https://github.com/musescore/MuseScore/blob/main/LICENSE"
+      ],
+      "note": "MuseScore Studio es GPLv3 y gratuito; MuseScore.com y bibliotecas de sonido son servicios o recursos separados.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/musescore/MuseScore"
+    },
+    {
+      "id": "tenacity",
+      "name": "Tenacity",
+      "path": "subpags/software/apps/tenacity.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://tenacityaudio.org/",
+        "https://codeberg.org/tenacityteam/tenacity",
+        "https://codeberg.org/tenacityteam/tenacity",
+        "https://codeberg.org/tenacityteam/tenacity/src/branch/main/LICENSE.txt"
+      ],
+      "note": "Fork de Audacity; desarrollo en Codeberg, GitHub es espejo de solo lectura.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": "https://codeberg.org/tenacityteam/tenacity"
     }
   ],
   "excluded": [
