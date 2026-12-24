@@ -1558,6 +1558,222 @@
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/advplyr/audiobookshelf. Documentación: https://www.audiobookshelf.org/docs/. El repositorio oficial declara GPL-3.0; los clientes móviles pueden encontrarse en beta.",
       "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta un servicio autoalojado diferenciado y no duplicado en el catálogo."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "category": "Desarrollo, APIs y bases de datos",
+      "purpose": "Cliente de API offline-first para crear, organizar, probar y versionar peticiones en colecciones locales.",
+      "officialSource": "https://www.usebruno.com/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4.5
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/usebruno/bruno. Documentación: https://docs.usebruno.com/. El cliente principal es MIT y offline-first; servicios de colaboración y cloud tienen condiciones comerciales separadas.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+    },
+    {
+      "id": "db-browser-for-sqlite",
+      "name": "DB Browser for SQLite",
+      "category": "Desarrollo, APIs y bases de datos",
+      "purpose": "Herramienta gráfica multiplataforma para crear, consultar, modificar e inspeccionar bases de datos SQLite y SQLCipher.",
+      "officialSource": "https://sqlitebrowser.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MPL-2.0 OR GPL-3.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/sqlitebrowser/sqlitebrowser. Documentación: https://github.com/sqlitebrowser/sqlitebrowser/wiki. Doble licencia MPL-2.0 o GPL-3.0-or-later; componentes de terceros mantienen avisos adicionales.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+    },
+    {
+      "id": "letos",
+      "name": "Letos",
+      "category": "Desarrollo, APIs y bases de datos",
+      "purpose": "Gestor gráfico multiplataforma de bases de datos SQLite, anteriormente conocido como SQLiteStudio.",
+      "officialSource": "https://letos.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-3.0-only WITH OpenSSL-exception. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/pawelsalawa/letos. Documentación: https://github.com/pawelsalawa/letos/wiki. GPLv3 con excepción de enlace OpenSSL. El proyecto fue SQLiteStudio y ahora se llama Letos.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+    },
+    {
+      "id": "pgadmin-4",
+      "name": "pgAdmin 4",
+      "category": "Desarrollo, APIs y bases de datos",
+      "purpose": "Plataforma gráfica de administración y desarrollo para PostgreSQL, disponible como aplicación de escritorio o servicio web.",
+      "officialSource": "https://www.pgadmin.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: PostgreSQL. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/pgadmin-org/pgadmin4. Documentación: https://www.pgadmin.org/docs/pgadmin4/latest/. PostgreSQL License, una licencia permisiva aprobada por OSI.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+    },
+    {
+      "id": "devtoys",
+      "name": "DevToys",
+      "category": "Desarrollo, APIs y bases de datos",
+      "purpose": "Colección de utilidades locales para desarrolladores: conversores, codificadores, formateadores, generadores y comprobadores.",
+      "officialSource": "https://devtoys.app/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/DevToys-app/DevToys. Documentación: https://devtoys.app/docs/. MIT; aplicación gratuita, abierta y orientada a operaciones locales.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+    },
+    {
+      "id": "mqtt-explorer",
+      "name": "MQTT Explorer",
+      "category": "Desarrollo, APIs y bases de datos",
+      "purpose": "Cliente gráfico para explorar brokers MQTT, visualizar jerarquías de topics y observar mensajes.",
+      "officialSource": "https://mqtt-explorer.com/",
+      "status": "approved",
+      "scores": {
+        "utility": 3.5,
+        "maintenance": 3.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 3.5
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: CC-BY-ND-4.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/thomasnordquist/MQTT-Explorer. Documentación: https://mqtt-explorer.com/. El aviso usa CC BY-ND 4.0, no una licencia de software OSI; se clasifica como source-available.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+    },
+    {
+      "id": "github-desktop",
+      "name": "GitHub Desktop",
+      "category": "Desarrollo, APIs y bases de datos",
+      "purpose": "Cliente gráfico de Git y GitHub para gestionar repositorios, revisar cambios y sincronizar ramas.",
+      "officialSource": "https://desktop.github.com/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/desktop/desktop. Documentación: https://docs.github.com/en/desktop. MIT; distribución oficial para Windows y macOS. Linux no tiene soporte oficial.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+    },
+    {
+      "id": "windows-terminal",
+      "name": "Windows Terminal",
+      "category": "Desarrollo, APIs y bases de datos",
+      "purpose": "Terminal moderna para Windows que agrupa sesiones de PowerShell, CMD, WSL y otras shells.",
+      "officialSource": "https://aka.ms/terminal",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/microsoft/terminal. Documentación: https://learn.microsoft.com/en-us/windows/terminal/. MIT; requiere Windows 10 1903 o posterior.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+    },
+    {
+      "id": "powershell-7",
+      "name": "PowerShell 7",
+      "category": "Desarrollo, APIs y bases de datos",
+      "purpose": "Shell y lenguaje de automatización multiplataforma para administrar sistemas y crear scripts.",
+      "officialSource": "https://learn.microsoft.com/en-us/powershell/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/PowerShell/PowerShell. Documentación: https://learn.microsoft.com/en-us/powershell/. MIT; PowerShell 7 es multiplataforma y distinto de Windows PowerShell 5.1.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+    },
+    {
+      "id": "meld",
+      "name": "Meld",
+      "category": "Desarrollo, APIs y bases de datos",
+      "purpose": "Herramienta gráfica de comparación y fusión para revisar diferencias entre archivos, directorios y ramas.",
+      "officialSource": "https://meld.app/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: GPL-2.0-or-later. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/GNOME/meld. Documentación: https://gnome.pages.gitlab.gnome.org/meld/. GPLv2 o posterior; el repositorio de GitHub es un espejo de solo lectura.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+    },
+    {
+      "id": "insomnia",
+      "name": "Insomnia",
+      "category": "Desarrollo, APIs y bases de datos",
+      "purpose": "Cliente API multiplataforma para diseñar, probar y depurar peticiones REST, GraphQL, WebSocket, SSE y gRPC.",
+      "officialSource": "https://insomnia.rest/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4.5
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: Apache-2.0. Modelo económico de la edición catalogada: freemium. Repositorio: https://github.com/Kong/insomnia. Documentación: https://docs.insomnia.rest/. Apache-2.0; opciones cloud y de equipo pueden depender de planes comerciales.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
+    },
+    {
+      "id": "httpie",
+      "name": "HTTPie",
+      "category": "Desarrollo, APIs y bases de datos",
+      "purpose": "Cliente HTTP de línea de comandos que facilita enviar peticiones a APIs y visualizar respuestas.",
+      "officialSource": "https://httpie.io/cli",
+      "status": "approved",
+      "scores": {
+        "utility": 3.5,
+        "maintenance": 2.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 3.5
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: BSD-3-Clause. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/httpie/cli. Documentación: https://httpie.io/docs/cli. BSD-3-Clause; la actividad reciente del repositorio CLI es reducida y conviene revisar mantenimiento antes de adoptarlo.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta diferenciada de desarrollo, API o administración de datos."
     }
   ]
 }
