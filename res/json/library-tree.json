@@ -1993,6 +1993,130 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "Investigación y organización del conocimiento",
+              "cat": "investigacion-organizacion-conocimiento",
+              "path": "subpags/software/categories/investigacion-organizacion-conocimiento/index.html",
+              "tags": [
+                "investigación",
+                "notas",
+                "conocimiento"
+              ],
+              "children": [
+                {
+                  "name": "Zotero",
+                  "cat": "zotero",
+                  "path": "subpags/software/apps/zotero.html",
+                  "tags": [
+                    "software",
+                    "investigación",
+                    "notas",
+                    "conocimiento"
+                  ]
+                },
+                {
+                  "name": "Logseq",
+                  "cat": "logseq",
+                  "path": "subpags/software/apps/logseq.html",
+                  "tags": [
+                    "software",
+                    "investigación",
+                    "notas",
+                    "conocimiento"
+                  ]
+                },
+                {
+                  "name": "Freeplane",
+                  "cat": "freeplane",
+                  "path": "subpags/software/apps/freeplane.html",
+                  "tags": [
+                    "software",
+                    "investigación",
+                    "notas",
+                    "conocimiento"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Comunicación y colaboración",
+              "cat": "comunicacion-colaboracion",
+              "path": "subpags/software/categories/comunicacion-colaboracion/index.html",
+              "tags": [
+                "mensajería",
+                "Matrix",
+                "videollamadas"
+              ],
+              "children": [
+                {
+                  "name": "Element Desktop",
+                  "cat": "element-desktop",
+                  "path": "subpags/software/apps/element-desktop.html",
+                  "tags": [
+                    "software",
+                    "mensajería",
+                    "Matrix",
+                    "videollamadas"
+                  ]
+                },
+                {
+                  "name": "Jitsi Meet",
+                  "cat": "jitsi-meet",
+                  "path": "subpags/software/apps/jitsi-meet.html",
+                  "tags": [
+                    "software",
+                    "mensajería",
+                    "Matrix",
+                    "videollamadas"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Documentación, diagramación y PDF",
+              "cat": "documentacion-diagramacion-pdf",
+              "path": "subpags/software/categories/documentacion-diagramacion-pdf/index.html",
+              "tags": [
+                "diagramas",
+                "PDF",
+                "OCR"
+              ],
+              "children": [
+                {
+                  "name": "draw.io Desktop (diagrams.net)",
+                  "cat": "drawio-desktop",
+                  "path": "subpags/software/apps/drawio-desktop.html",
+                  "tags": [
+                    "software",
+                    "diagramas",
+                    "PDF",
+                    "OCR"
+                  ]
+                },
+                {
+                  "name": "Stirling-PDF",
+                  "cat": "stirling-pdf",
+                  "path": "subpags/software/apps/stirling-pdf.html",
+                  "tags": [
+                    "software",
+                    "diagramas",
+                    "PDF",
+                    "OCR"
+                  ]
+                },
+                {
+                  "name": "OCRmyPDF",
+                  "cat": "ocrmypdf",
+                  "path": "subpags/software/apps/ocrmypdf.html",
+                  "tags": [
+                    "software",
+                    "diagramas",
+                    "PDF",
+                    "OCR"
+                  ]
+                }
+              ]
             }
           ]
         }
