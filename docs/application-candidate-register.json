@@ -2170,6 +2170,96 @@
       "reviewedAt": "2026-12-24",
       "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MPL-2.0. Modelo económico de la edición catalogada: free. Repositorio: https://github.com/ocrmypdf/OCRmyPDF. Documentación: https://ocrmypdf.readthedocs.io/. MPL-2.0 para el núcleo; componentes auxiliares y documentación pueden tener licencias distintas.",
       "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; aporta una herramienta de investigación, colaboración o gestión documental diferenciada."
+    },
+    {
+      "id": "hwinfo",
+      "name": "HWiNFO",
+      "category": "Monitorización y diagnóstico de hardware",
+      "purpose": "Herramienta propietaria de información, inventario, monitorización y diagnóstico de hardware para Windows.",
+      "officialSource": "https://www.hwinfo.com/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 4,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: freeware propietario. Modelo económico: freemium. Proyecto: https://www.hwinfo.com/. Documentación: https://www.hwinfo.com/forum/. Freeware propietario para uso personal/no comercial; uso comercial requiere HWiNFO Pro.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento."
+    },
+    {
+      "id": "gpu-z",
+      "name": "GPU-Z",
+      "category": "Monitorización y diagnóstico de hardware",
+      "purpose": "Utilidad freeware de TechPowerUp para identificar tarjetas gráficas y consultar sensores, frecuencias, memoria y características de la GPU.",
+      "officialSource": "https://www.techpowerup.com/gpuz/",
+      "status": "approved",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: freeware propietario. Modelo económico: free. Proyecto: https://www.techpowerup.com/gpuz/. Documentación: https://www.techpowerup.com/gpuz/. Freeware propietario, gratuito y sin código fuente; descarga oficial desde TechPowerUp.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento."
+    },
+    {
+      "id": "crystaldiskmark",
+      "name": "CrystalDiskMark",
+      "category": "Monitorización y diagnóstico de hardware",
+      "purpose": "Benchmark de almacenamiento para medir velocidades secuenciales y aleatorias de unidades HDD, SSD y otros dispositivos.",
+      "officialSource": "https://crystalmark.info/en/software/crystaldiskmark/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 4,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 4
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MIT. Modelo económico: free. Proyecto: https://github.com/hiyohiyo/CrystalDiskMark. Documentación: https://crystalmark.info/en/software/crystaldiskmark/. MIT; benchmarks de escritura producen desgaste y no deben ejecutarse repetidamente sin necesidad.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento."
+    },
+    {
+      "id": "open-hardware-monitor",
+      "name": "Open Hardware Monitor",
+      "category": "Monitorización y diagnóstico de hardware",
+      "purpose": "Monitor de hardware libre para leer temperaturas, voltajes, frecuencias, cargas y velocidades de ventiladores.",
+      "officialSource": "https://openhardwaremonitor.org/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 1.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 3
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: MPL-2.0. Modelo económico: free. Proyecto: https://github.com/openhardwaremonitor/openhardwaremonitor. Documentación: https://openhardwaremonitor.org/. MPL-2.0; mantenimiento original muy reducido. LibreHardwareMonitor es un fork independiente más activo.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento."
+    },
+    {
+      "id": "victoria",
+      "name": "Victoria",
+      "category": "Monitorización y diagnóstico de hardware",
+      "purpose": "Utilidad de diagnóstico de unidades de almacenamiento para consultar SMART y realizar pruebas de superficie en discos HDD y SSD.",
+      "officialSource": "https://hdd.by/",
+      "status": "approved",
+      "scores": {
+        "utility": 4,
+        "maintenance": 2.5,
+        "privacy": 4,
+        "freeTier": 5,
+        "distinctiveness": 3.5
+      },
+      "reviewedAt": "2026-12-24",
+      "reviewNotes": "Fuentes oficiales contrastadas. Licencia: freeware propietario. Modelo económico: free. Proyecto: https://hdd.by/. Documentación: https://hdd.by/. Freeware propietario; no se ha localizado una licencia SPDX pública ni condiciones completas de redistribución.",
+      "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento."
     }
   ]
 }
