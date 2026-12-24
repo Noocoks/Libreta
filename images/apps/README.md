@@ -121,6 +121,19 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 
 **Logotipos pendientes de verificación local:** HWiNFO, GPU-Z y Victoria. No se han añadido sustitutos ni recursos de terceros no verificados como marca original.
 
+| `altsnap.svg` | [AltSnap — icono ICO oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/RamonUnch/AltSnap/blob/main/media/icon.ico) |
+| `auto-dark-mode.svg` | [Auto Dark Mode — icono ICO oficial de la aplicación, conservado dentro de un contenedor SVG](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/blob/master/AutoDarkModeIcon.ico) |
+| `beeftext.svg` | [Beeftext — logotipo SVG oficial](https://github.com/xmichelo/Beeftext/blob/master/Beeftext/Resources/Sources/BeeftextLogo.svg) |
+| `copyq.svg` | [CopyQ — icono SVG oficial](https://github.com/hluk/CopyQ/blob/master/src/images/icon.svg) |
+| `espanso.svg` | [espanso — logotipo PNG oficial, conservado dentro de un contenedor SVG](https://github.com/espanso/espanso/blob/dev/espanso/src/res/logo_no_background.png) |
+| `file-converter.svg` | [File Converter — icono ICO oficial, conservado dentro de un contenedor SVG](https://github.com/Tichau/FileConverter/blob/integration/Application/FileConverter/Resources/ApplicationIcon.ico) |
+| `glazewm.svg` | [GlazeWM — logotipo SVG oficial](https://github.com/glzr-io/glazewm/blob/main/resources/assets/logo.svg) |
+| `lightbulb.svg` | [LightBulb — favicon PNG del repositorio](https://github.com/Tyrrrz/LightBulb/blob/prime/favicon.png) |
+| `super-productivity.svg` | [Super Productivity — icono PNG oficial, conservado dentro de un contenedor SVG](https://github.com/super-productivity/super-productivity/blob/master/android/app/src/main/ic_launcher-playstore.png) |
+| `soundswitch.svg` | [SoundSwitch — icono ICO oficial, conservado dentro de un contenedor SVG](https://github.com/Belphemur/SoundSwitch/blob/dev/SoundSwitch/Resources/Switch-Logo.ico) |
+
+**Logotipos pendientes de recurso local original:** ActivityWatch, Fluent Search, Keypirinha, Listary, X-Mouse Button Control y f.lux. No se han creado sustitutos.
+
 Los logotipos oficiales se usan únicamente para identificar el software documentado. No se presupone que estén bajo CC0 ni que la licencia del código fuente cubra sus marcas o recursos gráficos; los derechos siguen perteneciendo a sus titulares.
 
 ## Iconos de aplicaciones de Papirus
