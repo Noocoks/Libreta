@@ -109,6 +109,8 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `open-hardware-monitor.svg` | [Open Hardware Monitor — icono oficial del repositorio](https://github.com/openhardwaremonitor/openhardwaremonitor/blob/master/Resources/icon.ico) · contenedor SVG con el icono original |
 
 
+| Archivo | Procedencia |
+| --- | --- |
 | `altsnap.svg` | [AltSnap — icono ICO oficial del proyecto, conservado dentro de un contenedor SVG](https://github.com/RamonUnch/AltSnap/blob/main/media/icon.ico) |
 | `auto-dark-mode.svg` | [Auto Dark Mode — icono ICO oficial de la aplicación, conservado dentro de un contenedor SVG](https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/blob/master/AutoDarkModeIcon.ico) |
 | `beeftext.svg` | [Beeftext — logotipo SVG oficial](https://github.com/xmichelo/Beeftext/blob/master/Beeftext/Resources/Sources/BeeftextLogo.svg) |
@@ -121,6 +123,8 @@ Los siguientes recursos se obtuvieron de los repositorios oficiales de los respe
 | `soundswitch.svg` | [SoundSwitch — icono ICO oficial, conservado dentro de un contenedor SVG](https://github.com/Belphemur/SoundSwitch/blob/dev/SoundSwitch/Resources/Switch-Logo.ico) |
 
 
+| Archivo | Procedencia |
+| --- | --- |
 | `activitywatch.svg` | [ActivityWatch — logotipo PNG oficial del sitio del proyecto, conservado dentro de un contenedor SVG](https://github.com/ActivityWatch/activitywatch.github.io/blob/master/img/logo.png) |
 | `avidemux.svg` | [Avidemux — icono oficial del repositorio](https://github.com/mean00/avidemux2/blob/master/appImage/avidemux.png) · contenedor SVG con imagen original |
 | `balenaetcher.svg` | [balenaEtcher — logotipo SVG oficial](https://github.com/balena-io/etcher/blob/master/lib/gui/assets/etcher-logo-light.svg) |
