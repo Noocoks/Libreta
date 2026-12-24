@@ -2765,6 +2765,234 @@
       "pricingModel": "free",
       "licenseSpdx": "GPL-3.0",
       "licenseRepository": "https://github.com/advplyr/audiobookshelf"
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "path": "subpags/software/apps/bruno.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.usebruno.com/",
+        "https://github.com/usebruno/bruno",
+        "https://docs.usebruno.com/",
+        "https://github.com/usebruno/bruno/blob/main/license.md"
+      ],
+      "note": "El cliente principal es MIT y offline-first; servicios de colaboración y cloud tienen condiciones comerciales separadas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/usebruno/bruno",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "db-browser-for-sqlite",
+      "name": "DB Browser for SQLite",
+      "path": "subpags/software/apps/db-browser-for-sqlite.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://sqlitebrowser.org/",
+        "https://github.com/sqlitebrowser/sqlitebrowser",
+        "https://github.com/sqlitebrowser/sqlitebrowser/wiki",
+        "https://github.com/sqlitebrowser/sqlitebrowser/blob/master/LICENSE"
+      ],
+      "note": "Doble licencia MPL-2.0 o GPL-3.0-or-later; componentes de terceros mantienen avisos adicionales.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/sqlitebrowser/sqlitebrowser",
+      "licenseSpdx": "MPL-2.0 OR GPL-3.0-or-later"
+    },
+    {
+      "id": "letos",
+      "name": "Letos",
+      "path": "subpags/software/apps/letos.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://letos.org/",
+        "https://github.com/pawelsalawa/letos",
+        "https://github.com/pawelsalawa/letos/wiki",
+        "https://github.com/pawelsalawa/letos/blob/master/LICENSE"
+      ],
+      "note": "GPLv3 con excepción de enlace OpenSSL. El proyecto fue SQLiteStudio y ahora se llama Letos.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/pawelsalawa/letos",
+      "licenseSpdx": "GPL-3.0-only WITH OpenSSL-exception"
+    },
+    {
+      "id": "pgadmin-4",
+      "name": "pgAdmin 4",
+      "path": "subpags/software/apps/pgadmin-4.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.pgadmin.org/",
+        "https://github.com/pgadmin-org/pgadmin4",
+        "https://www.pgadmin.org/docs/pgadmin4/latest/",
+        "https://github.com/pgadmin-org/pgadmin4/blob/master/LICENSE"
+      ],
+      "note": "PostgreSQL License, una licencia permisiva aprobada por OSI.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/pgadmin-org/pgadmin4",
+      "licenseSpdx": "PostgreSQL"
+    },
+    {
+      "id": "devtoys",
+      "name": "DevToys",
+      "path": "subpags/software/apps/devtoys.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://devtoys.app/",
+        "https://github.com/DevToys-app/DevToys",
+        "https://devtoys.app/docs/",
+        "https://github.com/DevToys-app/DevToys/blob/main/LICENSE"
+      ],
+      "note": "MIT; aplicación gratuita, abierta y orientada a operaciones locales.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/DevToys-app/DevToys",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "mqtt-explorer",
+      "name": "MQTT Explorer",
+      "path": "subpags/software/apps/mqtt-explorer.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://mqtt-explorer.com/",
+        "https://github.com/thomasnordquist/MQTT-Explorer",
+        "https://mqtt-explorer.com/",
+        "https://github.com/thomasnordquist/MQTT-Explorer/blob/master/LICENSE.md"
+      ],
+      "note": "El aviso usa CC BY-ND 4.0, no una licencia de software OSI; se clasifica como source-available.",
+      "licenseStatus": "verified",
+      "licenseType": "source-available",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/thomasnordquist/MQTT-Explorer",
+      "licenseSpdx": "CC-BY-ND-4.0"
+    },
+    {
+      "id": "github-desktop",
+      "name": "GitHub Desktop",
+      "path": "subpags/software/apps/github-desktop.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://desktop.github.com/",
+        "https://github.com/desktop/desktop",
+        "https://docs.github.com/en/desktop",
+        "https://github.com/desktop/desktop/blob/development/LICENSE"
+      ],
+      "note": "MIT; distribución oficial para Windows y macOS. Linux no tiene soporte oficial.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/desktop/desktop",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "windows-terminal",
+      "name": "Windows Terminal",
+      "path": "subpags/software/apps/windows-terminal.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://aka.ms/terminal",
+        "https://github.com/microsoft/terminal",
+        "https://learn.microsoft.com/en-us/windows/terminal/",
+        "https://github.com/microsoft/terminal/blob/main/LICENSE"
+      ],
+      "note": "MIT; requiere Windows 10 1903 o posterior.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/microsoft/terminal",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "powershell-7",
+      "name": "PowerShell 7",
+      "path": "subpags/software/apps/powershell-7.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://learn.microsoft.com/en-us/powershell/",
+        "https://github.com/PowerShell/PowerShell",
+        "https://learn.microsoft.com/en-us/powershell/",
+        "https://github.com/PowerShell/PowerShell/blob/master/LICENSE"
+      ],
+      "note": "MIT; PowerShell 7 es multiplataforma y distinto de Windows PowerShell 5.1.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/PowerShell/PowerShell",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "meld",
+      "name": "Meld",
+      "path": "subpags/software/apps/meld.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://meld.app/",
+        "https://github.com/GNOME/meld",
+        "https://gnome.pages.gitlab.gnome.org/meld/",
+        "https://github.com/GNOME/meld/blob/main/COPYING"
+      ],
+      "note": "GPLv2 o posterior; el repositorio de GitHub es un espejo de solo lectura.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/GNOME/meld",
+      "licenseSpdx": "GPL-2.0-or-later"
+    },
+    {
+      "id": "insomnia",
+      "name": "Insomnia",
+      "path": "subpags/software/apps/insomnia.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://insomnia.rest/",
+        "https://github.com/Kong/insomnia",
+        "https://docs.insomnia.rest/",
+        "https://github.com/Kong/insomnia/blob/develop/LICENSE"
+      ],
+      "note": "Apache-2.0; opciones cloud y de equipo pueden depender de planes comerciales.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/Kong/insomnia",
+      "licenseSpdx": "Apache-2.0"
+    },
+    {
+      "id": "httpie",
+      "name": "HTTPie",
+      "path": "subpags/software/apps/httpie.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://httpie.io/cli",
+        "https://github.com/httpie/cli",
+        "https://httpie.io/docs/cli",
+        "https://github.com/httpie/cli/blob/master/LICENSE"
+      ],
+      "note": "BSD-3-Clause; la actividad reciente del repositorio CLI es reducida y conviene revisar mantenimiento antes de adoptarlo.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/httpie/cli",
+      "licenseSpdx": "BSD-3-Clause"
     }
   ],
   "excluded": [
