@@ -1,5 +1,5 @@
 const { test, expect } = require("@playwright/test");
-const { applicationAudit } = require("../helpers/application-catalog-data");
+const { applicationAudit, applicationCategories } = require("../helpers/application-catalog-data");
 
 const applicationRecords = applicationAudit.applications;
 const metadataCount = (field, value) => applicationRecords.filter(record => record[field] === value).length;
