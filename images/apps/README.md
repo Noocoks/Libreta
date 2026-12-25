@@ -211,22 +211,26 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 | `keypirinha.png` | [Keypirinha — icono de aplicación oficial del sitio del proyecto](https://github.com/Keypirinha/keypirinha.github.io/blob/master/_static/app-128.png) |
 | `peazip.ico` | [PeaZip — icono oficial del repositorio del proyecto](https://github.com/peazip/PeaZip/blob/sources/peazip-sources/dev/peazip.ico) |
 
-## Logotipos pendientes de recurso local original
+## Recursos localizados en catálogos y repositorios comunitarios
 
-**12 aplicaciones** siguen sin un recurso local original cuya procedencia se haya podido verificar. No se han creado sustitutos:
+Estos archivos son iconos de aplicación que identifican el software. Se conserva la procedencia concreta; no se atribuye al titular de la aplicación el alojamiento en el repositorio comunitario.
 
-- Fluent Search (`fluent-search`)
-- GPU-Z (`gpu-z`)
-- HWiNFO (`hwinfo`)
-- Listary (`listary`)
-- Mp3tag (`mp3tag`)
-- MusicBee (`musicbee`)
-- PDF24 Creator (`pdf24-creator`)
-- Victoria (`victoria`)
-- WizFile (`wizfile`)
-- X-Mouse Button Control (`x-mouse-button-control`)
-- XnView MP (`xnview-mp`)
-- f.lux (`f-lux`)
+| Archivo | Procedencia |
+| --- | --- |
+| `hwinfo.png` | [Icono HWiNFO en servalabs/assets](https://github.com/servalabs/assets/blob/main/softwares/hwinfo.png). |
+| `victoria.ico` | [Icono de Victoria en gvvad/cpackages](https://github.com/gvvad/cpackages/blob/master/res/victoria_icon.ico), usado como icono de paquete Chocolatey. |
+| `fluent-search.ico` | [Icono Fluent Search en servalabs/assets](https://github.com/servalabs/assets/blob/main/softwares/fluent-search.ico); el proyecto enlaza también su favicon desde el README oficial. |
+| `listary.ico` | [Icono Listary en servalabs/assets](https://github.com/servalabs/assets/blob/main/softwares/listary.ico). |
+| `f-lux.ico` | [Icono f.lux en servalabs/assets](https://github.com/servalabs/assets/blob/main/softwares/flux.ico). |
+| `mp3tag.png` | [Icono Mp3tag en Chocolatey Community](https://github.com/chocolatey-community/chocolatey-packages/blob/master/icons/mp3tag.png); Wikimedia documenta además un logo extraído del ejecutable. |
+| `musicbee.png` | [Icono MusicBee en mkevenaar/chocolatey-packages](https://github.com/mkevenaar/chocolatey-packages/blob/master/icons/musicbee.png). |
+| `pdf24-creator.png` | [Icono PDF24 Creator en teknowledgist/Chocolatey-packages](https://github.com/teknowledgist/Chocolatey-packages/blob/master/Icons/pdf24_icon.png); recurso original del programa. |
+| `wizfile.png` | [Icono WizFile en Aurocosh/chocolatey-packages](https://github.com/Aurocosh/chocolatey-packages/blob/master/automatic/wizfile/img/icon.png). |
+| `x-mouse-button-control.png` | [Icono X-Mouse Button Control en Jackenmen/choco-auto](https://github.com/Jackenmen/choco-auto/blob/main/automatic/x-mouse-button-control/icons/x-mouse-button-control.png). |
+
+## Logotipos aún por localizar
+
+**2 aplicaciones** siguen pendientes de un recurso local verificable: GPU-Z (`gpu-z`) y XnView MP (`xnview-mp`). No se han añadido sustitutos.
 
 ## Criterios de mantenimiento
 
