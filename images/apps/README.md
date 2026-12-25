@@ -228,9 +228,16 @@ Estos archivos son iconos de aplicación que identifican el software. Se conserv
 | `wizfile.png` | [Icono WizFile en Aurocosh/chocolatey-packages](https://github.com/Aurocosh/chocolatey-packages/blob/master/automatic/wizfile/img/icon.png). |
 | `x-mouse-button-control.png` | [Icono X-Mouse Button Control en Jackenmen/choco-auto](https://github.com/Jackenmen/choco-auto/blob/main/automatic/x-mouse-button-control/icons/x-mouse-button-control.png). |
 
-## Logotipos aún por localizar
+## Recursos de aplicación localizados
 
-**2 aplicaciones** siguen pendientes de un recurso local verificable: GPU-Z (`gpu-z`) y XnView MP (`xnview-mp`). No se han añadido sustitutos.
+| Archivo | Procedencia |
+| --- | --- |
+| `gpu-z.png` | [GPU-Z Portable — icono de aplicación de 128 px](https://github.com/GordCaswell/gpu-zportable/blob/master/App/AppInfo/appicon_128.png). El paquete PortableApps conserva el icono del ejecutable GPU-Z. |
+| `xnview-mp.png` | [XnView MP — logo de aplicación](https://www.xnview.com/img/app-xnviewmp-512.png). Se conserva una copia local del recurso publicado por XnView; el catálogo de referencia que lo distribuye también lo identifica como XnView MP. |
+
+## Estado de cobertura
+
+Las **231 aplicaciones** tienen ahora un recurso gráfico local asociado en el mapa de la Biblioteca. No se utilizan iconos genéricos para cubrir huecos. La procedencia se documenta por archivo en esta página; cuando el recurso procede de un paquete o catálogo comunitario, se identifica expresamente y no se atribuye al editor del software el alojamiento del archivo.
 
 ## Criterios de mantenimiento
 
