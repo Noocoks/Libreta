@@ -179,8 +179,8 @@ Total registrado: **231 aplicaciones**.
 | Responsively App | responsively-app |
 | Revo Uninstaller | revo-uninstaller |
 | Rufus | rufus |
-| RustyFiles | rustyfiles |
 | RustDesk | rustdesk |
+| RustyFiles | rustyfiles |
 | scrcpy | scrcpy |
 | ScreenToGif | screentogif |
 | Scribus | scribus |
