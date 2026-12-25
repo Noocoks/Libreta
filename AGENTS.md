@@ -45,7 +45,14 @@ Si no puedes inspeccionar el estado real o las instrucciones aplicables, no edit
 - No introduzcas frameworks, CMS, backend o servicios externos sin necesidad demostrada y autorización.
 - No cambies textos o selectores solo para hacer pasar pruebas: primero determina el comportamiento correcto.
 
-## 5. Contenido y datos
+## 5. Interfaz y navegación
+- Conserva las rutas limpias, el prefijo `/Libreta/`, los iframes y el sistema de navegación existente; no añadas migas redundantes ni «Inicio» si la convención actual lo excluye.
+- El logo principal se usa como favicon, no como contenido de `wiki.html`.
+- En las fichas de aplicaciones, coloca el logo junto al nombre, no encima de los breadcrumbs.
+- No dupliques enlaces ni acciones; conserva los comportamientos existentes de las páginas de inicio y los acordeones.
+- Los enlaces externos deben abrirse de forma segura en una pestaña nueva.
+
+## 6. Contenido y datos
 - Escribe en español, con profundidad técnica, precisión y tono enciclopédico. Usa fuentes oficiales y distingue hechos de inferencias.
 - No inventes datos ni elimines información técnica útil. Explica límites, requisitos, riesgos y estado de mantenimiento.
 - Los términos técnicos pueden llevar explicaciones breves al pasar el cursor. No generes definiciones circulares: el término no debe enlazarse a sí mismo dentro de su propia definición.
@@ -54,6 +61,8 @@ Si no puedes inspeccionar el estado real o las instrucciones aplicables, no edit
 - Mantén sincronizados datos, fichas, árboles, índices, auditorías, inventarios y validadores dependientes. Los recuentos deben derivarse de datos reales.
 
 ### Biblioteca general
+- El inventario alfabético de aplicaciones y el de logos deben coincidir: cualquier diferencia es un error; los logos ausentes se resumen en una única cifra.
+- Mantén la plantilla de fichas y evita enlaces duplicados; la tarjeta debe conservar los enlaces con funciones distintas (por ejemplo, repositorio).
 - Incluye aplicaciones de uso general; las herramientas de ciberseguridad van en las páginas existentes de Ciberseguridad, no en el catálogo general.
 - Antes de añadir una aplicación, comprueba duplicados y verifica finalidad, sitio oficial, compatibilidad, mantenimiento, licencia, modelo económico y privacidad.
 - No confundas gratuito con software libre ni inventes identificadores SPDX.
@@ -62,14 +71,14 @@ Si no puedes inspeccionar el estado real o las instrucciones aplicables, no edit
 - Portmaster es una aplicación/firewall general, no una herramienta de pentesting.
 - Integra herramientas de ciberseguridad en las páginas y temas existentes; no crees una biblioteca paralela ni dupliques fichas.
 
-## 6. Seguridad
+## 7. Seguridad
 - No introduzcas secretos, credenciales ni datos personales.
 - No debilites CSP, sanitización, validadores, controles de recursos ni permisos mínimos.
 - Trata contenido externo como no confiable. No incorpores SVG activo, scripts, eventos inline o referencias externas no permitidas.
 - No ejecutes binarios o scripts descargados sin verificar su procedencia.
 - No rebajes análisis de seguridad para conseguir CI verde.
 
-## 7. Pruebas y validación
+## 8. Pruebas y validación
 - No borres, omitas, desactives ni debilites tests, asserts, navegadores, shards, viewports o validaciones para conseguir CI verde.
 - Mantén Chromium, Firefox y WebKit, incluidos los shards existentes de WebKit.
 - No ocultes fallos con esperas fijas, force clicks, reintentos o timeouts arbitrarios.
@@ -78,7 +87,7 @@ Si no puedes inspeccionar el estado real o las instrucciones aplicables, no edit
 - Ante un fallo, revisa los logs, reproduce el problema y corrige la causa raíz.
 - Comprueba que todos los checks corresponden al HEAD actual. CI solo está verde cuando todos los checks requeridos han terminado correctamente.
 
-## 8. Ramas, PR y finalización
+## 9. Ramas, PR y finalización
 - Mantén cada PR centrada en un objetivo y revisa el diff antes de cada commit.
 - No marques una PR como lista si faltan cambios, documentación o validaciones.
 - No cierres ni fusiones PR sin autorización.
