@@ -64,7 +64,6 @@ La especificación técnica se encuentra en `docs/documentation-registry.md`. El
 
 La actualización de los Markdown que describen cada cambio es obligatoria y debe realizarse en la misma rama o PR. Antes de modificar el proyecto, localiza las guías, procedimientos y referencias afectados; después sincronízalos con el comportamiento real y revisa enlaces, cifras y ejemplos. No actualices documentos ajenos al cambio ni inventes revisiones. El flujo y la relación de documentos se detallan en [Política de actualización de documentación](documentation-update-policy.md).
 
-
 ## 8. Principio de mantenimiento
 
 **Revisar cuando exista una razón, no por rutina vacía.** El contenido cambiante recibe atención, el contenido estable no genera trabajo artificial y el contenido cerrado conserva su valor sin quedar abandonado ante cambios reales.
