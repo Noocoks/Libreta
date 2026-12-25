@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="Nooko">
+<meta name="description" content="RustyFiles, gestor de archivos rápido para Windows, macOS y Linux experimental, con pestañas, doble panel, vista previa y archivos comprimidos como carpetas.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="application-license-type" content="open-source">
+<meta name="application-pricing-model" content="free">
+<meta name="application-license-spdx" content="MIT">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://noocoks.github.io/Libreta/; script-src-attr 'none'; style-src 'self' https://noocoks.github.io/Libreta/; style-src-attr 'none'; style-src-elem 'self' https://noocoks.github.io/Libreta/; img-src 'self' https://noocoks.github.io/Libreta/ data:; font-src 'self' https://noocoks.github.io/Libreta/; connect-src 'self' https://noocoks.github.io/Libreta/; frame-src 'self'; form-action 'self';">
+<title>RustyFiles · Biblioteca de aplicaciones</title>
+<link rel="stylesheet" href="/Libreta/res/css/styles.css">
+<link rel="stylesheet" href="/Libreta/res/css/application-library.css">
+<script src="/Libreta/res/js/page.js"></script>
+</head>
+<body>
+<main class="page application-detail" data-cat="software">
+<hr>
+<nav class="application-breadcrumb" aria-label="Navegación">
+<a href="./index.html">Biblioteca de aplicaciones</a>
+<span aria-hidden="true">›</span>
+<a href="./index.html#library-category-3">Archivos, compresión y gestión documental</a>
+</nav>
+<header class="application-detail-hero">
+<p class="library-eyebrow">Archivos, compresión y gestión documental</p>
+<h1>RustyFiles</h1>
+<p class="library-lead">Gestor de archivos de alto rendimiento con pestañas, doble panel, vista previa rápida y acceso a archivos comprimidos como si fueran carpetas.</p>
+<p class="application-audience"><strong>Público objetivo:</strong> Personas que buscan una alternativa rápida y completa al Explorador de archivos de Windows o al Finder de macOS.</p>
+<p class="application-audience"><strong>Plataformas:</strong> Windows 11 (x64 y ARM64); macOS 26 (beta); Linux x86-64 y ARM64 (experimental).</p>
+</header>
+<section class="application-detail-section">
+<h2>Qué es y cómo funciona</h2>
+<p>RustyFiles es un administrador de archivos de escritorio escrito en Rust. Está diseñado para mantener la interfaz fluida durante operaciones de disco y directorios grandes, ejecutando tareas como el listado, la generación de iconos y miniaturas, el menú contextual y las transferencias fuera del hilo de la ventana.</p>
+<p>El proyecto desarrolla su propia interfaz y motor de operaciones de archivos. Su objetivo es ofrecer una alternativa al gestor integrado del sistema, con navegación por pestañas, doble panel y herramientas de organización sin depender de una cuenta en línea.</p>
+</section>
+<section class="application-detail-section">
+<h2>Funciones principales</h2>
+<ul>
+<li>Pestañas y doble panel para trabajar con varias ubicaciones y comparar carpetas.</li>
+<li>Archivos comprimidos que se pueden abrir y explorar como carpetas.</li>
+<li>Vista previa rápida de archivos al pulsar la barra espaciadora.</li>
+<li>Búsqueda por nombre, índice de nombres, renombrado masivo y deshacer operaciones.</li>
+<li>Motor propio de copia y movimiento, con seguimiento del progreso de las operaciones.</li>
+<li>Vistas, panel lateral, accesos rápidos y funciones de integración con el escritorio de Windows.</li>
+<li>Complementos opcionales; <em>hyperdrive</em> permite conectar servicios de almacenamiento en la nube y sigue marcado como experimental.</li>
+</ul>
+</section>
+<section class="application-detail-section">
+<h2>Instalación y configuración</h2>
+<p>La descarga principal se realiza desde <a href="https://github.com/gelenmedya/rustyfiles/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>. En Windows se ofrece un instalador para x64 y ARM64 y paquetes portables ZIP. El programa incorpora actualización automática para las instalaciones compatibles.</p>
+<p>También se publica un paquete DMG para macOS y paquetes DEB, RPM y AppImage para Linux. Estos últimos se consideran experimentales; consulta las notas de cada versión antes de utilizarlos. Descarga siempre desde los canales enlazados por el proyecto y comprueba los hashes SHA-256 publicados.</p>
+</section>
+<section class="application-detail-section">
+<h2>Compatibilidad y estado</h2>
+<p>La versión estable consultada es <strong>1.3.4</strong>, publicada el 24 de diciembre de 2026. La distribución principal está orientada a Windows 11 x64 y ARM64. macOS 26 se ofrece en beta y Linux para x86-64/ARM64 en fase experimental.</p>
+<p>El repositorio mantiene actividad reciente y publica notas de versión detalladas. La compatibilidad y el estado de cada plataforma pueden cambiar entre versiones; revisa los requisitos de la release antes de instalar.</p>
+</section>
+<section class="application-detail-section">
+<h2>Licencia y distribución</h2>
+<p>RustyFiles se distribuye gratuitamente y el repositorio oficial declara la licencia <strong>MIT</strong> para el proyecto. El código y los avisos se encuentran en el repositorio. La disponibilidad gratuita del programa no debe confundirse con las condiciones de los servicios externos que se conecten mediante complementos.</p>
+</section>
+<section class="application-detail-section">
+<h2>Seguridad, privacidad y limitaciones</h2>
+<p>El desarrollador indica que la aplicación no requiere cuenta, no muestra anuncios y no envía datos fuera del equipo. Esta afirmación corresponde a la descripción del proyecto; si se instala el complemento experimental hyperdrive, el acceso a Google Drive, OneDrive, Dropbox u otros servicios implica tratar los datos conforme a las condiciones de esos proveedores.</p>
+<p><strong>Advertencia del desarrollador:</strong> algunas versiones del instalador y otros paquetes pueden ser señalados por Microsoft Defender u otros antivirus como troyano. El proyecto atribuye esos avisos a falsos positivos del lanzador y mantiene el seguimiento en <a href="https://github.com/gelenmedya/rustyfiles/issues/1200" target="_blank" rel="noopener noreferrer">la incidencia #1200</a>. El propio README indica que todavía está pendiente disponer de un certificado de firma de código para todas las releases.</p>
+<p>No ignores una alerta de seguridad automáticamente: verifica que el archivo procede de una release oficial, contrasta su SHA-256 y consulta los informes de VirusTotal enlazados en las notas de la versión. Si el antivirus sigue bloqueándolo, no fuerces la ejecución; espera a que el desarrollador resuelva o aclare el aviso.</p>
+<p>Las funciones de almacenamiento en la nube y las versiones beta/experimentales requieren especial atención. Antes de usar un gestor de archivos nuevo para operaciones masivas o datos importantes, prueba primero con copias y revisa cuidadosamente las acciones de borrado, movimiento y sobrescritura.</p>
+</section>
+<section class="application-detail-section">
+<h2>Alternativas y diferencias</h2>
+<ul>
+<li><a href="./files.html">Files</a>: alternativa con etiquetas, vistas personalizadas e integración con servicios y ubicaciones de almacenamiento. RustyFiles destaca por su implementación en Rust, su motor propio de transferencias y el acceso a archivos comprimidos como carpetas.</li>
+<li><a href="./quicklook.html">QuickLook</a>: se centra en la vista previa rápida de archivos; no sustituye a un administrador de archivos completo.</li>
+</ul>
+</section>
+<section class="application-detail-section">
+<h2>Fuentes oficiales</h2>
+<ul>
+<li><a href="https://rustyfiles.com/" target="_blank" rel="noopener noreferrer">Sitio oficial</a></li>
+<li><a href="https://github.com/gelenmedya/rustyfiles" target="_blank" rel="noopener noreferrer">Repositorio y código fuente</a></li>
+<li><a href="https://github.com/gelenmedya/rustyfiles/releases" target="_blank" rel="noopener noreferrer">Versiones y descargas</a></li>
+<li><a href="https://github.com/gelenmedya/rustyfiles/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a></li>
+<li><a href="https://github.com/gelenmedya/rustyfiles/issues/1200" target="_blank" rel="noopener noreferrer">Avisos de antivirus y seguimiento del desarrollador</a></li>
+</ul>
+</section>
+<p class="application-review-note">Verificación documental: 25 de diciembre de 2026. Versión estable de referencia: 1.3.4. Revisa compatibilidad, notas de versión y alertas de seguridad antes de instalar.</p>
+<hr>
+</main>
+</body>
+</html>
