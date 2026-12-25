@@ -96,6 +96,28 @@
                 "enumeración",
                 "descubrimiento"
               ]
+            },
+            {
+              "name": "Wireshark",
+              "cat": "wireshark",
+              "path": "subpags/ciberseguridad/efrp/wireshark/index.html",
+              "tags": [
+                "captura",
+                "paquetes",
+                "protocolos",
+                "análisis-de-red"
+              ]
+            },
+            {
+              "name": "Zeek",
+              "cat": "zeek",
+              "path": "subpags/ciberseguridad/efrp/zeek/index.html",
+              "tags": [
+                "análisis-de-red",
+                "registros",
+                "monitorización",
+                "protocolos"
+              ]
             }
           ],
           "tags": [
@@ -237,6 +259,173 @@
             "credenciales",
             "correo",
             "suplantacion"
+          ]
+        },
+        {
+          "name": "Detección y monitorización",
+          "cat": "deteccion",
+          "path": "subpags/ciberseguridad/deteccion/index.html",
+          "tags": [
+            "detección",
+            "monitorización",
+            "defensa",
+            "telemetría"
+          ],
+          "children": [
+            {
+              "name": "Sysmon",
+              "cat": "sysmon",
+              "path": "subpags/ciberseguridad/deteccion/sysmon/index.html",
+              "tags": [
+                "windows",
+                "eventos",
+                "telemetría"
+              ]
+            },
+            {
+              "name": "Wazuh",
+              "cat": "wazuh",
+              "path": "subpags/ciberseguridad/deteccion/wazuh/index.html",
+              "tags": [
+                "siem",
+                "xdr",
+                "agentes",
+                "alertas"
+              ]
+            },
+            {
+              "name": "Suricata",
+              "cat": "suricata",
+              "path": "subpags/ciberseguridad/deteccion/suricata/index.html",
+              "tags": [
+                "ids",
+                "ips",
+                "nsm",
+                "redes"
+              ]
+            },
+            {
+              "name": "osquery",
+              "cat": "osquery",
+              "path": "subpags/ciberseguridad/deteccion/osquery/index.html",
+              "tags": [
+                "endpoints",
+                "sql",
+                "inventario",
+                "monitorización"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Auditoría de vulnerabilidades",
+          "cat": "auditoria-vulnerabilidades",
+          "path": "subpags/ciberseguridad/auditoria-vulnerabilidades/index.html",
+          "tags": [
+            "vulnerabilidades",
+            "auditoría",
+            "openvas"
+          ],
+          "children": [
+            {
+              "name": "Greenbone Community Edition",
+              "cat": "greenbone",
+              "path": "subpags/ciberseguridad/auditoria-vulnerabilidades/greenbone/index.html",
+              "tags": [
+                "greenbone",
+                "openvas",
+                "vulnerability-management"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Análisis y transformación de datos",
+          "cat": "analisis-datos",
+          "path": "subpags/ciberseguridad/analisis-datos/index.html",
+          "tags": [
+            "datos",
+            "decodificación",
+            "transformación"
+          ],
+          "children": [
+            {
+              "name": "CyberChef",
+              "cat": "cyberchef",
+              "path": "subpags/ciberseguridad/analisis-datos/cyberchef/index.html",
+              "tags": [
+                "encoding",
+                "decoding",
+                "parsing",
+                "hashes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Análisis forense digital",
+          "cat": "forense",
+          "path": "subpags/ciberseguridad/forense/index.html",
+          "tags": [
+            "forense",
+            "evidencias",
+            "memoria",
+            "discos"
+          ],
+          "children": [
+            {
+              "name": "Autopsy",
+              "cat": "autopsy",
+              "path": "subpags/ciberseguridad/forense/autopsy/index.html",
+              "tags": [
+                "forense",
+                "discos",
+                "sleuth-kit"
+              ]
+            },
+            {
+              "name": "Volatility 3",
+              "cat": "volatility3",
+              "path": "subpags/ciberseguridad/forense/volatility3/index.html",
+              "tags": [
+                "forense",
+                "memoria",
+                "ram"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Redes privadas y control de tráfico",
+          "cat": "redes-privadas",
+          "path": "subpags/ciberseguridad/redes-privadas/index.html",
+          "tags": [
+            "redes",
+            "vpn",
+            "firewall",
+            "control-de-tráfico"
+          ],
+          "children": [
+            {
+              "name": "NetBird",
+              "cat": "netbird",
+              "path": "subpags/ciberseguridad/redes-privadas/netbird/index.html",
+              "tags": [
+                "wireguard",
+                "red-privada",
+                "zero-trust"
+              ]
+            },
+            {
+              "name": "simplewall",
+              "cat": "simplewall",
+              "path": "subpags/ciberseguridad/redes-privadas/simplewall/index.html",
+              "tags": [
+                "firewall",
+                "windows",
+                "wfp"
+              ]
+            }
           ]
         }
       ],
