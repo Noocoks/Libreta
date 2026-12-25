@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "scoreScale": {
     "minimum": 0,
     "maximum": 5
@@ -2379,6 +2379,31 @@
       "decisionReason": "Aprobada para la ampliación de Biblioteca de Libreta; cubre información, monitorización o diagnóstico de hardware y almacenamiento.",
       "matchedInventorySlug": "victoria",
       "approvalOverride": "Aprobación expresa del usuario para implementar todas las candidatas generales del informe en PR #125; se conserva la puntuación original y se documenta la limitación de mantenimiento."
+    },
+    {
+      "id": "rustyfiles",
+      "name": "RustyFiles",
+      "category": "Archivos, compresión y gestión documental",
+      "purpose": "Administrador de archivos rápido con pestañas, doble panel, vista previa y exploración de archivos comprimidos como carpetas.",
+      "officialSource": "https://rustyfiles.com/",
+      "status": "implemented",
+      "scores": {
+        "utility": 4.5,
+        "maintenance": 4.5,
+        "privacy": 4.5,
+        "freeTier": 5,
+        "distinctiveness": 3.5
+      },
+      "reviewedAt": "2026-12-25",
+      "reviewNotes": "Licencia MIT confirmada en LICENSE del repositorio. Gratuito; el README indica que no requiere cuenta ni muestra anuncios. La versión 1.3.4 se publicó el 24-12-2026. Windows 11 x64/ARM64; macOS 26 beta y Linux experimental. hyperdrive es un complemento cloud opcional y experimental. El desarrollador advierte de detecciones antivirus que atribuye a falsos positivos del lanzador; revisar issue #1200, hashes y reportes por release.",
+      "decisionReason": "Incorporada por petición expresa del usuario. La ficha diferencia sus funciones de Files y QuickLook y deja visibles los estados beta/experimental y las advertencias de seguridad.",
+      "overlapGroup": "file-manager",
+      "overlapNotes": "Alternativa a Files: destacar el motor propio de transferencias, la exploración de archivos comprimidos como carpetas y la implementación en Rust. QuickLook solo cubre la vista previa y no es un gestor de archivos completo.",
+      "relatedCatalogSlugs": [
+        "files",
+        "quicklook"
+      ],
+      "matchedInventorySlug": "rustyfiles"
     }
   ]
 }
