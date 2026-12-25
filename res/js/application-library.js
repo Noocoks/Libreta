@@ -165,6 +165,7 @@
 "revo-uninstaller":"revo-uninstaller",
 "rufus":"rufus",
 "rustdesk":"rustdesk",
+"rustyfiles":"rustyfiles",
 "scrcpy":"scrcpy",
 "screentogif":"screentogif",
 "scribus":"scribus",
