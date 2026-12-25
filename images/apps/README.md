@@ -204,9 +204,29 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 | `heretic.png` | [Heretic — logotipo oficial publicado en el sitio del proyecto](https://github.com/p-e-w/heretic-website/blob/master/public/logo.png) |
 | `veracrypt.svg` | [VeraCrypt — icono oficial del repositorio](https://github.com/veracrypt/VeraCrypt/blob/master/src/Resources/Icons/VeraCrypt.svg) |
 
+## Recursos oficiales añadidos
+
+| Archivo | Procedencia |
+| --- | --- |
+| `keypirinha.png` | [Keypirinha — icono de aplicación oficial del sitio del proyecto](https://github.com/Keypirinha/keypirinha.github.io/blob/master/_static/app-128.png) |
+| `peazip.ico` | [PeaZip — icono oficial del repositorio del proyecto](https://github.com/peazip/PeaZip/blob/sources/peazip-sources/dev/peazip.ico) |
+
 ## Logotipos pendientes de recurso local original
 
-**14 aplicaciones** siguen sin un recurso local original cuya procedencia se haya podido verificar. No se han creado sustitutos.
+**12 aplicaciones** siguen sin un recurso local original cuya procedencia se haya podido verificar. No se han creado sustitutos:
+
+- Fluent Search (`fluent-search`)
+- GPU-Z (`gpu-z`)
+- HWiNFO (`hwinfo`)
+- Listary (`listary`)
+- Mp3tag (`mp3tag`)
+- MusicBee (`musicbee`)
+- PDF24 Creator (`pdf24-creator`)
+- Victoria (`victoria`)
+- WizFile (`wizfile`)
+- X-Mouse Button Control (`x-mouse-button-control`)
+- XnView MP (`xnview-mp`)
+- f.lux (`f-lux`)
 
 ## Criterios de mantenimiento
 
