@@ -25,8 +25,8 @@ Una base de conocimiento técnica, modular y en evolución continua. Libreta re�
   <img src="https://img.shields.io/badge/STACK-HTML%20·%20CSS%20·%20JS-0D1117?style=flat-square&labelColor=790018" alt="Stack tecnológico"/>
   <img src="https://img.shields.io/badge/APPLICATIONS-230-0D1117?style=flat-square&labelColor=790018" alt="230 aplicaciones"/>
   <img src="https://img.shields.io/badge/CATEGORIES-28-0D1117?style=flat-square&labelColor=790018" alt="28 categorías"/>
-  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_files&label=SOURCE%20FILES&style=flat-square&labelColor=790018&color=0D1117" alt="Archivos contabilizados"/>
-  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_lines&label=NONEMPTY%20LINES&style=flat-square&labelColor=790018&color=0D1117" alt="Líneas no vacías"/>
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_files&label=COUNTED%20FILES&style=flat-square&labelColor=790018&color=0D1117" alt="Archivos contabilizados"/>
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_lines&label=NONEMPTY%20CONTENT%20LINES&style=flat-square&labelColor=790018&color=0D1117" alt="Líneas no vacías"/>
 </p>
 
 <p>
@@ -304,7 +304,7 @@ El proyecto genera estadísticas de forma automática mediante GitHub Actions. E
 
 El JSON es la fuente de verdad para el número de archivos, las líneas contabilizadas y el desglose por lenguaje. El README muestra esos dos totales mediante badges dinámicos para evitar mantener cifras duplicadas que se quedarían obsoletas al crecer el repositorio.
 
-El recuento incluye comentarios y excluye líneas vacías. Es una métrica de volumen del código y la documentación, no una medida de calidad.
+El recuento incluye comentarios y excluye líneas vacías. Abarca los formatos textuales admitidos por el generador (HTML, CSS, JavaScript, JSON, Python, TXT y Markdown), por lo que mide el volumen de contenido contabilizado —código, datos y documentación—, no solo código fuente ni calidad.
 
 - [Workflow de estadísticas](https://github.com/Noocoks/Libreta/actions/workflows/project-stats.yml)
 - [Datos generados y desglose por lenguaje](https://github.com/Noocoks/Libreta/blob/master/res/json/project-stats.json)
