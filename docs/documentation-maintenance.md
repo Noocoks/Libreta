@@ -2,7 +2,7 @@
 
 Esta política define el criterio editorial común que se aplicará progresivamente a todos los espacios de Libreta: Ciberseguridad, Android, Inteligencia artificial, Diccionario, Biblioteca de aplicaciones y Modding. Las guías específicas pueden añadir controles, pero no deben contradecirla.
 
-**Estado actual:** las cuatro áreas están integradas en el registro documental general. El Índice incorpora 44 páginas: la portada general y 43 páginas de Ciberseguridad, Android e IA. Diez páginas de portada/índice quedan en `active` como navegación derivada de `tree.json`; las otras 34 fichas registran la procedencia oficial o técnica ya enlazada en sus páginas y permanecen `active` hasta contrastar individualmente su contenido. No se asignan fechas de verificación ni estados `stable`/`closed` sin revisión real. La Biblioteca aporta 18 páginas de navegación; sus 116 fichas mantienen `application-audit.json` como fuente de verdad y siguen `unclassified` editorialmente. El Diccionario conserva sus 8 artículos `stable` con fuentes técnicas y su portada activa. Modding incorpora 19 páginas: 5 índices y 14 fichas, todas `active` a la espera de contraste individual. No se duplican fuentes ni fechas, ni se inventan revisiones editoriales.
+**Estado actual:** las cuatro áreas están integradas en el registro documental general. El Índice incorpora 44 páginas: la portada general y 43 páginas de Ciberseguridad, Android e IA. Diez páginas de portada/índice quedan en `active` como navegación derivada de `tree.json`; las otras 34 fichas registran la procedencia oficial o técnica ya enlazada en sus páginas y permanecen `active` hasta contrastar individualmente su contenido. No se asignan fechas de verificación ni estados `stable`/`closed` sin revisión real. La Biblioteca aporta 30 páginas de navegación (portada, catálogo y 28 categorías); sus 230 fichas mantienen `application-audit.json` como fuente de verdad y siguen `unclassified` editorialmente. El Diccionario conserva sus 8 artículos `stable` con fuentes técnicas y su portada activa. Modding incorpora 19 páginas: 5 índices y 14 fichas, todas `active` a la espera de contraste individual. No se duplican fuentes ni fechas, ni se inventan revisiones editoriales.
 
 El objetivo es mantener la información fiable sin convertir cada explicación estable en una tarea perpetua. **Una ficha puede quedar cerrada editorialmente y seguir bajo vigilancia técnica cuando esa cobertura exista.**
 
@@ -60,6 +60,10 @@ Retirar no equivale a borrar. Antes de eliminar o mover una página, comprobar r
 
 La especificación técnica se encuentra en `docs/documentation-registry.md`. El registro es de solo lectura y solo almacena metadatos editoriales que no están disponibles en otras fuentes. Las páginas sin clasificar aparecen como `unclassified`; no se inventan estados, fechas ni fuentes.
 
-## 7. Principio de mantenimiento
+## 7. Actualización de documentación técnica
+
+La actualización de los Markdown que describen cada cambio es obligatoria y debe realizarse en la misma rama o PR. Antes de modificar el proyecto, localiza las guías, procedimientos y referencias afectados; después sincronízalos con el comportamiento real y revisa enlaces, cifras y ejemplos. No actualices documentos ajenos al cambio ni inventes revisiones. El flujo y la relación de documentos se detallan en [Política de actualización de documentación](documentation-update-policy.md).
+
+## 8. Principio de mantenimiento
 
 **Revisar cuando exista una razón, no por rutina vacía.** El contenido cambiante recibe atención, el contenido estable no genera trabajo artificial y el contenido cerrado conserva su valor sin quedar abandonado ante cambios reales.
