@@ -126,7 +126,7 @@ El árbol principal, el de la Biblioteca y el de Modding se mantienen como datos
 
 **231 aplicaciones · 28 categorías · 119 candidatas registradas**
 
-La Biblioteca es uno de los espacios que más ha crecido recientemente. No pretende limitarse a herramientas de ciberseguridad: reúne software general de Windows para productividad, desarrollo, creatividad, mantenimiento, personalización, comunicación, juegos y otros usos cotidianos.
+La Biblioteca es uno de los espacios que más ha crecido recientemente. No pretende limitarse a herramientas de ciberseguridad: reúne software general de escritorio, con especial atención a Windows, para productividad, desarrollo, creatividad, mantenimiento, personalización, comunicación, juegos y otros usos cotidianos.
 
 **[Abrir la Biblioteca de aplicaciones](https://noocoks.github.io/Libreta/subpags/software/apps/index.html)**
 
