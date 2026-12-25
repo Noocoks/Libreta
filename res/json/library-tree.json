@@ -389,6 +389,16 @@
                   ]
                 },
                 {
+                  "name": "RustyFiles",
+                  "cat": "rustyfiles",
+                  "path": "subpags/software/apps/rustyfiles.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresion-y-gestion-documental",
+                    "gestor-de-archivos"
+                  ]
+                },
+                {
                   "name": "Recuva",
                   "cat": "recuva",
                   "path": "subpags/software/apps/recuva.html",
