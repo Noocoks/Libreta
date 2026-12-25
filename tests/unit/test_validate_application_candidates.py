@@ -67,6 +67,52 @@ class CandidateRegisterTests(unittest.TestCase):
         self.write()
         self.assertTrue(any("matchedInventorySlug" in error for error in validate_candidate_register(self.root)))
 
+    def test_accepts_implemented_candidate_with_inventory_match_and_decimal_scores(self):
+        item = self.register["applications"][0]
+        item.update({
+            "id": "existing-app",
+            "name": "Existing App",
+            "status": "implemented",
+            "matchedInventorySlug": "existing-app",
+            "reviewedAt": "2026-12-01",
+            "reviewNotes": "Reviewed against primary sources.",
+            "decisionReason": "Implemented in the application library.",
+            "scores": {
+                "utility": 4.5,
+                "maintenance": 4.0,
+                "privacy": 4.0,
+                "freeTier": 5.0,
+                "distinctiveness": 4.0
+            }
+        })
+        self.write()
+        self.assertEqual(validate_candidate_register(self.root), [])
+
+    def test_implemented_candidate_below_threshold_needs_explicit_override(self):
+        item = self.register["applications"][0]
+        item.update({
+            "id": "existing-app",
+            "name": "Existing App",
+            "status": "implemented",
+            "matchedInventorySlug": "existing-app",
+            "reviewedAt": "2026-12-01",
+            "reviewNotes": "Maintenance is limited but the tool remains useful.",
+            "decisionReason": "Included under the user's explicit approval.",
+            "scores": {
+                "utility": 4.0,
+                "maintenance": 2.5,
+                "privacy": 4.0,
+                "freeTier": 5.0,
+                "distinctiveness": 3.5
+            }
+        })
+        self.write()
+        errors = validate_candidate_register(self.root)
+        self.assertTrue(any("necesita una justificación explícita" in error for error in errors))
+        item["approvalOverride"] = "Explicit user approval to implement this candidate."
+        self.write()
+        self.assertEqual(validate_candidate_register(self.root), [])
+
     def test_rejects_semantic_overlap_without_editorial_notes(self):
         first = self.register["applications"][0]
         second = dict(first, id="demo-app-two", name="Demo App Two")

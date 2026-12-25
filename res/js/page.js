@@ -50,6 +50,22 @@ if (document.readyState === "loading") {
     normalizeIndexLinks();
 }
 
+
+function loadApplicationDetailLibrary() {
+    if (!document.querySelector(".application-detail-hero")) return;
+    if (document.querySelector('script[data-application-detail-library]')) return;
+    var script = document.createElement("script");
+    script.src = "/Libreta/res/js/application-library.js";
+    script.async = true;
+    script.setAttribute("data-application-detail-library", "true");
+    document.head.appendChild(script);
+}
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadApplicationDetailLibrary, { once: true });
+} else {
+    loadApplicationDetailLibrary();
+}
+
 function removeLocalBreadcrumbs() {
     document.querySelectorAll(".application-breadcrumb").forEach(function (item) { item.remove(); });
 }
@@ -1371,9 +1387,17 @@ document.addEventListener("DOMContentLoaded", function () {
         "docker-desktop": "docker",
         "epic-games-store": "epicgames",
         "heroic-games-launcher": "heroic",
+        "homepage-dashboard": "homepage",
         "kde-connect": "kdeconnect",
+        "msi-afterburner": "msi",
+        "notepad": "notepadplusplus",
+        "nvidia-profile-inspector": "nvidia",
         "obs-studio": "obsstudio",
-        "visual-studio-code": "visual-studio-code"
+        "proton-vpn": "protonvpn",
+        "ubisoft-connect": "ubisoft",
+        "visual-studio-code": "visual-studio-code",
+        "vlc": "vlcmediaplayer",
+        "winutil-chris-titus-tech": "winutil"
     };
     var asset = aliases[slug] || slug;
     var extensions = ["svg", "png", "ico", "webp", "gif"];
@@ -1404,7 +1428,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var heading = card.querySelector("h3");
         if (!link || !heading || card.querySelector(".category-app-logo")) return;
         var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\.html?$/i, "");
-        var aliases = { "7-zip":"7zip", "apache-netbeans":"apachenetbeanside", "davinci-resolve":"davinciresolve", "dbeaver-community":"dbeaver", "docker-desktop":"docker", "epic-games-store":"epicgames", "heroic-games-launcher":"heroic", "kde-connect":"kdeconnect", "obs-studio":"obsstudio" };
+        var aliases = { "7-zip":"7zip", "apache-netbeans":"apachenetbeanside", "davinci-resolve":"davinciresolve", "dbeaver-community":"dbeaver", "docker-desktop":"docker", "epic-games-store":"epicgames", "heroic-games-launcher":"heroic", "homepage-dashboard":"homepage", "kde-connect":"kdeconnect", "msi-afterburner":"msi", "notepad":"notepadplusplus", "nvidia-profile-inspector":"nvidia", "obs-studio":"obsstudio", "proton-vpn":"protonvpn", "ubisoft-connect":"ubisoft", "vlc":"vlcmediaplayer", "winutil-chris-titus-tech":"winutil" };
         var asset = aliases[slug] || slug;
         var extensions = ["svg", "png", "ico", "webp", "gif"];
         var image = document.createElement("img");
@@ -1420,5 +1444,33 @@ document.addEventListener("DOMContentLoaded", function () {
         };
         heading.insertBefore(image, heading.firstChild);
         image.src = "/Libreta/images/apps/" + asset + "." + extensions[iconIndex];
+    });
+});
+
+
+/* Recuento automático de fichas en páginas de categoría. */
+document.addEventListener("DOMContentLoaded", function () {
+    var category = document.querySelector("main.application-detail.category-landing");
+    if (!category) return;
+    var cards = Array.prototype.slice.call(category.querySelectorAll(".category-app-card"));
+    var count = cards.length;
+    var isExtension = category.getAttribute("data-category-kind") === "extension";
+    var metaCount = category.querySelector(".category-meta strong");
+    if (metaCount) {
+        metaCount.textContent = String(count);
+        if (metaCount.nextSibling && metaCount.nextSibling.nodeType === 3) {
+            metaCount.nextSibling.nodeValue = count === 1
+                ? (isExtension ? " extensión catalogada" : " aplicación catalogada")
+                : (isExtension ? " extensiones catalogadas" : " aplicaciones catalogadas");
+        }
+    }
+    var summary = category.querySelector(".category-apps-heading p");
+    if (summary) {
+        summary.textContent = count + (count === 1 ? " ficha disponible" : " fichas disponibles") +
+            " · selecciona una para consultar sus detalles";
+    }
+    cards.forEach(function (card, index) {
+        var number = card.querySelector(".category-app-number");
+        if (number) number.textContent = (isExtension ? "EXTENSIÓN " : "APLICACIÓN ") + String(index + 1).padStart(2, "0");
     });
 });
