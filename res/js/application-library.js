@@ -1,5 +1,297 @@
 (function () {
     "use strict";
+    var icons={
+"7-zip":"7zip",
+"activitywatch":"activitywatch",
+"adguard-home":"adguard-home",
+"altsnap":"altsnap",
+"apache-netbeans":"apachenetbeanside",
+"ardour":"ardour",
+"audacity":"audacity",
+"audiobookshelf":"audiobookshelf",
+"auto-dark-mode":"auto-dark-mode",
+"autohotkey":"autohotkey",
+"autoruns":"autoruns",
+"avidemux":"avidemux",
+"balenaetcher":"balenaetcher",
+"beeftext":"beeftext",
+"beszel":"beszel",
+"bitwarden":"bitwarden",
+"blender":"blender",
+"brave":"brave",
+"bruno":"bruno",
+"bulk-crap-uninstaller":"bulk-crap-uninstaller",
+"bulk-rename-utility":"bulk-rename-utility",
+"buzz":"buzz",
+"caddy":"caddy",
+"caesium-image-compressor":"caesium-image-compressor",
+"calibre":"calibre",
+"capframex":"capframex",
+"casaos":"casaos",
+"copyq":"copyq",
+"cpu-z":"cpu-z",
+"crapfixer":"crapfixer",
+"crystaldiskinfo":"crystaldiskinfo",
+"crystaldiskmark":"crystaldiskmark",
+"curseforge":"curseforge",
+"czkawka":"czkawka",
+"darktable":"darktable",
+"dashy":"dashy",
+"davinci-resolve":"davinciresolve",
+"db-browser-for-sqlite":"db-browser-for-sqlite",
+"dbeaver-community":"dbeaver",
+"deepl":"deepl",
+"devtoys":"devtoys",
+"digikam":"digikam",
+"display-driver-uninstaller-ddu":"display-driver-uninstaller-ddu",
+"ditto":"ditto",
+"docker-desktop":"docker",
+"dockge":"dockge",
+"dozzle":"dozzle",
+"drawio-desktop":"drawio-desktop",
+"droidcam":"droidcam",
+"dupeguru":"dupeguru",
+"duplicati":"duplicati",
+"eartrumpet":"eartrumpet",
+"element-desktop":"element-desktop",
+"epic-games-store":"epicgames",
+"espanso":"espanso",
+"everything":"everything",
+"fan-control":"fan-control",
+"file-converter":"file-converter",
+"files":"files",
+"firefox":"firefox",
+"flameshot":"flameshot",
+"floorp":"floorp",
+"flow-launcher":"flow-launcher",
+"fluentflyout":"fluentflyout",
+"fontforge":"fontforge",
+"foobar2000":"foobar2000",
+"freecad":"freecad",
+"freefilesync":"freefilesync",
+"freeplane":"freeplane",
+"freshrss":"freshrss",
+"geek-uninstaller":"geek-uninstaller",
+"gimp":"gimp",
+"github-desktop":"github-desktop",
+"glances":"glances",
+"glazewm":"glazewm",
+"grafana":"grafana",
+"greenshot":"greenshot",
+"handbrake":"handbrake",
+"heretic":"heretic",
+"heroic-games-launcher":"heroic",
+"homarr":"homarr",
+"homepage-dashboard":"homepage",
+"httpie":"httpie",
+"imageglass":"imageglass",
+"immich":"immich",
+"inkscape":"inkscape",
+"insomnia":"insomnia",
+"irfanview":"irfanview",
+"java-jdk":"java-jdk",
+"jdownloader":"jdownloader",
+"jellyfin":"jellyfin",
+"jitsi-meet":"jitsi-meet",
+"joplin":"joplin",
+"kde-connect":"kdeconnect",
+"kdenlive":"kdenlive",
+"keepassxc":"keepassxc",
+"kopia":"kopia",
+"krita":"krita",
+"letos":"letos",
+"libreoffice":"libreoffice",
+"librewolf":"librewolf",
+"lightbulb":"lightbulb",
+"lightshot":"lightshot",
+"littlebigmouse":"littlebigmouse",
+"lively-wallpaper":"lively-wallpaper",
+"lmms":"lmms",
+"localsend":"localsend",
+"logseq":"logseq",
+"losslesscut":"losslesscut",
+"magpie":"magpie",
+"meld":"meld",
+"mixxx":"mixxx",
+"mpc-hc":"mpc-hc",
+"mpv":"mpv",
+"mqtt-explorer":"mqtt-explorer",
+"msi-afterburner":"msi",
+"musescore-studio":"musescore-studio",
+"musicbrainz-picard":"musicbrainz-picard",
+"nanazip":"nanazip",
+"naps2":"naps2",
+"natron":"natron",
+"navidrome":"navidrome",
+"netdata":"netdata",
+"neuralagent":"neuralagent",
+"nextcloud":"nextcloud",
+"nginx-proxy-manager":"nginx-proxy-manager",
+"nilesoft-shell":"nilesoft-shell",
+"notepad":"notepadplusplus",
+"nvda":"nvda",
+"nvidia-profile-inspector":"nvidia",
+"o-o-shutup10":"o-o-shutup10",
+"obs-studio":"obsstudio",
+"obsidian":"obsidian",
+"ocrmypdf":"ocrmypdf",
+"open-hardware-monitor":"open-hardware-monitor",
+"openrgb":"openrgb",
+"openshot":"openshot",
+"paperless-ngx":"paperless-ngx",
+"pdfgear":"pdfgear",
+"pdfsam-basic":"pdfsam-basic",
+"peace":"peace",
+"penpot":"penpot",
+"pgadmin-4":"pgadmin-4",
+"pi-hole":"pi-hole",
+"playnite":"playnite",
+"portainer-ce":"portainer-ce",
+"portmaster":"portmaster",
+"powershell-7":"powershell-7",
+"powertoys":"powertoys",
+"process-explorer-procexp":"process-explorer-procexp",
+"prometheus":"prometheus",
+"proton-vpn":"protonvpn",
+"proxmox-ve":"proxmox-ve",
+"qbittorrent":"qbittorrent",
+"quicklook":"quicklook",
+"qview":"qview",
+"rainmeter":"rainmeter",
+"rammap":"rammap",
+"rawtherapee":"rawtherapee",
+"recuva":"recuva",
+"responsively-app":"responsively-app",
+"revo-uninstaller":"revo-uninstaller",
+"rufus":"rufus",
+"rustdesk":"rustdesk",
+"scrcpy":"scrcpy",
+"screentogif":"screentogif",
+"scribus":"scribus",
+"scrutiny":"scrutiny",
+"sculta":"sculta",
+"seelen-ui":"seelen-ui",
+"sharex":"sharex",
+"shotcut":"shotcut",
+"shutter-encoder":"shutter-encoder",
+"soundswitch":"soundswitch",
+"spicetify":"spicetify",
+"steam":"steam",
+"stirling-pdf":"stirling-pdf",
+"subtitle-edit":"subtitle-edit",
+"sumatrapdf":"sumatrapdf",
+"sunshine":"sunshine",
+"super-productivity":"super-productivity",
+"syncthing":"syncthing",
+"system-informer":"system-informer",
+"tailscale":"tailscale",
+"technitium-dns-server":"technitium-dns-server",
+"tenacity":"tenacity",
+"text-grab":"text-grab",
+"thunderbird":"thunderbird",
+"traefik":"traefik",
+"translucenttb":"translucenttb",
+"twinkle-tray":"twinkle-tray",
+"ubisoft-connect":"ubisoft",
+"unbound":"unbound",
+"unigetui":"unigetui",
+"upscayl":"upscayl",
+"uptime-kuma":"uptime-kuma",
+"vaultwarden":"vaultwarden",
+"ventoy":"ventoy",
+"veracrypt":"veracrypt",
+"visual-studio-code":"visual-studio-code",
+"vivaldi":"vivaldi",
+"vlc":"vlcmediaplayer",
+"voicemeeter":"voicemeeter",
+"vscodium":"vscodium",
+"vysor":"vysor",
+"winamp":"winamp",
+"windhawk":"windhawk",
+"windirstat":"windirstat",
+"windows-terminal":"windows-terminal",
+"winmerge":"winmerge",
+"winscp":"winscp",
+"winstep-nexus-dock":"winstep-nexus-dock",
+"wintoys":"wintoys",
+"winutil-chris-titus-tech":"winutil",
+"wiztree":"wiztree",
+"zotero":"zotero"
+};
+var iconExtensions={
+"autoruns":"ico",
+"bulk-crap-uninstaller":"ico",
+"bulk-rename-utility":"ico",
+"capframex":"png",
+"cpu-z":"ico",
+"crapfixer":"png",
+"crystaldiskinfo":"ico",
+"display-driver-uninstaller-ddu":"ico",
+"ditto":"png",
+"eartrumpet":"png",
+"everything":"ico",
+"fan-control":"gif",
+"fluentflyout":"png",
+"geek-uninstaller":"ico",
+"handbrake":"png",
+"heretic":"png",
+"irfanview":"png",
+"lightshot":"ico",
+"littlebigmouse":"ico",
+"lively-wallpaper":"png",
+"magpie":"png",
+"neuralagent":"png",
+"nilesoft-shell":"png",
+"o-o-shutup10":"ico",
+"openrgb":"ico",
+"pdfgear":"ico",
+"peace":"ico",
+"playnite":"png",
+"powertoys":"png",
+"process-explorer-procexp":"ico",
+"rammap":"ico",
+"recuva":"ico",
+"revo-uninstaller":"ico",
+"rufus":"png",
+"screentogif":"ico",
+"spicetify":"png",
+"sumatrapdf":"png",
+"system-informer":"png",
+"text-grab":"png",
+"translucenttb":"png",
+"twinkle-tray":"png",
+"ventoy":"png",
+"visual-studio-code":"ico",
+"voicemeeter":"png",
+"winscp":"ico",
+"winstep-nexus-dock":"ico",
+"wintoys":"png",
+"winutil-chris-titus-tech":"png",
+"wiztree":"png"
+};
+
+    var detailHero = document.querySelector(".application-detail-hero");
+    if (detailHero) {
+        var detailTitle = detailHero.querySelector("h1");
+        var detailSlug = window.location.pathname.split("/").pop().replace(/\.html?$/i, "");
+        var detailIcon = icons[detailSlug];
+        if (detailTitle && detailIcon && !detailHero.querySelector(".application-detail-logo")) {
+            var detailImage = document.createElement("img");
+            detailImage.className = "application-detail-logo";
+            detailImage.src = "/Libreta/images/apps/" + detailIcon + "." + (iconExtensions[detailSlug] || "svg");
+            detailImage.alt = "";
+            detailImage.setAttribute("aria-hidden", "true");
+            detailImage.loading = "eager";
+            detailImage.decoding = "async";
+            detailImage.onerror = function () { detailImage.remove(); };
+            var detailHeading = document.createElement("div");
+            detailHeading.className = "application-detail-heading";
+            detailTitle.parentNode.insertBefore(detailHeading, detailTitle);
+            detailHeading.appendChild(detailImage);
+            detailHeading.appendChild(detailTitle);
+        }
+    }
+
     var input = document.getElementById("application-search");
     var result = document.getElementById("application-results");
     var status = document.getElementById("application-filter-status");
@@ -12,6 +304,10 @@
     var pricingFilter = document.getElementById("application-filter-pricing");
     var profileFilter = document.getElementById("application-filter-profile");
     var portableFilter = document.getElementById("application-filter-portable");
+    var applicationStat = document.querySelector('[data-library-stat="applications"]');
+    var categoryStat = document.querySelector('[data-library-stat="categories"]');
+    if (applicationStat) applicationStat.textContent = String(cards.length);
+    if (categoryStat) categoryStat.textContent = String(categories.length);
     if (!input || !result) return;
 
     var metadata = new Map();
@@ -341,6 +637,8 @@
                 if (matches) { visible++; count++; }
             });
             category.hidden = count === 0;
+            var categoryCount = category.querySelector(".library-category-count");
+            if (categoryCount) categoryCount.textContent = count + (count === 1 ? " aplicación" : " aplicaciones");
             var details = category.querySelector("details");
             if (details) details.open = Boolean(query || categoryValue || needsMetadata);
         });
@@ -356,67 +654,9 @@
         if (control) control.addEventListener("change", filter);
     });
     filter();
-})();
 /* Logotipos vectoriales de marca disponibles localmente. */
-(function(){
-"use strict";
 var cards = Array.prototype.slice.call(document.querySelectorAll("[data-app-card]"));
-var icons={
-"sculta":"sculta",
-"irfanview":"irfanview","sumatrapdf":"sumatrapdf",
-"mpc-hc":"mpc-hc","qview":"qview","vivaldi":"vivaldi",
-"crapfixer":"crapfixer","heretic":"heretic","veracrypt":"veracrypt",
-"portmaster":"portmaster",
-"wintoys":"wintoys",
-"neuralagent":"neuralagent",
-"wiztree":"wiztree",
-"everything":"everything",
-"autoruns":"autoruns",
-"process-explorer-procexp":"process-explorer-procexp",
-"rammap":"rammap",
-"display-driver-uninstaller-ddu":"display-driver-uninstaller-ddu",
-"peace":"peace",
-"voicemeeter":"voicemeeter",
-"bulk-rename-utility":"bulk-rename-utility",
-"cpu-z":"cpu-z",
-"geek-uninstaller":"geek-uninstaller",
-"lightshot":"lightshot",
-"o-o-shutup10":"o-o-shutup10",
-"pdfgear":"pdfgear",
-"recuva":"recuva",
-"revo-uninstaller":"revo-uninstaller",
-"winstep-nexus-dock":"winstep-nexus-dock",
-"winutil-chris-titus-tech":"winutil","vysor":"vysor","sunshine":"sunshine","droidcam":"droidcam","freefilesync":"freefilesync","java-jdk":"java-jdk","jdownloader":"jdownloader",
-"blender":"blender","gimp":"gimp","krita":"krita","obs-studio":"obsstudio",
-"docker-desktop":"docker","steam":"steam","brave":"brave","firefox":"firefox",
-"audacity":"audacity","7-zip":"7zip","qbittorrent":"qbittorrent",
-"tailscale":"tailscale","rustdesk":"rustdesk","localsend":"localsend",
-"obsidian":"obsidian","libreoffice":"libreoffice","autohotkey":"autohotkey",
-"epic-games-store":"epicgames","ubisoft-connect":"ubisoft","bitwarden":"bitwarden",
-"keepassxc":"keepassxc","proton-vpn":"protonvpn","winamp":"winamp","inkscape":"inkscape","kdenlive":"kdenlive","dbeaver-community":"dbeaver","joplin":"joplin","vscodium":"vscodium","syncthing":"syncthing","freecad":"freecad","mixxx":"mixxx","files":"files","rainmeter":"rainmeter","librewolf":"librewolf","sharex":"sharex","davinci-resolve":"davinciresolve","vlc":"vlcmediaplayer","deepl":"deepl","apache-netbeans":"apachenetbeanside","notepad":"notepadplusplus","nvidia-profile-inspector":"nvidia","nilesoft-shell":"nilesoft-shell","translucenttb":"translucenttb","lively-wallpaper":"lively-wallpaper","twinkle-tray":"twinkle-tray","system-informer":"system-informer","scrcpy":"scrcpy","upscayl":"upscayl","losslesscut":"losslesscut","unigetui":"unigetui","rufus":"rufus","ventoy":"ventoy","eartrumpet":"eartrumpet","spicetify":"spicetify","screentogif":"screentogif","flow-launcher":"flow-launcher","powertoys":"powertoys","buzz":"buzz","ditto":"ditto","bulk-crap-uninstaller":"bulk-crap-uninstaller","playnite":"playnite","winscp":"winscp","magpie":"magpie","responsively-app":"responsively-app","handbrake":"handbrake","capframex":"capframex","text-grab":"text-grab","visual-studio-code":"visual-studio-code","fluentflyout":"fluentflyout","fan-control":"fan-control","openrgb":"openrgb","littlebigmouse":"littlebigmouse","crystaldiskinfo":"crystaldiskinfo","kde-connect":"kdeconnect","windhawk":"windhawk","seelen-ui":"seelen-ui","quicklook":"quicklook","curseforge":"curseforge","msi-afterburner":"msi","heroic-games-launcher":"heroic"
-};
-var iconExtensions={
-"irfanview":"png","sumatrapdf":"png",
-"mpc-hc":"svg","qview":"svg","vivaldi":"svg",
-"crapfixer":"png","heretic":"png","veracrypt":"svg","wintoys":"png",
-"neuralagent":"png",
-"wiztree":"png",
-"everything":"ico",
-"autoruns":"ico",
-"process-explorer-procexp":"ico",
-"rammap":"ico",
-"display-driver-uninstaller-ddu":"ico",
-"peace":"ico",
-"voicemeeter":"png",
-"bulk-rename-utility":"ico",
-"cpu-z":"ico",
-"geek-uninstaller":"ico",
-"lightshot":"ico",
-"o-o-shutup10":"ico",
-"pdfgear":"ico",
-"recuva":"ico",
-"revo-uninstaller":"ico",
-"winstep-nexus-dock":"ico","winutil-chris-titus-tech":"png","nilesoft-shell":"png","translucenttb":"png","lively-wallpaper":"png","twinkle-tray":"png","system-informer":"png","rufus":"png","ventoy":"png","eartrumpet":"png","spicetify":"png","screentogif":"ico","powertoys":"png","ditto":"png","bulk-crap-uninstaller":"ico","playnite":"png","winscp":"ico","magpie":"png","visual-studio-code":"ico","handbrake":"png","capframex":"png","text-grab":"png","fluentflyout":"png","fan-control":"gif","openrgb":"ico","littlebigmouse":"ico","crystaldiskinfo":"ico"};
+
 document.querySelectorAll("[data-app-card]").forEach(function(card){
 var link=card.querySelector(".library-card-link");
 var top=card.querySelector(".library-card-top");
@@ -425,7 +665,7 @@ var file=(link.getAttribute("href")||"").split("/").pop().replace(/\.html$/,"");
 var icon=icons[file];
 if(!icon)return;
 var image=document.createElement("img");
-image.className="library-app-logo";
+image.className="library-card-logo";
 image.src="/Libreta/images/apps/"+icon+"."+(iconExtensions[file]||"svg");
 image.alt="";
 image.setAttribute("aria-hidden","true");
@@ -441,7 +681,7 @@ top.prepend(image);
         var link = card.querySelector(".library-card-link");
         if (!title || !link || card.querySelector(".library-card-logo")) return;
         var slug = (link.getAttribute("href") || "").split("/").pop().replace(/\.html?$/i, "");
-        var aliases = { "7-zip":"7zip", "apache-netbeans":"apachenetbeanside", "davinci-resolve":"davinciresolve", "dbeaver-community":"dbeaver", "docker-desktop":"docker", "epic-games-store":"epicgames", "heroic-games-launcher":"heroic", "kde-connect":"kdeconnect", "obs-studio":"obsstudio" };
+        var aliases = { "7-zip":"7zip", "apache-netbeans":"apachenetbeanside", "davinci-resolve":"davinciresolve", "dbeaver-community":"dbeaver", "docker-desktop":"docker", "epic-games-store":"epicgames", "heroic-games-launcher":"heroic", "kde-connect":"kdeconnect", "obs-studio":"obsstudio", "homepage-dashboard":"homepage" };
         var asset = aliases[slug] || slug;
         var extensions = ["svg", "png", "ico", "webp", "gif"];
         var image = document.createElement("img");

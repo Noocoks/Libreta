@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-19",
+  "updated": "2026-12-24",
   "policy": "free-functional-tier",
   "applications": [
     {
@@ -2195,6 +2195,2180 @@
       "licenseType": "proprietary",
       "pricingModel": "freemium",
       "licenseSource": "https://diskanalyzer.com/eula"
+    },
+    {
+      "id": "adguard-home",
+      "name": "AdGuard Home",
+      "path": "subpags/software/apps/adguard-home.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://adguard.com/adguard-home/overview.html",
+        "https://github.com/AdguardTeam/AdGuardHome",
+        "https://github.com/AdguardTeam/AdGuardHome/wiki",
+        "https://github.com/AdguardTeam/AdGuardHome/blob/master/LICENSE.txt"
+      ],
+      "note": "El repositorio oficial declara GPL-3.0. El servicio DNS básico es gratuito y autoalojado.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/AdguardTeam/AdGuardHome"
+    },
+    {
+      "id": "pi-hole",
+      "name": "Pi-hole",
+      "path": "subpags/software/apps/pi-hole.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://pi-hole.net/",
+        "https://github.com/pi-hole/pi-hole",
+        "https://docs.pi-hole.net/",
+        "https://github.com/pi-hole/pi-hole/blob/master/LICENSE"
+      ],
+      "note": "El núcleo actual declara EUPL-1.2, con excepciones históricas y componentes de terceros con licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "EUPL-1.2",
+      "licenseRepository": "https://github.com/pi-hole/pi-hole"
+    },
+    {
+      "id": "technitium-dns-server",
+      "name": "Technitium DNS Server",
+      "path": "subpags/software/apps/technitium-dns-server.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://technitium.com/dns/",
+        "https://github.com/TechnitiumSoftware/DnsServer",
+        "https://github.com/TechnitiumSoftware/DnsServer/wiki",
+        "https://github.com/TechnitiumSoftware/DnsServer/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara GPL-3.0. Comprueba los requisitos de runtime de la versión elegida.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/TechnitiumSoftware/DnsServer"
+    },
+    {
+      "id": "unbound",
+      "name": "Unbound",
+      "path": "subpags/software/apps/unbound.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://nlnetlabs.nl/projects/unbound/about/",
+        "https://github.com/NLnetLabs/unbound",
+        "https://unbound.docs.nlnetlabs.nl/en/latest/",
+        "https://github.com/NLnetLabs/unbound/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara BSD-3-Clause. Las dependencias opcionales mantienen sus propias licencias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "BSD-3-Clause",
+      "licenseRepository": "https://github.com/NLnetLabs/unbound"
+    },
+    {
+      "id": "nginx-proxy-manager",
+      "name": "Nginx Proxy Manager",
+      "path": "subpags/software/apps/nginx-proxy-manager.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://nginxproxymanager.com/",
+        "https://github.com/NginxProxyManager/nginx-proxy-manager",
+        "https://nginxproxymanager.com/guide/",
+        "https://github.com/NginxProxyManager/nginx-proxy-manager/blob/develop/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. La interfaz no sustituye la protección de los servicios publicados.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/NginxProxyManager/nginx-proxy-manager"
+    },
+    {
+      "id": "caddy",
+      "name": "Caddy",
+      "path": "subpags/software/apps/caddy.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://caddyserver.com/",
+        "https://github.com/caddyserver/caddy",
+        "https://caddyserver.com/docs/",
+        "https://github.com/caddyserver/caddy/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara Apache-2.0. Los módulos externos pueden tener licencias independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/caddyserver/caddy"
+    },
+    {
+      "id": "traefik",
+      "name": "Traefik Proxy",
+      "path": "subpags/software/apps/traefik.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://traefik.io/traefik/",
+        "https://github.com/traefik/traefik",
+        "https://doc.traefik.io/traefik/",
+        "https://github.com/traefik/traefik/blob/master/LICENSE"
+      ],
+      "note": "El repositorio de Traefik Proxy declara MIT. No confundir la edición comunitaria con productos comerciales.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/traefik/traefik"
+    },
+    {
+      "id": "dockge",
+      "name": "Dockge",
+      "path": "subpags/software/apps/dockge.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://dockge.kuma.pet/",
+        "https://github.com/louislam/dockge",
+        "https://github.com/louislam/dockge",
+        "https://github.com/louislam/dockge/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. Montar el socket Docker concede privilegios elevados sobre el host.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/louislam/dockge"
+    },
+    {
+      "id": "portainer-ce",
+      "name": "Portainer Community Edition",
+      "path": "subpags/software/apps/portainer-ce.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.portainer.io/",
+        "https://github.com/portainer/portainer",
+        "https://docs.portainer.io/",
+        "https://github.com/portainer/portainer/blob/develop/LICENSE"
+      ],
+      "note": "La API del repositorio oficial identifica Zlib. Portainer CE es gratuito para homelab y aprendizaje; Business Edition es distinto.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Zlib",
+      "licenseRepository": "https://github.com/portainer/portainer"
+    },
+    {
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "path": "subpags/software/apps/uptime-kuma.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://uptime.kuma.pet/",
+        "https://github.com/louislam/uptime-kuma",
+        "https://github.com/louislam/uptime-kuma/wiki",
+        "https://github.com/louislam/uptime-kuma/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. La monitorización desde una sola ubicación no garantiza disponibilidad global.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/louislam/uptime-kuma"
+    },
+    {
+      "id": "beszel",
+      "name": "Beszel",
+      "path": "subpags/software/apps/beszel.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://beszel.dev/",
+        "https://github.com/henrygd/beszel",
+        "https://beszel.dev/guide/introduction",
+        "https://github.com/henrygd/beszel/blob/main/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. No sustituye una plataforma completa de logs, trazas o APM.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/henrygd/beszel"
+    },
+    {
+      "id": "scrutiny",
+      "name": "Scrutiny",
+      "path": "subpags/software/apps/scrutiny.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://github.com/AnalogJ/scrutiny",
+        "https://github.com/AnalogJ/scrutiny",
+        "https://github.com/AnalogJ/scrutiny#readme",
+        "https://github.com/AnalogJ/scrutiny/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. S.M.A.R.T. no predice todos los fallos y no sustituye las copias de seguridad.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/AnalogJ/scrutiny"
+    },
+    {
+      "id": "dozzle",
+      "name": "Dozzle",
+      "path": "subpags/software/apps/dozzle.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://dozzle.dev/",
+        "https://github.com/amir20/dozzle",
+        "https://dozzle.dev/guide/",
+        "https://github.com/amir20/dozzle/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. No es un sistema de retención o análisis de logs a largo plazo.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/amir20/dozzle"
+    },
+    {
+      "id": "homepage-dashboard",
+      "name": "Homepage",
+      "path": "subpags/software/apps/homepage-dashboard.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://gethomepage.dev/",
+        "https://github.com/gethomepage/homepage",
+        "https://gethomepage.dev/",
+        "https://github.com/gethomepage/homepage/blob/main/LICENSE"
+      ],
+      "note": "El repositorio oficial declara GPL-3.0. Las integraciones consumen APIs de servicios independientes.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/gethomepage/homepage"
+    },
+    {
+      "id": "homarr",
+      "name": "Homarr",
+      "path": "subpags/software/apps/homarr.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://homarr.dev/",
+        "https://github.com/homarr-labs/homarr",
+        "https://homarr.dev/docs/",
+        "https://homarr.dev/docs/community/license/"
+      ],
+      "note": "La documentación oficial declara Apache-2.0. Los servicios conectados mantienen sus propias condiciones.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/homarr-labs/homarr"
+    },
+    {
+      "id": "dashy",
+      "name": "Dashy",
+      "path": "subpags/software/apps/dashy.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://dashy.to/",
+        "https://github.com/Lissy93/dashy",
+        "https://dashy.to/docs",
+        "https://github.com/Lissy93/dashy/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara MIT. Es un dashboard, no un sistema de monitorización.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/Lissy93/dashy"
+    },
+    {
+      "id": "netdata",
+      "name": "Netdata",
+      "path": "subpags/software/apps/netdata.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.netdata.cloud/",
+        "https://github.com/netdata/netdata",
+        "https://learn.netdata.cloud/",
+        "https://github.com/netdata/netdata/blob/master/LICENSE"
+      ],
+      "note": "El agente principal es GPLv3+; la UI y Netdata Cloud tienen condiciones separadas y Cloud ofrece niveles gratuitos y de pago.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/netdata/netdata"
+    },
+    {
+      "id": "glances",
+      "name": "Glances",
+      "path": "subpags/software/apps/glances.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://nicolargo.github.io/glances/",
+        "https://github.com/nicolargo/glances",
+        "https://glances.readthedocs.io/en/latest/",
+        "https://github.com/nicolargo/glances/blob/develop/COPYING"
+      ],
+      "note": "El proyecto publica LGPL-3.0-only en COPYING; plugins y dependencias pueden añadir licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "LGPL-3.0-only",
+      "licenseRepository": "https://github.com/nicolargo/glances"
+    },
+    {
+      "id": "proxmox-ve",
+      "name": "Proxmox Virtual Environment",
+      "path": "subpags/software/apps/proxmox-ve.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.proxmox.com/en/products/proxmox-virtual-environment/overview",
+        "https://git.proxmox.com/",
+        "https://pve.proxmox.com/pve-docs/",
+        "https://www.proxmox.com/en/products/proxmox-virtual-environment/get-started",
+        "https://www.proxmox.com/en/products/proxmox-virtual-environment/features"
+      ],
+      "note": "El código fuente se publica bajo AGPLv3. El uso básico es gratuito; soporte y repositorio Enterprise requieren suscripción.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "AGPL-3.0-only",
+      "licenseRepository": null,
+      "licenseSource": "https://www.proxmox.com/en/products/proxmox-virtual-environment/features"
+    },
+    {
+      "id": "casaos",
+      "name": "CasaOS",
+      "path": "subpags/software/apps/casaos.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://casaos.zimaspace.com/",
+        "https://github.com/IceWhaleTech/CasaOS",
+        "https://wiki.casaos.io/",
+        "https://github.com/IceWhaleTech/CasaOS"
+      ],
+      "note": "El repositorio oficial declara Apache-2.0. Las aplicaciones instaladas mantienen sus propias licencias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/IceWhaleTech/CasaOS"
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "path": "subpags/software/apps/grafana.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://grafana.com/oss/grafana/",
+        "https://github.com/grafana/grafana",
+        "https://grafana.com/docs/grafana/latest/",
+        "https://github.com/grafana/grafana/blob/main/LICENSE"
+      ],
+      "note": "El repositorio oficial declara AGPL-3.0 para Grafana OSS. Enterprise y Cloud son ofertas separadas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0-only",
+      "licenseRepository": "https://github.com/grafana/grafana"
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "path": "subpags/software/apps/prometheus.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://prometheus.io/",
+        "https://github.com/prometheus/prometheus",
+        "https://prometheus.io/docs/introduction/overview/",
+        "https://github.com/prometheus/prometheus/blob/main/LICENSE"
+      ],
+      "note": "El proyecto oficial declara Apache-2.0. Alertmanager y exportadores son componentes relacionados con sus propios repositorios.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "Apache-2.0",
+      "licenseRepository": "https://github.com/prometheus/prometheus"
+    },
+    {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "path": "subpags/software/apps/jellyfin.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://jellyfin.org/",
+        "https://github.com/jellyfin/jellyfin",
+        "https://jellyfin.org/docs/",
+        "https://github.com/jellyfin/jellyfin/blob/master/LICENSE"
+      ],
+      "note": "El proyecto no tiene licencias premium ni funciones de pago; la edición del servidor es software libre.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-only",
+      "licenseRepository": "https://github.com/jellyfin/jellyfin"
+    },
+    {
+      "id": "immich",
+      "name": "Immich",
+      "path": "subpags/software/apps/immich.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://immich.app/",
+        "https://github.com/immich-app/immich",
+        "https://immich.app/docs/overview/introduction",
+        "https://github.com/immich-app/immich/blob/main/LICENSE"
+      ],
+      "note": "El repositorio declara AGPL-3.0. El proyecto recomienda mantener una estrategia de copias 3-2-1; no debe ser la única copia.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0-only",
+      "licenseRepository": "https://github.com/immich-app/immich"
+    },
+    {
+      "id": "paperless-ngx",
+      "name": "Paperless-ngx",
+      "path": "subpags/software/apps/paperless-ngx.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://docs.paperless-ngx.com/",
+        "https://github.com/paperless-ngx/paperless-ngx",
+        "https://docs.paperless-ngx.com/",
+        "https://github.com/paperless-ngx/paperless-ngx/blob/dev/LICENSE"
+      ],
+      "note": "El repositorio declara GPL-3.0. Protege especialmente documentos personales y financieros.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/paperless-ngx/paperless-ngx"
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "path": "subpags/software/apps/nextcloud.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://nextcloud.com/",
+        "https://github.com/nextcloud/server",
+        "https://docs.nextcloud.com/server/latest/admin_manual/",
+        "https://github.com/nextcloud/server/blob/master/COPYING"
+      ],
+      "note": "El servidor comunitario es AGPL-3.0; soporte y servicios gestionados pueden tener coste.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "AGPL-3.0-or-later",
+      "licenseRepository": "https://github.com/nextcloud/server"
+    },
+    {
+      "id": "vaultwarden",
+      "name": "Vaultwarden",
+      "path": "subpags/software/apps/vaultwarden.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://github.com/dani-garcia/vaultwarden",
+        "https://github.com/dani-garcia/vaultwarden",
+        "https://github.com/dani-garcia/vaultwarden/wiki",
+        "https://github.com/dani-garcia/vaultwarden/blob/main/LICENSE"
+      ],
+      "note": "Implementación comunitaria no oficial, independiente de Bitwarden; requiere especial cuidado con backups y exposición.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0-only",
+      "licenseRepository": "https://github.com/dani-garcia/vaultwarden"
+    },
+    {
+      "id": "freshrss",
+      "name": "FreshRSS",
+      "path": "subpags/software/apps/freshrss.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://freshrss.org/",
+        "https://github.com/FreshRSS/FreshRSS",
+        "https://freshrss.github.io/FreshRSS/en/",
+        "https://github.com/FreshRSS/FreshRSS/blob/edge/LICENSE.txt"
+      ],
+      "note": "El proyecto declara GNU AGPL-3.0. Las extensiones pueden tener licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "AGPL-3.0-only",
+      "licenseRepository": "https://github.com/FreshRSS/FreshRSS"
+    },
+    {
+      "id": "navidrome",
+      "name": "Navidrome",
+      "path": "subpags/software/apps/navidrome.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.navidrome.org/",
+        "https://github.com/navidrome/navidrome",
+        "https://www.navidrome.org/docs/",
+        "https://github.com/navidrome/navidrome/blob/master/LICENSE"
+      ],
+      "note": "El sitio oficial declara GNU GPL v3 y distribución gratuita.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/navidrome/navidrome"
+    },
+    {
+      "id": "audiobookshelf",
+      "name": "Audiobookshelf",
+      "path": "subpags/software/apps/audiobookshelf.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.audiobookshelf.org/",
+        "https://github.com/advplyr/audiobookshelf",
+        "https://www.audiobookshelf.org/docs/",
+        "https://github.com/advplyr/audiobookshelf/blob/master/LICENSE"
+      ],
+      "note": "El repositorio oficial declara GPL-3.0; los clientes móviles pueden encontrarse en beta.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0",
+      "licenseRepository": "https://github.com/advplyr/audiobookshelf"
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "path": "subpags/software/apps/bruno.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.usebruno.com/",
+        "https://github.com/usebruno/bruno",
+        "https://docs.usebruno.com/",
+        "https://github.com/usebruno/bruno/blob/main/license.md"
+      ],
+      "note": "El cliente principal es MIT y offline-first; servicios de colaboración y cloud tienen condiciones comerciales separadas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/usebruno/bruno",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "db-browser-for-sqlite",
+      "name": "DB Browser for SQLite",
+      "path": "subpags/software/apps/db-browser-for-sqlite.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://sqlitebrowser.org/",
+        "https://github.com/sqlitebrowser/sqlitebrowser",
+        "https://github.com/sqlitebrowser/sqlitebrowser/wiki",
+        "https://github.com/sqlitebrowser/sqlitebrowser/blob/master/LICENSE"
+      ],
+      "note": "Doble licencia MPL-2.0 o GPL-3.0-or-later; componentes de terceros mantienen avisos adicionales.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/sqlitebrowser/sqlitebrowser",
+      "licenseSpdx": "MPL-2.0 OR GPL-3.0-or-later"
+    },
+    {
+      "id": "letos",
+      "name": "Letos",
+      "path": "subpags/software/apps/letos.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://letos.org/",
+        "https://github.com/pawelsalawa/letos",
+        "https://github.com/pawelsalawa/letos/wiki",
+        "https://github.com/pawelsalawa/letos/blob/master/LICENSE"
+      ],
+      "note": "GPLv3 con excepción de enlace OpenSSL. El proyecto fue SQLiteStudio y ahora se llama Letos.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/pawelsalawa/letos",
+      "licenseSpdx": "GPL-3.0-only WITH OpenSSL-exception"
+    },
+    {
+      "id": "pgadmin-4",
+      "name": "pgAdmin 4",
+      "path": "subpags/software/apps/pgadmin-4.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.pgadmin.org/",
+        "https://github.com/pgadmin-org/pgadmin4",
+        "https://www.pgadmin.org/docs/pgadmin4/latest/",
+        "https://github.com/pgadmin-org/pgadmin4/blob/master/LICENSE"
+      ],
+      "note": "PostgreSQL License, una licencia permisiva aprobada por OSI.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/pgadmin-org/pgadmin4",
+      "licenseSpdx": "PostgreSQL"
+    },
+    {
+      "id": "devtoys",
+      "name": "DevToys",
+      "path": "subpags/software/apps/devtoys.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://devtoys.app/",
+        "https://github.com/DevToys-app/DevToys",
+        "https://devtoys.app/docs/",
+        "https://github.com/DevToys-app/DevToys/blob/main/LICENSE"
+      ],
+      "note": "MIT; aplicación gratuita, abierta y orientada a operaciones locales.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/DevToys-app/DevToys",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "mqtt-explorer",
+      "name": "MQTT Explorer",
+      "path": "subpags/software/apps/mqtt-explorer.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://mqtt-explorer.com/",
+        "https://github.com/thomasnordquist/MQTT-Explorer",
+        "https://mqtt-explorer.com/",
+        "https://github.com/thomasnordquist/MQTT-Explorer/blob/master/LICENSE.md"
+      ],
+      "note": "El aviso usa CC BY-ND 4.0, no una licencia de software OSI; se clasifica como source-available.",
+      "licenseStatus": "verified",
+      "licenseType": "source-available",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/thomasnordquist/MQTT-Explorer",
+      "licenseSpdx": "CC-BY-ND-4.0"
+    },
+    {
+      "id": "github-desktop",
+      "name": "GitHub Desktop",
+      "path": "subpags/software/apps/github-desktop.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://desktop.github.com/",
+        "https://github.com/desktop/desktop",
+        "https://docs.github.com/en/desktop",
+        "https://github.com/desktop/desktop/blob/development/LICENSE"
+      ],
+      "note": "MIT; distribución oficial para Windows y macOS. Linux no tiene soporte oficial.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/desktop/desktop",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "windows-terminal",
+      "name": "Windows Terminal",
+      "path": "subpags/software/apps/windows-terminal.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://aka.ms/terminal",
+        "https://github.com/microsoft/terminal",
+        "https://learn.microsoft.com/en-us/windows/terminal/",
+        "https://github.com/microsoft/terminal/blob/main/LICENSE"
+      ],
+      "note": "MIT; requiere Windows 10 1903 o posterior.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/microsoft/terminal",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "powershell-7",
+      "name": "PowerShell 7",
+      "path": "subpags/software/apps/powershell-7.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://learn.microsoft.com/en-us/powershell/",
+        "https://github.com/PowerShell/PowerShell",
+        "https://learn.microsoft.com/en-us/powershell/",
+        "https://github.com/PowerShell/PowerShell/blob/master/LICENSE"
+      ],
+      "note": "MIT; PowerShell 7 es multiplataforma y distinto de Windows PowerShell 5.1.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/PowerShell/PowerShell",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "meld",
+      "name": "Meld",
+      "path": "subpags/software/apps/meld.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://meld.app/",
+        "https://github.com/GNOME/meld",
+        "https://gnome.pages.gitlab.gnome.org/meld/",
+        "https://github.com/GNOME/meld/blob/main/COPYING"
+      ],
+      "note": "GPLv2 o posterior; el repositorio de GitHub es un espejo de solo lectura.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/GNOME/meld",
+      "licenseSpdx": "GPL-2.0-or-later"
+    },
+    {
+      "id": "insomnia",
+      "name": "Insomnia",
+      "path": "subpags/software/apps/insomnia.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://insomnia.rest/",
+        "https://github.com/Kong/insomnia",
+        "https://docs.insomnia.rest/",
+        "https://github.com/Kong/insomnia/blob/develop/LICENSE"
+      ],
+      "note": "Apache-2.0; opciones cloud y de equipo pueden depender de planes comerciales.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/Kong/insomnia",
+      "licenseSpdx": "Apache-2.0"
+    },
+    {
+      "id": "httpie",
+      "name": "HTTPie",
+      "path": "subpags/software/apps/httpie.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://httpie.io/cli",
+        "https://github.com/httpie/cli",
+        "https://httpie.io/docs/cli",
+        "https://github.com/httpie/cli/blob/master/LICENSE"
+      ],
+      "note": "BSD-3-Clause; la actividad reciente del repositorio CLI es reducida y conviene revisar mantenimiento antes de adoptarlo.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/httpie/cli",
+      "licenseSpdx": "BSD-3-Clause"
+    },
+    {
+      "id": "darktable",
+      "name": "darktable",
+      "path": "subpags/software/apps/darktable.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.darktable.org/",
+        "https://github.com/darktable-org/darktable",
+        "https://docs.darktable.org/",
+        "https://github.com/darktable-org/darktable/blob/master/COPYING"
+      ],
+      "note": "GNU GPLv3 o posterior; revelado RAW no destructivo.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/darktable-org/darktable"
+    },
+    {
+      "id": "rawtherapee",
+      "name": "RawTherapee",
+      "path": "subpags/software/apps/rawtherapee.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://rawtherapee.com/",
+        "https://github.com/RawTherapee/RawTherapee",
+        "https://rawpedia.rawtherapee.com/",
+        "https://github.com/RawTherapee/RawTherapee/blob/dev/LICENSE"
+      ],
+      "note": "GNU GPLv3; la versión 5.13 fue publicada el 26 de julio de 2026.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/RawTherapee/RawTherapee"
+    },
+    {
+      "id": "digikam",
+      "name": "digiKam",
+      "path": "subpags/software/apps/digikam.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.digikam.org/",
+        "https://invent.kde.org/graphics/digikam",
+        "https://docs.digikam.org/",
+        "https://invent.kde.org/graphics/digikam"
+      ],
+      "note": "Proyecto KDE activo; el espejo de GitHub está archivado y no es el repositorio de desarrollo vigente.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": null,
+      "licenseSource": "https://invent.kde.org/graphics/digikam"
+    },
+    {
+      "id": "scribus",
+      "name": "Scribus",
+      "path": "subpags/software/apps/scribus.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.scribus.net/",
+        "https://github.com/scribusproject/scribus",
+        "https://wiki.scribus.net/canvas/Main_Page",
+        "https://github.com/scribusproject/scribus"
+      ],
+      "note": "GPLv2 o posterior; el repositorio de GitHub es un espejo comunitario del SVN oficial.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": "https://github.com/scribusproject/scribus"
+    },
+    {
+      "id": "penpot",
+      "name": "Penpot",
+      "path": "subpags/software/apps/penpot.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://penpot.app/",
+        "https://github.com/penpot/penpot",
+        "https://help.penpot.app/",
+        "https://github.com/penpot/penpot/blob/develop/LICENSE"
+      ],
+      "note": "MPL-2.0; la plataforma cloud y servicios Enterprise pueden tener planes comerciales, mientras que self-hosting está disponible.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "MPL-2.0",
+      "licenseRepository": "https://github.com/penpot/penpot"
+    },
+    {
+      "id": "fontforge",
+      "name": "FontForge",
+      "path": "subpags/software/apps/fontforge.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://fontforge.org/",
+        "https://github.com/fontforge/fontforge",
+        "https://fontforge.org/docs/",
+        "https://github.com/fontforge/fontforge/blob/master/LICENSE"
+      ],
+      "note": "GPLv3 o posterior para el conjunto, con gran parte del código heredado bajo BSD revisada y componentes con licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/fontforge/fontforge"
+    },
+    {
+      "id": "shotcut",
+      "name": "Shotcut",
+      "path": "subpags/software/apps/shotcut.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://shotcut.org/",
+        "https://github.com/mltframework/shotcut",
+        "https://shotcut.org/howtos/",
+        "https://github.com/mltframework/shotcut/blob/master/COPYING"
+      ],
+      "note": "GPLv3; dependencias multimedia tienen licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/mltframework/shotcut"
+    },
+    {
+      "id": "openshot",
+      "name": "OpenShot",
+      "path": "subpags/software/apps/openshot.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.openshot.org/",
+        "https://github.com/OpenShot/openshot-qt",
+        "https://www.openshot.org/static/files/user-guide/introduction.html",
+        "https://www.openshot.org/es/about/"
+      ],
+      "note": "Editor GPLv3+; libopenshot es LGPLv3 o comercial.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-or-later",
+      "licenseRepository": "https://github.com/OpenShot/openshot-qt"
+    },
+    {
+      "id": "mpv",
+      "name": "mpv",
+      "path": "subpags/software/apps/mpv.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://mpv.io/",
+        "https://github.com/mpv-player/mpv",
+        "https://mpv.io/manual/stable/",
+        "https://github.com/mpv-player/mpv/blob/master/Copyright"
+      ],
+      "note": "La licencia depende del modo de compilación; binarios de terceros pueden variar.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later OR LGPL-2.1-or-later",
+      "licenseRepository": "https://github.com/mpv-player/mpv"
+    },
+    {
+      "id": "natron",
+      "name": "Natron",
+      "path": "subpags/software/apps/natron.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://natrongithub.github.io/",
+        "https://github.com/NatronGitHub/Natron",
+        "https://natron.readthedocs.io/",
+        "https://github.com/NatronGitHub/Natron"
+      ],
+      "note": "Los paquetes binarios pueden incluir componentes GPLv3, LGPL y Apache además del código principal.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": "https://github.com/NatronGitHub/Natron"
+    },
+    {
+      "id": "ardour",
+      "name": "Ardour",
+      "path": "subpags/software/apps/ardour.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://ardour.org/",
+        "https://github.com/Ardour/ardour",
+        "https://manual.ardour.org/",
+        "https://ardour.org/copying.html"
+      ],
+      "note": "El código fuente es libre; builds oficiales listas para ejecutar y soporte se ofrecen mediante pago o aportación.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": "https://github.com/Ardour/ardour"
+    },
+    {
+      "id": "lmms",
+      "name": "LMMS",
+      "path": "subpags/software/apps/lmms.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://lmms.io/",
+        "https://github.com/LMMS/lmms",
+        "https://docs.lmms.io/",
+        "https://github.com/LMMS/lmms/blob/master/LICENSE.txt"
+      ],
+      "note": "GPLv2; orientado a composición por patrones y no a grabación multipista de audio en vivo.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-only",
+      "licenseRepository": "https://github.com/LMMS/lmms"
+    },
+    {
+      "id": "musescore-studio",
+      "name": "MuseScore Studio",
+      "path": "subpags/software/apps/musescore-studio.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://musescore.org/",
+        "https://github.com/musescore/MuseScore",
+        "https://musescore.org/en/handbook",
+        "https://github.com/musescore/MuseScore/blob/main/LICENSE"
+      ],
+      "note": "MuseScore Studio es GPLv3 y gratuito; MuseScore.com y bibliotecas de sonido son servicios o recursos separados.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-3.0-only",
+      "licenseRepository": "https://github.com/musescore/MuseScore"
+    },
+    {
+      "id": "tenacity",
+      "name": "Tenacity",
+      "path": "subpags/software/apps/tenacity.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://tenacityaudio.org/",
+        "https://codeberg.org/tenacityteam/tenacity",
+        "https://codeberg.org/tenacityteam/tenacity",
+        "https://codeberg.org/tenacityteam/tenacity/src/branch/main/LICENSE.txt"
+      ],
+      "note": "Fork de Audacity; desarrollo en Codeberg, GitHub es espejo de solo lectura.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseRepository": null,
+      "licenseSource": "https://codeberg.org/tenacityteam/tenacity/src/branch/main/LICENSE.txt"
+    },
+    {
+      "id": "zotero",
+      "name": "Zotero",
+      "path": "subpags/software/apps/zotero.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.zotero.org/",
+        "https://github.com/zotero/zotero",
+        "https://www.zotero.org/support/",
+        "https://www.zotero.org/support/licensing"
+      ],
+      "note": "Código fuente AGPLv3; almacenamiento remoto adicional de pago.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/zotero/zotero",
+      "licenseSpdx": "AGPL-3.0-only"
+    },
+    {
+      "id": "logseq",
+      "name": "Logseq",
+      "path": "subpags/software/apps/logseq.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.logseq.org/",
+        "https://github.com/logseq/logseq",
+        "https://docs.logseq.com/",
+        "https://github.com/logseq/logseq/blob/master/LICENSE"
+      ],
+      "note": "Aplicación gratuita y local-first; sincronización oficial y servicios adicionales pueden ser opcionales y de pago.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/logseq/logseq",
+      "licenseSpdx": "AGPL-3.0-only"
+    },
+    {
+      "id": "drawio-desktop",
+      "name": "draw.io Desktop (diagrams.net)",
+      "path": "subpags/software/apps/drawio-desktop.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.diagrams.net/",
+        "https://github.com/jgraph/drawio-desktop",
+        "https://www.drawio.com/doc/",
+        "https://github.com/jgraph/drawio-desktop/blob/dev/LICENSE"
+      ],
+      "note": "El empaquetado Desktop declara GPL-3.0; la aplicación web y sus componentes pueden tener condiciones distintas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/jgraph/drawio-desktop",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "freeplane",
+      "name": "Freeplane",
+      "path": "subpags/software/apps/freeplane.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.freeplane.org/",
+        "https://github.com/freeplane/freeplane",
+        "https://docs.freeplane.org/",
+        "https://github.com/freeplane/freeplane"
+      ],
+      "note": "El repositorio oficial declara GPL-2.0. Aplicación multiplataforma escrita en Java.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/freeplane/freeplane",
+      "licenseSpdx": "GPL-2.0-only"
+    },
+    {
+      "id": "element-desktop",
+      "name": "Element Desktop",
+      "path": "subpags/software/apps/element-desktop.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://element.io/en/download",
+        "https://github.com/element-hq/element-web",
+        "https://web-docs.element.dev/",
+        "https://github.com/element-hq/element-desktop",
+        "https://github.com/element-hq/element-desktop/blob/develop/LICENSE-AGPL-3.0"
+      ],
+      "note": "El repositorio histórico element-desktop fue archivado, pero la aplicación sigue disponible y el wrapper de escritorio se mantiene en el monorepo element-web. Multilicencia AGPLv3+/GPLv3+/comercial.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/element-hq/element-desktop",
+      "licenseSpdx": "AGPL-3.0-only",
+      "licenseNotes": "AGPL-3.0-only para el código del cliente de escritorio; dependencias y componentes externos conservan sus licencias.",
+      "licenseSource": "https://github.com/element-hq/element-desktop/blob/develop/LICENSE-AGPL-3.0"
+    },
+    {
+      "id": "jitsi-meet",
+      "name": "Jitsi Meet",
+      "path": "subpags/software/apps/jitsi-meet.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://jitsi.org/",
+        "https://github.com/jitsi/jitsi-meet",
+        "https://jitsi.github.io/handbook/",
+        "https://github.com/jitsi/jitsi-meet/blob/master/LICENSE"
+      ],
+      "note": "Apache-2.0; la edición autoalojada es abierta y los servicios gestionados JaaS pueden tener coste.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/jitsi/jitsi-meet",
+      "licenseSpdx": "Apache-2.0"
+    },
+    {
+      "id": "stirling-pdf",
+      "name": "Stirling-PDF",
+      "path": "subpags/software/apps/stirling-pdf.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.stirling.com/",
+        "https://github.com/Stirling-Tools/Stirling-PDF",
+        "https://docs.stirlingpdf.com/",
+        "https://www.stirling.com/open-core"
+      ],
+      "note": "Open-core: núcleo MIT y módulos seleccionados bajo Stirling PDF User License; self-hosted gratuito con planes Team/Enterprise.",
+      "licenseStatus": "verified",
+      "licenseType": "source-available",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/Stirling-Tools/Stirling-PDF"
+    },
+    {
+      "id": "ocrmypdf",
+      "name": "OCRmyPDF",
+      "path": "subpags/software/apps/ocrmypdf.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://ocrmypdf.readthedocs.io/",
+        "https://github.com/ocrmypdf/OCRmyPDF",
+        "https://ocrmypdf.readthedocs.io/",
+        "https://github.com/ocrmypdf/OCRmyPDF/blob/main/LICENSE"
+      ],
+      "note": "MPL-2.0 para el núcleo; componentes auxiliares y documentación pueden tener licencias distintas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/ocrmypdf/OCRmyPDF",
+      "licenseSpdx": "MPL-2.0"
+    },
+    {
+      "id": "hwinfo",
+      "name": "HWiNFO",
+      "path": "subpags/software/apps/hwinfo.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.hwinfo.com/",
+        "https://www.hwinfo.com/",
+        "https://www.hwinfo.com/forum/",
+        "https://www.hwinfo.com/license/"
+      ],
+      "note": "Freeware propietario para uso personal/no comercial; uso comercial requiere HWiNFO Pro.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseRepository": null,
+      "licenseSource": "https://www.hwinfo.com/license/"
+    },
+    {
+      "id": "gpu-z",
+      "name": "GPU-Z",
+      "path": "subpags/software/apps/gpu-z.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.techpowerup.com/gpuz/",
+        "https://www.techpowerup.com/gpuz/",
+        "https://www.techpowerup.com/gpuz/",
+        "https://www.techpowerup.com/download/techpowerup-gpu-z/"
+      ],
+      "note": "Freeware propietario, gratuito y sin código fuente; descarga oficial desde TechPowerUp.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": null,
+      "licenseSource": "https://www.techpowerup.com/gpuz/"
+    },
+    {
+      "id": "crystaldiskmark",
+      "name": "CrystalDiskMark",
+      "path": "subpags/software/apps/crystaldiskmark.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://crystalmark.info/en/software/crystaldiskmark/",
+        "https://github.com/hiyohiyo/CrystalDiskMark",
+        "https://crystalmark.info/en/software/crystaldiskmark/",
+        "https://github.com/hiyohiyo/CrystalDiskMark/blob/master/LICENSE"
+      ],
+      "note": "MIT; benchmarks de escritura producen desgaste y no deben ejecutarse repetidamente sin necesidad.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/hiyohiyo/CrystalDiskMark",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "open-hardware-monitor",
+      "name": "Open Hardware Monitor",
+      "path": "subpags/software/apps/open-hardware-monitor.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://openhardwaremonitor.org/",
+        "https://github.com/openhardwaremonitor/openhardwaremonitor",
+        "https://openhardwaremonitor.org/",
+        "https://github.com/openhardwaremonitor/openhardwaremonitor"
+      ],
+      "note": "MPL-2.0; mantenimiento original muy reducido. LibreHardwareMonitor es un fork independiente más activo.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/openhardwaremonitor/openhardwaremonitor",
+      "licenseSpdx": "MPL-2.0"
+    },
+    {
+      "id": "victoria",
+      "name": "Victoria",
+      "path": "subpags/software/apps/victoria.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://hdd.by/",
+        "https://hdd.by/",
+        "https://hdd.by/",
+        "https://hdd.by/"
+      ],
+      "note": "Freeware propietario; no se ha localizado una licencia SPDX pública ni condiciones completas de redistribución.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": null,
+      "licenseSource": "https://hdd.by/"
+    },
+    {
+      "id": "activitywatch",
+      "name": "ActivityWatch",
+      "path": "subpags/software/apps/activitywatch.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://activitywatch.net/",
+        "https://github.com/ActivityWatch/activitywatch",
+        "https://docs.activitywatch.net/",
+        "https://github.com/ActivityWatch/activitywatch/blob/master/LICENSE.txt"
+      ],
+      "note": "MPL-2.0; datos locales; el mantenimiento depende de voluntarios.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/ActivityWatch/activitywatch",
+      "licenseSpdx": "MPL-2.0"
+    },
+    {
+      "id": "altsnap",
+      "name": "AltSnap",
+      "path": "subpags/software/apps/altsnap.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://github.com/RamonUnch/AltSnap",
+        "https://github.com/RamonUnch/AltSnap",
+        "https://github.com/RamonUnch/AltSnap/wiki",
+        "https://github.com/RamonUnch/AltSnap/blob/main/LICENSE"
+      ],
+      "note": "GPL-3.0; continuación mantenida de AltDrag.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/RamonUnch/AltSnap",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "auto-dark-mode",
+      "name": "Auto Dark Mode",
+      "path": "subpags/software/apps/auto-dark-mode.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://autodarkmode.org/",
+        "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode",
+        "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/wiki",
+        "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/blob/master/LICENSE"
+      ],
+      "note": "GPL-3.0; proyecto activo para Windows 10/11.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "beeftext",
+      "name": "Beeftext",
+      "path": "subpags/software/apps/beeftext.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://beeftext.org/",
+        "https://github.com/xmichelo/Beeftext",
+        "https://github.com/xmichelo/Beeftext/wiki",
+        "https://github.com/xmichelo/Beeftext/blob/master/LICENSE"
+      ],
+      "note": "MIT; proyecto en modo mantenimiento desde 2023.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/xmichelo/Beeftext",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "copyq",
+      "name": "CopyQ",
+      "path": "subpags/software/apps/copyq.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://hluk.github.io/CopyQ/",
+        "https://github.com/hluk/CopyQ",
+        "https://copyq.readthedocs.io/",
+        "https://github.com/hluk/CopyQ/blob/master/LICENSE"
+      ],
+      "note": "GPL-3.0; el historial puede contener datos sensibles.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/hluk/CopyQ",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "espanso",
+      "name": "espanso",
+      "path": "subpags/software/apps/espanso.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://espanso.org/",
+        "https://github.com/espanso/espanso",
+        "https://espanso.org/docs/",
+        "https://github.com/espanso/espanso/blob/dev/LICENSE"
+      ],
+      "note": "GPL-3.0; multiplataforma y local-first.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/espanso/espanso",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "file-converter",
+      "name": "File Converter",
+      "path": "subpags/software/apps/file-converter.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://file-converter.io/",
+        "https://github.com/Tichau/FileConverter",
+        "https://github.com/Tichau/FileConverter/wiki",
+        "https://github.com/Tichau/FileConverter/blob/integration/LICENSE"
+      ],
+      "note": "GPL-3.0; formatos dependen de backends y codecs incluidos.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/Tichau/FileConverter",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "fluent-search",
+      "name": "Fluent Search",
+      "path": "subpags/software/apps/fluent-search.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://fluentsearch.net/",
+        "https://github.com/adirh3/Fluent-Search",
+        "https://fluentsearch.net/docs/Installation",
+        "https://fluentsearch.net/"
+      ],
+      "note": "Freeware propietario; el repositorio público se utiliza para incidencias y releases, sin licencia de código abierto.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/adirh3/Fluent-Search"
+    },
+    {
+      "id": "glazewm",
+      "name": "GlazeWM",
+      "path": "subpags/software/apps/glazewm.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://github.com/glzr-io/glazewm",
+        "https://github.com/glzr-io/glazewm",
+        "https://github.com/glzr-io/glazewm",
+        "https://github.com/glzr-io/glazewm/blob/main/LICENSE"
+      ],
+      "note": "GPL-3.0; gestor de ventanas tiling para Windows/macOS.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/glzr-io/glazewm",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "keypirinha",
+      "name": "Keypirinha",
+      "path": "subpags/software/apps/keypirinha.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://keypirinha.com/",
+        "https://keypirinha.com/",
+        "https://keypirinha.com/index.html",
+        "https://keypirinha.com/license.html"
+      ],
+      "note": "Freeware propietario; licencia personalizada restringe redistribución binaria y el proyecto tiene mantenimiento muy reducido.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": null,
+      "licenseSource": "https://keypirinha.com/license.html"
+    },
+    {
+      "id": "lightbulb",
+      "name": "LightBulb",
+      "path": "subpags/software/apps/lightbulb.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://github.com/Tyrrrz/LightBulb",
+        "https://github.com/Tyrrrz/LightBulb",
+        "https://github.com/Tyrrrz/LightBulb/wiki",
+        "https://github.com/Tyrrrz/LightBulb/blob/prime/LICENSE"
+      ],
+      "note": "MIT en código; README incluye Terms of Use adicionales que deben revisarse.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/Tyrrrz/LightBulb",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "listary",
+      "name": "Listary",
+      "path": "subpags/software/apps/listary.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.listary.com/",
+        "https://www.listary.com/",
+        "https://www.listary.com/help",
+        "https://www.listary.com/pro"
+      ],
+      "note": "Freeware personal; Pro de pago y licencia comercial.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseRepository": null,
+      "licenseSource": "https://www.listary.com/"
+    },
+    {
+      "id": "super-productivity",
+      "name": "Super Productivity",
+      "path": "subpags/software/apps/super-productivity.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://super-productivity.com/",
+        "https://github.com/super-productivity/super-productivity",
+        "https://super-productivity.com/help",
+        "https://github.com/super-productivity/super-productivity/blob/master/LICENSE"
+      ],
+      "note": "MIT; aplicación offline-first y gratuita.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/super-productivity/super-productivity",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "soundswitch",
+      "name": "SoundSwitch",
+      "path": "subpags/software/apps/soundswitch.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://soundswitch.aaflalo.me/",
+        "https://github.com/Belphemur/SoundSwitch",
+        "https://github.com/Belphemur/SoundSwitch/wiki",
+        "https://github.com/Belphemur/SoundSwitch/blob/dev/LICENSE"
+      ],
+      "note": "GPLv3+; utilidad de Windows para cambiar dispositivos de audio, no el producto DJ homónimo.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/Belphemur/SoundSwitch",
+      "licenseSpdx": "GPL-3.0-or-later"
+    },
+    {
+      "id": "x-mouse-button-control",
+      "name": "X-Mouse Button Control",
+      "path": "subpags/software/apps/x-mouse-button-control.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.highrez.co.uk/downloads/XMouseButtonControl.htm",
+        "https://www.highrez.co.uk/downloads/XMouseButtonControl.htm",
+        "https://www.highrez.co.uk/downloads/XMouseButtonControl.htm",
+        "https://www.xmousebuttoncontrol.com/terms-and-conditions"
+      ],
+      "note": "Freeware propietario para uso personal y no comercial.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": null,
+      "licenseSource": "https://www.xmousebuttoncontrol.com/terms-and-conditions"
+    },
+    {
+      "id": "f-lux",
+      "name": "f.lux",
+      "path": "subpags/software/apps/f-lux.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://justgetflux.com/",
+        "https://justgetflux.com/",
+        "https://justgetflux.com/faq.html",
+        "https://justgetflux.com/eula.html"
+      ],
+      "note": "Freeware personal; despliegues corporativos gestionados requieren licencia corporativa.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseRepository": null,
+      "licenseSource": "https://justgetflux.com/eula.html"
+    },
+    {
+      "id": "avidemux",
+      "name": "Avidemux",
+      "path": "subpags/software/apps/avidemux.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://avidemux.sourceforge.net/",
+        "https://github.com/mean00/avidemux2",
+        "https://avidemux.sourceforge.net/doc/en/",
+        "https://github.com/mean00/avidemux2/blob/master/COPYING"
+      ],
+      "note": "GPLv2; editor técnico de cortes, filtros y codificación.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/mean00/avidemux2",
+      "licenseSpdx": "GPL-2.0-only"
+    },
+    {
+      "id": "balenaetcher",
+      "name": "balenaEtcher",
+      "path": "subpags/software/apps/balenaetcher.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://etcher.balena.io/",
+        "https://github.com/balena-io/etcher",
+        "https://etcher.balena.io/#faq",
+        "https://github.com/balena-io/etcher/blob/master/LICENSE"
+      ],
+      "note": "Apache-2.0; la escritura sobrescribe el dispositivo de destino.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/balena-io/etcher",
+      "licenseSpdx": "Apache-2.0"
+    },
+    {
+      "id": "caesium-image-compressor",
+      "name": "Caesium Image Compressor",
+      "path": "subpags/software/apps/caesium-image-compressor.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://saerasoft.com/caesium/",
+        "https://github.com/Lymphatus/caesium-image-compressor",
+        "https://github.com/Lymphatus/caesium-image-compressor",
+        "https://github.com/Lymphatus/caesium-image-compressor/blob/main/LICENSE"
+      ],
+      "note": "GPLv3; v2.8.5 publicada en mayo de 2026 y desarrollo de v3.0 en marcha.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/Lymphatus/caesium-image-compressor",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "calibre",
+      "name": "Calibre",
+      "path": "subpags/software/apps/calibre.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://calibre-ebook.com/",
+        "https://github.com/kovidgoyal/calibre",
+        "https://manual.calibre-ebook.com/",
+        "https://github.com/kovidgoyal/calibre/blob/master/LICENSE"
+      ],
+      "note": "GPLv3+; plugins y recursos externos pueden tener licencias distintas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/kovidgoyal/calibre",
+      "licenseSpdx": "GPL-3.0-or-later"
+    },
+    {
+      "id": "czkawka",
+      "name": "Czkawka",
+      "path": "subpags/software/apps/czkawka.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://github.com/qarmin/czkawka",
+        "https://github.com/qarmin/czkawka",
+        "https://github.com/qarmin/czkawka",
+        "https://github.com/qarmin/czkawka"
+      ],
+      "note": "MIT para código; iconos CC-BY-4.0 y archivos de prueba con licencias separadas.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/qarmin/czkawka",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "dupeguru",
+      "name": "dupeGuru",
+      "path": "subpags/software/apps/dupeguru.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://dupeguru.voltaicideas.net/",
+        "https://github.com/arsenetar/dupeguru",
+        "https://github.com/arsenetar/dupeguru/wiki",
+        "https://github.com/arsenetar/dupeguru/blob/master/LICENSE"
+      ],
+      "note": "GPLv3; revisar grupos de duplicados antes de borrar.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/arsenetar/dupeguru",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "duplicati",
+      "name": "Duplicati",
+      "path": "subpags/software/apps/duplicati.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://duplicati.com/",
+        "https://github.com/duplicati/duplicati",
+        "https://docs.duplicati.com/",
+        "https://github.com/duplicati/duplicati/blob/master/LICENSE"
+      ],
+      "note": "MIT para el código principal; carpeta proprietary y ciertas funciones bajo licencia propia.",
+      "licenseStatus": "verified",
+      "licenseType": "source-available",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/duplicati/duplicati"
+    },
+    {
+      "id": "flameshot",
+      "name": "Flameshot",
+      "path": "subpags/software/apps/flameshot.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://flameshot.org/",
+        "https://github.com/flameshot-org/flameshot",
+        "https://flameshot.org/docs/",
+        "https://github.com/flameshot-org/flameshot/blob/master/LICENSE"
+      ],
+      "note": "GPLv3; atajos y captura dependen de permisos y compositor.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/flameshot-org/flameshot",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "floorp",
+      "name": "Floorp",
+      "path": "subpags/software/apps/floorp.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://floorp.app/",
+        "https://github.com/Floorp-Projects/Floorp",
+        "https://docs.floorp.app/",
+        "https://github.com/Floorp-Projects/Floorp/blob/main/LICENSE"
+      ],
+      "note": "MPL-2.0; navegador derivado de Firefox y dependiente de upstream.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/Floorp-Projects/Floorp",
+      "licenseSpdx": "MPL-2.0"
+    },
+    {
+      "id": "greenshot",
+      "name": "Greenshot",
+      "path": "subpags/software/apps/greenshot.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://getgreenshot.org/",
+        "https://github.com/greenshot/greenshot",
+        "https://getgreenshot.org/help/",
+        "https://github.com/greenshot/greenshot/blob/main/LICENSE"
+      ],
+      "note": "GPLv3 para Windows; edición macOS se distribuye por separado.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/greenshot/greenshot",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "imageglass",
+      "name": "ImageGlass",
+      "path": "subpags/software/apps/imageglass.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://imageglass.org/",
+        "https://github.com/d2phap/ImageGlass",
+        "https://imageglass.org/docs/",
+        "https://imageglass.org/license?type=classic"
+      ],
+      "note": "Classic GPLv3 y gratuita; funciones Pro comerciales.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "freemium",
+      "licenseRepository": "https://github.com/d2phap/ImageGlass",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "kopia",
+      "name": "Kopia",
+      "path": "subpags/software/apps/kopia.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://kopia.io/",
+        "https://github.com/kopia/kopia",
+        "https://kopia.io/docs/",
+        "https://github.com/kopia/kopia/blob/master/LICENSE"
+      ],
+      "note": "Apache-2.0; snapshots cifrados y deduplicados.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/kopia/kopia",
+      "licenseSpdx": "Apache-2.0"
+    },
+    {
+      "id": "foobar2000",
+      "name": "foobar2000",
+      "path": "subpags/software/apps/foobar2000.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.foobar2000.org/",
+        "https://www.foobar2000.org/",
+        "https://www.foobar2000.org/FAQ",
+        "https://www.foobar2000.org/?page=License"
+      ],
+      "note": "Freeware propietario; redistribución limitada a instaladores sin modificar.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": null,
+      "licenseSource": "https://www.foobar2000.org/?page=License"
+    },
+    {
+      "id": "mp3tag",
+      "name": "Mp3tag",
+      "path": "subpags/software/apps/mp3tag.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.mp3tag.de/en/",
+        "https://www.mp3tag.de/en/",
+        "https://docs.mp3tag.de/",
+        "https://www.mp3tag.de/en/donations.html"
+      ],
+      "note": "Windows freeware con donaciones voluntarias; edición macOS de pago.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseRepository": null,
+      "licenseSource": "https://www.mp3tag.de/en/"
+    },
+    {
+      "id": "musicbee",
+      "name": "MusicBee",
+      "path": "subpags/software/apps/musicbee.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.getmusicbee.com/",
+        "https://www.getmusicbee.com/",
+        "https://musicbee.fandom.com/wiki/MusicBee_Wiki",
+        "https://www.getmusicbee.com/"
+      ],
+      "note": "Freeware propietario para Windows; no publica código fuente.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": null,
+      "licenseSource": "https://www.getmusicbee.com/"
+    },
+    {
+      "id": "musicbrainz-picard",
+      "name": "MusicBrainz Picard",
+      "path": "subpags/software/apps/musicbrainz-picard.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://picard.musicbrainz.org/",
+        "https://github.com/metabrainz/picard",
+        "https://picard-docs.musicbrainz.org/",
+        "https://github.com/metabrainz/picard/blob/master/COPYING.txt"
+      ],
+      "note": "GPLv2; usa MusicBrainz y AcoustID para identificar música.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/metabrainz/picard",
+      "licenseSpdx": "GPL-2.0-only"
+    },
+    {
+      "id": "nanazip",
+      "name": "NanaZip",
+      "path": "subpags/software/apps/nanazip.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://github.com/M2Team/NanaZip",
+        "https://github.com/M2Team/NanaZip",
+        "https://github.com/M2Team/NanaZip/wiki",
+        "https://github.com/M2Team/NanaZip/blob/main/License.md"
+      ],
+      "note": "MIT para código propio; 7-Zip y terceros conservan licencias originales; logo CC BY-ND 4.0.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/M2Team/NanaZip",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "naps2",
+      "name": "NAPS2",
+      "path": "subpags/software/apps/naps2.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.naps2.com/",
+        "https://github.com/cyanfish/naps2",
+        "https://www.naps2.com/doc/",
+        "https://github.com/cyanfish/naps2/blob/master/LICENSE"
+      ],
+      "note": "GPLv2+; OCR local mediante Tesseract.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/cyanfish/naps2",
+      "licenseSpdx": "GPL-2.0-or-later"
+    },
+    {
+      "id": "nvda",
+      "name": "NVDA",
+      "path": "subpags/software/apps/nvda.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.nvaccess.org/",
+        "https://github.com/nvaccess/nvda",
+        "https://www.nvaccess.org/documentation/",
+        "https://github.com/nvaccess/nvda/blob/master/copying.txt"
+      ],
+      "note": "GPLv2+ con dos excepciones especiales descritas por el proyecto.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/nvaccess/nvda",
+      "licenseSpdx": "GPL-2.0-or-later",
+      "licenseNotes": "GPL-2.0-or-later con dos excepciones especiales descritas en copying.txt.",
+      "licenseSource": "https://github.com/nvaccess/nvda/blob/master/copying.txt"
+    },
+    {
+      "id": "pdf24-creator",
+      "name": "PDF24 Creator",
+      "path": "subpags/software/apps/pdf24-creator.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://tools.pdf24.org/en/creator",
+        "https://tools.pdf24.org/en/creator",
+        "https://creator.pdf24.org/manual/11/",
+        "https://creator.pdf24.org/manual/11/"
+      ],
+      "note": "Freeware propietario gratuito para uso privado y empresarial; procesa documentos localmente.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "free",
+      "licenseRepository": null,
+      "licenseSource": "https://tools.pdf24.org/en/creator"
+    },
+    {
+      "id": "pdfsam-basic",
+      "name": "PDFsam Basic",
+      "path": "subpags/software/apps/pdfsam-basic.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://pdfsam.org/",
+        "https://github.com/torakiki/pdfsam",
+        "https://pdfsam.org/documentation/",
+        "https://github.com/torakiki/pdfsam"
+      ],
+      "note": "AGPLv3; Basic es gratis y Visual/Enhanced son productos separados de pago.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/torakiki/pdfsam",
+      "licenseSpdx": "AGPL-3.0-only"
+    },
+    {
+      "id": "peazip",
+      "name": "PeaZip",
+      "path": "subpags/software/apps/peazip.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://peazip.github.io/",
+        "https://peazip.github.io/",
+        "https://peazip.github.io/peazip-help.html",
+        "https://peazip.github.io/peazip-legal.html"
+      ],
+      "note": "LGPLv3+; backends y componentes externos mantienen sus licencias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": null,
+      "licenseSpdx": "LGPL-3.0-or-later",
+      "licenseSource": "https://peazip.github.io/peazip-legal.html"
+    },
+    {
+      "id": "shutter-encoder",
+      "name": "Shutter Encoder",
+      "path": "subpags/software/apps/shutter-encoder.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.shutterencoder.com/",
+        "https://github.com/paulpacifico/shutter-encoder",
+        "https://www.shutterencoder.com/documentation.html",
+        "https://github.com/paulpacifico/shutter-encoder"
+      ],
+      "note": "GPLv3; basado principalmente en FFmpeg y dependencias multimedia.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/paulpacifico/shutter-encoder",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "subtitle-edit",
+      "name": "Subtitle Edit",
+      "path": "subpags/software/apps/subtitle-edit.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.nikse.dk/subtitleedit",
+        "https://github.com/SubtitleEdit/subtitleedit",
+        "https://github.com/SubtitleEdit/subtitleedit/wiki",
+        "https://github.com/SubtitleEdit/subtitleedit/blob/main/LICENSE"
+      ],
+      "note": "MIT; motores OCR, reconocimiento y modelos externos tienen licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/SubtitleEdit/subtitleedit",
+      "licenseSpdx": "MIT"
+    },
+    {
+      "id": "thunderbird",
+      "name": "Thunderbird",
+      "path": "subpags/software/apps/thunderbird.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.thunderbird.net/",
+        "https://www.thunderbird.net/",
+        "https://support.mozilla.org/products/thunderbird",
+        "https://www.mozilla.org/en-US/MPL/2.0/"
+      ],
+      "note": "MPL-2.0 para el código principal; dependencias y componentes con licencias propias.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": null,
+      "licenseSpdx": "MPL-2.0",
+      "licenseSource": "https://www.mozilla.org/en-US/MPL/2.0/"
+    },
+    {
+      "id": "windirstat",
+      "name": "WinDirStat",
+      "path": "subpags/software/apps/windirstat.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://windirstat.net/",
+        "https://github.com/windirstat/windirstat",
+        "https://windirstat.net/",
+        "https://github.com/windirstat/windirstat/blob/master/LICENSE.md"
+      ],
+      "note": "GPLv3; revisar las rutas antes de utilizar acciones de limpieza.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/windirstat/windirstat",
+      "licenseSpdx": "GPL-3.0-only"
+    },
+    {
+      "id": "winmerge",
+      "name": "WinMerge",
+      "path": "subpags/software/apps/winmerge.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://winmerge.org/",
+        "https://github.com/WinMerge/winmerge",
+        "https://manual.winmerge.org/",
+        "https://github.com/WinMerge/winmerge/blob/master/LICENSE.md"
+      ],
+      "note": "GPLv2; plugins y bibliotecas de terceros tienen licencias adicionales.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseRepository": "https://github.com/WinMerge/winmerge",
+      "licenseSpdx": "GPL-2.0-only"
+    },
+    {
+      "id": "wizfile",
+      "name": "WizFile",
+      "path": "subpags/software/apps/wizfile.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://antibody-software.com/wizfile/",
+        "https://antibody-software.com/wizfile/",
+        "https://antibody-software.com/wizfile/",
+        "https://antibody-software.com/wizfile/eula"
+      ],
+      "note": "Freeware personal; uso comercial requiere supporter code o licencia Enterprise.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseRepository": null,
+      "licenseSource": "https://antibody-software.com/wizfile/eula"
+    },
+    {
+      "id": "xnview-mp",
+      "name": "XnView MP",
+      "path": "subpags/software/apps/xnview-mp.html",
+      "status": "verified",
+      "lastVerified": "2026-12-24",
+      "sources": [
+        "https://www.xnview.com/en/xnview-mp/",
+        "https://www.xnview.com/en/xnview-mp/",
+        "https://www.xnview.com/en/faq/",
+        "https://www.xnview.com/en/xnview-mp/"
+      ],
+      "note": "Freeware privado/educativo/no lucrativo; uso empresarial requiere licencia comercial.",
+      "licenseStatus": "verified",
+      "licenseType": "proprietary",
+      "pricingModel": "freemium",
+      "licenseRepository": null,
+      "licenseSource": "https://www.xnview.com/en/xnview-mp/"
     }
   ],
   "excluded": [

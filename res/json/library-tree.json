@@ -110,6 +110,60 @@
                     "software",
                     "personalizacion-y-escritorio"
                   ]
+                },
+                {
+                  "name": "AltSnap",
+                  "cat": "altsnap",
+                  "path": "subpags/software/apps/altsnap.html",
+                  "tags": [
+                    "software",
+                    "personalización-y-escritorio"
+                  ]
+                },
+                {
+                  "name": "Auto Dark Mode",
+                  "cat": "auto-dark-mode",
+                  "path": "subpags/software/apps/auto-dark-mode.html",
+                  "tags": [
+                    "software",
+                    "personalización-y-escritorio"
+                  ]
+                },
+                {
+                  "name": "f.lux",
+                  "cat": "f-lux",
+                  "path": "subpags/software/apps/f-lux.html",
+                  "tags": [
+                    "software",
+                    "personalización-y-escritorio"
+                  ]
+                },
+                {
+                  "name": "LightBulb",
+                  "cat": "lightbulb",
+                  "path": "subpags/software/apps/lightbulb.html",
+                  "tags": [
+                    "software",
+                    "personalización-y-escritorio"
+                  ]
+                },
+                {
+                  "name": "GlazeWM",
+                  "cat": "glazewm",
+                  "path": "subpags/software/apps/glazewm.html",
+                  "tags": [
+                    "software",
+                    "personalización-y-escritorio"
+                  ]
+                },
+                {
+                  "name": "X-Mouse Button Control",
+                  "cat": "x-mouse-button-control",
+                  "path": "subpags/software/apps/x-mouse-button-control.html",
+                  "tags": [
+                    "software",
+                    "personalización-y-escritorio"
+                  ]
                 }
               ]
             },
@@ -241,6 +295,24 @@
                     "privacidad",
                     "administracion-y-mantenimiento-del-sistema"
                   ]
+                },
+                {
+                  "name": "Duplicati",
+                  "cat": "duplicati",
+                  "path": "subpags/software/apps/duplicati.html",
+                  "tags": [
+                    "software",
+                    "administración-y-mantenimiento-del-sistema"
+                  ]
+                },
+                {
+                  "name": "Kopia",
+                  "cat": "kopia",
+                  "path": "subpags/software/apps/kopia.html",
+                  "tags": [
+                    "software",
+                    "administración-y-mantenimiento-del-sistema"
+                  ]
                 }
               ]
             },
@@ -332,6 +404,69 @@
                   "tags": [
                     "software",
                     "archivos-compresion-y-gestion-documental"
+                  ]
+                },
+                {
+                  "name": "File Converter",
+                  "cat": "file-converter",
+                  "path": "subpags/software/apps/file-converter.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
+                  ]
+                },
+                {
+                  "name": "Czkawka",
+                  "cat": "czkawka",
+                  "path": "subpags/software/apps/czkawka.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
+                  ]
+                },
+                {
+                  "name": "dupeGuru",
+                  "cat": "dupeguru",
+                  "path": "subpags/software/apps/dupeguru.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
+                  ]
+                },
+                {
+                  "name": "NanaZip",
+                  "cat": "nanazip",
+                  "path": "subpags/software/apps/nanazip.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
+                  ]
+                },
+                {
+                  "name": "PeaZip",
+                  "cat": "peazip",
+                  "path": "subpags/software/apps/peazip.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
+                  ]
+                },
+                {
+                  "name": "WinDirStat",
+                  "cat": "windirstat",
+                  "path": "subpags/software/apps/windirstat.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
+                  ]
+                },
+                {
+                  "name": "WizFile",
+                  "cat": "wizfile",
+                  "path": "subpags/software/apps/wizfile.html",
+                  "tags": [
+                    "software",
+                    "archivos-compresión-y-gestión-documental"
                   ]
                 }
               ]
@@ -521,6 +656,15 @@
                     "pestañas",
                     "privacidad"
                   ]
+                },
+                {
+                  "name": "Floorp",
+                  "cat": "floorp",
+                  "path": "subpags/software/apps/floorp.html",
+                  "tags": [
+                    "software",
+                    "navegación-privacidad-y-credenciales"
+                  ]
                 }
               ]
             },
@@ -598,6 +742,51 @@
                     "MIDI",
                     "música"
                   ]
+                },
+                {
+                  "name": "SoundSwitch",
+                  "cat": "soundswitch",
+                  "path": "subpags/software/apps/soundswitch.html",
+                  "tags": [
+                    "software",
+                    "audio-música-y-producción-sonora"
+                  ]
+                },
+                {
+                  "name": "foobar2000",
+                  "cat": "foobar2000",
+                  "path": "subpags/software/apps/foobar2000.html",
+                  "tags": [
+                    "software",
+                    "audio-música-y-producción-sonora"
+                  ]
+                },
+                {
+                  "name": "Mp3tag",
+                  "cat": "mp3tag",
+                  "path": "subpags/software/apps/mp3tag.html",
+                  "tags": [
+                    "software",
+                    "audio-música-y-producción-sonora"
+                  ]
+                },
+                {
+                  "name": "MusicBee",
+                  "cat": "musicbee",
+                  "path": "subpags/software/apps/musicbee.html",
+                  "tags": [
+                    "software",
+                    "audio-música-y-producción-sonora"
+                  ]
+                },
+                {
+                  "name": "MusicBrainz Picard",
+                  "cat": "musicbrainz-picard",
+                  "path": "subpags/software/apps/musicbrainz-picard.html",
+                  "tags": [
+                    "software",
+                    "audio-música-y-producción-sonora"
+                  ]
                 }
               ]
             },
@@ -662,6 +851,24 @@
                   "tags": [
                     "software",
                     "redes-transferencia-y-acceso-remoto"
+                  ]
+                },
+                {
+                  "name": "Flameshot",
+                  "cat": "flameshot",
+                  "path": "subpags/software/apps/flameshot.html",
+                  "tags": [
+                    "software",
+                    "captura-streaming-y-comunicación-audiovisual"
+                  ]
+                },
+                {
+                  "name": "Greenshot",
+                  "cat": "greenshot",
+                  "path": "subpags/software/apps/greenshot.html",
+                  "tags": [
+                    "software",
+                    "captura-streaming-y-comunicación-audiovisual"
                   ]
                 }
               ]
@@ -771,6 +978,15 @@
                     "agentes de IA",
                     "diseño-ilustracion-y-creacion-visual"
                   ]
+                },
+                {
+                  "name": "Caesium Image Compressor",
+                  "cat": "caesium-image-compressor",
+                  "path": "subpags/software/apps/caesium-image-compressor.html",
+                  "tags": [
+                    "software",
+                    "diseño-ilustración-y-creación-visual"
+                  ]
                 }
               ]
             },
@@ -841,6 +1057,33 @@
                     "reproductor",
                     "subtítulos"
                   ]
+                },
+                {
+                  "name": "Avidemux",
+                  "cat": "avidemux",
+                  "path": "subpags/software/apps/avidemux.html",
+                  "tags": [
+                    "software",
+                    "vídeo-edición-y-posproducción"
+                  ]
+                },
+                {
+                  "name": "Shutter Encoder",
+                  "cat": "shutter-encoder",
+                  "path": "subpags/software/apps/shutter-encoder.html",
+                  "tags": [
+                    "software",
+                    "vídeo-edición-y-posproducción"
+                  ]
+                },
+                {
+                  "name": "Subtitle Edit",
+                  "cat": "subtitle-edit",
+                  "path": "subpags/software/apps/subtitle-edit.html",
+                  "tags": [
+                    "software",
+                    "vídeo-edición-y-posproducción"
+                  ]
                 }
               ]
             },
@@ -887,6 +1130,15 @@
                   "tags": [
                     "software",
                     "descargas-y-medios-de-instalacion"
+                  ]
+                },
+                {
+                  "name": "balenaEtcher",
+                  "cat": "balenaetcher",
+                  "path": "subpags/software/apps/balenaetcher.html",
+                  "tags": [
+                    "software",
+                    "descargas-y-medios-de-instalación"
                   ]
                 }
               ]
@@ -1132,6 +1384,78 @@
                     "tareas",
                     "sincronización"
                   ]
+                },
+                {
+                  "name": "ActivityWatch",
+                  "cat": "activitywatch",
+                  "path": "subpags/software/apps/activitywatch.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "Beeftext",
+                  "cat": "beeftext",
+                  "path": "subpags/software/apps/beeftext.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "CopyQ",
+                  "cat": "copyq",
+                  "path": "subpags/software/apps/copyq.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "espanso",
+                  "cat": "espanso",
+                  "path": "subpags/software/apps/espanso.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "Fluent Search",
+                  "cat": "fluent-search",
+                  "path": "subpags/software/apps/fluent-search.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "Keypirinha",
+                  "cat": "keypirinha",
+                  "path": "subpags/software/apps/keypirinha.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "Listary",
+                  "cat": "listary",
+                  "path": "subpags/software/apps/listary.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
+                },
+                {
+                  "name": "Super Productivity",
+                  "cat": "super-productivity",
+                  "path": "subpags/software/apps/super-productivity.html",
+                  "tags": [
+                    "software",
+                    "productividad-organización-y-oficina"
+                  ]
                 }
               ]
             },
@@ -1260,6 +1584,15 @@
                     "VS Code",
                     "desarrollo"
                   ]
+                },
+                {
+                  "name": "WinMerge",
+                  "cat": "winmerge",
+                  "path": "subpags/software/apps/winmerge.html",
+                  "tags": [
+                    "software",
+                    "desarrollo-y-herramientas-para-programadores"
+                  ]
                 }
               ]
             },
@@ -1293,7 +1626,1009 @@
                     "lector",
                     "documentos-y-pdf"
                   ]
+                },
+                {
+                  "name": "Calibre",
+                  "cat": "calibre",
+                  "path": "subpags/software/apps/calibre.html",
+                  "tags": [
+                    "software",
+                    "documentos-y-pdf"
+                  ]
+                },
+                {
+                  "name": "NAPS2",
+                  "cat": "naps2",
+                  "path": "subpags/software/apps/naps2.html",
+                  "tags": [
+                    "software",
+                    "documentos-y-pdf"
+                  ]
+                },
+                {
+                  "name": "PDF24 Creator",
+                  "cat": "pdf24-creator",
+                  "path": "subpags/software/apps/pdf24-creator.html",
+                  "tags": [
+                    "software",
+                    "documentos-y-pdf"
+                  ]
+                },
+                {
+                  "name": "PDFsam Basic",
+                  "cat": "pdfsam-basic",
+                  "path": "subpags/software/apps/pdfsam-basic.html",
+                  "tags": [
+                    "software",
+                    "documentos-y-pdf"
+                  ]
                 }
+              ]
+            },
+            {
+              "name": "Servidores, infraestructura y homelab",
+              "cat": "servidores-infraestructura-y-homelab",
+              "path": "subpags/software/categories/servidores-infraestructura-y-homelab/index.html",
+              "tags": [
+                "servidores",
+                "infraestructura",
+                "homelab",
+                "dns",
+                "contenedores",
+                "monitorizacion"
+              ],
+              "children": [
+                {
+                  "name": "AdGuard Home",
+                  "cat": "adguard-home",
+                  "path": "subpags/software/apps/adguard-home.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Pi-hole",
+                  "cat": "pi-hole",
+                  "path": "subpags/software/apps/pi-hole.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Technitium DNS Server",
+                  "cat": "technitium-dns-server",
+                  "path": "subpags/software/apps/technitium-dns-server.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Unbound",
+                  "cat": "unbound",
+                  "path": "subpags/software/apps/unbound.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Nginx Proxy Manager",
+                  "cat": "nginx-proxy-manager",
+                  "path": "subpags/software/apps/nginx-proxy-manager.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Caddy",
+                  "cat": "caddy",
+                  "path": "subpags/software/apps/caddy.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Traefik Proxy",
+                  "cat": "traefik",
+                  "path": "subpags/software/apps/traefik.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Dockge",
+                  "cat": "dockge",
+                  "path": "subpags/software/apps/dockge.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Portainer Community Edition",
+                  "cat": "portainer-ce",
+                  "path": "subpags/software/apps/portainer-ce.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Uptime Kuma",
+                  "cat": "uptime-kuma",
+                  "path": "subpags/software/apps/uptime-kuma.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Beszel",
+                  "cat": "beszel",
+                  "path": "subpags/software/apps/beszel.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Scrutiny",
+                  "cat": "scrutiny",
+                  "path": "subpags/software/apps/scrutiny.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Dozzle",
+                  "cat": "dozzle",
+                  "path": "subpags/software/apps/dozzle.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Homepage",
+                  "cat": "homepage-dashboard",
+                  "path": "subpags/software/apps/homepage-dashboard.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Homarr",
+                  "cat": "homarr",
+                  "path": "subpags/software/apps/homarr.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Dashy",
+                  "cat": "dashy",
+                  "path": "subpags/software/apps/dashy.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Netdata",
+                  "cat": "netdata",
+                  "path": "subpags/software/apps/netdata.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Glances",
+                  "cat": "glances",
+                  "path": "subpags/software/apps/glances.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Proxmox Virtual Environment",
+                  "cat": "proxmox-ve",
+                  "path": "subpags/software/apps/proxmox-ve.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "CasaOS",
+                  "cat": "casaos",
+                  "path": "subpags/software/apps/casaos.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Grafana",
+                  "cat": "grafana",
+                  "path": "subpags/software/apps/grafana.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                },
+                {
+                  "name": "Prometheus",
+                  "cat": "prometheus",
+                  "path": "subpags/software/apps/prometheus.html",
+                  "tags": [
+                    "software",
+                    "servidores",
+                    "infraestructura",
+                    "homelab"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Servicios autoalojados y nube privada",
+              "cat": "servicios-autoalojados-y-nube-privada",
+              "path": "subpags/software/categories/servicios-autoalojados-y-nube-privada/index.html",
+              "tags": [
+                "autoalojado",
+                "nube-privada",
+                "servidores",
+                "multimedia",
+                "documentos"
+              ],
+              "children": [
+                {
+                  "name": "Jellyfin",
+                  "cat": "jellyfin",
+                  "path": "subpags/software/apps/jellyfin.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "Immich",
+                  "cat": "immich",
+                  "path": "subpags/software/apps/immich.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "Paperless-ngx",
+                  "cat": "paperless-ngx",
+                  "path": "subpags/software/apps/paperless-ngx.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "Nextcloud",
+                  "cat": "nextcloud",
+                  "path": "subpags/software/apps/nextcloud.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "Vaultwarden",
+                  "cat": "vaultwarden",
+                  "path": "subpags/software/apps/vaultwarden.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "FreshRSS",
+                  "cat": "freshrss",
+                  "path": "subpags/software/apps/freshrss.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "Navidrome",
+                  "cat": "navidrome",
+                  "path": "subpags/software/apps/navidrome.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                },
+                {
+                  "name": "Audiobookshelf",
+                  "cat": "audiobookshelf",
+                  "path": "subpags/software/apps/audiobookshelf.html",
+                  "tags": [
+                    "software",
+                    "autoalojado",
+                    "servidor",
+                    "nube-privada"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Desarrollo, APIs y bases de datos",
+              "cat": "desarrollo-apis-bases-de-datos",
+              "path": "subpags/software/categories/desarrollo-apis-bases-de-datos/index.html",
+              "tags": [
+                "desarrollo",
+                "apis",
+                "bases-de-datos",
+                "git",
+                "terminal",
+                "automatizacion"
+              ],
+              "children": [
+                {
+                  "name": "Bruno",
+                  "cat": "bruno",
+                  "path": "subpags/software/apps/bruno.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "DB Browser for SQLite",
+                  "cat": "db-browser-for-sqlite",
+                  "path": "subpags/software/apps/db-browser-for-sqlite.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "Letos",
+                  "cat": "letos",
+                  "path": "subpags/software/apps/letos.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "pgAdmin 4",
+                  "cat": "pgadmin-4",
+                  "path": "subpags/software/apps/pgadmin-4.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "DevToys",
+                  "cat": "devtoys",
+                  "path": "subpags/software/apps/devtoys.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "MQTT Explorer",
+                  "cat": "mqtt-explorer",
+                  "path": "subpags/software/apps/mqtt-explorer.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "GitHub Desktop",
+                  "cat": "github-desktop",
+                  "path": "subpags/software/apps/github-desktop.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "Windows Terminal",
+                  "cat": "windows-terminal",
+                  "path": "subpags/software/apps/windows-terminal.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "PowerShell 7",
+                  "cat": "powershell-7",
+                  "path": "subpags/software/apps/powershell-7.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "Meld",
+                  "cat": "meld",
+                  "path": "subpags/software/apps/meld.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "Insomnia",
+                  "cat": "insomnia",
+                  "path": "subpags/software/apps/insomnia.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                },
+                {
+                  "name": "HTTPie",
+                  "cat": "httpie",
+                  "path": "subpags/software/apps/httpie.html",
+                  "tags": [
+                    "software",
+                    "desarrollo",
+                    "apis",
+                    "bases-de-datos"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Fotografía y procesamiento RAW",
+              "cat": "fotografia-procesamiento-raw",
+              "path": "subpags/software/categories/fotografia-procesamiento-raw/index.html",
+              "tags": [
+                "fotografia",
+                "raw",
+                "procesamiento",
+                "metadatos"
+              ],
+              "children": [
+                {
+                  "name": "darktable",
+                  "cat": "darktable",
+                  "path": "subpags/software/apps/darktable.html",
+                  "tags": [
+                    "software",
+                    "fotografia",
+                    "raw"
+                  ]
+                },
+                {
+                  "name": "RawTherapee",
+                  "cat": "rawtherapee",
+                  "path": "subpags/software/apps/rawtherapee.html",
+                  "tags": [
+                    "software",
+                    "fotografia",
+                    "raw"
+                  ]
+                },
+                {
+                  "name": "digiKam",
+                  "cat": "digikam",
+                  "path": "subpags/software/apps/digikam.html",
+                  "tags": [
+                    "software",
+                    "fotografia",
+                    "raw"
+                  ]
+                },
+                {
+                  "name": "ImageGlass",
+                  "cat": "imageglass",
+                  "path": "subpags/software/apps/imageglass.html",
+                  "tags": [
+                    "software",
+                    "fotografía-y-procesamiento-raw"
+                  ]
+                },
+                {
+                  "name": "XnView MP",
+                  "cat": "xnview-mp",
+                  "path": "subpags/software/apps/xnview-mp.html",
+                  "tags": [
+                    "software",
+                    "fotografía-y-procesamiento-raw"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Diseño gráfico, maquetación y tipografía",
+              "cat": "diseno-maquetacion-tipografia",
+              "path": "subpags/software/categories/diseno-maquetacion-tipografia/index.html",
+              "tags": [
+                "diseno",
+                "maquetacion",
+                "tipografia",
+                "ui-ux"
+              ],
+              "children": [
+                {
+                  "name": "Scribus",
+                  "cat": "scribus",
+                  "path": "subpags/software/apps/scribus.html",
+                  "tags": [
+                    "software",
+                    "diseno",
+                    "tipografia"
+                  ]
+                },
+                {
+                  "name": "Penpot",
+                  "cat": "penpot",
+                  "path": "subpags/software/apps/penpot.html",
+                  "tags": [
+                    "software",
+                    "diseno",
+                    "tipografia"
+                  ]
+                },
+                {
+                  "name": "FontForge",
+                  "cat": "fontforge",
+                  "path": "subpags/software/apps/fontforge.html",
+                  "tags": [
+                    "software",
+                    "diseno",
+                    "tipografia"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Vídeo y composición",
+              "cat": "video-composicion",
+              "path": "subpags/software/categories/video-composicion/index.html",
+              "tags": [
+                "video",
+                "edicion",
+                "composicion",
+                "vfx"
+              ],
+              "children": [
+                {
+                  "name": "Shotcut",
+                  "cat": "shotcut",
+                  "path": "subpags/software/apps/shotcut.html",
+                  "tags": [
+                    "software",
+                    "video",
+                    "composicion"
+                  ]
+                },
+                {
+                  "name": "OpenShot",
+                  "cat": "openshot",
+                  "path": "subpags/software/apps/openshot.html",
+                  "tags": [
+                    "software",
+                    "video",
+                    "composicion"
+                  ]
+                },
+                {
+                  "name": "mpv",
+                  "cat": "mpv",
+                  "path": "subpags/software/apps/mpv.html",
+                  "tags": [
+                    "software",
+                    "video",
+                    "composicion"
+                  ]
+                },
+                {
+                  "name": "Natron",
+                  "cat": "natron",
+                  "path": "subpags/software/apps/natron.html",
+                  "tags": [
+                    "software",
+                    "video",
+                    "composicion"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Audio y producción musical",
+              "cat": "audio-produccion-musical",
+              "path": "subpags/software/categories/audio-produccion-musical/index.html",
+              "tags": [
+                "audio",
+                "musica",
+                "produccion",
+                "partituras"
+              ],
+              "children": [
+                {
+                  "name": "Ardour",
+                  "cat": "ardour",
+                  "path": "subpags/software/apps/ardour.html",
+                  "tags": [
+                    "software",
+                    "audio",
+                    "musica"
+                  ]
+                },
+                {
+                  "name": "LMMS",
+                  "cat": "lmms",
+                  "path": "subpags/software/apps/lmms.html",
+                  "tags": [
+                    "software",
+                    "audio",
+                    "musica"
+                  ]
+                },
+                {
+                  "name": "MuseScore Studio",
+                  "cat": "musescore-studio",
+                  "path": "subpags/software/apps/musescore-studio.html",
+                  "tags": [
+                    "software",
+                    "audio",
+                    "musica"
+                  ]
+                },
+                {
+                  "name": "Tenacity",
+                  "cat": "tenacity",
+                  "path": "subpags/software/apps/tenacity.html",
+                  "tags": [
+                    "software",
+                    "audio",
+                    "musica"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Investigación y organización del conocimiento",
+              "cat": "investigacion-organizacion-conocimiento",
+              "path": "subpags/software/categories/investigacion-organizacion-conocimiento/index.html",
+              "tags": [
+                "investigación",
+                "notas",
+                "conocimiento"
+              ],
+              "children": [
+                {
+                  "name": "Zotero",
+                  "cat": "zotero",
+                  "path": "subpags/software/apps/zotero.html",
+                  "tags": [
+                    "software",
+                    "investigación",
+                    "notas",
+                    "conocimiento"
+                  ]
+                },
+                {
+                  "name": "Logseq",
+                  "cat": "logseq",
+                  "path": "subpags/software/apps/logseq.html",
+                  "tags": [
+                    "software",
+                    "investigación",
+                    "notas",
+                    "conocimiento"
+                  ]
+                },
+                {
+                  "name": "Freeplane",
+                  "cat": "freeplane",
+                  "path": "subpags/software/apps/freeplane.html",
+                  "tags": [
+                    "software",
+                    "investigación",
+                    "notas",
+                    "conocimiento"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Comunicación y colaboración",
+              "cat": "comunicacion-colaboracion",
+              "path": "subpags/software/categories/comunicacion-colaboracion/index.html",
+              "tags": [
+                "mensajería",
+                "Matrix",
+                "videollamadas"
+              ],
+              "children": [
+                {
+                  "name": "Element Desktop",
+                  "cat": "element-desktop",
+                  "path": "subpags/software/apps/element-desktop.html",
+                  "tags": [
+                    "software",
+                    "mensajería",
+                    "Matrix",
+                    "videollamadas"
+                  ]
+                },
+                {
+                  "name": "Jitsi Meet",
+                  "cat": "jitsi-meet",
+                  "path": "subpags/software/apps/jitsi-meet.html",
+                  "tags": [
+                    "software",
+                    "mensajería",
+                    "Matrix",
+                    "videollamadas"
+                  ]
+                },
+                {
+                  "name": "Thunderbird",
+                  "cat": "thunderbird",
+                  "path": "subpags/software/apps/thunderbird.html",
+                  "tags": [
+                    "software",
+                    "comunicación-y-colaboración"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Documentación, diagramación y PDF",
+              "cat": "documentacion-diagramacion-pdf",
+              "path": "subpags/software/categories/documentacion-diagramacion-pdf/index.html",
+              "tags": [
+                "diagramas",
+                "PDF",
+                "OCR"
+              ],
+              "children": [
+                {
+                  "name": "draw.io Desktop (diagrams.net)",
+                  "cat": "drawio-desktop",
+                  "path": "subpags/software/apps/drawio-desktop.html",
+                  "tags": [
+                    "software",
+                    "diagramas",
+                    "PDF",
+                    "OCR"
+                  ]
+                },
+                {
+                  "name": "Stirling-PDF",
+                  "cat": "stirling-pdf",
+                  "path": "subpags/software/apps/stirling-pdf.html",
+                  "tags": [
+                    "software",
+                    "diagramas",
+                    "PDF",
+                    "OCR"
+                  ]
+                },
+                {
+                  "name": "OCRmyPDF",
+                  "cat": "ocrmypdf",
+                  "path": "subpags/software/apps/ocrmypdf.html",
+                  "tags": [
+                    "software",
+                    "diagramas",
+                    "PDF",
+                    "OCR"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Monitorización y diagnóstico de hardware",
+              "cat": "monitorizacion-diagnostico-hardware",
+              "path": "subpags/software/categories/monitorizacion-diagnostico-hardware/index.html",
+              "tags": [
+                "hardware",
+                "sensores",
+                "smart",
+                "diagnostico"
+              ],
+              "children": [
+                {
+                  "name": "HWiNFO",
+                  "cat": "hwinfo",
+                  "path": "subpags/software/apps/hwinfo.html",
+                  "tags": [
+                    "software",
+                    "hardware",
+                    "diagnostico"
+                  ]
+                },
+                {
+                  "name": "GPU-Z",
+                  "cat": "gpu-z",
+                  "path": "subpags/software/apps/gpu-z.html",
+                  "tags": [
+                    "software",
+                    "hardware",
+                    "diagnostico"
+                  ]
+                },
+                {
+                  "name": "CrystalDiskMark",
+                  "cat": "crystaldiskmark",
+                  "path": "subpags/software/apps/crystaldiskmark.html",
+                  "tags": [
+                    "software",
+                    "hardware",
+                    "diagnostico"
+                  ]
+                },
+                {
+                  "name": "Open Hardware Monitor",
+                  "cat": "open-hardware-monitor",
+                  "path": "subpags/software/apps/open-hardware-monitor.html",
+                  "tags": [
+                    "software",
+                    "hardware",
+                    "diagnostico"
+                  ]
+                },
+                {
+                  "name": "Victoria",
+                  "cat": "victoria",
+                  "path": "subpags/software/apps/victoria.html",
+                  "tags": [
+                    "software",
+                    "hardware",
+                    "diagnostico"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Accesibilidad y tecnologías de asistencia",
+              "cat": "accesibilidad-tecnologias-asistencia",
+              "path": "subpags/software/categories/accesibilidad-tecnologias-asistencia/index.html",
+              "tags": [
+                "accesibilidad",
+                "lectores-de-pantalla",
+                "asistencia"
+              ],
+              "children": [
+                {
+                  "name": "NVDA",
+                  "cat": "nvda",
+                  "path": "subpags/software/apps/nvda.html",
+                  "tags": [
+                    "accesibilidad",
+                    "lector-de-pantalla",
+                    "windows"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Extensiones",
+          "cat": "extensions",
+          "path": "subpags/software/extensions/index.html",
+          "tags": [
+            "extensiones",
+            "complementos",
+            "software"
+          ],
+          "children": [
+            {
+              "name": "Ink/Stitch",
+              "cat": "inkstitch",
+              "path": "subpags/software/extensions/inkstitch.html",
+              "tags": [
+                "extension",
+                "inkscape",
+                "bordado"
+              ]
+            },
+            {
+              "name": "Krita AI Diffusion",
+              "cat": "krita-ai-diffusion",
+              "path": "subpags/software/extensions/krita-ai-diffusion.html",
+              "tags": [
+                "extension",
+                "krita",
+                "difusion"
               ]
             }
           ]
