@@ -1,5 +1,5 @@
 const { test, expect } = require("@playwright/test");
-const { applicationAudit } = require("../helpers/application-catalog-data");
+const { applicationAudit, applicationCategories } = require("../helpers/application-catalog-data");
 
 const applicationRecords = applicationAudit.applications;
 const metadataCount = (field, value) => applicationRecords.filter(record => record[field] === value).length;
@@ -9,7 +9,7 @@ const resultLabel = count => count + (count === 1 ? " resultado" : " resultados"
 
 test.describe("Biblioteca de aplicaciones", () => {
     test("el catálogo refleja el total, no incluye apps solo de pago y carga logotipos SVG locales", async ({ page }) => {
-        await page.goto("subpags/software/apps/index.html");
+        await page.goto("/Libreta/subpags/software/apps/index.html");
         const cards = page.locator("[data-app-card]");
         const total = await cards.count();
         expect(total).toBeGreaterThan(0);
@@ -19,15 +19,19 @@ test.describe("Biblioteca de aplicaciones", () => {
         }
         const category = page.locator("#library-category-8 details");
         await category.locator("summary").click();
-        const blenderCard = page.locator("[data-app-card]").filter({ has: page.locator('a[href="./blender.html"]') });
-        const logo = blenderCard.locator("img.library-app-logo");
+        const blenderLink = page.locator('a.library-card-link[href="./blender.html"]');
+        const blenderCard = blenderLink.locator("xpath=ancestor::article[@data-app-card]");
+        await expect(blenderCard).toHaveCount(1);
+        const logo = blenderCard.locator("img.library-card-logo");
+        await expect(logo).toHaveCount(1);
         await expect(logo).toBeVisible();
+        await logo.scrollIntoViewIfNeeded();
         await expect(logo).toHaveAttribute("src", "/Libreta/images/apps/blender.svg");
         await expect.poll(() => logo.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
     });
 
     test("las nuevas aplicaciones aparecen en sus fichas técnicas y categorías", async ({ page }) => {
-        await page.goto("subpags/software/apps/index.html");
+        await page.goto("/Libreta/subpags/software/apps/index.html");
         await page.locator("[data-library-category] details").evaluateAll(details => details.forEach(detail => { detail.open = true; }));
         for (const slug of ["mixxx", "inkscape", "freecad", "kdenlive", "dbeaver-community", "joplin", "vscodium", "kde-connect", "syncthing"]) {
             await expect(page.locator("[data-app-card]").filter({ has: page.locator('a[href="./' + slug + '.html"]') })).toBeVisible();
@@ -35,7 +39,7 @@ test.describe("Biblioteca de aplicaciones", () => {
     });
 
     test("los filtros separan naturaleza de licencia y modelo económico mediante metadatos explícitos", async ({ page }) => {
-        await page.goto("subpags/software/apps/index.html");
+        await page.goto("/Libreta/subpags/software/apps/index.html");
         await page.locator("[data-library-category] details").evaluateAll(details => details.forEach(detail => { detail.open = true; }));
 
         const licenseType = page.locator("#application-filter-license-type");
@@ -72,6 +76,63 @@ test.describe("Biblioteca de aplicaciones", () => {
         await pricing.selectOption("freemium");
         await expect(page.locator("#application-results")).toHaveText(resultLabel(metadataCount("pricingModel", "freemium")));
         await expect(portmasterCard).toBeVisible();
+    });
+
+    test("los totales del catálogo y de cada categoría se calculan desde las fichas reales", async ({ page }) => {
+        await page.goto("/Libreta/subpags/software/apps/index.html");
+        const cards = page.locator("[data-app-card]");
+        const total = await cards.count();
+        const categories = page.locator("[data-library-category]");
+        const categoryTotal = await categories.count();
+
+        await expect(page.locator('[data-library-stat="applications"]')).toHaveText(String(total));
+        await expect(page.locator('[data-library-stat="categories"]')).toHaveText(String(categoryTotal));
+
+        for (let index = 0; index < categoryTotal; index++) {
+            const section = categories.nth(index);
+            const count = await section.locator("[data-app-card]").count();
+            await expect(section.locator(".library-category-count")).toHaveText(
+                count + (count === 1 ? " aplicación" : " aplicaciones")
+            );
+        }
+
+        for (const category of applicationCategories) {
+            const response = await page.request.get(new URL("/Libreta/" + category.path, page.url()).toString());
+            expect(response.status(), category.name + " debe responder correctamente").toBe(200);
+            const html = await response.text();
+            const count = (html.match(/class="category-app-card"/g) || []).length;
+            const numbered = (html.match(/class="category-app-number"/g) || []).length;
+            expect(count, category.name + " debe reflejar las fichas declaradas en el árbol")
+                .toBe(category.children.length);
+            expect(numbered, category.name + " debe numerar todas sus fichas").toBe(count);
+            expect(html).toContain('class="category-meta"');
+            expect(html).toContain('class="category-apps-heading"');
+        }
+
+        const sampleCategory = applicationCategories[0];
+        await page.goto("/Libreta/" + sampleCategory.path);
+        const sampleCount = sampleCategory.children.length;
+        await expect(page.locator(".category-meta strong")).toHaveText(String(sampleCount));
+        await expect(page.locator(".category-apps-heading p")).toContainText(
+            sampleCount + (sampleCount === 1 ? " ficha disponible" : " fichas disponibles")
+        );
+        const sampleLabels = await page.locator(".category-app-number").allTextContents();
+        expect(sampleLabels).toEqual(Array.from(
+            { length: sampleCount },
+            (_, index) => "APLICACIÓN " + String(index + 1).padStart(2, "0")
+        ));
+
+        await page.goto("/Libreta/subpags/software/extensions/index.html");
+        const extensionCount = await page.locator(".category-app-card").count();
+        await expect(page.locator(".category-meta strong")).toHaveText(String(extensionCount));
+        await expect(page.locator(".category-meta")).toContainText(
+            extensionCount + " extensiones catalogadas"
+        );
+        await expect(page.locator(".category-apps-heading p")).toHaveText(
+            extensionCount + " fichas disponibles · selecciona una para consultar sus detalles"
+        );
+        const extensionLabels = await page.locator(".category-app-number").allTextContents();
+        expect(extensionLabels).toEqual(["EXTENSIÓN 01", "EXTENSIÓN 02"]);
     });
 
 });

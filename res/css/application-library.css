@@ -88,17 +88,7 @@
     box-shadow: 0 14px 36px rgba(0, 0, 0, .18);
 }
 .application-detail-hero h1 { margin: .15rem 0 .35rem; letter-spacing: -.035em; }
-.application-detail-logo {
-    display: block;
-    width: clamp(64px, 9vw, 88px);
-    height: clamp(64px, 9vw, 88px);
-    object-fit: contain;
-    padding: 10px;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    background: rgba(255,255,255,.045);
-    margin-bottom: .35rem;
-}
+.application-detail-heading{display:flex;align-items:center;gap:1rem;min-height:72px;margin:.25rem 0 .65rem}.application-detail-heading h1{margin:0;line-height:1.15}.application-detail-logo{display:block;flex:0 0 auto;width:clamp(48px,6vw,72px);height:clamp(48px,6vw,72px);object-fit:contain;padding:7px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.045);margin:0}@media(max-width:520px){.application-detail-heading{gap:.75rem}.application-detail-logo{width:48px;height:48px;padding:5px}}
 .application-detail-section {
     margin: 1rem 0;
     padding: clamp(1rem, 2.4vw, 1.45rem);

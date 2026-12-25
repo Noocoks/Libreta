@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REGISTER = "docs/application-candidate-register.json"
 INVENTORY = "images/apps/INVENTORY.md"
 SCORE_KEYS = {"utility", "maintenance", "privacy", "freeTier", "distinctiveness"}
-STATUSES = {"pending-research", "researched", "approved", "rejected", "already-in-catalog"}
+STATUSES = {"pending-research", "researched", "approved", "implemented", "rejected", "already-in-catalog"}
 
 
 def normalize_name(value: str) -> str:
@@ -99,14 +99,19 @@ def validate_candidate_register(root: Path = ROOT) -> list[str]:
         status = item.get("status")
         if status not in STATUSES:
             errors.append(f"{location}.status no válido.")
-        if normalized in inventory_names and status != "already-in-catalog":
-            errors.append(f"La candidata {name!r} ya figura en INVENTORY.md; no debe añadirse como nueva.")
-        if status == "already-in-catalog":
+        if normalized in inventory_names and status not in {"already-in-catalog", "implemented"}:
+            errors.append(f"La candidata {name!r} ya figura en INVENTORY.md; debe marcarse como implementada o ya catalogada.")
+        if status in {"already-in-catalog", "implemented"}:
             matched_slug = item.get("matchedInventorySlug")
             if matched_slug not in inventory_slugs:
                 errors.append(f"{location} debe enlazar a un slug existente mediante matchedInventorySlug.")
             elif normalized != inventory_by_slug[matched_slug]:
                 errors.append(f"{location}.matchedInventorySlug no corresponde al nombre de la aplicación.")
+        approval_override = item.get("approvalOverride")
+        if approval_override is not None and (
+            status != "implemented" or not isinstance(approval_override, str) or not approval_override.strip()
+        ):
+            errors.append(f"{location}.approvalOverride solo puede ser una justificación no vacía de una implementación aprobada.")
 
         overlap_group = item.get("overlapGroup")
         related_slugs = item.get("relatedCatalogSlugs", [])
@@ -134,20 +139,21 @@ def validate_candidate_register(root: Path = ROOT) -> list[str]:
             scores = {}
         else:
             values = list(scores.values())
-            if any(value is not None and (not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 5) for value in values):
-                errors.append(f"{location}.scores solo admite enteros de 0 a 5 o null.")
+            if any(value is not None and (not isinstance(value, (int, float)) or isinstance(value, bool) or not 0 <= value <= 5) for value in values):
+                errors.append(f"{location}.scores solo admite números de 0 a 5 o null.")
             complete = all(value is not None for value in values)
             if status == "pending-research" and any(value is not None for value in values):
                 errors.append(f"{location}: una candidata pendiente no puede tener puntuaciones parciales.")
-            if status in {"researched", "approved", "rejected"} and not complete:
+            if status in {"researched", "approved", "implemented", "rejected"} and not complete:
                 errors.append(f"{location}: el estado {status} exige las cinco puntuaciones.")
-            if status == "approved" and complete and weights and isinstance(threshold, (int, float)):
+            if status in {"approved", "implemented"} and complete and weights and isinstance(threshold, (int, float)):
                 total = weighted_score(scores, weights)
-                if total < threshold or any(scores[key] < 3 for key in ("maintenance", "privacy", "freeTier")):
-                    errors.append(f"{location}: no alcanza los umbrales de aprobación ({total:.2f}/5).")
+                below_threshold = total < threshold or any(scores[key] < 3 for key in ("maintenance", "privacy", "freeTier"))
+                if below_threshold and not (status == "implemented" and isinstance(approval_override, str) and approval_override.strip()):
+                    errors.append(f"{location}: no alcanza los umbrales de aprobación ({total:.2f}/5) y necesita una justificación explícita.")
 
         reviewed = item.get("reviewedAt")
-        if status in {"researched", "approved", "rejected"}:
+        if status in {"researched", "approved", "implemented", "rejected"}:
             try:
                 parsed_date = date.fromisoformat(reviewed)
                 if parsed_date.isoformat() != reviewed:
@@ -158,8 +164,10 @@ def validate_candidate_register(root: Path = ROOT) -> list[str]:
             errors.append(f"{location}: una candidata investigada necesita reviewNotes con evidencias y límites.")
         if status == "rejected" and not str(item.get("decisionReason") or "").strip():
             errors.append(f"{location}: una candidata descartada necesita decisionReason.")
-        if status == "approved" and not str(item.get("reviewNotes") or "").strip():
-            errors.append(f"{location}: una candidata aprobada necesita reviewNotes.")
+        if status in {"approved", "implemented"} and not str(item.get("reviewNotes") or "").strip():
+            errors.append(f"{location}: una candidata aprobada o implementada necesita reviewNotes.")
+        if status == "implemented" and not str(item.get("decisionReason") or "").strip():
+            errors.append(f"{location}: una candidata implementada necesita decisionReason.")
     for group, members in overlap_groups.items():
         if len(members) > 1:
             for member in members:
