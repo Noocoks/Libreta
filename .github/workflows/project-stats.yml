@@ -1,4 +1,4 @@
-name: Actualizar estadísticas del proyecto
+name: Actualizar métricas de contenido
 
 on:
   push:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   update-stats:
-    name: Recalcular líneas de código
+    name: Recalcular contenido contabilizado
     runs-on: ubuntu-latest
     outputs:
       pr_operation: ${{ steps.create-pr.outputs.pull-request-operation }}
@@ -37,7 +37,7 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Calcular estadísticas
+      - name: Calcular estadísticas de contenido
         run: python scripts/update_project_stats.py
 
       - name: Crear PR con estadísticas actualizadas
