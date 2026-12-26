@@ -258,3 +258,5 @@ El icono `vivaldi.svg` procede de [Simple Icons](https://github.com/simple-icons
 
 
 - `sculta.svg`: vectorización tipográfica del wordmark «SCULTA» y del bloque verde que aparecen en la esquina superior izquierda de la imagen `assets/readme_hero.png` del [README oficial](https://github.com/wrong-nebula/sculta/blob/main/README.md). El repositorio no publica un SVG o icono independiente; el recurso local reproduce únicamente esa marca denominativa, sin reutilizar la captura completa.
+
+- `rustyfiles.svg`: icono oficial publicado en el [repositorio de RustyFiles](https://github.com/gelenmedya/rustyfiles/blob/main/crates/rf-app/assets/rustyfiles.svg), desde `crates/rf-app/assets/`. El propio SVG indica que el rayo utiliza el icono `zap` de [Lucide](https://github.com/lucide-icons/lucide), distribuido bajo licencia ISC ([licencia](https://github.com/lucide-icons/lucide/blob/main/LICENSE)). El archivo local conserva el recurso del proyecto; esta atribución no implica que RustyFiles tenga licencia ISC: su licencia de software es MIT.
