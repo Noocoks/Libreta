@@ -131,3 +131,25 @@ test("la portada mantiene titular y tarjetas dentro del viewport en todos los ta
     }
 });
 
+
+test("la portada respeta la preferencia de movimiento reducido", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("index.html");
+    await page.locator(".home-cta").hover();
+
+    const motion = await page.evaluate(() => ({
+        animations: [
+            ".home-visual-orbit--outer",
+            ".home-visual-orbit--inner",
+            ".home-visual-core",
+            ".home-visual-card",
+            ".home-title span"
+        ].map(selector => getComputedStyle(document.querySelector(selector)).animationName),
+        ctaTransform: getComputedStyle(document.querySelector(".home-cta")).transform,
+        ctaSweepTransform: getComputedStyle(document.querySelector(".home-cta"), "::before").transform
+    }));
+
+    expect(motion.animations.every(animation => animation === "none")).toBe(true);
+    expect(motion.ctaTransform).toBe("none");
+    expect(motion.ctaSweepTransform).toBe("none");
+});
