@@ -78,8 +78,12 @@
  .home-source { padding:8px 10px; font-size:11px; }
  .home-hero { gap:8px; min-height:auto; padding:52px 0 28px; }
  .home-title { font-size:clamp(3.2rem,14vw,5rem); }
- .home-visual { width:min(100%,390px); transform:rotateY(-5deg) rotateX(3deg); }
+ .home-visual { width:min(100%,390px); transform:perspective(1100px) rotateX(2deg); }
  .home-visual-card { width:clamp(138px,43vw,178px); padding:10px; }
+ .home-visual-card--top,.home-visual-card--right,.home-visual-card--bottom,.home-visual-card--bottom-right {
+   transform:translateZ(0) rotateY(0);
+ }
+ .home-visual-card--right,.home-visual-card--bottom-right { right:0; }
  .home-visual-name { font-size:7px; }
  .home-bottom { align-items:flex-start; flex-direction:column; gap:12px; }
  .home-bottom-categories { flex-wrap:wrap; }
