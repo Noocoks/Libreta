@@ -42,7 +42,7 @@ Las comprobaciones automatizadas de estructura, roles, nombres, estados y atribu
 
 - [ ] Confirmar que la paleta decorativa se limita a negro, carbón, grises, blanco y rojo carmesí.
 - [ ] Verificar la portada editorial 3D: perspectiva, capas, volumen, sombras y reflejos sin ocultar contenido.
-- [ ] Comprobar que el título de la portada no se corta y que las cuatro tarjetas permanecen dentro del viewport a 320, 360, 375, 380, 390 y 600 px, especialmente en Firefox.
+- [ ] Comprobar que el título de la portada no se corta y que las cuatro tarjetas permanecen dentro del viewport a 320, 360, 375, 380, 390, 600, 768, 1024 y 1366 px, especialmente en Firefox.
 - [ ] Comprobar que el glitch es selectivo, legible y no produce parpadeos ni interferencias persistentes.
 - [ ] Revisar que las páginas interiores conservan la identidad glitch/industrial con intensidad reducida.
 - [ ] Confirmar que tarjetas, paneles, menús, bloques técnicos y controles comparten superficies y jerarquía.
