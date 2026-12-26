@@ -28,23 +28,23 @@
     /***************
      * CATEGORÍAS ACTIVAS
      ***************/
-    --car-maintenance: #ffde21;
+    --car-maintenance: #a3adb7;
     --cat-main: #3d3d3d;
 
-    --cat-fuerza-bruta: #ff0000;
-    --cat-escaneo: #b26cff;
+    --cat-fuerza-bruta: #a21d3b;
+    --cat-escaneo: #d14a68;
     --cat-osint: #a0a0a0;
-    --cat-phishing: #3aa0ff;
+    --cat-phishing: #790018;
 
     /***************
      * RESERVA FUTURA
      ***************/
-    --cat-forense: #38bdf8;
-    --cat-redes: #34d399;
-    --cat-explotacion: #fb7185;
-    --cat-malware: #a855f7;
-    --cat-reversing: #f97316;
-    --cat-web: #22c55e;
+    --cat-forense: #9aa5af;
+    --cat-redes: #7c8792;
+    --cat-explotacion: #a21d3b;
+    --cat-malware: #590014;
+    --cat-reversing: #a3adb7;
+    --cat-web: #d14a68;
     --cat-default: #9aa0a6;
 
     /***************
