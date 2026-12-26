@@ -219,7 +219,7 @@ Libreta mantiene una arquitectura estática y modular. La separación de respons
 
 ### Capa visual
 
-El CSS se mantiene dividido por responsabilidades y se carga desde un punto de entrada común. La identidad visual combina una portada editorial con profundidad 3D y glitch carmesí selectivo, y páginas interiores más contenidas para lectura prolongada. La capa global `theme.css` aporta el acabado; las hojas base y modulares conservan estructura y comportamiento. La paleta decorativa se limita a negro, carbón, grises, blanco y rojo carmesí, con prioridad para legibilidad y contraste.
+El CSS se mantiene dividido por responsabilidades y se carga desde un punto de entrada común. La identidad visual combina una portada editorial con profundidad 3D y glitch carmesí selectivo, y páginas interiores más contenidas para lectura prolongada. Las hojas base y de componentes conservan estructura y comportamiento; `home.css` define la composición de portada, `motion.css` centraliza las animaciones y `theme.css` aplica el acabado visual común. Las transformaciones 3D y sus animaciones se coordinan para no sobrescriberse. La paleta decorativa se limita a negro, carbón, grises, blanco y rojo carmesí, con prioridad para legibilidad y contraste.
 
 ### Datos y navegación
 
