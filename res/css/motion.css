@@ -194,10 +194,6 @@
     animation: libreta-ring-pulse 4.8s ease-out infinite;
 }
 
-.home-visual-core-mark {
-    text-shadow: 0 0 26px rgba(211, 59, 93, .2);
-}
-
 .home-visual-core-mark span {
     animation: libreta-signal 3.4s ease-in-out infinite;
 }
