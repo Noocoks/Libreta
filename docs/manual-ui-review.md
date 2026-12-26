@@ -12,6 +12,7 @@ Esta lista complementa las comprobaciones automatizadas de Libreta. No se debe m
 ## Identidad visual
 - [ ] Confirmar que la paleta decorativa se limita a negro, carbón, grises, blanco y rojo carmesí.
 - [ ] Verificar la portada editorial 3D: perspectiva, capas, volumen, sombras y reflejos sin ocultar contenido.
+- [ ] Comprobar que las cuatro tarjetas de la portada permanecen dentro del viewport a 320, 360, 375, 380, 390 y 600 px.
 - [ ] Comprobar que el glitch es selectivo, legible y no produce parpadeos ni interferencias persistentes.
 - [ ] Revisar que las páginas interiores conservan la identidad glitch/industrial con intensidad reducida.
 - [ ] Confirmar que tarjetas, paneles, menús, bloques técnicos y controles comparten superficies y jerarquía.
