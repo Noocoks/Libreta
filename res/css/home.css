@@ -63,7 +63,6 @@
 .home-bottom { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-top:19px; border-top:1px solid rgba(177,187,197,.16); color:#818b95; font-size:10px; }
 .home-bottom-categories { display:inline-flex; align-items:center; gap:12px; color:#b5bdc5; letter-spacing:.06em; }
 .home-bottom-categories i { width:3px; height:3px; border-radius:50%; background:#a21d3b; box-shadow:0 0 9px rgba(162,29,59,.7); }
-@keyframes home-orbit { from { transform:translate(-50%,-50%) rotateX(66deg) rotateZ(-14deg); } to { transform:translate(-50%,-50%) rotateX(66deg) rotateZ(346deg); } }
 @media(max-width:980px) {
  .home-shell { width:min(100% - 52px,760px); }
  .home-hero { grid-template-columns:minmax(0,1fr); gap:10px; padding:58px 0 42px; }
