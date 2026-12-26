@@ -89,8 +89,8 @@ test("los controles principales tienen nombres accesibles y se alcanzan con tecl
 });
 
 
-test("la portada mantiene las tarjetas del hero dentro de la órbita en móviles pequeños", async ({ page }) => {
-    for (const width of [320, 360, 375, 380, 390, 600]) {
+test("la portada mantiene titular y tarjetas dentro del viewport en todos los tamaños", async ({ page }) => {
+    for (const width of [320, 360, 375, 380, 390, 600, 768, 1024, 1366]) {
         await page.setViewportSize({ width, height: 844 });
         await page.goto("index.html");
         await expect(page.locator(".home-visual")).toBeVisible();
