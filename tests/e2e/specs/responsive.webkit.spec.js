@@ -29,6 +29,7 @@ for (const viewport of viewports) {
             await expect(page.locator(".tree-panel")).toHaveClass(/hidden/);
             await toggle.click();
             await expect(toggle).toHaveAttribute("aria-expanded", "true");
+            await expect.poll(async () => (await page.locator(".tree-panel").boundingBox())?.x).toBe(0);
             const drawer = await page.locator(".tree-panel").boundingBox();
             expect(drawer.x).toBe(0);
             expect(drawer.width).toBeLessThanOrEqual(Math.min(viewport.width * 0.82, 320) + 1);
