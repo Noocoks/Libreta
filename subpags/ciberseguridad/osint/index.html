@@ -340,6 +340,96 @@
             </p>
         </div>
 
+        <div class="box">
+            <h3>OWASP Amass</h3>
+            <p>
+                Framework de reconocimiento de infraestructura que combina fuentes abiertas y técnicas activas
+                para descubrir activos externos, mapear dominios y subdominios y relacionar información de la
+                superficie de ataque. Incluye motores de recopilación y almacenamiento de resultados mediante
+                su modelo de activos.
+            </p>
+            <p>
+                <a href="https://github.com/owasp-amass/amass" target="_blank" rel="noopener noreferrer">Repositorio oficial</a>
+                · <a href="https://owasp.org/www-project-amass/" target="_blank" rel="noopener noreferrer">Proyecto OWASP</a>
+                · <a href="https://github.com/owasp-amass/amass/releases" target="_blank" rel="noopener noreferrer">Versiones</a>
+                · Licencia Apache-2.0.
+            </p>
+            <p>
+                <strong>Estado y alcance:</strong> la versión 5.1.3 figura como última release consultada
+                (25-10-2026). Combina reconocimiento pasivo con técnicas activas y requiere conectividad y
+                resolución DNS. Limita el uso a dominios y redes propios o expresamente autorizados; no es
+                una herramienta para explorar objetivos ajenos sin permiso. Algunos componentes pueden tener
+                licencias independientes.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>urlscan.io</h3>
+            <p>
+                Servicio web para analizar URL y observar el comportamiento de una página en un navegador
+                automatizado. Registra dominios, direcciones IP y recursos contactados, y ofrece capturas,
+                DOM, respuestas y datos de infraestructura. También permite consultar análisis existentes
+                y detectar indicadores asociados a phishing.
+            </p>
+            <p>
+                <a href="https://urlscan.io/" target="_blank" rel="noopener noreferrer">Abrir urlscan.io</a>
+                · <a href="https://docs.urlscan.io/" target="_blank" rel="noopener noreferrer">Documentación oficial</a>
+                · <a href="https://docs.urlscan.io/pages/visibility" target="_blank" rel="noopener noreferrer">Visibilidad de los análisis</a>.
+            </p>
+            <p>
+                <strong>Privacidad:</strong> los análisis enviados pueden ser públicos y aparecer en búsquedas.
+                La API contempla niveles público, no listado y privado, pero no debes asumir que una consulta
+                es confidencial. No envíes URL internas, enlaces con tokens, datos personales ni páginas
+                sensibles a un análisis público. La API requiere cuenta y clave para las operaciones completas;
+                las cuotas anónimas son limitadas.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>MISP</h3>
+            <p>
+                Plataforma de código abierto para recopilar, estructurar, correlacionar y compartir inteligencia
+                sobre amenazas. Organiza observaciones en eventos con atributos y relaciones, permite consultar
+                indicadores y compartirlos con equipos o comunidades de confianza mediante API y formatos
+                interoperables. Es especialmente útil cuando una investigación necesita conservar contexto
+                y relacionar evidencias a lo largo del tiempo.
+            </p>
+            <p>
+                <a href="https://github.com/MISP/MISP" target="_blank" rel="noopener noreferrer">Repositorio oficial</a>
+                · <a href="https://www.misp-project.org/" target="_blank" rel="noopener noreferrer">Proyecto MISP</a>
+                · <a href="https://www.misp-project.org/license/" target="_blank" rel="noopener noreferrer">Licencias</a>
+                · Licencia AGPL-3.0 para el núcleo.
+            </p>
+            <p>
+                <strong>Estado:</strong> MISP 3.0.2 se publicó el 23-12-2026 e incluye correcciones de seguridad.
+                La rama 2.5 continúa recibiendo actualizaciones y tiene un periodo de soporte publicado.
+                La migración de 2.5 a 3.0 es un cambio mayor y unidireccional: requiere revisar las instrucciones
+                oficiales y disponer de una copia de seguridad antes de actualizar. La plataforma no es una
+                fuente automática de verdad; la calidad depende de la procedencia y validación de los eventos
+                y feeds incorporados.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>InVID Verification Plugin</h3>
+            <p>
+                Extensión de verificación audiovisual orientada a periodistas e investigadores. Reúne funciones
+                para extraer fotogramas de vídeos, realizar búsquedas inversas, consultar contexto y metadatos
+                de imágenes y vídeos y contrastar material difundido en redes sociales. Es un apoyo al análisis
+                visual, no un sistema automático que determine si un contenido es auténtico.
+            </p>
+            <p>
+                <a href="https://weverify.eu/verification-plugin/" target="_blank" rel="noopener noreferrer">Plugin oficial</a>
+                · <a href="https://github.com/bellingcat/toolkit/blob/main/gitbook/tools/invid/README.md" target="_blank" rel="noopener noreferrer">Ficha de revisión de Bellingcat</a>.
+            </p>
+            <p>
+                <strong>Estado y límites:</strong> la ficha de Bellingcat consultada indica la extensión de Chrome
+                0.93, actualizada el 28-07-2026, y una comprobación de la fuente el 29-10-2026. Algunas funciones
+                dependen de motores externos y de las API de las plataformas; las funciones relacionadas con X/Twitter
+                pueden dejar de funcionar por cambios de acceso. Contrasta los resultados con fuentes independientes.
+            </p>
+        </div>
+
         <h2>Guías y recursos de referencia</h2>
         <div class="box">
             <h3>Bellingcat — Online Investigation Toolkit</h3>
