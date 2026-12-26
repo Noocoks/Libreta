@@ -23,7 +23,7 @@ Una base de conocimiento técnica, modular y en evolución continua. Libreta re�
 <p>
   <img src="https://img.shields.io/badge/STATUS-ACTIVE-0D1117?style=flat-square&labelColor=790018" alt="Estado activo"/>
   <img src="https://img.shields.io/badge/STACK-HTML%20·%20CSS%20·%20JS-0D1117?style=flat-square&labelColor=790018" alt="Stack tecnológico"/>
-  <img src="https://img.shields.io/badge/APPLICATIONS-230-0D1117?style=flat-square&labelColor=790018" alt="230 aplicaciones"/>
+  <img src="https://img.shields.io/badge/APPLICATIONS-231-0D1117?style=flat-square&labelColor=790018" alt="231 aplicaciones"/>
   <img src="https://img.shields.io/badge/CATEGORIES-28-0D1117?style=flat-square&labelColor=790018" alt="28 categorías"/>
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_files&label=COUNTED%20FILES&style=flat-square&labelColor=790018&color=0D1117" alt="Archivos contabilizados"/>
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FNoocoks%2FLibreta%2Fmaster%2Fres%2Fjson%2Fproject-stats.json&query=%24.total_lines&label=NONEMPTY%20CONTENT%20LINES&style=flat-square&labelColor=790018&color=0D1117" alt="Líneas no vacías"/>
@@ -124,9 +124,9 @@ El árbol principal, el de la Biblioteca y el de Modding se mantienen como datos
 
 ## 03 / BIBLIOTECA DE APLICACIONES
 
-**230 aplicaciones · 28 categorías · 118 candidatas registradas**
+**231 aplicaciones · 28 categorías · 119 candidatas registradas**
 
-La Biblioteca es uno de los espacios que más ha crecido recientemente. No pretende limitarse a herramientas de ciberseguridad: reúne software general de Windows para productividad, desarrollo, creatividad, mantenimiento, personalización, comunicación, juegos y otros usos cotidianos.
+La Biblioteca es uno de los espacios que más ha crecido recientemente. No pretende limitarse a herramientas de ciberseguridad: reúne software general de escritorio, con especial atención a Windows, para productividad, desarrollo, creatividad, mantenimiento, personalización, comunicación, juegos y otros usos cotidianos.
 
 **[Abrir la Biblioteca de aplicaciones](https://noocoks.github.io/Libreta/subpags/software/apps/index.html)**
 
@@ -155,7 +155,7 @@ No se equipara «gratis» con «código abierto». También se distinguen el pro
 
 ### Registro de candidatas
 
-Las nuevas incorporaciones pasan por un registro de investigación antes de convertirse en fichas. Actualmente contiene **118 entradas**: 114 aplicaciones implementadas y 4 candidatas ya catalogadas.
+Las nuevas incorporaciones pasan por un registro de investigación antes de convertirse en fichas. Actualmente contiene **119 entradas**: 115 aplicaciones implementadas y 4 candidatas ya catalogadas.
 
 La evaluación pondera:
 
@@ -181,7 +181,7 @@ El esquema de auditoría de licencias está en su **versión 3**. Separa concept
 - **licenseRepository:** repositorio principal utilizado como referencia.
 - **pricingModel:** modelo económico (gratuito, freemium, de pago, suscripción, prueba o desconocido).
 
-**Estado registrado a 24 de diciembre de 2026:** las 230 aplicaciones del inventario tienen sus metadatos de licencia verificados; no quedan registros de licencia pendientes. La clasificación distingue software de código abierto y propietario, así como modalidades gratuitas y freemium. La verificación de licencia es independiente de la revisión editorial de cada ficha: el registro identifica qué se ha comprobado y enlaza las fuentes que respaldan la clasificación.
+**Estado registrado a 25 de diciembre de 2026:** las 231 aplicaciones del inventario tienen sus metadatos de licencia verificados; no quedan registros de licencia pendientes. La clasificación distingue software de código abierto y propietario, así como modalidades gratuitas y freemium. La verificación de licencia es independiente de la revisión editorial de cada ficha: el registro identifica qué se ha comprobado y enlaza las fuentes que respaldan la clasificación.
 
 ### Plantilla y validación
 

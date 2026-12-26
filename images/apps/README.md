@@ -204,9 +204,40 @@ Los recursos se han obtenido de la distribución oficial de cada aplicación cua
 | `heretic.png` | [Heretic — logotipo oficial publicado en el sitio del proyecto](https://github.com/p-e-w/heretic-website/blob/master/public/logo.png) |
 | `veracrypt.svg` | [VeraCrypt — icono oficial del repositorio](https://github.com/veracrypt/VeraCrypt/blob/master/src/Resources/Icons/VeraCrypt.svg) |
 
-## Logotipos pendientes de recurso local original
+## Recursos oficiales añadidos
 
-**14 aplicaciones** siguen sin un recurso local original cuya procedencia se haya podido verificar. No se han creado sustitutos.
+| Archivo | Procedencia |
+| --- | --- |
+| `keypirinha.png` | [Keypirinha — icono de aplicación oficial del sitio del proyecto](https://github.com/Keypirinha/keypirinha.github.io/blob/master/_static/app-128.png) |
+| `peazip.ico` | [PeaZip — icono oficial del repositorio del proyecto](https://github.com/peazip/PeaZip/blob/sources/peazip-sources/dev/peazip.ico) |
+
+## Recursos localizados en catálogos y repositorios comunitarios
+
+Estos archivos son iconos de aplicación que identifican el software. Se conserva la procedencia concreta; no se atribuye al titular de la aplicación el alojamiento en el repositorio comunitario.
+
+| Archivo | Procedencia |
+| --- | --- |
+| `hwinfo.png` | [Icono HWiNFO en servalabs/assets](https://github.com/servalabs/assets/blob/main/softwares/hwinfo.png). |
+| `victoria.ico` | [Icono de Victoria en gvvad/cpackages](https://github.com/gvvad/cpackages/blob/master/res/victoria_icon.ico), usado como icono de paquete Chocolatey. |
+| `fluent-search.ico` | [Icono Fluent Search en servalabs/assets](https://github.com/servalabs/assets/blob/main/softwares/fluent-search.ico); el proyecto enlaza también su favicon desde el README oficial. |
+| `listary.ico` | [Copia comunitaria del icono de Listary en tomiaa12/blog](https://github.com/tomiaa12/blog/blob/main/src/public/img/software/Listary.ico). El archivo anterior de servalabs/assets era una página HTML guardada con extensión `.ico`, no un icono válido; se reemplazó por este recurso ICO. No se atribuye el alojamiento al editor. |
+| `f-lux.ico` | [Icono f.lux en servalabs/assets](https://github.com/servalabs/assets/blob/main/softwares/flux.ico). |
+| `mp3tag.png` | [Icono Mp3tag en Chocolatey Community](https://github.com/chocolatey-community/chocolatey-packages/blob/master/icons/mp3tag.png); Wikimedia documenta además un logo extraído del ejecutable. |
+| `musicbee.png` | [Icono MusicBee en mkevenaar/chocolatey-packages](https://github.com/mkevenaar/chocolatey-packages/blob/master/icons/musicbee.png). |
+| `pdf24-creator.png` | [Icono PDF24 Creator en teknowledgist/Chocolatey-packages](https://github.com/teknowledgist/Chocolatey-packages/blob/master/Icons/pdf24_icon.png); recurso original del programa. |
+| `wizfile.png` | [Icono WizFile en Aurocosh/chocolatey-packages](https://github.com/Aurocosh/chocolatey-packages/blob/master/automatic/wizfile/img/icon.png). |
+| `x-mouse-button-control.png` | [Icono X-Mouse Button Control en Jackenmen/choco-auto](https://github.com/Jackenmen/choco-auto/blob/main/automatic/x-mouse-button-control/icons/x-mouse-button-control.png). |
+
+## Recursos de aplicación localizados
+
+| Archivo | Procedencia |
+| --- | --- |
+| `gpu-z.png` | [GPU-Z Portable — icono de aplicación de 128 px](https://github.com/GordCaswell/gpu-zportable/blob/master/App/AppInfo/appicon_128.png). El paquete PortableApps conserva el icono del ejecutable GPU-Z. |
+| `xnview-mp.png` | [XnView MP — logo de aplicación](https://www.xnview.com/img/app-xnviewmp-512.png). Se conserva una copia local del recurso publicado por XnView; el catálogo de referencia que lo distribuye también lo identifica como XnView MP. |
+
+## Estado de cobertura
+
+Las **231 aplicaciones** tienen ahora un recurso gráfico local asociado en el mapa de la Biblioteca. No se utilizan iconos genéricos para cubrir huecos. La procedencia se documenta por archivo en esta página; cuando el recurso procede de un paquete o catálogo comunitario, se identifica expresamente y no se atribuye al editor del software el alojamiento del archivo.
 
 ## Criterios de mantenimiento
 
@@ -227,3 +258,5 @@ El icono `vivaldi.svg` procede de [Simple Icons](https://github.com/simple-icons
 
 
 - `sculta.svg`: vectorización tipográfica del wordmark «SCULTA» y del bloque verde que aparecen en la esquina superior izquierda de la imagen `assets/readme_hero.png` del [README oficial](https://github.com/wrong-nebula/sculta/blob/main/README.md). El repositorio no publica un SVG o icono independiente; el recurso local reproduce únicamente esa marca denominativa, sin reutilizar la captura completa.
+
+- `rustyfiles.svg`: icono oficial publicado en el [repositorio de RustyFiles](https://github.com/gelenmedya/rustyfiles/blob/main/crates/rf-app/assets/rustyfiles.svg), desde `crates/rf-app/assets/`. El propio SVG indica que el rayo utiliza el icono `zap` de [Lucide](https://github.com/lucide-icons/lucide), distribuido bajo licencia ISC ([licencia](https://github.com/lucide-icons/lucide/blob/main/LICENSE)). El archivo local conserva el recurso del proyecto; esta atribución no implica que RustyFiles tenga licencia ISC: su licencia de software es MIT.

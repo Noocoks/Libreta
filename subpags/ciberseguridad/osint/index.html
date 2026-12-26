@@ -3,8 +3,8 @@
     <head>
     <meta charset="UTF-8">
     <meta name="author" content="Nooko">
-    <meta name="keywords" content="OSINT, fuentes abiertas, investigación, reconocimiento, metadatos, identidad digital">
-    <meta name="description" content="Principios y herramientas OSINT para recopilar, contrastar y analizar información de fuentes abiertas de forma responsable.">
+    <meta name="keywords" content="OSINT, fuentes abiertas, investigación, reconocimiento, metadatos, verificación, preservación">
+    <meta name="description" content="Métodos y recursos OSINT para recopilar, preservar, contrastar y analizar información de fuentes abiertas de forma responsable.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://noocoks.github.io/Libreta/; script-src-attr 'none'; style-src 'self' https://noocoks.github.io/Libreta/; style-src-attr 'none'; style-src-elem 'self' https://noocoks.github.io/Libreta/; img-src 'self' https://noocoks.github.io/Libreta/ data:; font-src 'self' https://noocoks.github.io/Libreta/; connect-src 'self' https://noocoks.github.io/Libreta/; frame-src 'self'; form-action 'self';">
     <title>OSINT</title>
@@ -32,22 +32,23 @@
             </p>
         </div>
 
-        <h2>Etapas de una investigación</h2>
+        <h2>Proceso de investigación</h2>
         <ol>
-            <li><strong>Definir el objetivo:</strong> concreta qué pregunta se quiere responder y qué queda fuera del alcance.</li>
-            <li><strong>Recopilar:</strong> consulta fuentes públicas pertinentes y registra dónde y cuándo se obtuvo cada dato.</li>
-            <li><strong>Contrastar:</strong> compara la información con fuentes independientes para reducir errores y homónimos.</li>
-            <li><strong>Analizar:</strong> relaciona los datos sin confundir coincidencia con causalidad.</li>
-            <li><strong>Documentar:</strong> conserva evidencias, método, limitaciones y nivel de confianza.</li>
+            <li><strong>Definir el objetivo:</strong> formula una pregunta concreta, delimita el alcance y determina qué información no necesitas.</li>
+            <li><strong>Recopilar:</strong> consulta fuentes públicas pertinentes y registra la URL, fecha, hora y contexto de cada hallazgo.</li>
+            <li><strong>Preservar:</strong> conserva una copia o referencia verificable de las páginas y materiales relevantes cuando sea posible.</li>
+            <li><strong>Contrastar:</strong> busca confirmación en fuentes independientes; comprueba fechas, contexto, autoría y posibles homónimos.</li>
+            <li><strong>Analizar:</strong> relaciona los datos sin confundir coincidencia con causalidad ni indicios con atribución.</li>
+            <li><strong>Documentar:</strong> expón el método, las fuentes, las limitaciones y el nivel de confianza de cada conclusión.</li>
         </ol>
 
-        <h2>Herramientas disponibles</h2>
+        <h2>Herramientas documentadas</h2>
         <div class="box">
             <h3>Holehe</h3>
             <p>
                 Comprueba señales de registro de una dirección de correo en servicios compatibles.
-                Sus resultados son indicios y pueden verse afectados por cambios en las plataformas
-                o medidas antiabuso.
+                Sus resultados son indicios, no una confirmación definitiva de que una cuenta exista o pertenezca
+                a una persona. Pueden verse afectados por cambios en las plataformas y medidas antiabuso.
             </p>
             <p><span class="cat"><a href="./holehe/index.html">Documentación de Holehe</a></span></p>
         </div>
@@ -57,23 +58,452 @@
             <p>
                 Lee y permite gestionar metadatos incrustados en imágenes, documentos y otros archivos.
                 Puede ayudar a identificar fechas, dispositivos o coordenadas cuando esos datos existen.
+                Los metadatos pueden faltar, modificarse o no describir el momento y lugar reales de una captura.
             </p>
             <p><span class="cat"><a href="./exiftool/index.html">Documentación de ExifTool</a></span></p>
         </div>
 
-        <h2>Fiabilidad y límites</h2>
+        <div class="box">
+            <h3>theHarvester</h3>
+            <p>
+                Herramienta de línea de comandos para recopilar información pública asociada a un dominio u organización,
+                como subdominios, direcciones de correo, IP, URL y ASN. Consulta motores de búsqueda, registros de
+                transparencia de certificados, conjuntos DNS, repositorios y fuentes de inteligencia.
+            </p>
+            <p>
+                <a href="https://github.com/laramies/theHarvester" target="_blank" rel="noopener noreferrer">Repositorio y documentación oficial</a>
+                · Licencia GPL-2.0.
+            </p>
+            <p>
+                <strong>Límite:</strong> úsala solo dentro de un alcance autorizado. En modo pasivo no contacta directamente
+                con el objetivo, pero los proveedores consultados reciben el dominio o término de búsqueda y pueden
+                registrar la consulta. Algunas opciones realizan consultas DNS adicionales. Los resultados pueden ser
+                parciales o depender de cuotas y disponibilidad de fuentes.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Mitaka</h3>
+            <p>
+                Extensión de navegador para investigar indicadores seleccionados en una página o texto, como direcciones IP,
+                dominios, URL, hashes y CVE. Puede desofuscar indicadores (por ejemplo, <code>hxxp</code> o
+                <code>[.]</code>) y abrir búsquedas en servicios externos de análisis.
+            </p>
+            <p>
+                <a href="https://github.com/ninoseki/mitaka" target="_blank" rel="noopener noreferrer">Repositorio y documentación oficial</a>
+                · <a href="https://chromewebstore.google.com/detail/mitaka/bfjbejmeoibbdpfdbmbacmefcbannnbg" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+                · <a href="https://addons.mozilla.org/en-US/firefox/addon/mitaka/" target="_blank" rel="noopener noreferrer">Firefox Add-ons</a>
+                · Licencia MIT.
+            </p>
+            <p>
+                <strong>Límite:</strong> Mitaka facilita consultas, no valida por sí sola que un indicador sea malicioso.
+                Al buscarlo en un servicio externo, el indicador se transmite a ese proveedor; no envíes información
+                confidencial ni indicadores internos sin autorización. La documentación de la extensión indica que
+                en Firefox necesita permiso para acceder a los datos de todos los sitios; revisa ese permiso antes de instalarla.
+            </p>
+        </div>
+
+
+        <div class="box">
+            <h3>pyWhat</h3>
+            <p>
+                Identifica patrones y formatos en texto y archivos, como direcciones IP, correos, URL, hashes,
+                tokens, claves y otros indicadores. Puede analizar ficheros y directorios, incluidos volcados y
+                capturas PCAP, y filtrar o exportar los resultados. Es una herramienta de identificación de
+                patrones: una coincidencia no demuestra que un secreto siga activo ni que un indicador sea malicioso.
+            </p>
+            <p>
+                <a href="https://github.com/bee-san/pyWhat" target="_blank" rel="noopener noreferrer">Repositorio y documentación oficial</a>
+                · <a href="https://github.com/bee-san/pyWhat/releases" target="_blank" rel="noopener noreferrer">Versiones</a>
+                · Licencia MIT.
+            </p>
+            <p>
+                <strong>Estado:</strong> el repositorio mantiene la versión 5.1.0 como última versión estable publicada
+                y desarrolla pyWhat 6 en Rust. La versión 6.0.0-alpha.3 se publicó el 23-12-2026 y continúa marcada
+                como alfa; incluye 504 formatos reconocibles. Para un entorno de trabajo estable, no confundas esa
+                versión preliminar con una versión final.
+            </p>
+        </div>
+
+
+        <div class="box">
+            <h3>Maigret</h3>
+            <p>
+                Busca la presencia de un nombre de usuario en sitios web y genera informes con los perfiles
+                que encuentra. Puede producir informes HTML y PDF, trabajar con etiquetas por país o temática
+                y analizar varios identificadores. Su base de sitios se mantiene separada del código y recibe
+                actualizaciones; el proyecto documenta también mecanismos para diagnosticar comprobaciones
+                problemáticas.
+            </p>
+            <p>
+                <a href="https://github.com/soxoj/maigret" target="_blank" rel="noopener noreferrer">Repositorio y documentación oficial</a>
+                · <a href="https://github.com/soxoj/maigret/releases" target="_blank" rel="noopener noreferrer">Versiones</a>
+                · Licencia MIT.
+            </p>
+            <p>
+                <strong>Estado:</strong> versión estable 0.6.7, publicada el 21-11-2026. El registro de cambios
+                indica más de 10.000 sitios habilitados en su base de datos. El propio proyecto reconoce que
+                algunas comprobaciones pueden producir falsos positivos; cada perfil debe verificarse manualmente.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Sherlock</h3>
+            <p>
+                Herramienta de línea de comandos que comprueba si un nombre de usuario aparece en redes sociales,
+                foros y otros servicios web compatibles. Permite consultar varios nombres, limitar la búsqueda
+                a sitios concretos y exportar resultados a distintos formatos.
+            </p>
+            <p>
+                <a href="https://github.com/sherlock-project/sherlock" target="_blank" rel="noopener noreferrer">Repositorio y documentación oficial</a>
+                · <a href="https://github.com/sherlock-project/sherlock/releases" target="_blank" rel="noopener noreferrer">Versiones</a>
+                · Licencia MIT.
+            </p>
+            <p>
+                <strong>Estado:</strong> versión 0.16.2, publicada el 08-09-2026. La documentación indica más de
+                400 redes. Una coincidencia de nombre no demuestra que dos perfiles pertenezcan a la misma persona;
+                verifica cada resultado y ten en cuenta bloqueos, cambios de las plataformas y falsos positivos.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Social Analyzer</h3>
+            <p>
+                Proyecto con interfaz web, API y CLI para buscar perfiles públicos asociados a un nombre de usuario
+                en redes sociales, foros, comunidades de videojuegos y plataformas de desarrollo. Sus módulos
+                asignan una puntuación a los resultados y pueden extraer metadatos de páginas públicas.
+            </p>
+            <p>
+                <a href="https://github.com/qeeqbox/social-analyzer" target="_blank" rel="noopener noreferrer">Repositorio principal</a>
+                · <a href="https://github.com/Qeeqbox-Social-Analyzer/Social-Analyzer" target="_blank" rel="noopener noreferrer">Distribución pública actual</a>
+                · Licencia AGPL-3.0.
+            </p>
+            <p>
+                <strong>Estado y cautela:</strong> el repositorio principal registra actividad en noviembre de 2026,
+                aunque no publica releases etiquetadas. La puntuación es una señal para priorizar revisiones, no
+                una identificación ni una prueba de titularidad. La aplicación debe mantenerse en el equipo local:
+                su documentación advierte que exponer su interfaz en un puerto accesible permite a terceros lanzar
+                búsquedas desde esa máquina.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>socialscan</h3>
+            <p>
+                Biblioteca y herramienta CLI de Python para consultar si un nombre de usuario o correo electrónico
+                está disponible, ocupado o no es válido en las plataformas que soporta. Puede utilizarse de forma
+                individual o integrarse en automatizaciones propias.
+            </p>
+            <p>
+                <a href="https://github.com/iojw/socialscan" target="_blank" rel="noopener noreferrer">Repositorio y documentación oficial</a>
+                · Licencia MPL-2.0.
+            </p>
+            <p>
+                <strong>Límite:</strong> no es un buscador general de personas ni confirma quién controla una cuenta.
+                La cobertura depende de las plataformas implementadas y de sus mecanismos de registro; sus respuestas
+                pueden cambiar o quedar limitadas. Las consultas contactan con servicios externos y pueden ser
+                registradas por ellos.
+            </p>
+        </div>
+
+
+        <div class="box">
+            <h3>Instaloader</h3>
+            <p>
+                Herramienta y biblioteca de Python para archivar publicaciones, vídeos, pies de foto, comentarios,
+                etiquetas geográficas y otros metadatos de Instagram. Permite mantener copias locales y descargar
+                únicamente contenido nuevo en ejecuciones posteriores.
+            </p>
+            <p>
+                <a href="https://github.com/instaloader/instaloader" target="_blank" rel="noopener noreferrer">Repositorio y documentación oficial</a>
+                · <a href="https://instaloader.github.io/" target="_blank" rel="noopener noreferrer">Documentación</a>
+                · <a href="https://github.com/instaloader/instaloader/releases" target="_blank" rel="noopener noreferrer">Versiones</a>
+                · Licencia MIT.
+            </p>
+            <p>
+                <strong>Estado:</strong> versión 4.16.1, publicada el 29-11-2026. Puede trabajar sin iniciar sesión
+                para los datos públicos que Instagram permita consultar; algunas funciones requieren una sesión.
+                Usa únicamente cuentas propias o autorizadas, protege las cookies de sesión y respeta los límites
+                y condiciones de Instagram. No garantiza acceso continuo: la plataforma puede cambiar o bloquear consultas.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Osintgram</h3>
+            <p>
+                Herramienta de investigación de perfiles públicos de Instagram. Su versión 2.0 incorpora una interfaz
+                web local, modo manual y un modo opcional con un modelo local mediante Ollama. Permite consultar
+                datos expuestos por la plataforma, analizar publicaciones, hashtags, ubicaciones y relaciones,
+                y generar informes exportables.
+            </p>
+            <p>
+                <a href="https://github.com/Datalux/Osintgram" target="_blank" rel="noopener noreferrer">Repositorio y documentación oficial</a>
+                · <a href="https://github.com/Datalux/Osintgram/releases" target="_blank" rel="noopener noreferrer">Versiones</a>
+                · Licencia GPL-3.0.
+            </p>
+            <p>
+                <strong>Estado:</strong> versión 2.0, publicada el 14-09-2026. Necesita un proveedor de datos:
+                HikerAPI (con coste/cuota propia) o una sesión de Instagram mediante instagrapi. El modelo local
+                es opcional; no elimina las consultas externas a Instagram o al proveedor. La interfaz se sirve
+                en <code>127.0.0.1</code> sin autenticación, por lo que no debe exponerse a la red. No accede a
+                perfiles privados sin autorización; el propio proyecto advierte que no existen herramientas legítimas
+                que permitan ver perfiles privados.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>IntelOwl</h3>
+            <p>
+                Plataforma autoalojada de inteligencia de amenazas que permite enriquecer archivos e indicadores
+                (IP, dominios, URL y hashes) mediante analizadores y fuentes integradas. Incluye interfaz web y API
+                REST, y puede conectarse con herramientas de análisis de malware, MISP y proveedores externos de
+                inteligencia.
+            </p>
+            <p>
+                <a href="https://github.com/intelowlproject/IntelOwl" target="_blank" rel="noopener noreferrer">Repositorio oficial</a>
+                · <a href="https://intelowlproject.github.io/docs/IntelOwl/" target="_blank" rel="noopener noreferrer">Documentación oficial</a>
+                · <a href="https://github.com/intelowlproject/IntelOwl/releases" target="_blank" rel="noopener noreferrer">Versiones</a>
+                · Licencia AGPL-3.0.
+            </p>
+            <p>
+                <strong>Requisitos:</strong> se despliega mediante Docker Compose y la documentación recomienda
+                distribuciones basadas en Debian, especialmente Ubuntu. La instalación básica recomendada parte de
+                2 CPU, 4 GB de RAM y 20 GB de disco; para cargas intensivas se necesitan más recursos.
+            </p>
+            <p>
+                <strong>Privacidad y alcance:</strong> autoalojar la plataforma no significa que todos los análisis
+                sean locales. Los analizadores externos envían los indicadores o muestras al proveedor que se haya
+                configurado; revisa cada integración y sus condiciones antes de remitir información privada.
+                La versión 6.8.0 advierte además de que esa compilación no ofrece soporte ARM.
+            </p>
+        </div>
+
+
+        <div class="box">
+            <h3>QueryTool</h3>
+            <p>
+                Aplicación HTML independiente para construir consultas de búsqueda y filtrar un catálogo seleccionado
+                de fuentes OSINT. Permite combinar operadores como <code>site:</code>, <code>filetype:</code>,
+                <code>intitle:</code> e <code>inurl:</code>, filtrar por categoría y tipo de objetivo, y abrir varias
+                búsquedas en pestañas. El proyecto declara que funciona sin instalación ni dependencias y que el
+                catálogo integrado permite usar la interfaz sin conexión hasta abrir una fuente.
+            </p>
+            <p>
+                <a href="https://github.com/osintshifu/querytool" target="_blank" rel="noopener noreferrer">Repositorio y descarga oficial</a>.
+            </p>
+            <p>
+                <strong>Estado y cautela:</strong> el README registra una actualización el 14-08-2026 y describe
+                un catálogo de 178 fuentes. Es una selección mantenida por el autor, no una validación de cada
+                servicio enlazado. El repositorio consultado no declara una licencia ni incluye un archivo LICENSE;
+                por ello se enlaza como recurso, sin redistribuir ni asumir permisos de reutilización del código.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>CyberChef</h3>
+            <p>
+                Aplicación web de GCHQ para transformar y analizar datos: decodificación, conversión de formatos,
+                compresión, hashes, análisis de estructuras y otras operaciones encadenables mediante recetas.
+                Resulta útil para interpretar datos obtenidos durante una investigación, pero no es una fuente
+                de información ni verifica por sí misma la autenticidad de un hallazgo.
+            </p>
+            <p>
+                <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">Abrir CyberChef</a>
+                · <a href="https://github.com/gchq/CyberChef" target="_blank" rel="noopener noreferrer">Código fuente y documentación</a>
+                · Licencia Apache-2.0.
+            </p>
+            <p>
+                <strong>Privacidad:</strong> el procesamiento ordinario se realiza en el navegador y la aplicación puede
+                descargarse para trabajar localmente. Algunas operaciones concretas sí consultan servicios externos
+                (por ejemplo, DNS over HTTPS o solicitudes HTTP). Comprueba la operación utilizada y evita introducir
+                datos sensibles en servicios que no controles. No compartas enlaces de recetas que incluyan entradas
+                confidenciales.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Internet Archive — Wayback Machine</h3>
+            <p>
+                Archivo histórico de páginas web que permite consultar capturas disponibles de una URL en distintas
+                fechas. Es útil para comprobar cómo se presentaba una página, localizar contenido que ha cambiado
+                o desaparecido y conservar una referencia temporal para una investigación.
+            </p>
+            <p>
+                <a href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">Consultar Wayback Machine</a>
+                · <a href="https://archivesupport.zendesk.com/hc/en-us/articles/360001513491-Save-Pages-in-the-Wayback-Machine" target="_blank" rel="noopener noreferrer">Guía oficial para guardar páginas</a>
+                · <a href="https://archivesupport.zendesk.com/hc/en-us/articles/360004651732-Using-The-Wayback-Machine" target="_blank" rel="noopener noreferrer">Guía oficial de consulta</a>.
+            </p>
+            <p>
+                <strong>Límite:</strong> una captura puede no existir, estar incompleta o no incluir recursos dinámicos.
+                «Save Page Now» guarda una URL concreta; no garantiza el archivado del sitio completo ni capturas futuras.
+                Una captura demuestra qué contenido quedó archivado en esa fecha, no que su contenido fuese verdadero.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>OWASP Amass</h3>
+            <p>
+                Framework de reconocimiento de infraestructura que combina fuentes abiertas y técnicas activas
+                para descubrir activos externos, mapear dominios y subdominios y relacionar información de la
+                superficie de ataque. Incluye motores de recopilación y almacenamiento de resultados mediante
+                su modelo de activos.
+            </p>
+            <p>
+                <a href="https://github.com/owasp-amass/amass" target="_blank" rel="noopener noreferrer">Repositorio oficial</a>
+                · <a href="https://owasp.org/www-project-amass/" target="_blank" rel="noopener noreferrer">Proyecto OWASP</a>
+                · <a href="https://github.com/owasp-amass/amass/releases" target="_blank" rel="noopener noreferrer">Versiones</a>
+                · Licencia Apache-2.0.
+            </p>
+            <p>
+                <strong>Estado y alcance:</strong> la versión 5.1.3 figura como última release consultada
+                (25-10-2026). Combina reconocimiento pasivo con técnicas activas y requiere conectividad y
+                resolución DNS. Limita el uso a dominios y redes propios o expresamente autorizados; no es
+                una herramienta para explorar objetivos ajenos sin permiso. Algunos componentes pueden tener
+                licencias independientes.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>urlscan.io</h3>
+            <p>
+                Servicio web para analizar URL y observar el comportamiento de una página en un navegador
+                automatizado. Registra dominios, direcciones IP y recursos contactados, y ofrece capturas,
+                DOM, respuestas y datos de infraestructura. También permite consultar análisis existentes
+                y detectar indicadores asociados a phishing.
+            </p>
+            <p>
+                <a href="https://urlscan.io/" target="_blank" rel="noopener noreferrer">Abrir urlscan.io</a>
+                · <a href="https://docs.urlscan.io/" target="_blank" rel="noopener noreferrer">Documentación oficial</a>
+                · <a href="https://docs.urlscan.io/pages/visibility" target="_blank" rel="noopener noreferrer">Visibilidad de los análisis</a>.
+            </p>
+            <p>
+                <strong>Privacidad:</strong> los análisis enviados pueden ser públicos y aparecer en búsquedas.
+                La API contempla niveles público, no listado y privado, pero no debes asumir que una consulta
+                es confidencial. No envíes URL internas, enlaces con tokens, datos personales ni páginas
+                sensibles a un análisis público. La API requiere cuenta y clave para las operaciones completas;
+                las cuotas anónimas son limitadas.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>MISP</h3>
+            <p>
+                Plataforma de código abierto para recopilar, estructurar, correlacionar y compartir inteligencia
+                sobre amenazas. Organiza observaciones en eventos con atributos y relaciones, permite consultar
+                indicadores y compartirlos con equipos o comunidades de confianza mediante API y formatos
+                interoperables. Es especialmente útil cuando una investigación necesita conservar contexto
+                y relacionar evidencias a lo largo del tiempo.
+            </p>
+            <p>
+                <a href="https://github.com/MISP/MISP" target="_blank" rel="noopener noreferrer">Repositorio oficial</a>
+                · <a href="https://www.misp-project.org/" target="_blank" rel="noopener noreferrer">Proyecto MISP</a>
+                · <a href="https://www.misp-project.org/license/" target="_blank" rel="noopener noreferrer">Licencias</a>
+                · Licencia AGPL-3.0 para el núcleo.
+            </p>
+            <p>
+                <strong>Estado:</strong> MISP 3.0.2 se publicó el 23-12-2026 e incluye correcciones de seguridad.
+                La rama 2.5 continúa recibiendo actualizaciones y tiene un periodo de soporte publicado.
+                La migración de 2.5 a 3.0 es un cambio mayor y unidireccional: requiere revisar las instrucciones
+                oficiales y disponer de una copia de seguridad antes de actualizar. La plataforma no es una
+                fuente automática de verdad; la calidad depende de la procedencia y validación de los eventos
+                y feeds incorporados.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>InVID Verification Plugin</h3>
+            <p>
+                Extensión de verificación audiovisual orientada a periodistas e investigadores. Reúne funciones
+                para extraer fotogramas de vídeos, realizar búsquedas inversas, consultar contexto y metadatos
+                de imágenes y vídeos y contrastar material difundido en redes sociales. Es un apoyo al análisis
+                visual, no un sistema automático que determine si un contenido es auténtico.
+            </p>
+            <p>
+                <a href="https://weverify.eu/verification-plugin/" target="_blank" rel="noopener noreferrer">Plugin oficial</a>
+                · <a href="https://github.com/bellingcat/toolkit/blob/main/gitbook/tools/invid/README.md" target="_blank" rel="noopener noreferrer">Ficha de revisión de Bellingcat</a>.
+            </p>
+            <p>
+                <strong>Estado y límites:</strong> la ficha de Bellingcat consultada indica la extensión de Chrome
+                0.93, actualizada el 28-07-2026, y una comprobación de la fuente el 29-10-2026. Algunas funciones
+                dependen de motores externos y de las API de las plataformas; las funciones relacionadas con X/Twitter
+                pueden dejar de funcionar por cambios de acceso. Contrasta los resultados con fuentes independientes.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>SunCalc</h3>
+            <p>
+                Herramienta web que calcula la posición y trayectoria aparente del Sol para una fecha, hora y
+                ubicación determinadas. Muestra azimut, altura solar y fases de luz, y permite comparar la dirección
+                y longitud aproximada de las sombras con las observadas en una imagen.
+            </p>
+            <p>
+                <a href="https://www.suncalc.org/" target="_blank" rel="noopener noreferrer">Abrir SunCalc</a>
+                · <a href="https://github.com/bellingcat/toolkit/blob/main/gitbook/tools/suncalc/README.md" target="_blank" rel="noopener noreferrer">Guía de Bellingcat</a>.
+            </p>
+            <p>
+                <strong>Uso y límite:</strong> sirve para confirmar o descartar hipótesis de geolocalización y
+                cronolocalización cuando se conoce parte del contexto. No deduce automáticamente la ubicación
+                a partir de una fotografía: las ubicaciones candidatas se prueban comparando trayectorias y sombras.
+                La guía de Bellingcat fue actualizada el 28-10-2026.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>Bellingcat OpenStreetMap Search</h3>
+            <p>
+                Interfaz de búsqueda sobre datos de OpenStreetMap que permite localizar zonas donde coinciden
+                varias características geográficas cercanas, por ejemplo determinados tipos de edificios,
+                comercios, vías o elementos del entorno. Puede ayudar a reducir ubicaciones candidatas a partir
+                de pistas visibles en una fotografía.
+            </p>
+            <p>
+                <a href="https://osm-search.bellingcat.com/" target="_blank" rel="noopener noreferrer">Abrir OpenStreetMap Search</a>
+                · <a href="https://github.com/bellingcat/toolkit/blob/main/gitbook/tools/openstreetmap-search-tool/README.md" target="_blank" rel="noopener noreferrer">Guía de Bellingcat</a>.
+            </p>
+            <p>
+                <strong>Limitaciones:</strong> depende de la cobertura, actualidad y precisión de los datos de
+                OpenStreetMap, así como de que las características estén cartografiadas. Una coincidencia solo
+                genera ubicaciones candidatas; debe contrastarse con imágenes, mapas y fuentes independientes.
+                La guía consultada se actualizó el 30-08-2026.
+            </p>
+        </div>
+
+        <h2>Guías y recursos de referencia</h2>
+        <div class="box">
+            <h3>Bellingcat — Online Investigation Toolkit</h3>
+            <p>
+                Colección de herramientas y guías para investigación con fuentes abiertas. Organiza recursos sobre
+                cartografía y satélite, geolocalización, verificación de imágenes y vídeos, redes sociales y archivado.
+                Algunas entradas incluyen revisiones y explicaciones prácticas, por lo que resulta más útil como
+                material de aprendizaje y consulta que como una lista de herramientas que deban instalarse todas.
+            </p>
+            <p>
+                <a href="https://bellingcat.gitbook.io/toolkit" target="_blank" rel="noopener noreferrer">Consultar el toolkit</a>
+                · <a href="https://www.bellingcat.com/" target="_blank" rel="noopener noreferrer">Bellingcat</a>.
+            </p>
+            <p>
+                <strong>Límite:</strong> el propio proyecto aclara que la inclusión de una herramienta no implica
+                respaldo ni recomendación. Comprueba por separado su estado, condiciones, coste y riesgos antes de usarla.
+            </p>
+        </div>
+
+        <h2>Fiabilidad, privacidad y límites</h2>
         <ul>
             <li>Un dato público puede estar desactualizado, ser falso o pertenecer a otra persona.</li>
             <li>La ausencia de un resultado no demuestra que la información no exista.</li>
-            <li>Los metadatos pueden eliminarse, alterarse o heredarse al copiar archivos.</li>
-            <li>Las plataformas pueden limitar consultas o modificar sus respuestas.</li>
+            <li>Una captura archivada, un registro DNS o un metadato aportan contexto, pero no prueban por sí solos una atribución.</li>
+            <li>Los proveedores externos pueden registrar consultas, direcciones IP, indicadores y otros datos enviados.</li>
             <li>La correlación de datos personales puede afectar a la privacidad aunque cada dato aislado sea público.</li>
+            <li>Los servicios pueden cambiar sus condiciones, limitar consultas, desaparecer o conservar datos durante periodos distintos.</li>
         </ul>
 
         <div class="box box--info">
             <p>
-                <strong>Uso responsable:</strong> limita la recopilación a lo necesario, evita publicar datos personales
-                y no utilices la información para acosar, suplantar o acceder a cuentas ajenas.
+                <strong>Uso responsable:</strong> investiga únicamente con una finalidad legítima y dentro de un alcance
+                autorizado. Limita la recopilación a lo necesario, evita publicar datos personales y no utilices la
+                información para acosar, suplantar, doxxear o acceder a cuentas ajenas. Documenta también los datos
+                que no has podido verificar.
             </p>
         </div>
 

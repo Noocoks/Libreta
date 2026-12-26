@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "policy": "free-functional-tier",
   "applications": [
     {
@@ -1564,6 +1564,27 @@
       "pricingModel": "free",
       "licenseSpdx": "AGPL-3.0-only",
       "licenseRepository": "https://github.com/rustdesk/rustdesk"
+    },
+    {
+      "id": "rustyfiles",
+      "name": "RustyFiles",
+      "path": "subpags/software/apps/rustyfiles.html",
+      "status": "verified",
+      "lastVerified": "2026-12-25",
+      "sources": [
+        "https://rustyfiles.com/",
+        "https://github.com/gelenmedya/rustyfiles",
+        "https://github.com/gelenmedya/rustyfiles/blob/main/README.md",
+        "https://github.com/gelenmedya/rustyfiles/releases/tag/v1.3.4",
+        "https://github.com/gelenmedya/rustyfiles/blob/main/LICENSE",
+        "https://github.com/gelenmedya/rustyfiles/issues/1200"
+      ],
+      "note": "MIT confirmada en LICENSE del repositorio. Gratuito; el README indica que no requiere cuenta ni muestra anuncios. La versión 1.3.4 (24-12-2026) ofrece Windows 11 x64/ARM64; macOS 26 beta y Linux experimental. hyperdrive es un complemento cloud opcional/experimental. El desarrollador informa de detecciones antivirus que atribuye a falsos positivos del lanzador; documenta el seguimiento en #1200 y enlaza hashes e informes por release.",
+      "licenseStatus": "verified",
+      "licenseType": "open-source",
+      "pricingModel": "free",
+      "licenseSpdx": "MIT",
+      "licenseRepository": "https://github.com/gelenmedya/rustyfiles"
     },
     {
       "id": "scrcpy",
