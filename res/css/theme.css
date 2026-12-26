@@ -228,11 +228,6 @@ div.page blockquote { border-left:3px solid var(--crimson-hot); border-radius:0 
 #tree_root li.tree-section-modding-android>a::before,#library_tree_root li.tree-section-modding-android>a::before,#modding_tree_root li.tree-section-modding-android>a::before {
   content:""; width:1.05rem; height:1.05rem; background:url("/Libreta/images/os/andr.svg") center/contain no-repeat;
 }
-.tree-app-logo {
-  display:inline-block; width:18px; height:18px; margin:0 5px 0 1px;
-  object-fit:contain; vertical-align:-4px;
-}
-
 
 /* Componentes heredados: conservar la jerarquía visual de todos los bloques. */
 button:active,.tag:active,.home-cta:active { transform:translateY(1px); }
