@@ -92,3 +92,19 @@
  .home-visual-orbit--outer { animation:none; }
  .home-cta,.home-source,.home-cta::before { transition:none; }
 }
+
+
+/* Móviles estrechos: recuperar el reparto de dos tarjetas sin desbordar. */
+@media (max-width:380px) {
+  .home-shell { width:calc(100% - 28px); }
+  .home-visual {
+    width:min(100%,calc(100vw - 64px));
+    min-width:0;
+  }
+  .home-visual-card {
+    box-sizing:border-box;
+    width:clamp(104px,calc((100% - 24px) / 2),135px);
+  }
+  .home-visual-card--top,.home-visual-card--bottom { left:4%; }
+  .home-visual-card--right,.home-visual-card--bottom-right { right:4%; }
+}
