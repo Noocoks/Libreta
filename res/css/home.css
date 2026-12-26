@@ -23,12 +23,12 @@
 .home-source { display:inline-flex; align-items:center; gap:12px; padding:10px 15px; border:1px solid rgba(177,187,197,.2); border-radius:6px; background:rgba(14,18,24,.55); color:#aab3bc; font-size:12px; text-decoration:none; backdrop-filter:blur(12px); transition:.2s ease; }
 .home-source:hover { border-color:rgba(209,74,104,.55); background:rgba(121,0,24,.16); color:#fff; box-shadow:0 8px 26px rgba(121,0,24,.15); }
 .home-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(420px,1.02fr); align-items:center; flex:1; gap:42px; min-height:650px; padding:58px 0 66px; }
-.home-copy { position:relative; z-index:3; max-width:650px; }
+.home-copy { position:relative; z-index:3; max-width:650px; min-width:0; }
 .home-eyebrow { display:inline-flex; align-items:center; gap:12px; color:#c4aeb4; font:700 10px/1.5 "DM Mono","Courier New",monospace; letter-spacing:.22em; }
 .home-eyebrow-line { width:34px; height:2px; background:#a21d3b; box-shadow:0 0 14px rgba(209,74,104,.72); }
 .home-title { position:relative; margin:30px 0 24px; color:#f5f6f7; font-size:clamp(3.5rem,7.2vw,7.1rem); font-weight:800; letter-spacing:-.075em; line-height:.91; text-shadow:0 16px 42px rgba(0,0,0,.48); }
 .home-title span { position:relative; display:inline-block; color:#c02a4a; text-shadow:0 0 34px rgba(162,29,59,.28),2px 0 rgba(255,255,255,.08); }
-.home-title span::after { position:absolute; inset:0; content:"Documentar."; color:#f0f2f4; opacity:.13; transform:translate(3px,1px); clip-path:inset(48% 0 38%); pointer-events:none; }
+.home-title span::after { position:absolute; top:54%; left:0; right:3px; height:.1em; content:""; background:linear-gradient(90deg,transparent 0 8%,rgba(240,242,244,.28) 8% 42%,transparent 42% 100%); opacity:.5; transform:translate(3px,1px); pointer-events:none; }
 .home-lead { max-width:470px; margin:0; color:#aab3bc; font-size:15px; line-height:1.85; }
 .home-actions { display:flex; align-items:center; flex-wrap:wrap; gap:20px; margin-top:36px; }
 .home-cta { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:28px; min-height:52px; padding:0 21px; overflow:hidden; border:1px solid #b52a4a; border-radius:6px; background:linear-gradient(115deg,#650016,#a21d3b 72%,#7d1730); box-shadow:0 12px 32px rgba(121,0,24,.28),inset 0 1px rgba(255,255,255,.16); color:#fff; font-size:13px; font-weight:800; text-decoration:none; transform:translateZ(18px); transition:transform .22s ease,box-shadow .22s ease,filter .22s ease; }
@@ -37,18 +37,18 @@
 .home-cta:hover::before { transform:translateX(120%); }
 .home-cta span { font-size:19px; }
 .home-action-note { color:#7f8993; font:11px "DM Mono","Courier New",monospace; }
-.home-visual { position:relative; width:min(100%,590px); aspect-ratio:1; justify-self:end; isolation:isolate; transform-style:preserve-3d; transform:rotateY(-9deg) rotateX(5deg); }
+.home-visual { position:relative; width:min(100%,590px); min-width:0; aspect-ratio:1; justify-self:end; isolation:isolate; transform-style:preserve-3d; transform:rotateY(-9deg) rotateX(5deg); }
 .home-visual::before { position:absolute; inset:14%; z-index:-2; border-radius:50%; content:""; background:radial-gradient(circle,rgba(121,0,24,.3),rgba(121,0,24,.08) 42%,transparent 72%); filter:blur(20px); transform:translateZ(-90px); }
 .home-visual::after { position:absolute; inset:19%; z-index:-1; border:1px solid rgba(209,74,104,.22); border-radius:50%; content:""; box-shadow:0 0 65px rgba(121,0,24,.13),inset 0 0 50px rgba(121,0,24,.08); transform:rotateX(68deg) translateZ(-40px); }
 .home-visual-orbit { position:absolute; top:50%; left:50%; border:1px solid rgba(209,74,104,.28); border-radius:50%; transform:translate(-50%,-50%); transform-style:preserve-3d; }
-.home-visual-orbit--outer { width:88%; height:88%; border-style:dashed; transform:translate(-50%,-50%) rotateX(66deg) rotateZ(-14deg); animation:home-orbit 70s linear infinite; }
+.home-visual-orbit--outer { width:88%; height:88%; border-style:dashed; transform:translate(-50%,-50%) rotateX(66deg) rotateZ(-14deg); }
 .home-visual-orbit--inner { width:65%; height:65%; border-color:rgba(177,187,197,.2); transform:translate(-50%,-50%) rotateX(66deg) rotateZ(18deg); }
 .home-visual-core { position:absolute; top:50%; left:50%; display:flex; width:40%; height:40%; flex-direction:column; align-items:center; justify-content:center; gap:10px; border:1px solid rgba(209,74,104,.64); border-radius:22px; background:linear-gradient(145deg,rgba(56,24,34,.96),rgba(17,21,28,.98) 54%,#090c11); box-shadow:0 32px 70px rgba(0,0,0,.58),0 0 0 10px rgba(121,0,24,.055),0 0 75px rgba(121,0,24,.24),inset 0 1px rgba(255,255,255,.16),inset 0 -18px 34px rgba(0,0,0,.32); transform:translate(-50%,-50%) translateZ(55px) rotateY(-12deg) rotateX(8deg); }
 .home-visual-core::before { position:absolute; inset:9px; border:1px solid rgba(255,255,255,.07); border-radius:16px; content:""; }
 .home-visual-core-mark { color:#f4e9ec; font-size:clamp(48px,6vw,78px); font-weight:800; letter-spacing:-.12em; line-height:1; text-shadow:0 0 28px rgba(209,74,104,.24); }
 .home-visual-core-mark span { color:#d14a68; }
 .home-visual-core-label { color:#9da6b0; font:700 8px/1.6 "DM Mono","Courier New",monospace; letter-spacing:.25em; text-align:center; }
-.home-visual-card { position:absolute; display:grid; grid-template-columns:28px 1fr; align-items:center; column-gap:10px; width:198px; padding:13px 14px; border:1px solid rgba(177,187,197,.2); border-radius:8px; background:linear-gradient(145deg,rgba(34,42,52,.9),rgba(12,16,22,.94)); box-shadow:0 22px 48px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08); backdrop-filter:blur(14px); transform-style:preserve-3d; }
+.home-visual-card { position:absolute; display:grid; grid-template-columns:28px 1fr; align-items:center; column-gap:10px; width:198px; padding:13px 14px; border:1px solid rgba(177,187,197,.2); border-radius:8px; background:linear-gradient(145deg,rgba(34,42,52,.9),rgba(12,16,22,.94)); box-shadow:0 22px 48px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08); transform-style:preserve-3d; }
 .home-visual-card--top { top:10%; left:0; transform:translateZ(85px) rotateY(8deg); }
 .home-visual-card--right { top:13%; right:-1%; transform:translateZ(35px) rotateY(-9deg); }
 .home-visual-card--bottom { bottom:10%; left:0; transform:translateZ(55px) rotateY(7deg); }
@@ -66,7 +66,7 @@
 @keyframes home-orbit { from { transform:translate(-50%,-50%) rotateX(66deg) rotateZ(-14deg); } to { transform:translate(-50%,-50%) rotateX(66deg) rotateZ(346deg); } }
 @media(max-width:980px) {
  .home-shell { width:min(100% - 52px,760px); }
- .home-hero { grid-template-columns:1fr; gap:10px; padding:58px 0 42px; }
+ .home-hero { grid-template-columns:minmax(0,1fr); gap:10px; padding:58px 0 42px; }
  .home-copy { max-width:680px; }
  .home-visual { width:min(100%,500px); justify-self:center; margin:4px auto 0; }
 }
@@ -77,7 +77,7 @@
  .home-brand-mark { width:31px; height:31px; }
  .home-source { padding:8px 10px; font-size:11px; }
  .home-hero { gap:8px; min-height:auto; padding:52px 0 28px; }
- .home-title { font-size:clamp(3.2rem,14vw,5rem); }
+ .home-title { font-size:clamp(2.35rem,11.5vw,4.2rem); }
  .home-visual { width:min(100%,390px); transform:perspective(1100px) rotateX(2deg); }
  .home-visual-card { width:clamp(138px,43vw,178px); padding:10px; }
  .home-visual-card--top,.home-visual-card--right,.home-visual-card--bottom,.home-visual-card--bottom-right {
@@ -87,24 +87,4 @@
  .home-visual-name { font-size:7px; }
  .home-bottom { align-items:flex-start; flex-direction:column; gap:12px; }
  .home-bottom-categories { flex-wrap:wrap; }
-}
-@media(prefers-reduced-motion:reduce) {
- .home-visual-orbit--outer { animation:none; }
- .home-cta,.home-source,.home-cta::before { transition:none; }
-}
-
-
-/* Móviles estrechos: recuperar el reparto de dos tarjetas sin desbordar. */
-@media (max-width:380px) {
-  .home-shell { width:calc(100% - 28px); }
-  .home-visual {
-    width:min(100%,calc(100vw - 64px));
-    min-width:0;
-  }
-  .home-visual-card {
-    box-sizing:border-box;
-    width:clamp(104px,calc((100% - 24px) / 2),135px);
-  }
-  .home-visual-card--top,.home-visual-card--bottom { left:4%; }
-  .home-visual-card--right,.home-visual-card--bottom-right { right:4%; }
 }
