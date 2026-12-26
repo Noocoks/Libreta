@@ -106,15 +106,18 @@ test("la portada mantiene las tarjetas del hero dentro de la órbita en móviles
                     bottom: rect.bottom
                 };
             });
+            const title = document.querySelector(".home-title");
             return {
                 viewport: document.documentElement.clientWidth,
                 document: document.documentElement.scrollWidth,
+                title: { clientWidth: title.clientWidth, scrollWidth: title.scrollWidth },
                 visual: { left: visual.left, right: visual.right },
                 cards
             };
         });
 
         expect(layout.document).toBeLessThanOrEqual(layout.viewport);
+        expect(layout.title.scrollWidth).toBeLessThanOrEqual(layout.title.clientWidth);
         for (const card of layout.cards) {
             expect(card.left).toBeGreaterThanOrEqual(0);
             expect(card.right).toBeLessThanOrEqual(layout.viewport);
