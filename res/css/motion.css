@@ -264,7 +264,6 @@
 
 @media (hover: hover) and (pointer: fine) {
     .home-brand-mark,
-    .home-source,
     .project-stats-trigger {
         transition:
             transform var(--motion-fast) var(--motion-ease),
@@ -283,6 +282,10 @@
         transform: translateY(-2px);
     }
 
+    .home-cta span {
+        transition: transform var(--motion-fast) var(--motion-ease);
+    }
+
     .home-cta:hover span {
         transform: translateX(5px);
     }
@@ -290,13 +293,11 @@
     .home-visual-card {
         transition:
             border-color var(--motion-base) ease,
-            box-shadow var(--motion-base) ease,
-            background-color var(--motion-base) ease;
+            box-shadow var(--motion-base) ease;
     }
 
     .home-visual-card:hover {
         border-color: rgba(208, 59, 93, .55);
-        background-color: rgba(37, 39, 45, .96);
         box-shadow: 0 16px 42px rgba(0, 0, 0, .3), 0 0 24px rgba(121, 0, 24, .1);
     }
 
