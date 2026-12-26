@@ -220,7 +220,7 @@ Estos archivos son iconos de aplicación que identifican el software. Se conserv
 | `hwinfo.png` | [Icono HWiNFO en servalabs/assets](https://github.com/servalabs/assets/blob/main/softwares/hwinfo.png). |
 | `victoria.ico` | [Icono de Victoria en gvvad/cpackages](https://github.com/gvvad/cpackages/blob/master/res/victoria_icon.ico), usado como icono de paquete Chocolatey. |
 | `fluent-search.ico` | [Icono Fluent Search en servalabs/assets](https://github.com/servalabs/assets/blob/main/softwares/fluent-search.ico); el proyecto enlaza también su favicon desde el README oficial. |
-| `listary.ico` | [Icono Listary en servalabs/assets](https://github.com/servalabs/assets/blob/main/softwares/listary.ico). |
+| `listary.ico` | [Copia comunitaria del icono de Listary en tomiaa12/blog](https://github.com/tomiaa12/blog/blob/main/src/public/img/software/Listary.ico). El archivo anterior de servalabs/assets era una página HTML guardada con extensión `.ico`, no un icono válido; se reemplazó por este recurso ICO. No se atribuye el alojamiento al editor. |
 | `f-lux.ico` | [Icono f.lux en servalabs/assets](https://github.com/servalabs/assets/blob/main/softwares/flux.ico). |
 | `mp3tag.png` | [Icono Mp3tag en Chocolatey Community](https://github.com/chocolatey-community/chocolatey-packages/blob/master/icons/mp3tag.png); Wikimedia documenta además un logo extraído del ejecutable. |
 | `musicbee.png` | [Icono MusicBee en mkevenaar/chocolatey-packages](https://github.com/mkevenaar/chocolatey-packages/blob/master/icons/musicbee.png). |
