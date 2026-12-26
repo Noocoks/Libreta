@@ -928,3 +928,226 @@ pre code {
 #tree_root li.tree-section-modding-windows>a::before,#library_tree_root li.tree-section-modding-windows>a::before,#modding_tree_root li.tree-section-modding-windows>a::before{content:"";width:1.05rem;height:1.05rem;background:url("/Libreta/images/os/win.svg") center/contain no-repeat}
 #tree_root li.tree-section-modding-linux>a::before,#library_tree_root li.tree-section-modding-linux>a::before,#modding_tree_root li.tree-section-modding-linux>a::before{content:"";width:1.05rem;height:1.05rem;background:url("/Libreta/images/os/lnx.svg") center/contain no-repeat}
 #tree_root li.tree-section-modding-android>a::before,#library_tree_root li.tree-section-modding-android>a::before,#modding_tree_root li.tree-section-modding-android>a::before{content:"";width:1.05rem;height:1.05rem;background:url("/Libreta/images/os/andr.svg") center/contain no-repeat}
+
+
+/*******************************************************************************
+ * REFINAMIENTO VISUAL — SUPERFICIES, JERARQUÍA Y MICROINTERACCIONES
+ *
+ * Inspiración: composición editorial, profundidad por capas y estados claros.
+ * Conserva la identidad industrial/crimson y no introduce dependencias.
+ ******************************************************************************/
+
+:root {
+    --surface-raised: #18212a;
+    --surface-soft: rgba(255, 255, 255, .025);
+    --surface-highlight: rgba(255, 255, 255, .055);
+    --edge-highlight: rgba(209, 74, 104, .28);
+    --shadow-soft: 0 10px 28px rgba(0, 0, 0, .2);
+    --shadow-deep: 0 22px 54px rgba(0, 0, 0, .38);
+}
+
+/* Navegación: separar mejor la identidad de la acción principal. */
+.facet-trigger {
+    position: relative;
+    overflow: hidden;
+    min-height: 66px;
+    border-color: rgba(133, 148, 163, .22);
+    background:
+        radial-gradient(ellipse at 0 0, rgba(162, 29, 59, .2), transparent 70%),
+        linear-gradient(135deg, rgba(31, 41, 52, .96), rgba(13, 17, 23, .98));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045), 0 7px 18px rgba(0, 0, 0, .14);
+}
+
+.facet-trigger::after {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, var(--accent-light), transparent);
+    content: "";
+    opacity: .8;
+    pointer-events: none;
+}
+
+.facet-trigger:hover {
+    border-color: rgba(209, 74, 104, .58);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 10px 25px rgba(0, 0, 0, .22);
+}
+
+.facet-menu {
+    border-color: rgba(209, 74, 104, .38);
+    background:
+        radial-gradient(ellipse at 100% 0, rgba(121, 0, 24, .16), transparent 48%),
+        linear-gradient(145deg, #1a232d, #0d1117 76%);
+    box-shadow: var(--shadow-deep);
+    backdrop-filter: blur(18px);
+}
+
+.facet-menu-header {
+    padding-bottom: 1.15rem;
+}
+
+.facet-menu-header h2 {
+    letter-spacing: -.035em;
+}
+
+.facet-option {
+    position: relative;
+    overflow: hidden;
+    min-height: 86px;
+    border-color: rgba(133, 148, 163, .2);
+    background: linear-gradient(145deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .012));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+    transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .2s var(--ease-out);
+}
+
+.facet-option::before {
+    position: absolute;
+    top: 0;
+    left: .85rem;
+    width: 2rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-light), transparent);
+    content: "";
+    opacity: .75;
+}
+
+.facet-option-icon {
+    border: 1px solid rgba(209, 74, 104, .2);
+    background: linear-gradient(145deg, rgba(121, 0, 24, .24), rgba(255, 255, 255, .035));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+.facet-option:hover,
+.facet-option.is-active {
+    border-color: rgba(209, 74, 104, .65);
+    background: linear-gradient(145deg, rgba(121, 0, 24, .2), rgba(255, 255, 255, .025));
+    box-shadow: 0 9px 22px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .045);
+}
+
+/* Los controles plegables comparten una superficie discreta y coherente. */
+.reader-settings,
+.recent-pages,
+.knowledge-dashboard {
+    border-color: rgba(133, 148, 163, .2);
+    border-radius: 9px;
+    background:
+        linear-gradient(125deg, rgba(255, 255, 255, .025), transparent 65%),
+        rgba(7, 11, 15, .48);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+}
+
+.reader-settings summary,
+.recent-pages > summary,
+.knowledge-dashboard > summary {
+    min-height: 42px;
+    transition: color .18s ease, background .18s ease;
+}
+
+.reader-settings summary:hover,
+.recent-pages > summary:hover,
+.knowledge-dashboard > summary:hover {
+    background: rgba(162, 29, 59, .075);
+    color: #fff;
+}
+
+.reader-settings-content,
+.recent-pages-content,
+.knowledge-dashboard-content {
+    border-top: 1px solid rgba(133, 148, 163, .12);
+}
+
+/* Contenido: una escala de lectura más editorial sin alterar el HTML. */
+div.page h1 {
+    letter-spacing: -.04em;
+    text-wrap: balance;
+}
+
+div.page h2 {
+    letter-spacing: -.03em;
+    text-wrap: balance;
+}
+
+div.page h3 {
+    letter-spacing: -.018em;
+}
+
+div.page p,
+div.page li {
+    text-wrap: pretty;
+}
+
+div.page a:not(.glossary-term) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.box,
+.accordion,
+.code-card {
+    box-shadow: 0 9px 26px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .025);
+}
+
+.box {
+    border-color: rgba(133, 148, 163, .19);
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, .035), transparent 58%),
+        linear-gradient(145deg, rgba(28, 37, 46, .96), rgba(14, 19, 25, .98));
+}
+
+.box--info {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+
+.code-card {
+    border-color: rgba(133, 148, 163, .22);
+}
+
+.code-header {
+    background:
+        linear-gradient(90deg, rgba(121, 0, 24, .12), transparent 42%),
+        linear-gradient(100deg, #202a34, #151c24);
+}
+
+#auto-breadcrumb {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .facet-option:hover {
+        transform: translateY(-2px);
+    }
+
+    .box:hover,
+    .code-card:hover {
+        transform: translateY(-2px);
+    }
+}
+
+@media (max-width: 600px) {
+    .facet-trigger {
+        min-height: 42px;
+    }
+
+    .facet-option {
+        min-height: 78px;
+    }
+
+    div.page h1 {
+        text-wrap: pretty;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .facet-option,
+    .reader-settings summary,
+    .recent-pages > summary,
+    .knowledge-dashboard > summary {
+        transition: none !important;
+    }
+
+    .facet-option:hover,
+    .box:hover,
+    .code-card:hover {
+        transform: none;
+    }
+}
