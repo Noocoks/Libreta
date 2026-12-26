@@ -489,7 +489,18 @@ button:focus-visible {
     .facet-option:hover,
     .box:hover,
     .code-card:hover,
-    .tree li:hover {
+    .tree li:hover,
+    .tree li:hover > a,
+    .home-brand:hover .home-brand-mark,
+    .home-source:hover,
+    .home-cta:hover,
+    .home-cta:hover::before,
+    .home-cta:hover span,
+    .home-cta:active,
+    button:active,
+    .tag:active,
+    .facet-dictionary-entry:hover,
+    .glossary-directory-grid > a:hover {
         transform: none !important;
     }
 
