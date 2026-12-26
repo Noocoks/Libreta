@@ -85,6 +85,11 @@
     to { background-position: 48px 48px, -48px 48px; }
 }
 
+@keyframes home-orbit {
+    from { transform: translate(-50%, -50%) rotateX(66deg) rotateZ(-14deg); }
+    to { transform: translate(-50%, -50%) rotateX(66deg) rotateZ(346deg); }
+}
+
 @keyframes libreta-line-reveal {
     from { transform: scaleX(0); transform-origin: left; }
     to { transform: scaleX(1); transform-origin: left; }
@@ -260,7 +265,6 @@
 @media (hover: hover) and (pointer: fine) {
     .home-brand-mark,
     .home-source,
-    .home-cta,
     .project-stats-trigger {
         transition:
             transform var(--motion-fast) var(--motion-ease),
@@ -277,11 +281,6 @@
     .home-source:hover,
     .project-stats-trigger:hover {
         transform: translateY(-2px);
-    }
-
-    .home-cta:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 14px 38px rgba(121, 0, 24, .38);
     }
 
     .home-cta:hover span {
