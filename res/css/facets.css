@@ -58,8 +58,8 @@ body.facet-menu-open{overflow:hidden}
 
 /* Iconografía de marca y diccionario contextual. */
 .library-card-top{display:flex;align-items:center;gap:.55rem;min-height:28px}
-.library-app-logo{display:block;width:30px;height:30px;flex:0 0 30px;object-fit:contain}
-.tree-app-logo{display:inline-block;width:17px;height:17px;margin:0 4px 0 2px;vertical-align:-4px;object-fit:contain}
+.library-app-logo{display:block;width:30px;height:30px;flex:0 0 30px;padding:4px;border-radius:6px;background:#f3f3f3;object-fit:contain}
+.tree-app-logo{display:inline-block;width:18px;height:18px;margin:0 5px 0 1px;padding:2px;border-radius:4px;background:#f3f3f3;object-fit:contain;vertical-align:-4px}
 .glossary-term{appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;line-height:inherit;vertical-align:baseline;position:relative;display:inline;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--accent-light);text-decoration-thickness:1.5px;text-underline-offset:3px;font-weight:700;cursor:help;border-radius:2px}
 .glossary-term:hover,.glossary-term:focus-visible,.glossary-term[aria-expanded=true]{color:#f18ba0;background:rgba(121,0,24,.12);outline-offset:2px}
 .glossary-term::after{position:absolute;z-index:1000;left:50%;bottom:calc(100% + 10px);width:min(310px,calc(100vw - 40px));padding:.75rem .85rem;border:1px solid rgba(209,74,104,.45);border-radius:8px;background:#151b22;color:#e8edf1;box-shadow:0 12px 32px rgba(0,0,0,.42);font-size:.82rem;font-weight:450;line-height:1.55;white-space:normal;content:attr(data-definition);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,4px);transition:opacity .15s ease,transform .15s ease,visibility .15s}
@@ -80,8 +80,6 @@ body.facet-menu-open{overflow:hidden}
 .glossary-term[data-tooltip-placement="below"][data-tooltip-align="left"]:hover::after,.glossary-term[data-tooltip-placement="below"][data-tooltip-align="left"]:focus-visible::after,.glossary-term[data-tooltip-placement="below"][data-tooltip-align="left"][aria-expanded=true]::after{transform:translate(0,0)}
 .glossary-term[data-tooltip-placement="below"][data-tooltip-align="right"]:hover::after,.glossary-term[data-tooltip-placement="below"][data-tooltip-align="right"]:focus-visible::after,.glossary-term[data-tooltip-placement="below"][data-tooltip-align="right"][aria-expanded=true]::after{transform:translate(0,0)}
 
-.library-app-logo{padding:4px;border-radius:6px;background:#f3f3f3}
-.tree-app-logo{padding:2px;border-radius:4px;background:#f3f3f3}
 @media(min-width:901px){.tree-panel.facet-menu-expanded{overflow:visible}}
 
 
