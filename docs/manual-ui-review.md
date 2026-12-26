@@ -45,11 +45,6 @@ Las comprobaciones automatizadas de estructura, roles, nombres, estados y atribu
 - [ ] Verificar ausencia de desbordamiento horizontal global; los bloques de código pueden conservar desplazamiento propio.
 - [ ] Revisar contraste, jerarquía tipográfica, espaciado, estados hover/focus/active y consistencia visual.
 - [ ] Comprobar que las animaciones no dificultan la interacción y respetan la preferencia de movimiento reducido.
-- [ ] Comparar la portada, el selector de facetas, los paneles plegables y las tarjetas en escritorio y móvil.
-- [ ] Verificar que las superficies elevadas se distinguen del fondo sin depender de brillos o transparencias.
-- [ ] Comprobar que los efectos hover son discretos, no desplazan el contenido de forma perceptible y no se aplican a dispositivos táctiles.
-- [ ] Revisar que la jerarquía visual conduce primero al título, después al contexto y finalmente a las acciones.
-- [ ] Confirmar que los detalles decorativos no compiten con la lectura ni ocultan contenido.
 
 ## Registro de incidencias
 
