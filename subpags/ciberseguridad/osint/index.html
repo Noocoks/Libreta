@@ -103,6 +103,55 @@
             </p>
         </div>
 
+
+        <div class="box">
+            <h3>pyWhat</h3>
+            <p>
+                Identifica patrones y formatos en texto y archivos, como direcciones IP, correos, URL, hashes,
+                tokens, claves y otros indicadores. Puede analizar ficheros y directorios, incluidos volcados y
+                capturas PCAP, y filtrar o exportar los resultados. Es una herramienta de identificación de
+                patrones: una coincidencia no demuestra que un secreto siga activo ni que un indicador sea malicioso.
+            </p>
+            <p>
+                <a href="https://github.com/bee-san/pyWhat" target="_blank" rel="noopener noreferrer">Repositorio y documentación oficial</a>
+                · <a href="https://github.com/bee-san/pyWhat/releases" target="_blank" rel="noopener noreferrer">Versiones</a>
+                · Licencia MIT.
+            </p>
+            <p>
+                <strong>Estado:</strong> el repositorio mantiene la versión 5.1.0 como última versión estable publicada
+                y desarrolla pyWhat 6 en Rust. La versión 6.0.0-alpha.3 se publicó el 23-12-2026 y continúa marcada
+                como alfa; incluye 504 formatos reconocibles. Para un entorno de trabajo estable, no confundas esa
+                versión preliminar con una versión final.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>IntelOwl</h3>
+            <p>
+                Plataforma autoalojada de inteligencia de amenazas que permite enriquecer archivos e indicadores
+                (IP, dominios, URL y hashes) mediante analizadores y fuentes integradas. Incluye interfaz web y API
+                REST, y puede conectarse con herramientas de análisis de malware, MISP y proveedores externos de
+                inteligencia.
+            </p>
+            <p>
+                <a href="https://github.com/intelowlproject/IntelOwl" target="_blank" rel="noopener noreferrer">Repositorio oficial</a>
+                · <a href="https://intelowlproject.github.io/docs/IntelOwl/" target="_blank" rel="noopener noreferrer">Documentación oficial</a>
+                · <a href="https://github.com/intelowlproject/IntelOwl/releases" target="_blank" rel="noopener noreferrer">Versiones</a>
+                · Licencia AGPL-3.0.
+            </p>
+            <p>
+                <strong>Requisitos:</strong> se despliega mediante Docker Compose y la documentación recomienda
+                distribuciones basadas en Debian, especialmente Ubuntu. La instalación básica recomendada parte de
+                2 CPU, 4 GB de RAM y 20 GB de disco; para cargas intensivas se necesitan más recursos.
+            </p>
+            <p>
+                <strong>Privacidad y alcance:</strong> autoalojar la plataforma no significa que todos los análisis
+                sean locales. Los analizadores externos envían los indicadores o muestras al proveedor que se haya
+                configurado; revisa cada integración y sus condiciones antes de remitir información privada.
+                La versión 6.8.0 advierte además de que esa compilación no ofrece soporte ARM.
+            </p>
+        </div>
+
         <div class="box">
             <h3>CyberChef</h3>
             <p>
