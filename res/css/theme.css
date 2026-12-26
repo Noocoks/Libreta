@@ -132,7 +132,7 @@ div.page blockquote { border-left:3px solid var(--crimson-hot); border-radius:0 
 .recent-pages>summary::before,.knowledge-dashboard>summary::before { color:var(--crimson-light); }
 .content-search-heading { color:var(--crimson-light); }
 @media (hover:hover) and (pointer:fine) {
-  .box,.facet-option,.home-cta,.page-export-button { transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease,border-color .24s ease,background .24s ease; }
+  .box,.facet-option,.page-export-button { transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease,border-color .24s ease,background .24s ease; }
   .box:hover { transform:translateY(-2px); }
 }
 
