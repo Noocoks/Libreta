@@ -219,7 +219,7 @@ Libreta mantiene una arquitectura estática y modular. La separación de respons
 
 ### Capa visual
 
-El CSS se mantiene dividido por responsabilidades y se carga desde un punto de entrada común. La identidad visual conserva el lenguaje oscuro e industrial del proyecto: negro, grises, rojo oscuro y acentos claros, con prioridad para la legibilidad y el contraste.
+El CSS se mantiene dividido por responsabilidades y se carga desde un punto de entrada común. La identidad visual combina una portada editorial con profundidad 3D y glitch carmesí selectivo, y páginas interiores más contenidas para lectura prolongada. La capa global `theme.css` aporta el acabado; las hojas base y modulares conservan estructura y comportamiento. La paleta decorativa se limita a negro, carbón, grises, blanco y rojo carmesí, con prioridad para legibilidad y contraste.
 
 ### Datos y navegación
 
@@ -269,7 +269,7 @@ La batería comprueba interacciones de la interfaz, navegación, búsqueda, comp
 
 Los tres motores se ejecutan en jobs paralelos, con entornos ajustados a cada navegador. Chromium y Firefox usan runners Ubuntu e instalan únicamente su navegador mediante `npx playwright install chromium` y `npx playwright install firefox`. WebKit se ejecuta en la imagen oficial `mcr.microsoft.com/playwright:v1.65.1-noble`, que ya incluye WebKit y sus bibliotecas nativas; así se evita descargar dependencias del sistema mediante apt-get. La batería completa se ejecuta una vez por motor. Los breakpoints responsive se prueban como casos explícitos dentro de esa misma batería, sin duplicar toda la suite en un segundo viewport.
 
-Las pruebas de navegador se complementan con una fase previa de regresión: sintaxis JavaScript y pruebas unitarias.
+Las pruebas de navegador se complementan con una fase previa de regresión: sintaxis JavaScript y pruebas unitarias. La portada incluye comprobaciones específicas de las cuatro tarjetas 3D en 320, 360, 375, 380, 390 y 600 px; el selector de facetas también verifica que no se desborde en anchos móviles estrechos.
 
 #### Principios de diseño de las pruebas
 
