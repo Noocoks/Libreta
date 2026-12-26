@@ -38,7 +38,7 @@
 .home-cta span { font-size:19px; }
 .home-action-note { color:#7f8993; font:11px "DM Mono","Courier New",monospace; }
 .home-visual { position:relative; width:min(100%,590px); min-width:0; aspect-ratio:1; justify-self:end; isolation:isolate; transform-style:preserve-3d; transform:rotateY(-9deg) rotateX(5deg); }
-.home-visual::before { position:absolute; inset:14%; z-index:-2; border-radius:50%; content:""; background:radial-gradient(circle,rgba(121,0,24,.3),rgba(121,0,24,.08) 42%,transparent 72%); filter:blur(20px); transform:translateZ(-90px); }
+.home-visual::before { position:absolute; inset:14%; z-index:-2; border-radius:50%; content:""; background:radial-gradient(circle,rgba(121,0,24,.3),rgba(121,0,24,.08) 42%,transparent 72%); transform:translateZ(-90px); }
 .home-visual::after { position:absolute; inset:19%; z-index:-1; border:1px solid rgba(209,74,104,.22); border-radius:50%; content:""; box-shadow:0 0 65px rgba(121,0,24,.13),inset 0 0 50px rgba(121,0,24,.08); transform:rotateX(68deg) translateZ(-40px); }
 .home-visual-orbit { position:absolute; top:50%; left:50%; border:1px solid rgba(209,74,104,.28); border-radius:50%; transform:translate(-50%,-50%); transform-style:preserve-3d; }
 .home-visual-orbit--outer { width:88%; height:88%; border-style:dashed; transform:translate(-50%,-50%) rotateX(66deg) rotateZ(-14deg); }
