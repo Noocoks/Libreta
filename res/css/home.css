@@ -26,7 +26,7 @@
 .home-copy { position:relative; z-index:3; max-width:650px; min-width:0; }
 .home-eyebrow { display:inline-flex; align-items:center; gap:12px; color:#c4aeb4; font:700 10px/1.5 "DM Mono","Courier New",monospace; letter-spacing:.22em; }
 .home-eyebrow-line { width:34px; height:2px; background:#a21d3b; box-shadow:0 0 14px rgba(209,74,104,.72); }
-.home-title { position:relative; margin:30px 0 24px; color:#f5f6f7; font-size:clamp(3.5rem,7.2vw,7.1rem); font-weight:800; letter-spacing:-.075em; line-height:.91; text-shadow:0 16px 42px rgba(0,0,0,.48); }
+.home-title { position:relative; margin:30px 0 24px; color:#f5f6f7; font-size:clamp(3.5rem,5.8vw,5.5rem); font-weight:800; letter-spacing:-.075em; line-height:.91; text-shadow:0 16px 42px rgba(0,0,0,.48); }
 .home-title span { position:relative; display:inline-block; color:#c02a4a; text-shadow:0 0 34px rgba(162,29,59,.28),2px 0 rgba(255,255,255,.08); }
 .home-title span::after { position:absolute; top:54%; left:0; right:3px; height:.1em; content:""; background:linear-gradient(90deg,transparent 0 8%,rgba(240,242,244,.28) 8% 42%,transparent 42% 100%); opacity:.5; transform:translate(3px,1px); pointer-events:none; }
 .home-lead { max-width:470px; margin:0; color:#aab3bc; font-size:15px; line-height:1.85; }
