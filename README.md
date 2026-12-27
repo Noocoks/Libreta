@@ -265,7 +265,7 @@ Playwright ejecuta la batería completa en tres motores. La cobertura responsive
 | Firefox | Suite completa + breakpoints responsive |
 | WebKit | Suite completa + breakpoints responsive |
 
-La batería comprueba interacciones de la interfaz, navegación, búsqueda, comportamiento responsive y componentes documentales. Los diagnósticos de Playwright se conservan como artefactos cuando el workflow se ejecuta.
+La batería comprueba interacciones de la interfaz, navegación, búsqueda, comportamiento responsive y componentes documentales. Los recorridos estructurales extensos emulan movimiento reducido cuando el desplazamiento animado no forma parte de lo que se está validando; las pruebas específicas de movimiento mantienen sus propias comprobaciones. Los diagnósticos de Playwright se conservan como artefactos cuando el workflow se ejecuta.
 
 Los tres motores se ejecutan en jobs paralelos, con entornos ajustados a cada navegador. Chromium y Firefox usan runners Ubuntu e instalan únicamente su navegador mediante `npx playwright install chromium` y `npx playwright install firefox`. WebKit se ejecuta en la imagen oficial `mcr.microsoft.com/playwright:v1.65.1-noble`, que ya incluye WebKit y sus bibliotecas nativas; así se evita descargar dependencias del sistema mediante apt-get. La batería completa se ejecuta una vez por motor. Los breakpoints responsive se prueban como casos explícitos dentro de esa misma batería, sin duplicar toda la suite en un segundo viewport.
 
