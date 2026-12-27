@@ -56,6 +56,7 @@ Las comprobaciones automatizadas de estructura, roles, nombres, estados y atribu
 - [ ] Comprobar que tarjetas, controles, enlaces y resúmenes tienen estados hover coherentes y transiciones suaves.
 - [ ] Verificar que los enlaces del pie del árbol también muestran un estado hover visible.
 - [ ] Confirmar que el motor visual se inicializa tanto en la ventana principal como en documentos cargados en iframe.
+- [ ] Comprobar la inicialización en páginas interiores de distintas áreas y en fichas: `page.js` debe cargar el motor común sin etiquetas duplicadas en cada HTML.
 - [ ] Confirmar que los nodos generados dinámicamente reciben los estados visuales sin listeners individuales.
 - [ ] Confirmar que el hover no es necesario para descubrir acciones en pantallas táctiles y que el foco de teclado conserva un tratamiento equivalente.
 
