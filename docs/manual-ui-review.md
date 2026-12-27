@@ -68,6 +68,7 @@ Las comprobaciones automatizadas de estructura, roles, nombres, estados y atribu
 - [ ] Comprobar dispositivos táctiles y que los efectos hover no sean necesarios para descubrir acciones.
 - [ ] Verificar `prefers-reduced-motion` y ausencia de animaciones esenciales para comprender la interfaz.
 - [ ] Revisar fluidez, uso de filtros/backdrop-filter, sombras y transformaciones en equipos modestos.
+- [ ] Comprobar que la Biblioteca carga los metadatos de sus fichas sin esperas prolongadas ni solicitudes descontroladas; los errores deben comunicarse sin marcar datos incompletos como verificados.
 - [ ] Comprobar que el 3D y glitch no degradan la navegación ni el rendimiento.
 
 ## Registro de incidencias
