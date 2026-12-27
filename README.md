@@ -223,7 +223,7 @@ El CSS se mantiene dividido por responsabilidades y se carga desde un punto de e
 
 ### Datos y navegación
 
-Los archivos JSON mantienen los árboles, el glosario, la auditoría de aplicaciones y las estadísticas. Los scripts de interfaz consumen esos datos para generar navegación, filtros, relaciones y vistas sin duplicar manualmente la misma información en varios lugares.
+Los archivos JSON mantienen los árboles, el glosario, la auditoría de aplicaciones y las estadísticas. Los scripts de interfaz consumen esos datos para generar navegación, filtros, relaciones y vistas sin duplicar manualmente la misma información en varios lugares. El proxy de metadatos de la Biblioteca consulta las fichas en lotes concurrentes acotados para evitar una larga cadena de solicitudes secuenciales o una descarga masiva sin límite.
 
 ### Seguridad de recursos
 
