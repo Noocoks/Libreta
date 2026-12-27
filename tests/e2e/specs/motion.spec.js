@@ -17,7 +17,7 @@ test.describe("Sistema de movimiento", () => {
                 cardAnimation: getComputedStyle(card).animationName,
                 cardSweep: getComputedStyle(card, "::after").animationName,
                 cardSweepLayer: getComputedStyle(card, "::after").zIndex,
-                corePulse: getComputedStyle(core, "::before").animationName,
+                corePulse: getComputedStyle(core, "::after").animationName,
                 outerOrbit: getComputedStyle(document.querySelector(".home-visual-orbit--outer")).animationName,
                 titleAnimation: getComputedStyle(document.querySelector(".home-title span")).animationName,
                 compactViewport: window.matchMedia("(max-width: 600px)").matches
@@ -31,6 +31,7 @@ test.describe("Sistema de movimiento", () => {
         // movimiento decorativo y trabajo de composición en pantallas pequeñas.
         expect(motion.cardSweep).toBe(motion.compactViewport ? "none" : "libreta-scan");
         expect(motion.cardSweepLayer).toBe("0");
+        // El anillo exterior animado está en ::after; ::before es el marco interior estático.
         expect(motion.corePulse).toBe("libreta-ring-pulse");
         expect(motion.outerOrbit).toBe("home-orbit");
         expect(motion.titleAnimation).toBe("libreta-title-sheen");
