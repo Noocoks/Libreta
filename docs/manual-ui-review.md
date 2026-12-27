@@ -55,6 +55,8 @@ Las comprobaciones automatizadas de estructura, roles, nombres, estados y atribu
 - [ ] Confirmar que el elemento bajo el cursor cambia de tonalidad hacia el carmesí, refuerza bordes y/o iluminación sin perder contraste.
 - [ ] Comprobar que tarjetas, controles, enlaces y resúmenes tienen estados hover coherentes y transiciones suaves.
 - [ ] Verificar que los enlaces del pie del árbol también muestran un estado hover visible.
+- [ ] Confirmar que el motor visual se inicializa tanto en la ventana principal como en documentos cargados en iframe.
+- [ ] Confirmar que los nodos generados dinámicamente reciben los estados visuales sin listeners individuales.
 - [ ] Confirmar que el hover no es necesario para descubrir acciones en pantallas táctiles y que el foco de teclado conserva un tratamiento equivalente.
 
 ## Responsive, movimiento y rendimiento
