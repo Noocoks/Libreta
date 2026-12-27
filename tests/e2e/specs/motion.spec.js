@@ -24,7 +24,8 @@ test.describe("Sistema de movimiento", () => {
             };
         });
 
-        expect(motion.cardAnimation).toContain("libreta-enter");
+        // Las tarjetas usan fade + desplazamiento individual para conservar su transform 3D.
+        expect(motion.cardAnimation).toContain("libreta-fade");
         expect(motion.cardAnimation).toContain("libreta-card-drift");
         // En móvil se desactiva deliberadamente el barrido para reducir
         // movimiento decorativo y trabajo de composición en pantallas pequeñas.
