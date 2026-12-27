@@ -351,3 +351,23 @@ pre code { padding:0; border:0; background:transparent; color:inherit; }
 ):focus-visible {
   outline-color:var(--crimson-light);
 }
+
+
+/* Estados coordinados por visual-engine.js: también cubren nodos dinámicos. */
+@media (hover:hover) and (pointer:fine) {
+  .tree li.visual-hover { background:rgba(162,29,59,.09); }
+  .visual-hover:is(.box,.code-card,.facet-option,.facet-trigger,.home-source,.home-visual-card,.tree-footer-box,.reader-settings,.recent-pages,.knowledge-dashboard,.content-search-results,.reading-index,.accordion,.page-export-button) {
+    border-color:var(--line-strong);
+    box-shadow:var(--depth-2),var(--shadow-red);
+  }
+  .visual-hover:is(a,button,summary) { color:#fff; }
+}
+.visual-focus:is(.box,.code-card,.facet-option,.facet-trigger,.home-source,.home-visual-card,.tree-footer-box,.reader-settings,.recent-pages,.knowledge-dashboard,.content-search-results,.reading-index,.accordion,.page-export-button) {
+  border-color:var(--line-strong);
+  box-shadow:var(--depth-2),var(--shadow-red);
+}
+.tree li.visual-focus { background:rgba(162,29,59,.09); }
+.visual-active { filter:brightness(1.04); }
+@media (prefers-reduced-motion:reduce) {
+  .visual-hover,.visual-focus,.visual-active { transition:none!important; animation:none!important; }
+}
