@@ -296,3 +296,58 @@ pre code { padding:0; border:0; background:transparent; color:inherit; }
   .code-header { min-height:48px; }
   #auto-breadcrumb { font-size:.7rem; }
 }
+
+
+/* Respuesta al puntero: el elemento situado bajo el cursor gana luz y tono carmesí.
+   Se limita a dispositivos con hover real; teclado conserva el mismo lenguaje visual. */
+:where(
+  .box,.code-card,.facet-trigger,.facet-option,.facet-dictionary-entry,
+  .glossary-directory-grid>a,.home-source,.home-visual-card,
+  .tree-footer-box,.reader-settings,.recent-pages,.knowledge-dashboard,
+  .content-search-results,.reading-index,.accordion,.page-export-button
+) {
+  transition:background-color .18s ease,border-color .18s ease,
+    box-shadow .18s ease,color .18s ease,filter .18s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  :where(
+    .box,.code-card,.facet-trigger,.facet-option,.facet-dictionary-entry,
+    .glossary-directory-grid>a,.home-source,.home-visual-card,
+    .tree-footer-box,.reader-settings,.recent-pages,.knowledge-dashboard,
+    .content-search-results,.reading-index,.accordion,.page-export-button
+  ):hover {
+    border-color:var(--line-strong);
+    background-color:rgba(121,0,24,.12);
+    box-shadow:var(--depth-2),var(--shadow-red);
+  }
+  :where(.box,.code-card,.facet-option,.glossary-directory-grid>a,.home-visual-card):hover {
+    filter:brightness(1.055);
+  }
+  :where(button,[role="button"],summary):hover {
+    border-color:var(--line-strong);
+    background-color:rgba(121,0,24,.2);
+    color:#fff;
+  }
+  :where(a):hover {
+    color:#fff;
+    text-decoration-color:var(--crimson-light);
+  }
+  .tree-footer-box a:hover,.facet-menu a:hover {
+    color:#fff;
+    text-decoration:underline;
+    text-decoration-color:var(--crimson-light);
+    text-underline-offset:3px;
+  }
+  .home-visual-card:hover {
+    background:linear-gradient(145deg,rgba(58,34,44,.98),rgba(17,19,26,.98));
+  }
+}
+:where(
+  .box,.code-card,.facet-trigger,.facet-option,.facet-dictionary-entry,
+  .glossary-directory-grid>a,.home-source,.home-visual-card,
+  .tree-footer-box,.reader-settings,.recent-pages,.knowledge-dashboard,
+  .content-search-results,.reading-index,.accordion,.page-export-button,
+  button,[role="button"],summary,a
+):focus-visible {
+  outline-color:var(--crimson-light);
+}
