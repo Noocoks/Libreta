@@ -55,12 +55,11 @@ body.facet-menu-open{overflow:hidden}
 }
 /* En escritorio el menú absoluto permanece dentro del selector para evitar
    errores de hit-testing al reparentar nodos en WebKit. */
-@media(prefers-reduced-motion:reduce){.facet-trigger,.facet-option{transition:none}}
 
 /* Iconografía de marca y diccionario contextual. */
 .library-card-top{display:flex;align-items:center;gap:.55rem;min-height:28px}
-.library-app-logo{display:block;width:30px;height:30px;flex:0 0 30px;object-fit:contain}
-.tree-app-logo{display:inline-block;width:17px;height:17px;margin:0 4px 0 2px;vertical-align:-4px;object-fit:contain}
+.library-app-logo{display:block;width:30px;height:30px;flex:0 0 30px;padding:4px;border-radius:6px;background:#f3f3f3;object-fit:contain}
+.tree-app-logo{display:inline-block;width:18px;height:18px;margin:0 5px 0 1px;padding:2px;border-radius:4px;background:#f3f3f3;object-fit:contain;vertical-align:-4px}
 .glossary-term{appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;line-height:inherit;vertical-align:baseline;position:relative;display:inline;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--accent-light);text-decoration-thickness:1.5px;text-underline-offset:3px;font-weight:700;cursor:help;border-radius:2px}
 .glossary-term:hover,.glossary-term:focus-visible,.glossary-term[aria-expanded=true]{color:#f18ba0;background:rgba(121,0,24,.12);outline-offset:2px}
 .glossary-term::after{position:absolute;z-index:1000;left:50%;bottom:calc(100% + 10px);width:min(310px,calc(100vw - 40px));padding:.75rem .85rem;border:1px solid rgba(209,74,104,.45);border-radius:8px;background:#151b22;color:#e8edf1;box-shadow:0 12px 32px rgba(0,0,0,.42);font-size:.82rem;font-weight:450;line-height:1.55;white-space:normal;content:attr(data-definition);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,4px);transition:opacity .15s ease,transform .15s ease,visibility .15s}
@@ -81,10 +80,7 @@ body.facet-menu-open{overflow:hidden}
 .glossary-term[data-tooltip-placement="below"][data-tooltip-align="left"]:hover::after,.glossary-term[data-tooltip-placement="below"][data-tooltip-align="left"]:focus-visible::after,.glossary-term[data-tooltip-placement="below"][data-tooltip-align="left"][aria-expanded=true]::after{transform:translate(0,0)}
 .glossary-term[data-tooltip-placement="below"][data-tooltip-align="right"]:hover::after,.glossary-term[data-tooltip-placement="below"][data-tooltip-align="right"]:focus-visible::after,.glossary-term[data-tooltip-placement="below"][data-tooltip-align="right"][aria-expanded=true]::after{transform:translate(0,0)}
 
-.library-app-logo{padding:4px;border-radius:6px;background:#f3f3f3}
-.tree-app-logo{padding:2px;border-radius:4px;background:#f3f3f3}
 @media(min-width:901px){.tree-panel.facet-menu-expanded{overflow:visible}}
-@media(prefers-reduced-motion:reduce){.glossary-term::after{transition:none}}
 
 
 /* Estados del diccionario: carga, búsqueda vacía y recuperación accesible. */
@@ -124,14 +120,6 @@ body.facet-menu-open{overflow:hidden}
     outline: 2px solid var(--accent-light);
     outline-offset: 3px;
 }
-@media (prefers-reduced-motion: reduce) {
-    .facet-menu,
-    .facet-option,
-    .facet-trigger {
-        scroll-behavior: auto;
-        transition: none !important;
-    }
-}
 
 
 /* Diccionario técnico: interfaz de consulta integrada en el buscador global. */
@@ -154,7 +142,6 @@ body.facet-menu-open{overflow:hidden}
 .facet-dictionary-term:focus-visible,.facet-dictionary-related button:focus-visible,.facet-dictionary-more:focus-visible,.facet-dictionary-retry:focus-visible{outline:2px solid var(--accent-light);outline-offset:3px}
 .index-controls[hidden]{display:none!important}
 @media(max-width:600px){.facet-secondary-view:not([hidden]){margin-right:8px;margin-left:8px}.facet-dictionary-results{grid-template-columns:1fr;gap:.55rem}.facet-dictionary-entry{min-height:0;padding:.85rem}}
-@media(prefers-reduced-motion:reduce){.facet-dictionary-entry{transition:none}}
 /* Fichas editoriales del diccionario. */
 .glossary-article{max-width:980px;margin-inline:auto;padding-bottom:2.5rem}
 .glossary-article .application-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:0 0 1.15rem;color:#8793a0;font-size:.72rem}
@@ -177,7 +164,6 @@ body.facet-menu-open{overflow:hidden}
 .glossary-article>p:last-child a:hover{border-color:rgba(209,74,104,.72);background:rgba(121,0,24,.24);color:#fff}
 .glossary-article a:focus-visible{outline:2px solid var(--accent-light);outline-offset:3px}
 @media(max-width:600px){.glossary-article .application-detail-section{padding:1rem}.glossary-article .application-detail-section p{font-size:.84rem;line-height:1.75}.glossary-hero{padding:1.25rem}.glossary-hero h1{font-size:clamp(1.8rem,9vw,2.5rem)}}
-@media(prefers-reduced-motion:reduce){.glossary-article>p:last-child a{transition:none}}
 
 .glossary-directory-section{margin-top:1.4rem}
 .glossary-directory-heading{margin:0 0 .85rem}
@@ -192,7 +178,6 @@ body.facet-menu-open{overflow:hidden}
 .glossary-directory-grid>a>small{color:#aeb8c2;font-size:.75rem;line-height:1.55}
 .glossary-directory-grid>a>b{margin-top:auto;padding-top:.8rem;color:#e18a9d;font-size:.68rem}
 .glossary-directory-note{margin:1.2rem 0 0;padding:.85rem 1rem;border-left:2px solid rgba(209,74,104,.65);background:rgba(121,0,24,.08);color:#aab4be;font-size:.76rem;line-height:1.65}
-@media(prefers-reduced-motion:reduce){.glossary-directory-grid>a{transition:none}}
 
 /* Coincidencias de búsqueda: contraste visible sin depender solo del color. */
 .facet-search-match{padding:0 .06em;border-radius:2px;background:rgba(209,74,104,.28);color:#fff;text-decoration:underline;text-decoration-color:#e18a9d;text-decoration-thickness:1px;text-underline-offset:2px}

@@ -1,6 +1,6 @@
 # Revisión manual de interacción y presentación
 
-Esta lista complementa las comprobaciones automatizadas de Libreta. Se centra en recorridos reproducibles con navegador y teclado, comportamiento de la interfaz, legibilidad y adaptación a distintos tamaños de pantalla.
+Esta lista complementa las comprobaciones automatizadas de Libreta. No se debe marcar una revisión como realizada sin haberla ejecutado en navegador.
 
 Las comprobaciones automatizadas de estructura, roles, nombres, estados y atributos siguen formando parte de Quality checks y E2E.
 
@@ -38,24 +38,29 @@ Las comprobaciones automatizadas de estructura, roles, nombres, estados y atribu
 - [ ] Abrir la vista de impresión/PDF y comprobar que aparece el documento completo.
 - [ ] Cancelar la impresión y verificar que el estado original de la página se restaura.
 
-## Presentación y responsive
+## Identidad visual
+
+- [ ] Confirmar que la paleta decorativa se limita a negro, carbón, grises, blanco y rojo carmesí.
+- [ ] Verificar la portada editorial 3D: perspectiva, capas, volumen, sombras y reflejos sin ocultar contenido.
+- [ ] Comprobar que el título de la portada no se corta y que las cuatro tarjetas permanecen dentro del viewport a 320, 360, 375, 380, 390, 600, 768, 1024 y 1366 px, especialmente en Firefox.
+- [ ] Comprobar que el glitch es selectivo, legible y no produce parpadeos ni interferencias persistentes.
+- [ ] Revisar que las páginas interiores conservan la identidad glitch/industrial con intensidad reducida.
+- [ ] Confirmar que tarjetas, paneles, menús, bloques técnicos y controles comparten superficies y jerarquía.
+- [ ] Verificar que la profundidad visual no depende únicamente de transparencias o brillos.
+- [ ] Comprobar contraste, lectura prolongada, selección de texto y enlaces distinguibles sin depender solo del color.
+
+## Responsive, movimiento y rendimiento
 
 - [ ] Probar 320, 390, 768, 1024 y 1366 px, además de orientación horizontal.
 - [ ] Comprobar zoom del navegador al 200 % y ampliación de texto sin perder controles ni contenido.
 - [ ] Verificar ausencia de desbordamiento horizontal global; los bloques de código pueden conservar desplazamiento propio.
-- [ ] Revisar contraste, jerarquía tipográfica, espaciado, estados hover/focus/active y consistencia visual.
-- [ ] Comprobar que las animaciones no dificultan la interacción y respetan la preferencia de movimiento reducido.
+- [ ] Comprobar dispositivos táctiles y que los efectos hover no sean necesarios para descubrir acciones.
+- [ ] Verificar `prefers-reduced-motion` y ausencia de animaciones esenciales para comprender la interfaz.
+- [ ] Revisar fluidez, uso de filtros/backdrop-filter, sombras y transformaciones en equipos modestos.
+- [ ] Comprobar que el 3D y glitch no degradan la navegación ni el rendimiento.
 
 ## Registro de incidencias
 
-Para cada problema, anotar:
-
-- Fecha y commit probado.
-- Página y ruta.
-- Navegador y versión.
-- Tamaño de ventana y zoom.
-- Pasos exactos para reproducirlo.
-- Resultado esperado y resultado observado.
-- Captura o traza cuando ayude a reproducirlo.
+Para cada problema, anotar fecha y commit, página/ruta, navegador/versión, viewport/zoom, pasos de reproducción, resultado esperado/observado y captura o traza cuando ayude.
 
 No marcar una comprobación como correcta si no se ha realizado. Diferenciar claramente entre pruebas automatizadas superadas y revisión manual ejecutada.

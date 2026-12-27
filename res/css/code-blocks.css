@@ -290,8 +290,3 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .code-block-actions button {
-        transition: none;
-    }
-}

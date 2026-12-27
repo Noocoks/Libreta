@@ -109,10 +109,6 @@
     .reading-index-item a { min-height: 36px; display: flex; align-items: center; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .reading-index-details > summary::before,
-    .reading-index-item a { transition: none; }
-}
 
 @media print {
     .reading-progress { display: none !important; }
