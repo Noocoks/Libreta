@@ -88,8 +88,8 @@ test.describe("Sistema de movimiento", () => {
         await expect(item).toBeVisible();
         const before = await item.evaluate((element) => getComputedStyle(element).backgroundColor);
         await item.hover();
-        const after = await item.evaluate((element) => getComputedStyle(element).backgroundColor);
-        expect(after).not.toBe(before);
-        expect(after).toBe("rgba(162, 29, 59, 0.09)");
+        await expect(item).toHaveClass(/visual-hover/);
+        await expect.poll(() => item.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe("rgba(162, 29, 59, 0.09)");
+        expect(await item.evaluate((element) => getComputedStyle(element).backgroundColor)).not.toBe(before);
     });
 });

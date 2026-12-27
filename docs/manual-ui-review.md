@@ -72,13 +72,3 @@ Las comprobaciones automatizadas de estructura, roles, nombres, estados y atribu
 Para cada problema, anotar fecha y commit, página/ruta, navegador/versión, viewport/zoom, pasos de reproducción, resultado esperado/observado y captura o traza cuando ayude.
 
 No marcar una comprobación como correcta si no se ha realizado. Diferenciar claramente entre pruebas automatizadas superadas y revisión manual ejecutada.
-
-## Motor visual compartido
-
-- [ ] Confirmar que `visual-engine.js` se inicializa en la portada, la ventana principal de la wiki, las páginas del iframe y el panel de inicio independiente.
-- [ ] Mover el puntero sobre superficies estáticas y nodos creados dinámicamente; comprobar que el realce se delega sin listeners individuales.
-- [ ] Verificar que la iluminación ambiental sigue el puntero sin tapar texto, enlaces, controles ni selección de contenido.
-- [ ] Comprobar que hover, pressed y focus no alteran las acciones funcionales ni la navegación.
-- [ ] Verificar que el motor no se activa con puntero grueso/táctil y que queda inactivo con `prefers-reduced-motion`.
-- [ ] Revisar que no se acumulan estados al cambiar de documento en el iframe ni al navegar atrás/adelante.
-- [ ] Confirmar que la CSP sigue bloqueando scripts y estilos inline y que el sandbox del iframe no se ha ampliado.
