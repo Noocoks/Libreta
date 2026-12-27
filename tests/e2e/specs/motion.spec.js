@@ -40,6 +40,7 @@ test.describe("Sistema de movimiento", () => {
     test("la navegación de documentos usa estados CSS y no estilos inline", async ({ page }) => {
         await page.goto("wiki.html");
         await expectTreeReady(page);
+        await expect.poll(() => page.evaluate(() => window.libretaVisualEngineReady)).toBe(true);
         const indexToggle = page.locator("#tree_panel_toggle_btn");
         if (await indexToggle.getAttribute("aria-expanded") !== "true") {
             await indexToggle.click();
@@ -48,6 +49,7 @@ test.describe("Sistema de movimiento", () => {
         const iframe = page.locator("#page_frame");
         await page.locator('#tree_root > li[data-cat="ciberseguridad"]').locator(":scope > a").click();
         await expect(page.frameLocator("#page_frame").locator("h1").first()).toBeVisible();
+        await expect.poll(() => page.frameLocator("#page_frame").locator("body").evaluate(() => window.libretaVisualEngineReady)).toBe(true);
         await expect(iframe).not.toHaveAttribute("style", /opacity/);
         await expect(page.locator(".page-panel")).not.toHaveClass(/is-loading/);
     });
