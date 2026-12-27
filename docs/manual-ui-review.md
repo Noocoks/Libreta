@@ -49,6 +49,14 @@ Las comprobaciones automatizadas de estructura, roles, nombres, estados y atribu
 - [ ] Verificar que la profundidad visual no depende únicamente de transparencias o brillos.
 - [ ] Comprobar contraste, lectura prolongada, selección de texto y enlaces distinguibles sin depender solo del color.
 
+## Hover y respuesta al cursor
+
+- [ ] En escritorio, recorrer portada, árboles, Biblioteca, fichas, Diccionario y paneles con el ratón.
+- [ ] Confirmar que el elemento bajo el cursor cambia de tonalidad hacia el carmesí, refuerza bordes y/o iluminación sin perder contraste.
+- [ ] Comprobar que tarjetas, controles, enlaces y resúmenes tienen estados hover coherentes y transiciones suaves.
+- [ ] Verificar que los enlaces del pie del árbol también muestran un estado hover visible.
+- [ ] Confirmar que el hover no es necesario para descubrir acciones en pantallas táctiles y que el foco de teclado conserva un tratamiento equivalente.
+
 ## Responsive, movimiento y rendimiento
 
 - [ ] Probar 320, 390, 768, 1024 y 1366 px, además de orientación horizontal.
