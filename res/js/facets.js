@@ -410,8 +410,11 @@
                     });
             }
 
+            // Mantiene concurrencia acotada sin encadenar demasiadas rondas de red.
+            var METADATA_BATCH_SIZE = 24;
+
             function fetchBatches(index, collected) {
-                var batch = slugs.slice(index, index + 8);
+                var batch = slugs.slice(index, index + METADATA_BATCH_SIZE);
                 if (!batch.length) return Promise.resolve(collected);
                 return Promise.all(batch.map(fetchOne)).then(function (items) {
                     return fetchBatches(index + batch.length, collected.concat(items));
