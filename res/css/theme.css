@@ -351,3 +351,38 @@ pre code { padding:0; border:0; background:transparent; color:inherit; }
 ):focus-visible {
   outline-color:var(--crimson-light);
 }
+
+/* Motor visual: iluminación ambiental y estados coordinados por visual-engine.js. */
+:root {
+  --visual-pointer-x:-100%;
+  --visual-pointer-y:-100%;
+}
+body::after {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  content:"";
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(560px circle at var(--visual-pointer-x) var(--visual-pointer-y),rgba(162,29,59,.105),transparent 72%);
+  transition:opacity .22s ease;
+}
+body.visual-pointer-active::after { opacity:.78; }
+:where(.box,.code-card,.facet-trigger,.facet-option,.facet-dictionary-entry,.glossary-directory-grid>a,
+.home-source,.home-visual-card,.tree-footer-box,.reader-settings,.recent-pages,.knowledge-dashboard,
+.content-search-results,.reading-index,.accordion,.page-export-button,button,[role="button"],summary,a).visual-hover {
+  border-color:var(--line-strong);
+}
+:where(.box,.code-card,.facet-trigger,.facet-option,.facet-dictionary-entry,.glossary-directory-grid>a,
+.home-source,.home-visual-card,.tree-footer-box,.reader-settings,.recent-pages,.knowledge-dashboard,
+.content-search-results,.reading-index,.accordion,.page-export-button).visual-hover {
+  box-shadow:var(--depth-2),0 0 22px rgba(121,0,24,.13);
+}
+:where(a,button,[role="button"],summary,.tag,.glossary-term).visual-hover { color:#fff; }
+.tree li.visual-hover { background:rgba(162,29,59,.09); }
+.visual-pressed { transform:translateY(1px); }
+.visual-focus { outline-color:var(--crimson-light); }
+@media (prefers-reduced-motion:reduce) {
+  body::after { display:none; }
+  .visual-hover,.visual-pressed,.visual-focus { transition:none!important; }
+}
