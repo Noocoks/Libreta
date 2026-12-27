@@ -80,4 +80,16 @@ test.describe("Sistema de movimiento", () => {
             expect(duration.transition.split(",").every((value) => parseFloat(value) === 0)).toBeTruthy();
         }
     });
+
+    test("los elementos bajo el cursor reciben un realce tonal coherente", async ({ page }) => {
+        await page.goto("wiki.html");
+        await expectTreeReady(page);
+        const item = page.locator('#tree_root > li[data-cat="ciberseguridad"]').first();
+        await expect(item).toBeVisible();
+        const before = await item.evaluate((element) => getComputedStyle(element).backgroundColor);
+        await item.hover();
+        const after = await item.evaluate((element) => getComputedStyle(element).backgroundColor);
+        expect(after).not.toBe(before);
+        expect(after).toBe("rgba(162, 29, 59, 0.09)");
+    });
 });
