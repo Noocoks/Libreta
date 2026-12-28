@@ -78,7 +78,8 @@ Los breakpoints se prueban mediante cambios explícitos de viewport dentro de lo
 - `tests/e2e/specs/search.spec.js`: búsqueda, normalización de acentos, limpieza y sincronización de etiquetas.
 - `tests/e2e/specs/tree.spec.js`: expansión de ramas, Biblioteca de aplicaciones y Modding.
 - `tests/e2e/specs/responsive.spec.js` y `responsive.webkit.spec.js`: viewport estrecho, móvil, tablet, escritorio, orientación horizontal, ampliación de texto y portada.
-- El resto de los archivos `*.spec.js` cubre catálogo, facetas, movimiento, preferencias de lectura, historial, índice dinámico, bloques de código, exportación PDF, carga y seguridad.
+- `tests/e2e/specs/motion.spec.js`: composición y estados visuales, movimiento reducido y carga del motor común en Ciberseguridad, Diccionario, Modding, Biblioteca y Android.
+- El resto de los archivos `*.spec.js` cubre catálogo, facetas, preferencias de lectura, historial, índice dinámico, bloques de código, exportación PDF, carga y seguridad.
 
 ## Integración continua
 
