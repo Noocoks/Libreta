@@ -54,6 +54,22 @@ test.describe("Sistema de movimiento", () => {
         await expect(page.locator(".page-panel")).not.toHaveClass(/is-loading/);
     });
 
+    test("page.js carga el motor visual en las distintas áreas y fichas", async ({ page }) => {
+        const documents = [
+            "subpags/ciberseguridad/index.html",
+            "subpags/diccionario/api/index.html",
+            "subpags/modding/linux/kali-linux/index.html",
+            "subpags/software/apps/firefox.html",
+            "subpags/android/herramientas_adb/index.html"
+        ];
+
+        for (const path of documents) {
+            await page.goto(path);
+            await expect.poll(() => page.evaluate(() => window.libretaVisualEngineReady)).toBe(true);
+            await expect(page.locator('script[data-libreta-visual-engine]')).toHaveCount(1);
+        }
+    });
+
     test("respeta prefers-reduced-motion en portada y wiki", async ({ page }) => {
         await page.emulateMedia({ reducedMotion: "reduce" });
         await page.goto("index.html");
