@@ -29,6 +29,7 @@ for (const viewport of viewports) {
             await expect(page.locator(".tree-panel")).toHaveClass(/hidden/);
             await toggle.click();
             await expect(toggle).toHaveAttribute("aria-expanded", "true");
+            await expect.poll(async () => (await page.locator(".tree-panel").boundingBox())?.x).toBe(0);
             const drawer = await page.locator(".tree-panel").boundingBox();
             expect(drawer.x).toBe(0);
             expect(drawer.width).toBeLessThanOrEqual(Math.min(viewport.width * 0.82, 320) + 1);
@@ -88,8 +89,8 @@ test("los controles principales tienen nombres accesibles y se alcanzan con tecl
 });
 
 
-test("la portada mantiene las tarjetas del hero dentro de la órbita en móviles pequeños", async ({ page }) => {
-    for (const width of [320, 360, 375, 380, 390, 600]) {
+test("la portada mantiene titular y tarjetas dentro del viewport en todos los tamaños", async ({ page }) => {
+    for (const width of [320, 360, 375, 380, 390, 600, 768, 1024, 1366]) {
         await page.setViewportSize({ width, height: 844 });
         await page.goto("index.html");
         await expect(page.locator(".home-visual")).toBeVisible();
@@ -105,15 +106,18 @@ test("la portada mantiene las tarjetas del hero dentro de la órbita en móviles
                     bottom: rect.bottom
                 };
             });
+            const title = document.querySelector(".home-title");
             return {
                 viewport: document.documentElement.clientWidth,
                 document: document.documentElement.scrollWidth,
+                title: { clientWidth: title.clientWidth, scrollWidth: title.scrollWidth },
                 visual: { left: visual.left, right: visual.right },
                 cards
             };
         });
 
         expect(layout.document).toBeLessThanOrEqual(layout.viewport);
+        expect(layout.title.scrollWidth).toBeLessThanOrEqual(layout.title.clientWidth);
         for (const card of layout.cards) {
             expect(card.left).toBeGreaterThanOrEqual(0);
             expect(card.right).toBeLessThanOrEqual(layout.viewport);
@@ -127,3 +131,25 @@ test("la portada mantiene las tarjetas del hero dentro de la órbita en móviles
     }
 });
 
+
+test("la portada respeta la preferencia de movimiento reducido", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("index.html");
+    await page.locator(".home-cta").hover();
+
+    const motion = await page.evaluate(() => ({
+        animations: [
+            ".home-visual-orbit--outer",
+            ".home-visual-orbit--inner",
+            ".home-visual-core",
+            ".home-visual-card",
+            ".home-title span"
+        ].map(selector => getComputedStyle(document.querySelector(selector)).animationName),
+        ctaTransform: getComputedStyle(document.querySelector(".home-cta")).transform,
+        ctaSweepTransform: getComputedStyle(document.querySelector(".home-cta"), "::before").transform
+    }));
+
+    expect(motion.animations.every(animation => animation === "none")).toBe(true);
+    expect(motion.ctaTransform).toBe("none");
+    expect(motion.ctaSweepTransform).toBe("none");
+});

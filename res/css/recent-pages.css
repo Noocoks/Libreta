@@ -126,10 +126,6 @@
     .recent-page-link { min-height: 38px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .recent-pages > summary::before,
-    .recent-page-link { transition: none; }
-}
 
 @media print {
     .recent-pages { display: none !important; }

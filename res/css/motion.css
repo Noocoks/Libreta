@@ -61,8 +61,8 @@
 }
 
 @keyframes libreta-orbit-reverse {
-    from { transform: translate(-50%, -50%) rotate(360deg); }
-    to { transform: translate(-50%, -50%) rotate(0deg); }
+    from { transform: translate(-50%, -50%) rotateX(66deg) rotateZ(18deg); }
+    to { transform: translate(-50%, -50%) rotateX(66deg) rotateZ(-342deg); }
 }
 
 @keyframes libreta-card-drift {
@@ -83,6 +83,11 @@
 @keyframes libreta-grid-drift {
     from { background-position: 0 0, 0 0; }
     to { background-position: 48px 48px, -48px 48px; }
+}
+
+@keyframes home-orbit {
+    from { transform: translate(-50%, -50%) rotateX(66deg) rotateZ(-14deg); }
+    to { transform: translate(-50%, -50%) rotateX(66deg) rotateZ(346deg); }
 }
 
 @keyframes libreta-line-reveal {
@@ -156,8 +161,8 @@
 }
 
 @keyframes libreta-ambient-glow {
-    0%, 100% { opacity: .58; transform: scale(.94); }
-    50% { opacity: 1; transform: scale(1.08); }
+    0%, 100% { opacity: .58; transform: translateZ(-90px) scale(.94); }
+    50% { opacity: 1; transform: translateZ(-90px) scale(1.08); }
 }
 
 .home-visual-orbit--outer {
@@ -175,25 +180,18 @@
     animation: libreta-core-breathe 6.5s ease-in-out 1s infinite;
 }
 
-.home-visual-core::before,
 .home-visual-core::after {
     position: absolute;
-    inset: -13%;
-    border: 1px solid rgba(208, 59, 93, .34);
+    top: 50%;
+    left: 50%;
+    width: 136%;
+    height: 136%;
+    border: 1px solid rgba(208, 59, 93, .28);
     border-radius: 50%;
     content: "";
     pointer-events: none;
+    transform: translate(-50%, -50%) scale(.88);
     animation: libreta-ring-pulse 4.8s ease-out infinite;
-}
-
-.home-visual-core::after {
-    inset: -25%;
-    border-color: rgba(162, 29, 59, .2);
-    animation-delay: 2.4s;
-}
-
-.home-visual-core-mark {
-    text-shadow: 0 0 26px rgba(211, 59, 93, .2);
 }
 
 .home-visual-core-mark span {
@@ -204,7 +202,7 @@
     overflow: hidden;
     isolation: isolate;
     animation:
-        libreta-enter 680ms var(--motion-ease) both,
+        libreta-fade 680ms var(--motion-ease) both,
         libreta-card-drift 7.5s ease-in-out 1.8s infinite;
 }
 
@@ -262,8 +260,6 @@
 
 @media (hover: hover) and (pointer: fine) {
     .home-brand-mark,
-    .home-source,
-    .home-cta,
     .project-stats-trigger {
         transition:
             transform var(--motion-fast) var(--motion-ease),
@@ -282,9 +278,8 @@
         transform: translateY(-2px);
     }
 
-    .home-cta:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 14px 38px rgba(121, 0, 24, .38);
+    .home-cta span {
+        transition: transform var(--motion-fast) var(--motion-ease);
     }
 
     .home-cta:hover span {
@@ -294,13 +289,11 @@
     .home-visual-card {
         transition:
             border-color var(--motion-base) ease,
-            box-shadow var(--motion-base) ease,
-            background-color var(--motion-base) ease;
+            box-shadow var(--motion-base) ease;
     }
 
     .home-visual-card:hover {
         border-color: rgba(208, 59, 93, .55);
-        background-color: rgba(37, 39, 45, .96);
         box-shadow: 0 16px 42px rgba(0, 0, 0, .3), 0 0 24px rgba(121, 0, 24, .1);
     }
 
@@ -489,10 +482,34 @@ button:focus-visible {
         transform: none !important;
     }
 
-    .home-visual-core,
-    .home-visual-card {
-        box-shadow: none;
+    .facet-option:hover,
+    .box:hover,
+    .code-card:hover,
+    .tree li:hover,
+    .tree li:hover > a,
+    .home-brand:hover .home-brand-mark,
+    .home-source:hover,
+    .home-cta:hover,
+    .home-cta:hover::before,
+    .home-cta:hover span,
+    .home-cta:active,
+    button:active,
+    .tag:active,
+    .facet-dictionary-entry:hover,
+    .glossary-directory-grid > a:hover {
+        transform: none !important;
     }
+
+    .page-load-overlay,
+    .page-load-spinner {
+        transition: none !important;
+    }
+
+    .page-load-spinner {
+        border-top-color: #d03b5d;
+        border-right-color: #d03b5d;
+    }
+
 }
 
 @media print {
@@ -625,19 +642,4 @@ button:focus-visible {
     display: none !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .page-load-overlay {
-        transition: none;
-    }
-
-    .page-load-spinner {
-        animation: none;
-        border-top-color: #d03b5d;
-        border-right-color: #d03b5d;
-    }
-
-    .page-panel.is-entering iframe {
-        animation: none;
-    }
-}
 

@@ -1,3 +1,17 @@
+/* El motor visual se carga desde el punto común de todos los documentos interiores. */
+(function loadVisualEngine() {
+    if (window.libretaVisualEngineReady || document.querySelector("script[data-libreta-visual-engine]")) return;
+
+    var currentScript = document.currentScript;
+    if (!currentScript || !currentScript.src) return;
+
+    var visualEngine = document.createElement("script");
+    visualEngine.src = new URL("visual-engine.js", currentScript.src).href;
+    visualEngine.async = true;
+    visualEngine.dataset.libretaVisualEngine = "true";
+    document.head.appendChild(visualEngine);
+})();
+
 /* Breadcrumbs universales: árbol central en el iframe y el mismo árbol para URL directa. */
 var parentOrigin = null;
 var embeddedInWiki = window.parent !== window;

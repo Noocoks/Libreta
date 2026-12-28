@@ -219,11 +219,11 @@ Libreta mantiene una arquitectura estática y modular. La separación de respons
 
 ### Capa visual
 
-El CSS se mantiene dividido por responsabilidades y se carga desde un punto de entrada común. La identidad visual conserva el lenguaje oscuro e industrial del proyecto: negro, grises, rojo oscuro y acentos claros, con prioridad para la legibilidad y el contraste.
+El CSS se mantiene dividido por responsabilidades y se carga desde un punto de entrada común. La identidad visual combina una portada editorial con profundidad 3D y glitch carmesí selectivo, y páginas interiores más contenidas para lectura prolongada. Las hojas base y de componentes conservan estructura y comportamiento; `home.css` define la composición de portada, `motion.css` centraliza las animaciones y `theme.css` aplica el acabado visual común. `res/js/visual-engine.js` coordina los estados de puntero y foco mediante delegación de eventos. El shell de la wiki y la portada lo cargan directamente; los documentos interiores reutilizan `page.js` como punto común, que carga el motor visual una sola vez en cada documento, también dentro del iframe. Así no es necesario añadir una etiqueta de script a cada ficha o página. La capa CSS representa esos estados sin listeners por elemento y también cubre nodos generados dinámicamente. Los efectos hover se reservan a dispositivos con puntero compatible y no son necesarios para descubrir acciones en pantallas táctiles. Las transformaciones 3D y sus animaciones se coordinan para no sobrescriberse. La paleta decorativa se limita a negro, carbón, grises, blanco y rojo carmesí, con prioridad para legibilidad y contraste.
 
 ### Datos y navegación
 
-Los archivos JSON mantienen los árboles, el glosario, la auditoría de aplicaciones y las estadísticas. Los scripts de interfaz consumen esos datos para generar navegación, filtros, relaciones y vistas sin duplicar manualmente la misma información en varios lugares.
+Los archivos JSON mantienen los árboles, el glosario, la auditoría de aplicaciones y las estadísticas. Los scripts de interfaz consumen esos datos para generar navegación, filtros, relaciones y vistas sin duplicar manualmente la misma información en varios lugares. El proxy de metadatos de la Biblioteca consulta las fichas en lotes concurrentes acotados para evitar una larga cadena de solicitudes secuenciales o una descarga masiva sin límite.
 
 ### Seguridad de recursos
 
@@ -265,11 +265,11 @@ Playwright ejecuta la batería completa en tres motores. La cobertura responsive
 | Firefox | Suite completa + breakpoints responsive |
 | WebKit | Suite completa + breakpoints responsive |
 
-La batería comprueba interacciones de la interfaz, navegación, búsqueda, comportamiento responsive y componentes documentales. Los diagnósticos de Playwright se conservan como artefactos cuando el workflow se ejecuta.
+La batería comprueba interacciones de la interfaz, navegación, búsqueda, comportamiento responsive y componentes documentales. Los recorridos estructurales extensos emulan movimiento reducido cuando el desplazamiento animado no forma parte de lo que se está validando; las pruebas específicas de movimiento mantienen sus propias comprobaciones. Los diagnósticos de Playwright se conservan como artefactos cuando el workflow se ejecuta.
 
-Los tres motores se ejecutan en jobs paralelos, con entornos ajustados a cada navegador. Chromium y Firefox usan runners Ubuntu e instalan únicamente su navegador mediante `npx playwright install chromium` y `npx playwright install firefox`. WebKit se ejecuta en la imagen oficial `mcr.microsoft.com/playwright:v1.65.1-noble`, que ya incluye WebKit y sus bibliotecas nativas; así se evita descargar dependencias del sistema mediante apt-get. La batería completa se ejecuta una vez por motor. Los breakpoints responsive se prueban como casos explícitos dentro de esa misma batería, sin duplicar toda la suite en un segundo viewport.
+Los tres motores se ejecutan en jobs paralelos, con entornos ajustados a cada navegador. Chromium y Firefox usan runners Ubuntu e instalan únicamente su navegador mediante `npx playwright install chromium` y `npx playwright install firefox`. WebKit se ejecuta en la imagen oficial `mcr.microsoft.com/playwright:v1.66.1-noble`, que ya incluye WebKit y sus bibliotecas nativas; así se evita descargar dependencias del sistema mediante apt-get. La batería completa se ejecuta una vez por motor. Los breakpoints responsive se prueban como casos explícitos dentro de esa misma batería, sin duplicar toda la suite en un segundo viewport.
 
-Las pruebas de navegador se complementan con una fase previa de regresión: sintaxis JavaScript y pruebas unitarias.
+Las pruebas de navegador se complementan con una fase previa de regresión: sintaxis JavaScript y pruebas unitarias. La portada comprueba que el titular y las cuatro tarjetas 3D caben en 320, 360, 375, 380, 390, 600, 768, 1024 y 1366 px; el selector de facetas también verifica que no se desborde en anchos móviles estrechos.
 
 #### Principios de diseño de las pruebas
 
@@ -340,8 +340,11 @@ python -m unittest discover -s tests/unit -v
 npx playwright install
 npm run test:e2e
 
-# Solo las pruebas de breakpoints responsive (en los tres motores)
+# Breakpoints responsive compartidos por Chromium y Firefox
 npm run test:e2e:responsive
+
+# Variante responsive específica de WebKit
+npx playwright test tests/e2e/specs/responsive.webkit.spec.js --project=WebKit
 
 # Un motor concreto
 npm run test:e2e:firefox

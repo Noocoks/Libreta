@@ -25,6 +25,10 @@ test.describe("Biblioteca de aplicaciones", () => {
         await expect(body.locator(".library-card-link")).toHaveCount(applicationCount);
 
         const catalogPaths = [];
+        // Este recorrido valida correspondencias, no animaciones de scroll.
+        // Evita que el desplazamiento suave deje a WebKit esperando al abrir
+        // categorías lejanas mediante el scrollIntoView automático de Playwright.
+        await page.emulateMedia({ reducedMotion: "reduce" });
         for (let index = 0; index < applicationCategories.length; index += 1) {
             const category = applicationCategories[index];
             const section = sections.nth(index);

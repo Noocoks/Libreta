@@ -3,7 +3,6 @@
 @import url("./components.css");
 @import url("./responsive.css");
 @import url("./home.css");
-@import url("./theme.css");
 @import url("./motion.css");
 @import url("./reader-preferences.css");
 @import url("./reading-index.css");
@@ -13,3 +12,5 @@
 @import url("./pdf-export.css");
 @import url("./facets.css");
 @import url("./content-search.css");
+/* Última capa: la identidad visual prevalece sobre los estilos base de componentes. */
+@import url("./theme.css");

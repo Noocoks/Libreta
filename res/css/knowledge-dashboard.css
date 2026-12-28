@@ -208,9 +208,6 @@
     .knowledge-dashboard > summary { min-height: 44px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .knowledge-dashboard > summary::before { transition: none; }
-}
 
 @media print {
     .knowledge-dashboard { display: none !important; }
