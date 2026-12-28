@@ -340,8 +340,11 @@ python -m unittest discover -s tests/unit -v
 npx playwright install
 npm run test:e2e
 
-# Solo las pruebas de breakpoints responsive (en los tres motores)
+# Breakpoints responsive compartidos por Chromium y Firefox
 npm run test:e2e:responsive
+
+# Variante responsive específica de WebKit
+npx playwright test tests/e2e/specs/responsive.webkit.spec.js --project=WebKit
 
 # Un motor concreto
 npm run test:e2e:firefox
