@@ -1,6 +1,6 @@
 # Pruebas E2E de Libreta
 
-Libreta utiliza Playwright para comprobar el comportamiento de la web en Chromium, Firefox y WebKit, tanto en escritorio como en un viewport responsive. Estas pruebas son herramientas de desarrollo: no se cargan en la web publicada ni forman parte de sus recursos de ejecución.
+Libreta utiliza Playwright para comprobar el comportamiento de la web en Chromium, Firefox y WebKit. La suite combina pruebas funcionales, navegación, seguridad, accesibilidad básica y breakpoints responsive. Las pruebas son herramientas de desarrollo: no se cargan en la web publicada ni forman parte de sus recursos de ejecución.
 
 ## Requisitos
 
@@ -25,32 +25,27 @@ npx playwright install --with-deps chromium firefox webkit
 
 ## Ejecutar las pruebas
 
-Ejecutar la suite completa en los seis proyectos:
+Ejecutar la suite completa en los tres motores:
 
 ```bash
 npm run test:e2e
 ```
 
-Ejecutar solo Firefox de escritorio:
+Ejecutar un motor concreto:
 
 ```bash
+npm run test:e2e:chromium
 npm run test:e2e:firefox
+npm run test:e2e:webkit
 ```
 
-Ejecutar solo Firefox responsive (viewport de 390 × 844):
+Ejecutar los breakpoints responsive compartidos por Chromium y Firefox:
 
 ```bash
 npm run test:e2e:responsive
 ```
 
-Ejecutar otro proyecto concreto:
-
-```bash
-npx playwright test --project="Chromium Desktop"
-npx playwright test --project="Chromium Responsive"
-npx playwright test --project="WebKit Desktop"
-npx playwright test --project="WebKit Responsive"
-```
+WebKit ejecuta su variante específica `responsive.webkit.spec.js` dentro de la suite WebKit. En CI, WebKit se divide en dos shards para repartir la carga; no son proyectos de navegador distintos.
 
 Abrir el navegador mientras se ejecutan las pruebas:
 
@@ -66,31 +61,28 @@ npm run test:e2e:report
 
 ## Matriz de ejecución
 
-| Proyecto | Motor | Configuración |
+| Proyecto Playwright | Motor | Cobertura |
 | --- | --- | --- |
-| Chromium Desktop | Blink | Perfil de escritorio Chromium |
-| Chromium Responsive | Blink | Chromium con viewport de 390 × 844 |
-| Firefox Desktop | Gecko | Perfil de escritorio Firefox |
-| Firefox Responsive | Gecko | Firefox con viewport de 390 × 844 |
-| WebKit Desktop | WebKit | Perfil de escritorio Safari |
-| WebKit Responsive | WebKit | WebKit con viewport de 390 × 844 |
+| `Chromium` | Blink | Suite funcional y responsive |
+| `Firefox` | Gecko | Suite funcional y responsive |
+| `WebKit` | WebKit | Suite funcional y responsive; en CI se reparte en dos shards |
 
-Los proyectos responsive comprueban el diseño a un tamaño de pantalla móvil mediante cambio de viewport. No representan navegadores instalados en Android o iOS ni una emulación completa de esos sistemas operativos.
+Los breakpoints se prueban mediante cambios explícitos de viewport dentro de los casos correspondientes. No se duplica toda la suite en proyectos móviles independientes. Estas pruebas no representan navegadores instalados en Android o iOS ni una emulación completa de esos sistemas operativos.
 
 ## Estructura
 
 - `playwright.config.js`: configuración, proyectos de navegador, servidor local y diagnósticos.
-- `tests/e2e/server.py`: servidor local que reproduce el prefijo `/Libreta/` utilizado por GitHub Pages.
+- `tests/e2e/server.js`: servidor local que reproduce el prefijo `/Libreta/` utilizado por GitHub Pages.
 - `tests/e2e/helpers/tree.js`: comprobación compartida del árbol y de sus secciones esenciales; evita depender de un número fijo o de la posición de las categorías.
-- `tests/e2e/specs/navigation.spec.js`: portada, árbol, navegación por iframe y breadcrumbs.
+- `tests/e2e/specs/navigation.spec.js` y `navigation.webkit.spec.js`: portada, árbol, navegación por iframe y breadcrumbs.
 - `tests/e2e/specs/search.spec.js`: búsqueda, normalización de acentos, limpieza y sincronización de etiquetas.
 - `tests/e2e/specs/tree.spec.js`: expansión de ramas, Biblioteca de aplicaciones y Modding.
-- `tests/e2e/specs/responsive.spec.js`: control del índice en móvil pequeño, móvil, tablet y portátil.
-- El resto de los archivos `*.spec.js` cubre carga, movimiento, preferencias de lectura, historial, índice dinámico, bloques de código, exportación PDF y seguridad.
+- `tests/e2e/specs/responsive.spec.js` y `responsive.webkit.spec.js`: viewport estrecho, móvil, tablet, escritorio, orientación horizontal, ampliación de texto y portada.
+- El resto de los archivos `*.spec.js` cubre catálogo, facetas, movimiento, preferencias de lectura, historial, índice dinámico, bloques de código, exportación PDF, carga y seguridad.
 
 ## Integración continua
 
-GitHub Actions ejecuta Chromium, Firefox y WebKit en escritorio y responsive para las pull requests dirigidas a `master`, los pushes configurados y las ejecuciones manuales. Si una prueba falla, Playwright conserva capturas, trazas e informes como artefactos durante siete días.
+GitHub Actions ejecuta Chromium, Firefox y WebKit en las pull requests dirigidas a `master`, los pushes configurados y las ejecuciones manuales. WebKit usa la imagen oficial `mcr.microsoft.com/playwright:v1.66.1-noble`, alineada con la versión de `@playwright/test`. Si una prueba falla, Playwright conserva capturas, trazas e informes como artefactos durante siete días.
 
 Las pruebas deben comprobar comportamientos visibles y estables. Para las secciones del árbol se usan identificadores semánticos (`data-cat`) y un helper compartido, no posiciones ni cantidades fijas. Al añadir una sección, actualiza el contrato compartido y añade una prueba funcional específica de la nueva navegación.
 
